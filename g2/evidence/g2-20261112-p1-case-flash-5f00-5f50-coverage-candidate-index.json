@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1038/001/receipt.json",
+      "sha256": "ab9566679351ac3273054f144cbd0307f5c12422aa9b9b116af6b34b517100e5"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1038/001/classify.py",
+      "sha256": "d8caf8453736d5a316d1788e57bd1880e445d1461abbe880f65eb97f8130e78c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1038/001/coverage-draft.jsonl",
+      "sha256": "023a3601720b3324ca32da873c311b1ecc3a36782783153256b33551dee6821e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-5f00-5f50-bounded.json",
+      "sha256": "87b432737cd5be70a44ef750340834fd0f95ead4165de5d534049d5cb1cf7497"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 80,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8635
+  },
+  "limits": [
+    "The controller reset and status behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case controller reset and status helpers at image offset 0x5f00-0x5f50, coverage draft 1038.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

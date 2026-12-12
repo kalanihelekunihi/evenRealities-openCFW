@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "A context reset routine clears controller registers and software state; an empty hook and short status combine routine follow it.",
+    "No trailing literal words occur in this span."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 80,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1037/001/coverage-draft.jsonl",
+      "sha256": "26f3cd1acf0adc0b312d8db09decb511bf2ddb9683e3d3d35f4c5a52b378f28c"
+    }
+  },
+  "limits": [
+    "The controller reset and status behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 66,
+      "candidate_kind": "code",
+      "flash_span": [
+        24320,
+        24386
+      ],
+      "payload_span": [
+        24352,
+        24418
+      ],
+      "role": "controller context reset and resource release",
+      "runtime_span": [
+        "0x8005f00",
+        "0x8005f42"
+      ],
+      "sha256": "b0b1c1a2901d9b191cbce40958e141623a95b5b7fb037dde1254d7a8b615dda5"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        24386,
+        24388
+      ],
+      "payload_span": [
+        24418,
+        24420
+      ],
+      "role": "empty callback return",
+      "runtime_span": [
+        "0x8005f42",
+        "0x8005f44"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        24388,
+        24400
+      ],
+      "payload_span": [
+        24420,
+        24432
+      ],
+      "role": "controller context status combine",
+      "runtime_span": [
+        "0x8005f44",
+        "0x8005f50"
+      ],
+      "sha256": "061b4b9693ec66d6727125da2c02f3706cd18f8b96835484a7f34fa2e3d9803b"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
