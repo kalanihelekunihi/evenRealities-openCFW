@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1127/001/receipt.json",
+      "sha256": "02231ce0dff37252d1110a499d8c4c90636ea2053e0ff8ff4425a38f45350705"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1127/001/classify.py",
+      "sha256": "4f197dd512e685ca6f057b255554ac151774e464fb2c992e7fdeb8b5e93f6abb"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1127/001/coverage-draft.jsonl",
+      "sha256": "0cca621e3b4bc8bd4debd23aaef595c2a1856c05ef62181b6f81a89a30749db7"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9ebc-9ef8-bounded.json",
+      "sha256": "c77417b9f4247c9405bb33106e65a470d23a3f345b61c79550056687fa117bfc"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 60,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9179
+  },
+  "limits": [
+    "The bounded percentage behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical bounded percentage conversion at image offset 0x9ebc-0x9ef8, coverage draft 1127.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
