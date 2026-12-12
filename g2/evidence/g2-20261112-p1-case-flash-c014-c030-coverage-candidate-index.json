@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1231/001/receipt.json",
+      "sha256": "fc5746f039afb9bf1e20f34c0b26190706b7c74494b31fc624a6128305f2e130"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1231/001/classify.py",
+      "sha256": "f6bb7f2c68a7b3ebe1bb33fa9f3edb8f842bd5fbdcbe720bd8169e08a0e3ac0c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1231/001/coverage-draft.jsonl",
+      "sha256": "297f4349243f4ae5b046d23414350f5d0c05b5b409870f0366d13551d4a2e06f"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c014-c030-bounded.json",
+      "sha256": "62d2026684571ccf33c0caa9a94eca18d3d8f65151462eb274400b93730b81cf"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 24,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9631
+  },
+  "limits": [
+    "The scheduler critical section exit behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler critical section exit at image offset 0xc014-0xc030, coverage draft 1231.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
