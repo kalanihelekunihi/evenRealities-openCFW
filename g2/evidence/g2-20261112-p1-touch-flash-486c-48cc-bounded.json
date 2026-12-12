@@ -1,0 +1,79 @@
+{
+  "basis": [
+    "The platform record initializer Thumb span matches its locked stock symbol hash.",
+    "The initializer stores callback addresses from its adjacent ten-word literal pool."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 56,
+    "data_candidate_bytes_per_view": 40,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-776/001/coverage-draft.jsonl",
+      "sha256": "a62d3822e76098a767517d5b29229f5cebad7c76ad16d70d0f9d3f62c789c3dd"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "code",
+      "flash_span": [
+        5484,
+        5540
+      ],
+      "payload_span": [
+        5516,
+        5572
+      ],
+      "role": "platform record initializer",
+      "runtime_span": [
+        "0x486c",
+        "0x48a4"
+      ],
+      "sha256": "adcb972ac38160b851adade4e98998e931e36bb120b86bf3f55b6cf4b795a200"
+    },
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "data",
+      "flash_span": [
+        5540,
+        5580
+      ],
+      "payload_span": [
+        5572,
+        5612
+      ],
+      "role": "callback pointers and status literal",
+      "runtime_span": [
+        "0x48a4",
+        "0x48cc"
+      ],
+      "sha256": "2d5fcb6f3bfa4f39b4fa29137d2592cf07c723944ef2c5562aaf15b23f19bdb4"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
