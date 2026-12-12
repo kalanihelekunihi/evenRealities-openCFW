@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "A short resource forwarder calls the controller state helper; an empty callback veneer follows its literal.",
+    "A resource context pointer lies between the forwarder and callback veneer."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 12,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1061/001/coverage-draft.jsonl",
+      "sha256": "95e40dca665ec4cc997c68daaf5dbb7720de48d38eabf06a3003ca5d118ae52d"
+    }
+  },
+  "limits": [
+    "The resource forward and callback behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        28168,
+        28178
+      ],
+      "payload_span": [
+        28200,
+        28210
+      ],
+      "role": "fixed resource forwarder",
+      "runtime_span": [
+        "0x8006e08",
+        "0x8006e12"
+      ],
+      "sha256": "fe2c3f42b428c1f36173c9315a7dcc126e523dc6bd2dd7b7d546bf465556673a"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28178,
+        28180
+      ],
+      "payload_span": [
+        28210,
+        28212
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8006e12",
+        "0x8006e14"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28180,
+        28184
+      ],
+      "payload_span": [
+        28212,
+        28216
+      ],
+      "role": "resource context pointer",
+      "runtime_span": [
+        "0x8006e14",
+        "0x8006e18"
+      ],
+      "sha256": "e5092648a9dca37cff288c8cb4451907f93653470efbca3bc6b728a749641360"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        28184,
+        28186
+      ],
+      "payload_span": [
+        28216,
+        28218
+      ],
+      "role": "empty callback return",
+      "runtime_span": [
+        "0x8006e18",
+        "0x8006e1a"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28186,
+        28188
+      ],
+      "payload_span": [
+        28218,
+        28220
+      ],
+      "role": "alignment before thread entry",
+      "runtime_span": [
+        "0x8006e1a",
+        "0x8006e1c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
