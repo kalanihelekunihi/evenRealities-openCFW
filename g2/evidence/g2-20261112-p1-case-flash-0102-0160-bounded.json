@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The scheduler context helper saves and restores PSP and high registers around a service call.",
+    "The reset wrapper calls a startup target, then branches to the startup prefix; six default handlers are tight loops."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 82,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-892/001/coverage-draft.jsonl",
+      "sha256": "d0c5d023474068a99fcb9d74d128e797358e3af59c82713cce233891538a48ff"
+    }
+  },
+  "limits": [
+    "Scheduler and reset helper behavior require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 62,
+      "candidate_kind": "code",
+      "flash_span": [
+        258,
+        320
+      ],
+      "payload_span": [
+        290,
+        352
+      ],
+      "role": "scheduler context save and restore",
+      "runtime_span": [
+        "0x102",
+        "0x140"
+      ],
+      "sha256": "6093899cb710c7c4528991e47a9fd21cc8e4099f36f51ecaebadcc5f6998309c"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        320,
+        324
+      ],
+      "payload_span": [
+        352,
+        356
+      ],
+      "role": "scheduler state pointer literal",
+      "runtime_span": [
+        "0x140",
+        "0x144"
+      ],
+      "sha256": "8b21c33cfee0449829e17428cb4b9f354e5960933c8bbf20c0fd17611ca5e882"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        324,
+        344
+      ],
+      "payload_span": [
+        356,
+        376
+      ],
+      "role": "reset wrapper and default handlers",
+      "runtime_span": [
+        "0x144",
+        "0x158"
+      ],
+      "sha256": "298016abe73d12adf42fdcc1ffd4932e6767cf4ceda4556c271663d9f53b2597"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        344,
+        352
+      ],
+      "payload_span": [
+        376,
+        384
+      ],
+      "role": "reset target literals",
+      "runtime_span": [
+        "0x158",
+        "0x160"
+      ],
+      "sha256": "d1dd59c8b0435e511dbb2d0ed1b3064408025ca2374e1f113c80a56c2ccbd4b8"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
