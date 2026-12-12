@@ -1,0 +1,219 @@
+{
+  "basis": [
+    "The ledger power_mgmt span overlaps the actual power mode setter, WFI entry, padding, literals, and another bounded WFI routine; it is not admitted as one function.",
+    "The halt loop, power mode setter and first WFI routine match narrower locked ledger hashes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 10,
+    "code_candidate_bytes_per_view": 94,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 6
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-867/001/coverage-draft.jsonl",
+      "sha256": "b5795eeada93227edd0db76a6ab1013892e12b06887a6080d799a8a32b1021a1"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Unledgered second WFI semantics and power mode behavior need independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        28728,
+        28730
+      ],
+      "payload_span": [
+        28760,
+        28762
+      ],
+      "role": "halt loop",
+      "runtime_span": [
+        "0xa338",
+        "0xa33a"
+      ],
+      "sha256": "575fc8fa9e92ffe7d57a6aef6f1168f39da04f07d6bcd5b5e17883bff7b33165"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28730,
+        28732
+      ],
+      "payload_span": [
+        28762,
+        28764
+      ],
+      "role": "zero halfword",
+      "runtime_span": [
+        "0xa33a",
+        "0xa33c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 50,
+      "candidate_kind": "code",
+      "flash_span": [
+        28732,
+        28782
+      ],
+      "payload_span": [
+        28764,
+        28814
+      ],
+      "role": "power mode setter",
+      "runtime_span": [
+        "0xa33c",
+        "0xa36e"
+      ],
+      "sha256": "eb2da152a241b25aa63a111f28be4dfd13a78b688153f4aeb29ebc17985f4656"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28782,
+        28784
+      ],
+      "payload_span": [
+        28814,
+        28816
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa36e",
+        "0xa370"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28784,
+        28788
+      ],
+      "payload_span": [
+        28816,
+        28820
+      ],
+      "role": "power mode register literal",
+      "runtime_span": [
+        "0xa370",
+        "0xa374"
+      ],
+      "sha256": "53505bc235f6b694fd280917cda50d873435c55e0edba6e77499beb8a95633d8"
+    },
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "flash_span": [
+        28788,
+        28802
+      ],
+      "payload_span": [
+        28820,
+        28834
+      ],
+      "role": "WFI sleep entry",
+      "runtime_span": [
+        "0xa374",
+        "0xa382"
+      ],
+      "sha256": "27be583ca6b6872bf6faab9d3c1ffc19a593836e52837e5d3358ef93ae23a181"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28802,
+        28804
+      ],
+      "payload_span": [
+        28834,
+        28836
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa382",
+        "0xa384"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28804,
+        28808
+      ],
+      "payload_span": [
+        28836,
+        28840
+      ],
+      "role": "WFI sleep register literal",
+      "runtime_span": [
+        "0xa384",
+        "0xa388"
+      ],
+      "sha256": "f004d977d16f7132b378d280885c668c6848632556f7cb720ef82983bc8fb674"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        28808,
+        28836
+      ],
+      "payload_span": [
+        28840,
+        28868
+      ],
+      "role": "unledgered second WFI entry",
+      "runtime_span": [
+        "0xa388",
+        "0xa3a4"
+      ],
+      "sha256": "1cfdf72c38722cebd5b85e35e6e7b2dfc82f64cb6618be70c229e85fc6aacc65"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        28836,
+        28848
+      ],
+      "payload_span": [
+        28868,
+        28880
+      ],
+      "role": "second WFI entry literals",
+      "runtime_span": [
+        "0xa3a4",
+        "0xa3b0"
+      ],
+      "sha256": "a19ed8ac891b0e9df752f84fab63a51ce37e8d217d26320266fda8db8426d3aa"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

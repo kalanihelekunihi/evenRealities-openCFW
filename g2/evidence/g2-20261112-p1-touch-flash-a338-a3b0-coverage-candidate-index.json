@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-868/001/receipt.json",
+      "sha256": "23ecbf5b4b701e284d5cca5d6520a0b9f172916e1d3683b3b16b5aff707f856a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-868/001/classify.py",
+      "sha256": "18cb05496d650ec6ff0f3e5cfd6b27e34c7e4a874a22d7a65c1a97094ab8d03a"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-868/001/coverage-draft.jsonl",
+      "sha256": "0d93ff7c8a0032aea02def5e16182dccd2cf1f5e0d465995ad723e678a6961f4"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-a338-a3b0-bounded.json",
+      "sha256": "354ce84f7934650831c88cdc6a627a6279b1910928c31fbcb456f62a9b069832"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 10,
+    "new_code_candidate_bytes_per_view": 94,
+    "new_data_candidate_bytes_per_view": 20,
+    "new_padding_candidate_bytes_per_view": 6,
+    "rows": 7707
+  },
+  "limits": [
+    "system clock semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical power mode and WFI helpers at 0xa338-0xa3b0, coverage draft 868.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
