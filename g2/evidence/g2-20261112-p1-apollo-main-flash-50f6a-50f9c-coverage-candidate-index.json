@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-2172/001/receipt.json",
+      "sha256": "c4b2d7947ddd4b59003c05399e9beeb84342fc5ed163525587d394be51888a8d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-2172/001/classify.py",
+      "sha256": "3f03e5f65079daeb0880559d6e1cf4ec2ff887f84499cffb66433d445b29c99b"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-2172/001/coverage-draft.jsonl",
+      "sha256": "1cd19a208e510258ac31b997040c4f6fad04b20c09dbace382d89d027d4f5271"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-50f6a-50f9c-bounded.json",
+      "sha256": "3273f357951d6b321bf6304127e07ad14df656e6d210a442820de29ec445c8be"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 50,
+    "rows": 12076
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The span is a noncanonical code candidate; internal literal/data boundaries, nested-image discovery, and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main LVGL palette math and image decoder lv_image_decoder_get_info raw [331626,331676) and wrapped [331658,331708) candidate; draft 2172.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
