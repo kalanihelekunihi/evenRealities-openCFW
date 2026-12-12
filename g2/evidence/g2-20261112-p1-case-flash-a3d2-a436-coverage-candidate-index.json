@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1150/001/receipt.json",
+      "sha256": "f3ef1c355f901b1f54735e36305d28279a79ae78ad8ec4af9b3c062f9e1b43b9"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1150/001/classify.py",
+      "sha256": "7b0dac1a1759c3d10d53a10ea1a45cfed80b2e2706f5de0decb9424e1fa81727"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1150/001/coverage-draft.jsonl",
+      "sha256": "842e0dba7e8c8157b6456a8be57725a7661ada211e547b0f66ab3c7bed26635f"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-a3d2-a436-bounded.json",
+      "sha256": "020c0fca37557fd772fe1876ad5e235922f1d5e3c7f31ac3c156f3aa96c30d8e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 100,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9273
+  },
+  "limits": [
+    "The serial preamble delay and acknowledge behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical serial preamble delay and acknowledge at image offset 0xa3d2-0xa436, coverage draft 1150.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
