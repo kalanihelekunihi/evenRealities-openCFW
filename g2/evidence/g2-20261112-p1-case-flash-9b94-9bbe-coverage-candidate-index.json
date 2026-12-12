@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1118/001/receipt.json",
+      "sha256": "ebd0a80393e583d1ae49dc4aad857cd6994f77df795c6a554d046345090ae593"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1118/001/classify.py",
+      "sha256": "b2911bdaa335997c791befaccc5719fb2397e7781cf6fb50523bfb49002d645d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1118/001/coverage-draft.jsonl",
+      "sha256": "311a8f45b8ff3b6408b6886b9f823cebe2f000dee08781a2cc234ed72b5ee8a4"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9b94-9bbe-bounded.json",
+      "sha256": "f00bd70ae62f8eb99959f38fda57b0ff0985eec00967ed40d026cbfb7de9f966"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 42,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9127
+  },
+  "limits": [
+    "The hex character conversion behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical hex character conversion at image offset 0x9b94-0x9bbe, coverage draft 1118.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
