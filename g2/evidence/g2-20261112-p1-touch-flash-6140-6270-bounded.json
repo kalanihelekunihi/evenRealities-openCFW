@@ -1,0 +1,201 @@
+{
+  "basis": [
+    "Seven ledgered Thumb routines have bounded entries and exits; the two intervening words are PC-relative literals consumed by those routines.",
+    "Distinct byte hashes and checked instruction landmarks anchor these ranges to the locked touch image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "code_candidate_bytes_per_view": 296,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-807/001/coverage-draft.jsonl",
+      "sha256": "e2b8f62b92a2815fac86cabaf244536857f67752893a9a15c8b80048838271ec"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine names and complete semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        11840,
+        11852
+      ],
+      "payload_span": [
+        11872,
+        11884
+      ],
+      "role": "touch peripheral enable bit setter",
+      "runtime_span": [
+        "0x6140",
+        "0x614c"
+      ],
+      "sha256": "aa314476c0e1f310c86e76ebe75093c1246ad812ec7711343b5a3dcefa842aa0"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "code",
+      "flash_span": [
+        11852,
+        11888
+      ],
+      "payload_span": [
+        11884,
+        11920
+      ],
+      "role": "touch peripheral disable and callback",
+      "runtime_span": [
+        "0x614c",
+        "0x6170"
+      ],
+      "sha256": "abb33ee26468ac94a0894b3e75b695b36e8f1e09caa82b0fe0a8db6e63f2cba6"
+    },
+    {
+      "candidate_bytes": 124,
+      "candidate_kind": "code",
+      "flash_span": [
+        11888,
+        12012
+      ],
+      "payload_span": [
+        11920,
+        12044
+      ],
+      "role": "touch channel register update",
+      "runtime_span": [
+        "0x6170",
+        "0x61ec"
+      ],
+      "sha256": "5157fb37ba4be934fe524dd8c8b2dc71e5ccc358cd4c19bd28570e16bcc73933"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        12012,
+        12016
+      ],
+      "payload_span": [
+        12044,
+        12048
+      ],
+      "role": "channel register mask literal",
+      "runtime_span": [
+        "0x61ec",
+        "0x61f0"
+      ],
+      "sha256": "c39228545077d4d5f88cd843a1c79d5a43d9d7a99dce40cfde26ddee71cedcf2"
+    },
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "code",
+      "flash_span": [
+        12016,
+        12064
+      ],
+      "payload_span": [
+        12048,
+        12096
+      ],
+      "role": "touch range condition helper",
+      "runtime_span": [
+        "0x61f0",
+        "0x6220"
+      ],
+      "sha256": "47b57878e485229118057ff10dde43c8b14892e0c2417fdd890ac7deb99e9126"
+    },
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "code",
+      "flash_span": [
+        12064,
+        12088
+      ],
+      "payload_span": [
+        12096,
+        12120
+      ],
+      "role": "touch leading-bit index helper",
+      "runtime_span": [
+        "0x6220",
+        "0x6238"
+      ],
+      "sha256": "0ef96accc8ceff5282c0d2760c84f76cd4b3b0c3c3558b6c94eaabc54b036a19"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        12088,
+        12092
+      ],
+      "payload_span": [
+        12120,
+        12124
+      ],
+      "role": "leading-bit seed literal",
+      "runtime_span": [
+        "0x6238",
+        "0x623c"
+      ],
+      "sha256": "08efea1c0957a5a1fe019e6edb21fdc9fbe5de2213487eab7a05e06eca1c9784"
+    },
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        12092,
+        12130
+      ],
+      "payload_span": [
+        12124,
+        12162
+      ],
+      "role": "touch threshold helper",
+      "runtime_span": [
+        "0x623c",
+        "0x6262"
+      ],
+      "sha256": "5d77837d970815950aa5195c2bb66512a4355c87069c9a80d84d0285e338bfcb"
+    },
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "flash_span": [
+        12130,
+        12144
+      ],
+      "payload_span": [
+        12162,
+        12176
+      ],
+      "role": "touch channel mask helper",
+      "runtime_span": [
+        "0x6262",
+        "0x6270"
+      ],
+      "sha256": "87eaba821b6d5bbb9a884c7c0d30ab2786e8f54caf32d138be77a9ee5c32516c"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
