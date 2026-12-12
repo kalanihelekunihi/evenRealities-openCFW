@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "Three SysTick helpers match their locked ledger hashes.",
+    "Each has separate PC-relative register constants; clock source setter has alignment."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 74,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-871/001/coverage-draft.jsonl",
+      "sha256": "b1e3929eee5d10278026b21e70f5c01a2cd39b5084097b0a9860a3936eca26ee"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SysTick service semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "code",
+      "flash_span": [
+        29428,
+        29464
+      ],
+      "payload_span": [
+        29460,
+        29496
+      ],
+      "role": "SysTick callback service",
+      "runtime_span": [
+        "0xa5f4",
+        "0xa618"
+      ],
+      "sha256": "906e1fce8eaafa95081f67c2d866c8c796259e3f616c492a42d4e2e5b2ab94fd"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        29464,
+        29472
+      ],
+      "payload_span": [
+        29496,
+        29504
+      ],
+      "role": "SysTick service literals",
+      "runtime_span": [
+        "0xa618",
+        "0xa620"
+      ],
+      "sha256": "3f89beb610b1dc1b090f0c1149f8ac050e830c61ac46a21d9334e323a873ceb4"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        29472,
+        29492
+      ],
+      "payload_span": [
+        29504,
+        29524
+      ],
+      "role": "SysTick enable helper",
+      "runtime_span": [
+        "0xa620",
+        "0xa634"
+      ],
+      "sha256": "840421b206ab4311a51771ed1814d0d1524ea460f0ebcc93a27ec718dd0a2dbe"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        29492,
+        29496
+      ],
+      "payload_span": [
+        29524,
+        29528
+      ],
+      "role": "SysTick enable register literal",
+      "runtime_span": [
+        "0xa634",
+        "0xa638"
+      ],
+      "sha256": "9eb9cc15aa7a118b02b07d036287fb69a88850ccd63a021f1549effcce92cdc5"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        29496,
+        29514
+      ],
+      "payload_span": [
+        29528,
+        29546
+      ],
+      "role": "SysTick clock source setter",
+      "runtime_span": [
+        "0xa638",
+        "0xa64a"
+      ],
+      "sha256": "62a12c998cd10c3f340edeb68c643e6ef6590288cd19bc6dc65eeeca469bc2c4"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        29514,
+        29516
+      ],
+      "payload_span": [
+        29546,
+        29548
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa64a",
+        "0xa64c"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        29516,
+        29520
+      ],
+      "payload_span": [
+        29548,
+        29552
+      ],
+      "role": "SysTick clock register literal",
+      "runtime_span": [
+        "0xa64c",
+        "0xa650"
+      ],
+      "sha256": "9eb9cc15aa7a118b02b07d036287fb69a88850ccd63a021f1549effcce92cdc5"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
