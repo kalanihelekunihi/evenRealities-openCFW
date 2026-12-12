@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1075/001/receipt.json",
+      "sha256": "afd6da82a55af2c9efbc1cbc8d9fef8cbfc33e48b55f8014990e252f8402c836"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1075/001/classify.py",
+      "sha256": "62683a8f3ae9eb68be99fd6a4c5e7bb24a5cc732bee0dc0b50fb4f1c99966aaa"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1075/001/coverage-draft.jsonl",
+      "sha256": "5febaaf761792441dfc9f215113a9cd351efa021d693fd68ed5e5090f8f6c1c7"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-8420-8434-bounded.json",
+      "sha256": "4dd808727d135d423d5bc8c3d4287708a9f42eb522bcbcda237c9de053acd64c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 20,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8941
+  },
+  "limits": [
+    "The SysTick gate behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical SysTick scheduler gate at image offset 0x8420-0x8434, coverage draft 1075.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
