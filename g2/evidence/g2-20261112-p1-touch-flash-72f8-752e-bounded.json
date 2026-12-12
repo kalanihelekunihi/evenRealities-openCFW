@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Two ledgered Thumb routines have bounded entries and exits and distinct locked byte hashes.",
+    "The second routine is named Cy_CapSense_CalibrateCompDivider in the symbol ledger."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 566,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-819/001/coverage-draft.jsonl",
+      "sha256": "b6fa9780f6cb55bfdcf38044c21ac341ca17556cf59caf7e06fa1ed24ccf0b7f"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 254,
+      "candidate_kind": "code",
+      "flash_span": [
+        16376,
+        16630
+      ],
+      "payload_span": [
+        16408,
+        16662
+      ],
+      "role": "touch scan configuration helper",
+      "runtime_span": [
+        "0x72f8",
+        "0x73f6"
+      ],
+      "sha256": "87c5919c3bfead1e933bd9dec614fda0e7f7d339b7f464684e6c37816f4ca4d2"
+    },
+    {
+      "candidate_bytes": 312,
+      "candidate_kind": "code",
+      "flash_span": [
+        16630,
+        16942
+      ],
+      "payload_span": [
+        16662,
+        16974
+      ],
+      "role": "CapSense compensation divider calibration",
+      "runtime_span": [
+        "0x73f6",
+        "0x752e"
+      ],
+      "sha256": "0160b405fcb149b89fc6a195107416ab41ef5d8bb2dc3d9ae93814f0cad92ed8"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

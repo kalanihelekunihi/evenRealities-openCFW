@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-820/001/receipt.json",
+      "sha256": "0dad4fd9b93bad245b25f2d3b7f20a84cc34b4b4da670a8d6bdd51cd187216be"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-820/001/classify.py",
+      "sha256": "864268607e38165390fb005a2b41d54963a22132cb245c02268715b94ac6defd"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-820/001/coverage-draft.jsonl",
+      "sha256": "27aecc09016a0673207014ee943847703aac46a833abf4ea67f845f3adaf89a2"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-72f8-752e-bounded.json",
+      "sha256": "08bdd7cf9454cec3b6d53476c539d1ae93f5b3cd9c6a2d8cf1d663cc27b75824"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-72f8-752e-001/001/reproduce.py",
+      "sha256": "5bc4f7352c8430efe6c499b24c27c3d291358c98838ce137d3dca1582e931683"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 566,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7299
+  },
+  "limits": [
+    "Compensation divider calibration semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch scan and CapSense compensation divider calibration at 0x72f8-0x752e, coverage draft 820.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
