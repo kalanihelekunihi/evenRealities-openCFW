@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1218/001/receipt.json",
+      "sha256": "1296a04e5bf057e05ccc788fd35fd3fd7ef105f7c19ed68f8a757f2cc9c9c234"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1218/001/classify.py",
+      "sha256": "492bf68424eb2043cbb99c8effd4c413542dcd211e72d2574ba71a684fff0a0b"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1218/001/coverage-draft.jsonl",
+      "sha256": "4caca5f4550f19abc3fa39d7e3748db4599a299beee7dce70e699b175eee50a5"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-be90-beba-bounded.json",
+      "sha256": "a00cd99585878cec765293837fe2fff800e1792efa8b3ae8f14c8ea94f5d8ac7"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 42,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9589
+  },
+  "limits": [
+    "The sensor mode register preset one behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor mode register preset one at image offset 0xbe90-0xbeba, coverage draft 1218.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
