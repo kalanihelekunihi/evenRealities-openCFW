@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The routine configures an erase request and retries it up to three times.",
+    "The trailing pool holds erase and state pointers plus a failure diagnostic string."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 114,
+    "data_candidate_bytes_per_view": 72,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-945/001/coverage-draft.jsonl",
+      "sha256": "ff12d636e7bd28733a1f82174e5a1e37c878041c3445b8ff5494a22f7bc91000"
+    }
+  },
+  "limits": [
+    "OTA page erase retry behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 114,
+      "candidate_kind": "code",
+      "flash_span": [
+        11592,
+        11706
+      ],
+      "payload_span": [
+        11624,
+        11738
+      ],
+      "role": "OTA page erase retry",
+      "runtime_span": [
+        "0x8002d48",
+        "0x8002dba"
+      ],
+      "sha256": "fe4e6cebe4b1c4088c4bc8baa631ecbd99b95ef0762e6e851cc619f880056be3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        11706,
+        11708
+      ],
+      "payload_span": [
+        11738,
+        11740
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8002dba",
+        "0x8002dbc"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        11708,
+        11720
+      ],
+      "payload_span": [
+        11740,
+        11752
+      ],
+      "role": "erase configuration and state pointer literals",
+      "runtime_span": [
+        "0x8002dbc",
+        "0x8002dc8"
+      ],
+      "sha256": "0937bc73bc9977ad942297ce546a2a9c57325bc2c4c7ab59fb1c7e11f9f2a6cd"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "data",
+      "flash_span": [
+        11720,
+        11776
+      ],
+      "payload_span": [
+        11752,
+        11808
+      ],
+      "role": "OTA erase failure diagnostic",
+      "runtime_span": [
+        "0x8002dc8",
+        "0x8002e00"
+      ],
+      "sha256": "eae5ff1419be35ca58018972f18182535a22f777c5535f619444b4fc342f9d85"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        11776,
+        11780
+      ],
+      "payload_span": [
+        11808,
+        11812
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x8002e00",
+        "0x8002e04"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
