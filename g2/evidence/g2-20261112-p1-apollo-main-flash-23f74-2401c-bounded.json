@@ -1,0 +1,330 @@
+{
+  "basis": [
+    "Every one of the 42 aligned words is loaded by at least one direct Thumb PC relative LDR from the preceding bounded listener functions.",
+    "The locked raw flash image and wrapped payload bytes agree exactly."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "data_candidate_bytes_per_view": 168
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1308/001/coverage-draft.jsonl",
+      "sha256": "9031ba48c919e740c04d40ff6c43039d060cb655bbf8ee3a32bc42f80fb74633"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "Pointer target semantics and indirect references require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 168,
+      "candidate_kind": "data",
+      "disassembly_sha256": "e4f2243b45fd93eea9a83f9c648e9e4da445425501be38cc594342ebdc631dd0",
+      "flash_span": [
+        147316,
+        147484
+      ],
+      "literal_words": {
+        "0x45bf74": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b5a0",
+            "0x45b6fc"
+          ],
+          "value": "0x74eb14"
+        },
+        "0x45bf78": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b5ac",
+            "0x45b606",
+            "0x45b69c"
+          ],
+          "value": "0x77c094"
+        },
+        "0x45bf7c": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b5ce",
+            "0x45b72a"
+          ],
+          "value": "0x70f5e4"
+        },
+        "0x45bf80": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b5fa"
+          ],
+          "value": "0x738c84"
+        },
+        "0x45bf84": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b628"
+          ],
+          "value": "0x6fd424"
+        },
+        "0x45bf88": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b708",
+            "0x45b766",
+            "0x45b800"
+          ],
+          "value": "0x77c0ac"
+        },
+        "0x45bf8c": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b75a"
+          ],
+          "value": "0x70610c"
+        },
+        "0x45bf90": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b788"
+          ],
+          "value": "0x6e53a8"
+        },
+        "0x45bf94": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b86a"
+          ],
+          "value": "0x743f10"
+        },
+        "0x45bf98": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b876",
+            "0x45b8de",
+            "0x45b928",
+            "0x45b970",
+            "0x45b9f0"
+          ],
+          "value": "0x7657b0"
+        },
+        "0x45bf9c": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b898"
+          ],
+          "value": "0x70f624"
+        },
+        "0x45bfa0": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b8d2"
+          ],
+          "value": "0x72e018"
+        },
+        "0x45bfa4": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b900"
+          ],
+          "value": "0x6f6498"
+        },
+        "0x45bfa8": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b91c"
+          ],
+          "value": "0x72e04c"
+        },
+        "0x45bfac": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b94a"
+          ],
+          "value": "0x6f64e4"
+        },
+        "0x45bfb0": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b964"
+          ],
+          "value": "0x723658"
+        },
+        "0x45bfb4": {
+          "direct_ldr_instruction_addresses": [
+            "0x45b98e"
+          ],
+          "value": "0x6f6530"
+        },
+        "0x45bfb8": {
+          "direct_ldr_instruction_addresses": [
+            "0x45ba48",
+            "0x45baf2",
+            "0x45bb5a"
+          ],
+          "value": "0x200749c8"
+        },
+        "0x45bfbc": {
+          "direct_ldr_instruction_addresses": [
+            "0x45ba52"
+          ],
+          "value": "0x7895e0"
+        },
+        "0x45bfc0": {
+          "direct_ldr_instruction_addresses": [
+            "0x45ba6a"
+          ],
+          "value": "0x75a614"
+        },
+        "0x45bfc4": {
+          "direct_ldr_instruction_addresses": [
+            "0x45ba76",
+            "0x45bab8"
+          ],
+          "value": "0x77c0c4"
+        },
+        "0x45bfc8": {
+          "direct_ldr_instruction_addresses": [
+            "0x45ba94"
+          ],
+          "value": "0x718f7c"
+        },
+        "0x45bfcc": {
+          "direct_ldr_instruction_addresses": [
+            "0x45baac"
+          ],
+          "value": "0x75a638"
+        },
+        "0x45bfd0": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bad6"
+          ],
+          "value": "0x718fb8"
+        },
+        "0x45bfd4": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bb16"
+          ],
+          "value": "0x72e080"
+        },
+        "0x45bfd8": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bb22"
+          ],
+          "value": "0x783bb8"
+        },
+        "0x45bfdc": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bb40"
+          ],
+          "value": "0x6f657c"
+        },
+        "0x45bfe0": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bb7a"
+          ],
+          "value": "0x72e0b4"
+        },
+        "0x45bfe4": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bb86"
+          ],
+          "value": "0x77c0dc"
+        },
+        "0x45bfe8": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bba4"
+          ],
+          "value": "0x6f65c8"
+        },
+        "0x45bfec": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bbbc",
+            "0x45bbd8"
+          ],
+          "value": "0x200749e4"
+        },
+        "0x45bff0": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bc08"
+          ],
+          "value": "0x200749e0"
+        },
+        "0x45bff4": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bc20",
+            "0x45bc30",
+            "0x45bda6"
+          ],
+          "value": "0x20074f48"
+        },
+        "0x45bff8": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bc3e"
+          ],
+          "value": "0x738cb4"
+        },
+        "0x45bffc": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bc4a"
+          ],
+          "value": "0x7726c0"
+        },
+        "0x45c000": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bc68"
+          ],
+          "value": "0x6fd46c"
+        },
+        "0x45c004": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bcb6"
+          ],
+          "value": "0x7657d0"
+        },
+        "0x45c008": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bcc2"
+          ],
+          "value": "0x783bcc"
+        },
+        "0x45c00c": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bcc6"
+          ],
+          "value": "0x705fb8"
+        },
+        "0x45c010": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bcca"
+          ],
+          "value": "0x77c07c"
+        },
+        "0x45c014": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bce4"
+          ],
+          "value": "0x723690"
+        },
+        "0x45c018": {
+          "direct_ldr_instruction_addresses": [
+            "0x45bcf8"
+          ],
+          "value": "0x200749dc"
+        }
+      },
+      "payload_span": [
+        147348,
+        147516
+      ],
+      "role": "42-word referenced listener literal pool",
+      "runtime_span": [
+        "0x0045bf74",
+        "0x0045c01c"
+      ],
+      "sha256": "ff10cb277c7133dc81b672dd3f4c1759336d1e3d220d26ab41ccde2f9b82d615"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
