@@ -9,13 +9,13 @@ extern unsigned char g2ref_g2_stock_ram_20073320[] __asm__("g2_stock_ram_2007332
 #define W(a) (*(volatile uint32_t *)(a))
 #define B(a) (*(volatile uint8_t *)(a))
 static volatile uint32_t *row(uint32_t c){return (volatile uint32_t *)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20073320+4u+8u*(uint8_t)c);}
-uint32_t audio_clock_any(uint32_t c){for(unsigned i=0;i<2;i++)if(row(c)[i])return 1;return 0;}
-uint32_t audio_clock_user(uint32_t c,uint32_t u){return (row(c)[(uint8_t)u>>5]>>(u&31))&1;}
+__attribute__((noinline)) uint32_t audio_clock_any(uint32_t c){for(unsigned i=0;i<2;i++)if(row(c)[i])return 1;return 0;}
+__attribute__((noinline)) uint32_t audio_clock_user(uint32_t c,uint32_t u){return (row(c)[(uint8_t)u>>5]>>(u&31))&1;}
 /* Stock 0x4c3750 (am_hal_clkmgr calculate_bit_set): SWAR population count. */
 __attribute__((noinline)) uint32_t audio_clock_bit_count(uint32_t v){v-=(v>>1)&0x55555555u;v=(v&0x33333333u)+((v>>2)&0x33333333u);return (uint8_t)((((v+(v>>4))&0x0f0f0f0fu)*0x01010101u)>>24);}
 /* Stock 0x4c37ca (am_hal_clkmgr_user_count_get): sum of both bitmap words. */
 uint32_t audio_clock_count(uint32_t c){uint32_t n=0;for(unsigned i=0;i<2;i++)n+=audio_clock_bit_count(row(c)[i]);return (uint8_t)n;}
-uint32_t audio_clock_set(uint32_t c,uint32_t u,uint32_t yes){
+__attribute__((noinline)) uint32_t audio_clock_set(uint32_t c,uint32_t u,uint32_t yes){
  if((uint8_t)c>=7||(uint8_t)u>=57)return 6;
  volatile uint32_t *p=row(c)+((uint8_t)u>>5);uint32_t bit=1u<<(u&31);
  if((uint8_t)yes)*p|=bit;else *p&=~bit;return 0;

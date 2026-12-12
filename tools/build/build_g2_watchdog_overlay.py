@@ -100,6 +100,18 @@ CLOCK_COUNT_BINDINGS = {**CLOCK_USER_BINDINGS, "audio_clock_bit_count": CLOCK_BI
 XTAL_STATUS_SOURCE = CLOCK_USER_SOURCE
 XTAL_STATUS_ADDRESS = 0x480C56
 XTAL_STATUS_PROVIDER_SIZE = 30
+XTAL_RELEASE_SOURCE = CLOCK_USER_SOURCE
+XTAL_RELEASE_ADDRESS = 0x4C3E9A
+XTAL_RELEASE_PROVIDER_SIZE = 88
+XTAL_RELEASE_BINDINGS = {
+    "audio_clock_any": CLOCK_ANY_ADDRESS,
+    "audio_clock_set": CLOCK_SET_ADDRESS,
+    "audio_clock_user": CLOCK_USER_ADDRESS,
+    "g2_stock_ram_20074228": 0x20074228,
+    "g2_stock_ram_20074f30": 0x20074F30,
+    "stock_oscillator": 0x4809C4,
+    "stock_save_irq": 0x473940,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -130,7 +142,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_clock_release_all: bool = False, with_clock_user: bool = False,
           with_clock_set: bool = False, with_clock_bit_count: bool = False,
           with_clock_any: bool = False, with_clock_count: bool = False,
-          with_xtal_status: bool = False) -> None:
+          with_xtal_status: bool = False, with_xtal_release: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -161,6 +173,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("clock count overlay requires the preceding any-request overlay")
     if with_xtal_status and not with_clock_count:
         raise ValueError("XTAL status overlay requires the preceding count overlay")
+    if with_xtal_release and not with_xtal_status:
+        raise ValueError("XTAL release overlay requires the preceding status overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -814,6 +828,45 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "stock_sha256": digest(stock[xtal_offset:xtal_offset + XTAL_STATUS_PROVIDER_SIZE]),
                                    "source_region_sha256": digest(xtal_provider),
                                    "compile_command": set_command, "link_command": xtal_link}
+        xtal_release_receipt = None
+        if with_xtal_release:
+            release_offset = WRAPPER_SIZE + XTAL_RELEASE_ADDRESS - LOAD_ADDRESS
+            release_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= release_offset and
+                                  release_offset + XTAL_RELEASE_PROVIDER_SIZE <= region["end"]), None)
+            if release_owner is None or release_owner["owner"] != "binary-pull-through":
+                raise ValueError("XTAL release region is not stock-backed in baseline")
+            release_obj = stage / "xtal-release-size.o"
+            release_dep = stage / "xtal-release-size.d"
+            release_command = set_command.copy()
+            release_command[release_command.index("-O2")] = "-Os"
+            release_command[release_command.index("-MF") + 1] = str(release_dep)
+            release_command[release_command.index("-o") + 1] = str(release_obj)
+            with (stage / "xtal-release-compile.log").open("w") as log:
+                subprocess.run(release_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            release_matches = [item for item in functions(release_obj) if item["symbol"] == "audio_xtal_release"]
+            if len(release_matches) != 1 or release_matches[0]["size"] != XTAL_RELEASE_PROVIDER_SIZE:
+                raise ValueError("XTAL release is not a bounded 88-byte function")
+            if any(item["kind"] != "code" for item in release_matches[0]["content_ranges"]):
+                raise ValueError("XTAL release pure-code body contains embedded data")
+            if {item["symbol"] for item in release_matches[0]["relocation_records"]} != set(XTAL_RELEASE_BINDINGS):
+                raise ValueError("XTAL release stock binding set changed")
+            release_provider, release_link = link_function(release_obj, release_matches[0],
+                                                           XTAL_RELEASE_ADDRESS, XTAL_RELEASE_BINDINGS,
+                                                           stage / "xtal-release-linked")
+            if len(release_provider) != XTAL_RELEASE_PROVIDER_SIZE:
+                raise ValueError("XTAL release linked body changed size")
+            image[release_offset:release_offset + XTAL_RELEASE_PROVIDER_SIZE] = release_provider
+            providers.append((release_offset, XTAL_RELEASE_PROVIDER_SIZE))
+            (stage / "xtal-release-provider.bin").write_bytes(release_provider)
+            xtal_release_receipt = {"source": str(XTAL_RELEASE_SOURCE),
+                                    "source_sha256": digest((ROOT / XTAL_RELEASE_SOURCE).read_bytes()),
+                                    "address": hex(XTAL_RELEASE_ADDRESS), "bytes": XTAL_RELEASE_PROVIDER_SIZE,
+                                    "stock_sha256": digest(stock[release_offset:release_offset + XTAL_RELEASE_PROVIDER_SIZE]),
+                                    "source_region_sha256": digest(release_provider),
+                                    "bindings": {name: hex(value) for name, value in XTAL_RELEASE_BINDINGS.items()},
+                                    "compile_command": release_command, "link_command": release_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -872,6 +925,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "clock_any_provider": clock_any_receipt,
             "clock_count_provider": clock_count_receipt,
             "xtal_status_provider": xtal_status_receipt,
+            "xtal_release_provider": xtal_release_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -918,10 +972,12 @@ if __name__ == "__main__":
                         help="also replace the 38-byte clock manager user-count function")
     parser.add_argument("--with-xtal-status", action="store_true",
                         help="also replace the 30-byte XTAL status function")
+    parser.add_argument("--with-xtal-release", action="store_true",
+                        help="also replace the 88-byte XTAL release function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
           args.with_wdt_stop, args.with_wdt_restart, args.with_clock_request,
           args.with_clock_release, args.with_clock_release_all, args.with_clock_user,
           args.with_clock_set, args.with_clock_bit_count, args.with_clock_any,
-          args.with_clock_count, args.with_xtal_status)
+          args.with_clock_count, args.with_xtal_status, args.with_xtal_release)
