@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "External and IMO clock frequency getters match locked ledger hashes.",
+    "Each has an alignment NOP followed by separate PC-relative register constants."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 52,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-853/001/coverage-draft.jsonl",
+      "sha256": "c8ba59e86455328f06d6d515ef4245d59588b9685a11926afd071d7c156c6ddc"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "System clock semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        26936,
+        26942
+      ],
+      "payload_span": [
+        26968,
+        26974
+      ],
+      "role": "external clock frequency getter",
+      "runtime_span": [
+        "0x9c38",
+        "0x9c3e"
+      ],
+      "sha256": "11bb59ded7ced70e8b2d9366d7b5ad8c67fa6722b98f2e67909f8fa86ed19ed3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        26942,
+        26944
+      ],
+      "payload_span": [
+        26974,
+        26976
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9c3e",
+        "0x9c40"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26944,
+        26948
+      ],
+      "payload_span": [
+        26976,
+        26980
+      ],
+      "role": "external clock register literal",
+      "runtime_span": [
+        "0x9c40",
+        "0x9c44"
+      ],
+      "sha256": "b3f02028fa67814383992c9992c8cff4ba70acd7f6c4faa0212ac789e91f450b"
+    },
+    {
+      "candidate_bytes": 46,
+      "candidate_kind": "code",
+      "flash_span": [
+        26948,
+        26994
+      ],
+      "payload_span": [
+        26980,
+        27026
+      ],
+      "role": "IMO frequency getter",
+      "runtime_span": [
+        "0x9c44",
+        "0x9c72"
+      ],
+      "sha256": "90fd17f92b253fcfa0015fed9d150f86cfc0d81206ba06c4dc7dcddeb2b915f1"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        26994,
+        26996
+      ],
+      "payload_span": [
+        27026,
+        27028
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9c72",
+        "0x9c74"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        26996,
+        27008
+      ],
+      "payload_span": [
+        27028,
+        27040
+      ],
+      "role": "IMO frequency register literals",
+      "runtime_span": [
+        "0x9c74",
+        "0x9c80"
+      ],
+      "sha256": "ef741e153a94562c63639097c699680e023b518cac4a77e5d2de000e5599d719"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
