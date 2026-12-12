@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1019/001/receipt.json",
+      "sha256": "7bf80dee536bbf34ee2eccf2df82b912093841c77a9ca0f13e1fe8cc27910f93"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1019/001/classify.py",
+      "sha256": "44ba23f37159af39a42fc4403ba79643fee3826a816c2173b9fddb08be0016b1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1019/001/coverage-draft.jsonl",
+      "sha256": "2fd538d319d02317592e9e4ccb0082b0b96a7a6c18c6a1ba85539faab583c4d9"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-543c-5474-bounded.json",
+      "sha256": "e1c97444ad5c898bac08d99f2d4bcbef74b8d7089a16a16dfee94c05a3d43e22"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 48,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8503
+  },
+  "limits": [
+    "The clock descriptor behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case clock descriptor extraction at image offset 0x543c-0x5474, coverage draft 1019.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
