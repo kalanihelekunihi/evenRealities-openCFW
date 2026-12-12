@@ -1,0 +1,146 @@
+{
+  "basis": [
+    "Every aligned word is loaded by at least one direct Thumb PC relative LDR from the surrounding bounded schedule functions.",
+    "The locked raw flash image and wrapped payload bytes agree exactly."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "data_candidate_bytes_per_view": 52
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1333/001/coverage-draft.jsonl",
+      "sha256": "5200f74f283536c1fa9aa359c0aa3269b6a298924294406a6da0ca7b4686aea7"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "The odd Thumb pointer 0x45d303 and SRAM pointer target semantics require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "data",
+      "disassembly_sha256": "ec1b79f4758c218eaf47f0dbaed1ec96181e7d0e0f853b78389797232eadfffa",
+      "flash_span": [
+        154932,
+        154984
+      ],
+      "literal_words": {
+        "0x45dd34": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d1a6"
+          ],
+          "value": "0x723850"
+        },
+        "0x45dd38": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d304",
+            "0x45d34e",
+            "0x45d4c8"
+          ],
+          "value": "0x200749d4"
+        },
+        "0x45dd3c": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d36e"
+          ],
+          "value": "0x74409c"
+        },
+        "0x45dd40": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d37a",
+            "0x45d3de",
+            "0x45d434",
+            "0x45d47e"
+          ],
+          "value": "0x75a77c"
+        },
+        "0x45dd44": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d39c"
+          ],
+          "value": "0x70632c"
+        },
+        "0x45dd48": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d3b0"
+          ],
+          "value": "0x200749d8"
+        },
+        "0x45dd4c": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d3ba"
+          ],
+          "value": "0x45d303"
+        },
+        "0x45dd50": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d3d2"
+          ],
+          "value": "0x74eca4"
+        },
+        "0x45dd54": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d400"
+          ],
+          "value": "0x70f824"
+        },
+        "0x45dd58": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d428"
+          ],
+          "value": "0x74eccc"
+        },
+        "0x45dd5c": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d456"
+          ],
+          "value": "0x70f864"
+        },
+        "0x45dd60": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d472"
+          ],
+          "value": "0x723888"
+        },
+        "0x45dd64": {
+          "direct_ldr_instruction_addresses": [
+            "0x45d4bc",
+            "0x45d4de"
+          ],
+          "value": "0x200749c4"
+        }
+      },
+      "payload_span": [
+        154964,
+        155016
+      ],
+      "role": "thirteen-word timeout startup mixed literal pool",
+      "runtime_span": [
+        "0x0045dd34",
+        "0x0045dd68"
+      ],
+      "sha256": "6ae1c3363944aabcc7463996a019fd0f5f57a65ad449bae3941addd2a279b342"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
