@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The wire transfer routine loads its controller base from the trailing 0x20000000 literal.",
+    "Two zero bytes align that literal after the final return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 158,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-899/001/coverage-draft.jsonl",
+      "sha256": "24295502a99dc6a6ac8df9c6e4d9795ba7757bb63a03432f4adc9ecbdbf8f5a4"
+    }
+  },
+  "limits": [
+    "Wire transfer behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 158,
+      "candidate_kind": "code",
+      "flash_span": [
+        1388,
+        1546
+      ],
+      "payload_span": [
+        1420,
+        1578
+      ],
+      "role": "wire transfer",
+      "runtime_span": [
+        "0x56c",
+        "0x60a"
+      ],
+      "sha256": "99a0cdb7f10167bfbf7c8b215874f19630946595d7cde0beb7097ce539a350da"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        1546,
+        1548
+      ],
+      "payload_span": [
+        1578,
+        1580
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x60a",
+        "0x60c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        1548,
+        1552
+      ],
+      "payload_span": [
+        1580,
+        1584
+      ],
+      "role": "controller base literal",
+      "runtime_span": [
+        "0x60c",
+        "0x610"
+      ],
+      "sha256": "2de44621c76edf2debbc2df62ccb52c5036b1919dca3af0c0a886cc48dbfaeba"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

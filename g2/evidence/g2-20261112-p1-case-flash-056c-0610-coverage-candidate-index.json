@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-900/001/receipt.json",
+      "sha256": "a83faf2f0762b28f7e30983f29993159a7e72afdf836d85727d9f5f738625fbb"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-900/001/classify.py",
+      "sha256": "e6491fda9e7419efcbaf040b0b2f6bf7af140bcc534eed7d3c2613ab00a7ec54"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-900/001/coverage-draft.jsonl",
+      "sha256": "2f12efbb537bb054e38a3cf775fbfe93136c57d85497633d6ce22119865ad85c"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-056c-0610-bounded.json",
+      "sha256": "03cba0c0f235ec3bdabce59e69a423e087545e75c0208ec69e008a9ffd4474e9"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 158,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7887
+  },
+  "limits": [
+    "Wire transfer behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case wire transfer at image offset 0x56c-0x610, coverage draft 900.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
