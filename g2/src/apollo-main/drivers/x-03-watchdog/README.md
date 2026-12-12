@@ -10,7 +10,10 @@ RAM record remain separate providers.
 from the locked 2.2.6.10 baseline. It compiles this C with the license-free
 toolchain, links the function at its stock address with explicit HAL and RAM
 bindings, replaces only the 32-byte stock function and literal slot, updates
-the application CRC, and repacks the OTA container. The source body is not
-byte-identical to stock; the rest of the baseline retains its existing
-ownership. The candidate is for simulator comparison and does not establish
-source completeness or device behavior.
+the application CRC, and repacks the OTA container. With `--with-icache`, it
+also links the pinned Ambiq HAL `am_hal_cachectrl_icache_enable` C at `0x474EB4`
+and replaces its 68-byte stock-backed prefix while leaving the two adjacent
+stock bytes intact. Both source bodies differ from stock bytes; the rest of
+the baseline retains its existing ownership. These candidates are for
+simulator comparison and do not establish source completeness or device
+behavior.

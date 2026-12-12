@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Build a bounded 2.2.6.10 hybrid candidate with the C watchdog start.
+"""Build a bounded 2.2.6.10 hybrid candidate with C boot providers.
 
 The locked stock image remains the baseline. This deliberately nonidentical
 source replacement is a simulator candidate, not a source-complete release.
@@ -29,6 +29,9 @@ ADDRESS = 0x4B29D8
 LOAD_ADDRESS = 0x438000
 WRAPPER_SIZE = 32
 PROVIDER_SIZE = 32
+ICACHE_SOURCE = Path("third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/mcu/am_hal_cachectrl.c")
+ICACHE_ADDRESS = 0x474EB4
+ICACHE_PROVIDER_SIZE = 68
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -51,7 +54,7 @@ def load_packager():
     return module
 
 
-def build(baseline: Path, output: Path) -> None:
+def build(baseline: Path, output: Path, with_icache: bool = False) -> None:
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -100,6 +103,46 @@ def build(baseline: Path, output: Path) -> None:
 
         image = bytearray(stock)
         image[offset:offset + PROVIDER_SIZE] = provider
+        providers = [(offset, PROVIDER_SIZE)]
+        icache_receipt = None
+        if with_icache:
+            icache_offset = WRAPPER_SIZE + ICACHE_ADDRESS - LOAD_ADDRESS
+            icache_owner = next((region for region in main_accounting["regions"]
+                                 if region["start"] <= icache_offset and
+                                 icache_offset + ICACHE_PROVIDER_SIZE <= region["end"]), None)
+            if icache_owner is None or icache_owner["owner"] != "binary-pull-through":
+                raise ValueError("instruction cache region is not stock-backed in baseline")
+            icache_qualification = stage / "icache-qualification"
+            icache_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                              "--out", str(icache_qualification), "--source", str(ICACHE_SOURCE),
+                              "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                              "--link-functions", "--match-functions"]
+            with (stage / "icache-compile.log").open("w") as log:
+                subprocess.run(icache_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            icache_report = json.loads((icache_qualification / "qualification.json").read_text())
+            if icache_report.get("candidate_units") != 1 or icache_report.get("compiled_units") != 1:
+                raise ValueError("instruction cache source did not compile as one unit")
+            icache_obj = icache_qualification / "compilation/0000/unit.o"
+            icache_matches = [item for item in functions(icache_obj)
+                              if item["symbol"] == "am_hal_cachectrl_icache_enable"]
+            if len(icache_matches) != 1 or icache_matches[0]["size"] != ICACHE_PROVIDER_SIZE:
+                raise ValueError("instruction cache provider is not a bounded 68-byte function")
+            if icache_matches[0]["relocation_records"]:
+                raise ValueError("instruction cache function unexpectedly needs relocations")
+            icache_provider, icache_link = link_function(icache_obj, icache_matches[0],
+                                                         ICACHE_ADDRESS, {}, stage / "icache-linked")
+            if len(icache_provider) != ICACHE_PROVIDER_SIZE:
+                raise ValueError("instruction cache linked body changed size")
+            image[icache_offset:icache_offset + ICACHE_PROVIDER_SIZE] = icache_provider
+            providers.append((icache_offset, ICACHE_PROVIDER_SIZE))
+            (stage / "icache-provider.bin").write_bytes(icache_provider)
+            icache_receipt = {"source": str(ICACHE_SOURCE),
+                              "source_sha256": digest((ROOT / ICACHE_SOURCE).read_bytes()),
+                              "address": hex(ICACHE_ADDRESS), "bytes": ICACHE_PROVIDER_SIZE,
+                              "stock_sha256": digest(stock[icache_offset:icache_offset + ICACHE_PROVIDER_SIZE]),
+                              "source_region_sha256": digest(icache_provider),
+                              "link_command": icache_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -115,10 +158,13 @@ def build(baseline: Path, output: Path) -> None:
         packager.validate_evenota_image(bundle, manifest)
         (stage / PAYLOAD).write_bytes(image)
         (stage / "mainapp.bin").write_bytes(image[WRAPPER_SIZE:])
-        (stage / "g2-watchdog-source-candidate.evenota.bin").write_bytes(bundle)
+        bundle_name = ("g2-boot-source-candidate.evenota.bin" if with_icache else
+                       "g2-watchdog-source-candidate.evenota.bin")
+        (stage / bundle_name).write_bytes(bundle)
         (stage / "provider.bin").write_bytes(provider)
         changed = [index for index, (left, right) in enumerate(zip(stock, image)) if left != right]
-        if any(index not in range(offset, offset + PROVIDER_SIZE) and index not in range(4, 8)
+        if any(not any(start <= index < start + size for start, size in providers)
+               and index not in range(4, 8)
                for index in changed):
             raise ValueError("unexpected mutation outside watchdog and wrapper CRC")
         receipt = {
@@ -137,9 +183,10 @@ def build(baseline: Path, output: Path) -> None:
             "payload_sha256": digest(image),
             "bundle_sha256": digest(bundle),
             "changed_payload_offsets": [hex(index) for index in changed],
-            "apollo_main_binary_pull_through_bytes": main_accounting["totals"]["binary-pull-through"] - PROVIDER_SIZE,
-            "apollo_main_source_built_bytes": main_accounting["totals"]["source-built"] + PROVIDER_SIZE,
-            "limits": ["Only the watchdog start function is replaced by this provider.",
+            "apollo_main_binary_pull_through_bytes": main_accounting["totals"]["binary-pull-through"] - sum(size for _, size in providers),
+            "apollo_main_source_built_bytes": main_accounting["totals"]["source-built"] + sum(size for _, size in providers),
+            "icache_provider": icache_receipt,
+            "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
         }
@@ -153,5 +200,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--with-icache", action="store_true",
+                        help="also replace the 68-byte instruction-cache enable function")
     args = parser.parse_args()
-    build(args.baseline, args.out)
+    build(args.baseline, args.out, args.with_icache)

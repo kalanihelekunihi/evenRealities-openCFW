@@ -1,0 +1,51 @@
+{
+  "adjacent_stock_bytes_preserved": 2,
+  "candidate_bundle_sha256": "48af43ba94c84bd32069a063de695a81a1b8d885006eb7fa764cc3625680389b",
+  "candidate_payload_sha256": "2457c7b303d94879b442bb2937c1edebc36cc2a6f1e9fdd4589db2f17f4ae0bd",
+  "candidate_report_sha256": "7a8f7bffbbfbdd5a1c67ee00937162ed9cdf6bcc6a606e7ab8c39dcae5568f99",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main instruction cache source overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868772,
+    "apollo_main_source_built_bytes": 754
+  },
+  "provider_address": "0x474EB4",
+  "schema_version": 1,
+  "simulator": {
+    "advertising_enable_packets": 1,
+    "candidate_log_sha256": "3580ad09cfadffdbfe1395579f6f80e7125cc95767a117bb321706c003c9deec",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packet_count": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "icache_entry_count": 1,
+    "stock_log_sha256": "221666491e2fa9cc0ceaf438f119a70d66b9f4d7e3b2d4305963b69e738d8f7b",
+    "virtual_seconds": 4
+  },
+  "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/mcu/am_hal_cachectrl.c",
+  "source_provider_bytes": 68,
+  "source_region_sha256": "fe030a07f9c2898e2fa8898b5cc2b7e1c46c869a1eac96999861d4507a6863f1",
+  "source_sha256": "43fbfe3ceb84643756419c9d2d729566bf69a6fc8eed8cd2a78c03f565fac686",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 70,
+  "validation": {
+    "core_test": "pass",
+    "default_watchdog_overlay_regression": "pass",
+    "overlay_build": "pass",
+    "sources_check": "pass"
+  },
+  "watchdog_provider_bytes_preserved": 32
+}
