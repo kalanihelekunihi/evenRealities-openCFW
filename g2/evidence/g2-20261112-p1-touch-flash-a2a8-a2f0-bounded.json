@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "SysInt initializer matches its locked ledger hash and calls the preceding vector setter.",
+    "Three following words are PC-relative vector and status constants."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 60,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-865/001/coverage-draft.jsonl",
+      "sha256": "26c0848242520a8ec6cce0946396ce1781f9c8046c547f9b0aff10ef823c7ccf"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "The 0xa26c-0xa274 bytes remain unknown pending control-flow review.",
+    "Interrupt initialization semantics require independent pseudocode review; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 60,
+      "candidate_kind": "code",
+      "flash_span": [
+        28584,
+        28644
+      ],
+      "payload_span": [
+        28616,
+        28676
+      ],
+      "role": "system interrupt initializer",
+      "runtime_span": [
+        "0xa2a8",
+        "0xa2e4"
+      ],
+      "sha256": "ba1ac67702b267f9dad652680f738491a9d26e621f88e86d453a738d35dea85a"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        28644,
+        28656
+      ],
+      "payload_span": [
+        28676,
+        28688
+      ],
+      "role": "SysInt initializer literals",
+      "runtime_span": [
+        "0xa2e4",
+        "0xa2f0"
+      ],
+      "sha256": "5841810ca606836296b5889f7a618683738dfece3037c3b2dec06f1f9208a944"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
