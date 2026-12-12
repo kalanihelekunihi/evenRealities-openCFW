@@ -1,0 +1,77 @@
+{
+  "candidate_bundle_sha256": "d2a9704e187fa76e520bc0f9bea7c1a90835de76a33aa64d3fc73203f4cd1bb4",
+  "candidate_payload_sha256": "d72d00b93762e5b39d0ae51bed72fa06038d9fbc75b5b72d5e2a7a4097553d2f",
+  "candidate_report_sha256": "2e067736f76a51e949594c0263c7aeef3c05215d206f09fdef3c6cce3668e596",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main clock population-count consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868088,
+    "apollo_main_source_built_bytes": 1438
+  },
+  "provider_address": "0x4c3750",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_direct_log_sha256": "fe69b36586f0e1dfe00b0c88083d529e2fb892983fb936756c4d67d09e66af94",
+    "candidate_hook_log_sha256": "c7f7d595bcc3044f4d24f3db44cfd7a6ee52d8569f22eb5490cdd14d5a811198",
+    "candidate_nohook_log_sha256": "c992d6fc8ee2be46a6a632c533be6f637e62d470fedd82e7939baee17ecb23d3",
+    "direct_cases": [
+      {
+        "candidate_return": 0,
+        "input": "0x00000000",
+        "stock_return": 0
+      },
+      {
+        "candidate_return": 16,
+        "input": "0xF0F0F0F0",
+        "stock_return": 16
+      },
+      {
+        "candidate_return": 32,
+        "input": "0xFFFFFFFF",
+        "stock_return": 32
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "hooked_display_frames_match_stock": true,
+    "hooked_hci_packets": 56,
+    "hooked_hci_sequence_matches_stock": true,
+    "last_observed_hook_counter": 10800,
+    "stock_direct_log_sha256": "ac603950d95a86524f5f844cfff9b9bc780720cd0ea59e268db75b6690099767",
+    "stock_hook_log_sha256": "100b21bbec90020db27dedc7bb4968766c9918a608ebd7fea7c4173d4e4c9799",
+    "unhooked_hci_and_display_match_stock": true,
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clock/clock/clock-manager-ownership/ownership.c",
+  "source_provider_bytes": 40,
+  "source_region_sha256": "84d16d8d643ee91de2ed8a776db815577bbaf5cfc3a2cc68c609da46222b5b0d",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 42,
+  "validation": {
+    "apollo_main_sources_build": "2738/2738 compiled, zero duplicate strong symbols, zero known failures",
+    "clock_set_overlay_regression": "exact recorded bundle SHA256",
+    "core_test": "pass",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "python_compile": "pass",
+    "sources_check": "pass"
+  }
+}
