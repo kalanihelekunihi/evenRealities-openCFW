@@ -97,6 +97,9 @@ CLOCK_COUNT_SOURCE = CLOCK_USER_SOURCE
 CLOCK_COUNT_ADDRESS = 0x4C37CA
 CLOCK_COUNT_PROVIDER_SIZE = 38
 CLOCK_COUNT_BINDINGS = {**CLOCK_USER_BINDINGS, "audio_clock_bit_count": CLOCK_BIT_COUNT_ADDRESS}
+XTAL_STATUS_SOURCE = CLOCK_USER_SOURCE
+XTAL_STATUS_ADDRESS = 0x480C56
+XTAL_STATUS_PROVIDER_SIZE = 30
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -126,7 +129,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_clock_request: bool = False, with_clock_release: bool = False,
           with_clock_release_all: bool = False, with_clock_user: bool = False,
           with_clock_set: bool = False, with_clock_bit_count: bool = False,
-          with_clock_any: bool = False, with_clock_count: bool = False) -> None:
+          with_clock_any: bool = False, with_clock_count: bool = False,
+          with_xtal_status: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -155,6 +159,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("clock any overlay requires the preceding bit-count overlay")
     if with_clock_count and not with_clock_any:
         raise ValueError("clock count overlay requires the preceding any-request overlay")
+    if with_xtal_status and not with_clock_count:
+        raise ValueError("XTAL status overlay requires the preceding count overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -781,6 +787,33 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "source_region_sha256": digest(count_provider),
                                    "bindings": {name: hex(value) for name, value in CLOCK_COUNT_BINDINGS.items()},
                                    "compile_command": set_command, "link_command": count_link}
+        xtal_status_receipt = None
+        if with_xtal_status:
+            xtal_offset = WRAPPER_SIZE + XTAL_STATUS_ADDRESS - LOAD_ADDRESS
+            xtal_owner = next((region for region in main_accounting["regions"]
+                               if region["start"] <= xtal_offset and
+                               xtal_offset + XTAL_STATUS_PROVIDER_SIZE <= region["end"]), None)
+            if xtal_owner is None or xtal_owner["owner"] != "binary-pull-through":
+                raise ValueError("XTAL status region is not stock-backed in baseline")
+            xtal_matches = [item for item in functions(set_obj) if item["symbol"] == "audio_xtal_status"]
+            if len(xtal_matches) != 1 or xtal_matches[0]["size"] != XTAL_STATUS_PROVIDER_SIZE:
+                raise ValueError("XTAL status is not a bounded 30-byte function")
+            if xtal_matches[0]["relocation_records"] or any(
+                    item["kind"] != "code" for item in xtal_matches[0]["content_ranges"]):
+                raise ValueError("XTAL status provider is not standalone C code")
+            xtal_provider, xtal_link = link_function(set_obj, xtal_matches[0], XTAL_STATUS_ADDRESS, {},
+                                                     stage / "xtal-status-linked")
+            if len(xtal_provider) != XTAL_STATUS_PROVIDER_SIZE:
+                raise ValueError("XTAL status linked body changed size")
+            image[xtal_offset:xtal_offset + XTAL_STATUS_PROVIDER_SIZE] = xtal_provider
+            providers.append((xtal_offset, XTAL_STATUS_PROVIDER_SIZE))
+            (stage / "xtal-status-provider.bin").write_bytes(xtal_provider)
+            xtal_status_receipt = {"source": str(XTAL_STATUS_SOURCE),
+                                   "source_sha256": digest((ROOT / XTAL_STATUS_SOURCE).read_bytes()),
+                                   "address": hex(XTAL_STATUS_ADDRESS), "bytes": XTAL_STATUS_PROVIDER_SIZE,
+                                   "stock_sha256": digest(stock[xtal_offset:xtal_offset + XTAL_STATUS_PROVIDER_SIZE]),
+                                   "source_region_sha256": digest(xtal_provider),
+                                   "compile_command": set_command, "link_command": xtal_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -838,6 +871,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "clock_bit_count_provider": clock_bit_count_receipt,
             "clock_any_provider": clock_any_receipt,
             "clock_count_provider": clock_count_receipt,
+            "xtal_status_provider": xtal_status_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -882,10 +916,12 @@ if __name__ == "__main__":
                         help="also replace the 34-byte clock manager any-request function")
     parser.add_argument("--with-clock-count", action="store_true",
                         help="also replace the 38-byte clock manager user-count function")
+    parser.add_argument("--with-xtal-status", action="store_true",
+                        help="also replace the 30-byte XTAL status function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
           args.with_wdt_stop, args.with_wdt_restart, args.with_clock_request,
           args.with_clock_release, args.with_clock_release_all, args.with_clock_user,
           args.with_clock_set, args.with_clock_bit_count, args.with_clock_any,
-          args.with_clock_count)
+          args.with_clock_count, args.with_xtal_status)
