@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-827/001/receipt.json",
+      "sha256": "f554ff9d277f6592451617d2824bb906593fb518a49907a3796dc46b42125dd6"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-827/001/classify.py",
+      "sha256": "7910dd7b6a0ef7209e583044a89973018c1050aa126c7ed150778e62883983e9"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-827/001/coverage-draft.jsonl",
+      "sha256": "72ceca7a052f3d20d19321265afef2232c360698b089f78a6149944e4a41def3"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-7e14-7ea4-bounded.json",
+      "sha256": "8d2c5fe199a1ffa102d0e1d705ee6e1b4beeb6ea3180c8a79c9aa9161a883aca"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-7e14-7ea4-001/001/reproduce.py",
+      "sha256": "564fd05aea1eb4dea3609e81fe3b85c4873981c4e9c72576edc7c5469f837bce"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "new_code_candidate_bytes_per_view": 124,
+    "new_data_candidate_bytes_per_view": 16,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 7369
+  },
+  "limits": [
+    "DFU symbol span overlaps the EEPROM routine and needs independent review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical reset DFU EEPROM and checksum routines at 0x7e14-0x7ea4, coverage draft 827.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

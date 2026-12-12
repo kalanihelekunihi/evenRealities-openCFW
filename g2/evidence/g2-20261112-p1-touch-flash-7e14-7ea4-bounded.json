@@ -1,0 +1,203 @@
+{
+  "basis": [
+    "The reset routine, DFU mailbox setter, EEPROM read, and checksum routine have distinct bounded Thumb entries.",
+    "The stock DFU setter contains a breakpoint assertion and calls the reset routine; the symbol ledger span for it overlaps the separate EEPROM helper, so the candidate code boundary is 0x7e40.",
+    "PC-relative literal words and alignment NOPs are separated from code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "code_candidate_bytes_per_view": 124,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-826/001/coverage-draft.jsonl",
+      "sha256": "5664d92e7faa98bca8c12f1b09f6aa4ee0954e73ba71ffd0b755a4925884d3c1"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "DFU and reset behavior are software-only observations; no hardware execution was attempted.",
+    "Routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        19220,
+        19238
+      ],
+      "payload_span": [
+        19252,
+        19270
+      ],
+      "role": "NVIC system reset",
+      "runtime_span": [
+        "0x7e14",
+        "0x7e26"
+      ],
+      "sha256": "6303e4264b28333e41cfb61f08772a26eb13ba131a982f6ed31c4a498f804b38"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19238,
+        19240
+      ],
+      "payload_span": [
+        19270,
+        19272
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x7e26",
+        "0x7e28"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        19240,
+        19248
+      ],
+      "payload_span": [
+        19272,
+        19280
+      ],
+      "role": "system reset register literals",
+      "runtime_span": [
+        "0x7e28",
+        "0x7e30"
+      ],
+      "sha256": "3c3703e8280f88ac52b7fba914b0812588b71d95426db8caee01988733ad5436"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "code",
+      "flash_span": [
+        19248,
+        19264
+      ],
+      "payload_span": [
+        19280,
+        19296
+      ],
+      "role": "DFU mailbox setter and reset",
+      "runtime_span": [
+        "0x7e30",
+        "0x7e40"
+      ],
+      "sha256": "ded3e9843e2d5879220b4d6e535c0076be0c28b04892d5d242a7068b90d8092b"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19264,
+        19268
+      ],
+      "payload_span": [
+        19296,
+        19300
+      ],
+      "role": "DFU mailbox pointer literal",
+      "runtime_span": [
+        "0x7e40",
+        "0x7e44"
+      ],
+      "sha256": "2de44621c76edf2debbc2df62ccb52c5036b1919dca3af0c0a886cc48dbfaeba"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        19268,
+        19298
+      ],
+      "payload_span": [
+        19300,
+        19330
+      ],
+      "role": "touch EEPROM simple read",
+      "runtime_span": [
+        "0x7e44",
+        "0x7e62"
+      ],
+      "sha256": "20c9accd7d921966473072090de14214d3895534c01bf3582599a042c1945563"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19298,
+        19300
+      ],
+      "payload_span": [
+        19330,
+        19332
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x7e62",
+        "0x7e64"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19300,
+        19304
+      ],
+      "payload_span": [
+        19332,
+        19336
+      ],
+      "role": "EEPROM read failure literal",
+      "runtime_span": [
+        "0x7e64",
+        "0x7e68"
+      ],
+      "sha256": "6e342dbf593e24928a3f46c65d9ea60ca5fecba73c223b7ac6cad38d5a508fa8"
+    },
+    {
+      "candidate_bytes": 60,
+      "candidate_kind": "code",
+      "flash_span": [
+        19304,
+        19364
+      ],
+      "payload_span": [
+        19336,
+        19396
+      ],
+      "role": "checksum calculator",
+      "runtime_span": [
+        "0x7e68",
+        "0x7ea4"
+      ],
+      "sha256": "7d97e84c7b28750fd51177cdb4d88e36e5c23e53a0d1e1d8dc1be57f488371b7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
