@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The routine configures a matched IRQ resource and clears its pending interrupt.",
+    "Two register literal words follow its return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 100,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-997/001/coverage-draft.jsonl",
+      "sha256": "908d1ea22f460c6e124945617589e8d0e034b101e8d9bf5ba89e067d16e38242"
+    }
+  },
+  "limits": [
+    "The IRQ resource configuration behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 100,
+      "candidate_kind": "code",
+      "flash_span": [
+        18084,
+        18184
+      ],
+      "payload_span": [
+        18116,
+        18216
+      ],
+      "role": "IRQ resource configuration",
+      "runtime_span": [
+        "0x80046a4",
+        "0x8004708"
+      ],
+      "sha256": "f344eb2f21489c0d41cd9d455e7e25442112d10e3ea2b0831a64eb9770a5a508"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        18184,
+        18192
+      ],
+      "payload_span": [
+        18216,
+        18224
+      ],
+      "role": "IRQ resource register literals",
+      "runtime_span": [
+        "0x8004708",
+        "0x8004710"
+      ],
+      "sha256": "1c3bff9853b0ba271ed2056c3e33428027483fb8dbb9fab946b3142de5c26512"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
