@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1011/001/receipt.json",
+      "sha256": "0641e84190e285c78f86e5caede2db00d86504c46def9f0950dc1ad6f6b0a395"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1011/001/classify.py",
+      "sha256": "87008e003458279d2f67b9585124063cba9a7f15b7552f426383575cd7cfdbb7"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1011/001/coverage-draft.jsonl",
+      "sha256": "f0847c70da57a9f9f683b513aeb37abd3cc5be995fc34937e56e87ccfdec36f4"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-502c-5048-bounded.json",
+      "sha256": "783f1de93ac382aa7adc193f3d4a473d74ea64fb124df950e7901bcab83958fd"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 18,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8431
+  },
+  "limits": [
+    "The NVIC reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case NVIC system reset at image offset 0x502c-0x5048, coverage draft 1011.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
