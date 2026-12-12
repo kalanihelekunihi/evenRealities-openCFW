@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "audit_report": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-coverage-closure-candidate.json",
+      "sha256": "7b5aa074f34cc5ff17ae638ff4d0334cddd3705e1d585c8cc6750235880660bd"
+    },
+    "audit_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-coverage-closure-001/001/audit.py",
+      "sha256": "514a320f66a3cb72a6554ff048b1252e9bedd04148e6f58eb01515d5458d7cc0"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "limits": [
+    "Byte-role candidate closure is not independently reviewed pseudocode or canonical coverage.",
+    "Other images and nested-image discovery remain open; G1-G6 have not passed."
+  ],
+  "result": {
+    "contiguous_nonoverlapping": true,
+    "image_bytes": 34432,
+    "image_kind_bytes": {
+      "code": 28166,
+      "data": 6048,
+      "padding": 218,
+      "unknown": 0
+    },
+    "image_rows": 556,
+    "payload_bytes": 34464,
+    "payload_offset_delta": 32,
+    "payload_rows": 557,
+    "wrapper_bytes": 32
+  },
+  "schema_version": 1,
+  "scope": "Noncanonical touch flash byte-role candidate closure, including payload offset mapping",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

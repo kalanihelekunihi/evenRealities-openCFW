@@ -1,0 +1,43 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-890/001/coverage-draft.jsonl",
+      "sha256": "d6745fcfc64934abe97c1690c32d179f6a0a602348cf9ea975385bd1e9dc0250"
+    },
+    "touch_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    },
+    "touch_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+      "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d"
+    }
+  },
+  "limits": [
+    "Byte-role candidate closure is not independently reviewed pseudocode or canonical coverage.",
+    "Other images and nested-image discovery remain open; G1-G6 have not passed."
+  ],
+  "result": {
+    "contiguous_nonoverlapping": true,
+    "image_bytes": 34432,
+    "image_kind_bytes": {
+      "code": 28166,
+      "data": 6048,
+      "padding": 218,
+      "unknown": 0
+    },
+    "image_rows": 556,
+    "payload_bytes": 34464,
+    "payload_offset_delta": 32,
+    "payload_rows": 557,
+    "wrapper_bytes": 32
+  },
+  "schema_version": 1,
+  "scope": "Noncanonical touch flash byte-role candidate closure, including payload offset mapping",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
