@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Two ledgered Thumb routines have bounded entries, exits, and locked byte hashes.",
+    "The first is the named CapSense source-sense clock initializer and the second prepares adjacent channel source-clock settings."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 426,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-809/001/coverage-draft.jsonl",
+      "sha256": "2ae54b0ec8b566af1a8599ebc6642949518500022815c24edc13a0340bf13bb0"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 222,
+      "candidate_kind": "code",
+      "flash_span": [
+        12420,
+        12642
+      ],
+      "payload_span": [
+        12452,
+        12674
+      ],
+      "role": "CapSense source sense clock initializer",
+      "runtime_span": [
+        "0x6384",
+        "0x6462"
+      ],
+      "sha256": "842a52b5ee4eedb78ff593f74a39218de4da67a2909f38d95b94f5aeaf421c87"
+    },
+    {
+      "candidate_bytes": 204,
+      "candidate_kind": "code",
+      "flash_span": [
+        12642,
+        12846
+      ],
+      "payload_span": [
+        12674,
+        12878
+      ],
+      "role": "touch channel source-clock configuration",
+      "runtime_span": [
+        "0x6462",
+        "0x652e"
+      ],
+      "sha256": "7c99bdd52ca3ca89e1288a9e6f339dc5b532c164ff66d540fc86e6b6dbf422f0"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
