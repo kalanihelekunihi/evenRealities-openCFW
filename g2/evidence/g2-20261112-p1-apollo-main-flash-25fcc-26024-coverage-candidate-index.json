@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1338/001/receipt.json",
+      "sha256": "c74165e5bc9a08590fc5d0cf13cfc21e7ca6ee7bfdea06894478459e4568b115"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1338/001/classify.py",
+      "sha256": "90649a760766c0d608eb16010d37a7a654de89a2f1cfd5c3704e23cf09b8d536"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1338/001/coverage-draft.jsonl",
+      "sha256": "64b043b81bc22e0684010848f749b4af044926d1d46d129c3a3fc64e1cdd7392"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-25fcc-26024-bounded.json",
+      "sha256": "976680d88b7fe0db1e05ad017139beed8d2a1f4bb96d0fab4fa5f1330ed8d939"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_data_candidate_bytes_per_view": 88,
+    "rows": 9954
+  },
+  "limits": [
+    "The odd Thumb pointer 0x45ade9 and other target semantics require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main schedule callback mixed literal pool raw [155596,155684) and wrapped [155628,155716); draft 1338.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
