@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "SCB slave transmit handler matches its locked ledger hash and includes callback and FIFO handling.",
+    "Its trailing word is a PC-relative FIFO register literal."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 244,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-849/001/coverage-draft.jsonl",
+      "sha256": "ef3e3dba301f0a2ff915d7d6f406cde9d6770b89954702ec15408e96bca7f249"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SCB transmit semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 244,
+      "candidate_kind": "code",
+      "flash_span": [
+        25852,
+        26096
+      ],
+      "payload_span": [
+        25884,
+        26128
+      ],
+      "role": "SCB slave data transmit handler",
+      "runtime_span": [
+        "0x97fc",
+        "0x98f0"
+      ],
+      "sha256": "e6d79ded54b22148ac1dfa1bcba220441ef1b2156fdb459ef1beaa30a91e6ef5"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26096,
+        26100
+      ],
+      "payload_span": [
+        26128,
+        26132
+      ],
+      "role": "transmit FIFO register literal",
+      "runtime_span": [
+        "0x98f0",
+        "0x98f4"
+      ],
+      "sha256": "8afb20182bb0dac28da25ad22c48af24ea56b470fb065ecbd38a047e983d988c"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
