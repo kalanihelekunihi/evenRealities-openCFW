@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-744/001/receipt.json",
+      "sha256": "e9451d99b01d7b58ae5cd8a7c67d78b918524f351d57350e632eec08a57c2c1f"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-744/001/classify.py",
+      "sha256": "f56c7819fa9067b796651e38f3ecf1cdf18cf855f63b69ee13c0c65f95543b6e"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-744/001/coverage-draft.jsonl",
+      "sha256": "99de8d28626f611aef9c5ddeb3fe5b0ffa773acc70beb10a9d423f65a08ac3d0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-ffff-gaps-bounded.json",
+      "sha256": "39bfc4866fc79a0cee66d160d73fbb89d05fe617fd3304ddbe74705af057eb0b"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-ffff-gaps-001/001/reproduce.py",
+      "sha256": "a2e56238e5f4c52556aeb70c090394c794efcfad4899ea07c2f4e8f3646442b7"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_padding_candidates": 5,
+    "new_padding_candidate_bytes_per_view": 10,
+    "record3_code_candidate_bytes_total": 201040,
+    "rows": 6711
+  },
+  "limits": [
+    "Five erased words at return or data boundaries are candidate padding; four two-byte record-3 NOP gaps remain unknown.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 five erased words and two-view coverage draft 744.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

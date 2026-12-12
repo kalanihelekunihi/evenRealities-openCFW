@@ -1,0 +1,128 @@
+{
+  "basis": [
+    "All five gaps contain erased 0xffff words at already bounded code or data boundaries.",
+    "No explicit direct branch target names these addresses in the full linear decode."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_padding_candidates": 5,
+    "candidate_padding_bytes_per_view": 10
+  },
+  "inputs": {
+    "full_linear_disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-741/001/record3-full-objdump.txt",
+      "sha256": "6ae2f532dae8d6780a5db65ddf8397a838761136bbdfbcd6e8084208d196fbf0"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-743/001/coverage-draft.jsonl",
+      "sha256": "da62d7beff9e2b7b90c62cc18c749cb908de56b47f7f79edb161449d8acd755a"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "The linear decode does not prove absence of indirect branches into these words.",
+    "Candidate classification only; whole-artifact pseudocode review and source byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "padding": [
+    {
+      "adjacent_kinds": [
+        "code",
+        "code"
+      ],
+      "bytes_hex": "ffff",
+      "candidate_bytes": 2,
+      "record3_span": [
+        270,
+        272
+      ],
+      "role": "after return stub at 0x302508",
+      "runtime_span": [
+        "0x30250e",
+        "0x302510"
+      ],
+      "sha256": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb"
+    },
+    {
+      "adjacent_kinds": [
+        "code",
+        "code"
+      ],
+      "bytes_hex": "ffff",
+      "candidate_bytes": 2,
+      "record3_span": [
+        278,
+        280
+      ],
+      "role": "after return stub at 0x302510",
+      "runtime_span": [
+        "0x302516",
+        "0x302518"
+      ],
+      "sha256": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb"
+    },
+    {
+      "adjacent_kinds": [
+        "data",
+        "data"
+      ],
+      "bytes_hex": "ffff",
+      "candidate_bytes": 2,
+      "record3_span": [
+        206562,
+        206564
+      ],
+      "role": "between HCI command table and WSF pool descriptors",
+      "runtime_span": [
+        "0x334ae2",
+        "0x334ae4"
+      ],
+      "sha256": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb"
+    },
+    {
+      "adjacent_kinds": [
+        "data",
+        "data"
+      ],
+      "bytes_hex": "ffff",
+      "candidate_bytes": 2,
+      "record3_span": [
+        208790,
+        208792
+      ],
+      "role": "between ECU table and registered-init callback table",
+      "runtime_span": [
+        "0x335396",
+        "0x335398"
+      ],
+      "sha256": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb"
+    },
+    {
+      "adjacent_kinds": [
+        "data",
+        "data"
+      ],
+      "bytes_hex": "ffff",
+      "candidate_bytes": 2,
+      "record3_span": [
+        209710,
+        209712
+      ],
+      "role": "between slave PHY table and secondary-init callback table",
+      "runtime_span": [
+        "0x33572e",
+        "0x335730"
+      ],
+      "sha256": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
