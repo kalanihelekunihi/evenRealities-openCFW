@@ -47,6 +47,18 @@ WDT_STOP_ADDRESS = 0x52A38A
 WDT_STOP_PROVIDER_SIZE = 66
 WDT_RESTART_ADDRESS = 0x52A3DA
 WDT_RESTART_PROVIDER_SIZE = 20
+CLOCK_REQUEST_SOURCE = Path("g2/src/apollo-main/system/glue/clock_public_aliases.c")
+CLOCK_REQUEST_ADDRESS = 0x4C44BC
+CLOCK_REQUEST_PROVIDER_SIZE = 70
+CLOCK_REQUEST_BINDINGS = {
+    "audio_lfrc_request": 0x4C3BFC,
+    "audio_xtal_ls_request": 0x4C3C60,
+    "audio_xtal_request": 0x4C3D9E,
+    "audio_ext_request": 0x4C3CD4,
+    "audio_hfrc_request": 0x4C3F2A,
+    "audio_hfrc2_request": 0x4C4086,
+    "audio_syspll_request": 0x4C427E,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -72,7 +84,8 @@ def load_packager():
 def build(baseline: Path, output: Path, with_icache: bool = False,
           with_boot_delay: bool = False, with_reset_status: bool = False,
           with_wdt_config: bool = False, with_wdt_start: bool = False,
-          with_wdt_stop: bool = False, with_wdt_restart: bool = False) -> None:
+          with_wdt_stop: bool = False, with_wdt_restart: bool = False,
+          with_clock_request: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -85,6 +98,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("watchdog stop overlay requires the preceding start overlay")
     if with_wdt_restart and not with_wdt_stop:
         raise ValueError("watchdog restart overlay requires the preceding stop overlay")
+    if with_clock_request and not with_wdt_restart:
+        raise ValueError("clock request overlay requires the preceding watchdog restart overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -433,6 +448,47 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "stock_sha256": digest(stock[restart_offset:restart_offset + WDT_RESTART_PROVIDER_SIZE]),
                                    "source_region_sha256": digest(restart_provider),
                                    "compile_command": pure_command, "link_command": restart_link}
+        clock_request_receipt = None
+        if with_clock_request:
+            clock_offset = WRAPPER_SIZE + CLOCK_REQUEST_ADDRESS - LOAD_ADDRESS
+            clock_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= clock_offset and
+                                clock_offset + CLOCK_REQUEST_PROVIDER_SIZE <= region["end"]), None)
+            if clock_owner is None or clock_owner["owner"] != "binary-pull-through":
+                raise ValueError("clock request region is not stock-backed in baseline")
+            clock_qualification = stage / "clock-qualification"
+            clock_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                             "--out", str(clock_qualification), "--source", str(CLOCK_REQUEST_SOURCE),
+                             "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                             "--link-functions", "--match-functions"]
+            with (stage / "clock-compile.log").open("w") as log:
+                subprocess.run(clock_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            clock_report = json.loads((clock_qualification / "qualification.json").read_text())
+            if clock_report.get("candidate_units") != 1 or clock_report.get("compiled_units") != 1:
+                raise ValueError("clock request source did not compile as one unit")
+            clock_obj = clock_qualification / "compilation/0000/unit.o"
+            clock_matches = [item for item in functions(clock_obj)
+                             if item["symbol"] == "am_hal_clkmgr_clock_request"]
+            if len(clock_matches) != 1 or clock_matches[0]["size"] != CLOCK_REQUEST_PROVIDER_SIZE:
+                raise ValueError("clock request provider is not a bounded 70-byte function")
+            if {item["symbol"] for item in clock_matches[0]["relocation_records"]} != set(CLOCK_REQUEST_BINDINGS):
+                raise ValueError("clock request stock callee binding set changed")
+            clock_provider, clock_link = link_function(clock_obj, clock_matches[0],
+                                                       CLOCK_REQUEST_ADDRESS, CLOCK_REQUEST_BINDINGS,
+                                                       stage / "clock-linked")
+            if len(clock_provider) != CLOCK_REQUEST_PROVIDER_SIZE:
+                raise ValueError("clock request linked body changed size")
+            image[clock_offset:clock_offset + CLOCK_REQUEST_PROVIDER_SIZE] = clock_provider
+            providers.append((clock_offset, CLOCK_REQUEST_PROVIDER_SIZE))
+            (stage / "clock-provider.bin").write_bytes(clock_provider)
+            clock_request_receipt = {"source": str(CLOCK_REQUEST_SOURCE),
+                                     "source_sha256": digest((ROOT / CLOCK_REQUEST_SOURCE).read_bytes()),
+                                     "address": hex(CLOCK_REQUEST_ADDRESS), "bytes": CLOCK_REQUEST_PROVIDER_SIZE,
+                                     "stock_sha256": digest(stock[clock_offset:clock_offset + CLOCK_REQUEST_PROVIDER_SIZE]),
+                                     "source_region_sha256": digest(clock_provider),
+                                     "bindings": {name: hex(value) for name, value in CLOCK_REQUEST_BINDINGS.items()},
+                                     "link_command": clock_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -482,6 +538,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "wdt_start_provider": wdt_start_receipt,
             "wdt_stop_provider": wdt_stop_receipt,
             "wdt_restart_provider": wdt_restart_receipt,
+            "clock_request_provider": clock_request_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -510,7 +567,9 @@ if __name__ == "__main__":
                         help="also replace the 66-byte watchdog HAL stop function")
     parser.add_argument("--with-wdt-restart", action="store_true",
                         help="also replace the 20-byte watchdog HAL restart function")
+    parser.add_argument("--with-clock-request", action="store_true",
+                        help="also replace the 70-byte clock manager request function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
-          args.with_wdt_stop, args.with_wdt_restart)
+          args.with_wdt_stop, args.with_wdt_restart, args.with_clock_request)

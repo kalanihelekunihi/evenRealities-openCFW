@@ -41,9 +41,9 @@ static uint32_t ownership(uint32_t clock, uint32_t user, uint32_t requested) {
     restore_irq(saved);
     return 0;
 }
-uint32_t audio_lfrc_request(uint32_t user) { return ownership(0, user, 1); }
+__attribute__((noinline)) uint32_t audio_lfrc_request(uint32_t user) { return ownership(0, user, 1); }
 uint32_t audio_lfrc_release(uint32_t user) { return ownership(0, user, 0); }
-uint32_t audio_xtal_ls_request(uint32_t user) {
+__attribute__((noinline)) uint32_t audio_xtal_ls_request(uint32_t user) {
     if (!*(volatile uint32_t *)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_200001c8+0x10u)) return 7;
     /* No stock EXT32K enable/status path: SDK optional code was compiled out. */
     return ownership(1, user, 1);
