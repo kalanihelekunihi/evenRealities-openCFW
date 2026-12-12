@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "The touch profile loader span matches its locked stock symbol hash.",
+    "The loader copies default profile blocks from adjacent literal data; the preceding word belongs to state packing."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 172,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-790/001/coverage-draft.jsonl",
+      "sha256": "9dc8791da32a581837b71c79b9714db5a39ef96a9426498cf7c6c57d2df53dbb"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        8120,
+        8124
+      ],
+      "payload_span": [
+        8152,
+        8156
+      ],
+      "role": "prior state pack literal",
+      "runtime_span": [
+        "0x52b8",
+        "0x52bc"
+      ],
+      "sha256": "63be29592a2fbed55dae685344d15d7acd989365414434a988d3977db0d69511"
+    },
+    {
+      "candidate_bytes": 172,
+      "candidate_kind": "code",
+      "flash_span": [
+        8124,
+        8296
+      ],
+      "payload_span": [
+        8156,
+        8328
+      ],
+      "role": "profile loader",
+      "runtime_span": [
+        "0x52bc",
+        "0x5368"
+      ],
+      "sha256": "60630aa77f2a5393849f27fb99396c5c4687f36858595a340b961cf4fd12a61a"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        8296,
+        8312
+      ],
+      "payload_span": [
+        8328,
+        8344
+      ],
+      "role": "profile defaults literals",
+      "runtime_span": [
+        "0x5368",
+        "0x5378"
+      ],
+      "sha256": "0f81c1f6ed831dd53b031921c70bcf2ac2564da8142ef0fe707ac9f31efff216"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
