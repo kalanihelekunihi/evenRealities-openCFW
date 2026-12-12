@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Four adjacent service routines issue paired left and right transactions with short or long delays.",
+    "Each routine has its own entry and return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 120,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1141/001/coverage-draft.jsonl",
+      "sha256": "1289f81e0e6d34806c83e77fd8e7e6ef61eb7f47658b382036ce942978a59a16"
+    }
+  },
+  "limits": [
+    "The sensor service sequence quartet behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        41388,
+        41418
+      ],
+      "payload_span": [
+        41420,
+        41450
+      ],
+      "role": "left sensor short service sequence",
+      "runtime_span": [
+        "0x800a1ac",
+        "0x800a1ca"
+      ],
+      "sha256": "60e1f8d022f750213cfc687f02be95348bc89da5552f7117efa2c975509bde2e"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        41418,
+        41448
+      ],
+      "payload_span": [
+        41450,
+        41480
+      ],
+      "role": "right sensor short service sequence",
+      "runtime_span": [
+        "0x800a1ca",
+        "0x800a1e8"
+      ],
+      "sha256": "3476ce7b76727e4f86cfaea655bffd594e5b9768584953e8ced7d7597b1cec22"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        41448,
+        41478
+      ],
+      "payload_span": [
+        41480,
+        41510
+      ],
+      "role": "left sensor long service sequence",
+      "runtime_span": [
+        "0x800a1e8",
+        "0x800a206"
+      ],
+      "sha256": "48cafbdbfc041b0c58c3ac0f6e1ced400ae932765e4db219b2f15b675a300e3d"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        41478,
+        41508
+      ],
+      "payload_span": [
+        41510,
+        41540
+      ],
+      "role": "right sensor long service sequence",
+      "runtime_span": [
+        "0x800a206",
+        "0x800a224"
+      ],
+      "sha256": "d77e147fdfca98d8255c2024aaa8e41cb87641786945bb5f8b10202d658474a5"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
