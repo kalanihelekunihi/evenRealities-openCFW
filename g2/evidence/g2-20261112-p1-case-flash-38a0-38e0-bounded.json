@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The toggle lines three cycles span has a distinct Thumb entry and return.",
+    "Its data or alignment follows the return instruction."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 62,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-964/001/coverage-draft.jsonl",
+      "sha256": "c71a5882e9e33cc017eadb65b1f5043743b58d9dadafe7816f7daac257e2aa2d"
+    }
+  },
+  "limits": [
+    "The toggle lines three cycles behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 62,
+      "candidate_kind": "code",
+      "flash_span": [
+        14496,
+        14558
+      ],
+      "payload_span": [
+        14528,
+        14590
+      ],
+      "role": "toggle lines three cycles",
+      "runtime_span": [
+        "0x80038a0",
+        "0x80038de"
+      ],
+      "sha256": "f23c4ff1e1dec4bb9828ff74c9c76289d08d38a09dad21a21fd33c7a0b465ed7"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        14558,
+        14560
+      ],
+      "payload_span": [
+        14590,
+        14592
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x80038de",
+        "0x80038e0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

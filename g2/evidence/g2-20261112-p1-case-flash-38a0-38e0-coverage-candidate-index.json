@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-965/001/receipt.json",
+      "sha256": "5182f1507bf33d4768ac73270110e0ae43e77cc6e55e81df8a3cdfda62532386"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-965/001/classify.py",
+      "sha256": "7c0ba8e43ba22ce3809a0a80556f91399896227e81c6cf2fe41419b64de43c88"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-965/001/coverage-draft.jsonl",
+      "sha256": "7e2f4ccafade52e4303a225225e88791adca0958fae5523d797bef66e5bfaf87"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-38a0-38e0-bounded.json",
+      "sha256": "009ff71369986598852cf33d2b022996ba8e951f2b3980b8d69f265bc7bf884d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 62,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8141
+  },
+  "limits": [
+    "The toggle lines three cycles behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case toggle lines three cycles at image offset 0x38a0-0x38e0, coverage draft 965.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
