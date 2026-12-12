@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1102/001/receipt.json",
+      "sha256": "01f109069faac5f11848cf23e5f3058ece92b943f758bf6a55bec93567d147fc"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1102/001/classify.py",
+      "sha256": "b6d1117e0af71d4c33bc89e82a735b99f31e442f9800dec9c47afd21ddf73cad"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1102/001/coverage-draft.jsonl",
+      "sha256": "246d59f6f8b6e7210cc2c01e7905f3c6203de67287efd7d829adeb1bca376acf"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9108-9170-bounded.json",
+      "sha256": "91868fc026357bc0e857dff65cf5e42266d1787fa70c3d5e1e5c03c106b1ac9e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 86,
+    "new_data_candidate_bytes_per_view": 16,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9043
+  },
+  "limits": [
+    "The GLS mirrored exchange retry requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical GLS mirrored exchange retry at image offset 0x9108-0x9170, coverage draft 1102.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
