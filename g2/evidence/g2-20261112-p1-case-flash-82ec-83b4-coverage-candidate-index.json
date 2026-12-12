@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1073/001/receipt.json",
+      "sha256": "f2b54579c4ce0fc556426c85f5e0ffa65b9b3c1697a295c826be465681655be2"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1073/001/classify.py",
+      "sha256": "1fe353daa98ba9515595eb29ff2fae8d2f774489ef835f9900a604fd9fdfe20b"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1073/001/coverage-draft.jsonl",
+      "sha256": "dda408229e272dec1315dfcaf3859e63b4781be8619f053e2a36b554063ea1d8"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-82ec-83b4-bounded.json",
+      "sha256": "52ac578c57500391866389062f14aa6e1a27306bfc67046824f05bb375e8c4b0"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 200,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8931
+  },
+  "limits": [
+    "The case task entry four behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case task entry four channel gate loop at image offset 0x82ec-0x83b4, coverage draft 1073.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
