@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1149/001/receipt.json",
+      "sha256": "64b1a515ed3f696bdb8fcb4bbda98fc653714fd0a335a396f2a9b488364faae9"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1149/001/classify.py",
+      "sha256": "c699b72117fb47cf0269f71d3fd98932bd52da1611f101ce17d72ef7bb1d21f6"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1149/001/coverage-draft.jsonl",
+      "sha256": "0ef619564e3b7b41c1f05291fd7c59c861834b6189d7ee1557a95ac4b87415d4"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-a3ac-a3d2-bounded.json",
+      "sha256": "e0bbeabef398d9c50d10ba99852f5b87acde71d09ee03a485b0c9b3a93d7b28b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 38,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9267
+  },
+  "limits": [
+    "The serial mask and signed word helpers behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical serial mask and signed word helpers at image offset 0xa3ac-0xa3d2, coverage draft 1149.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
