@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1417/001/receipt.json",
+      "sha256": "7716a34c4fa999001f45cfc15b360f3389b4c19ce6c463708b0a08fa5c934297"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1417/001/classify.py",
+      "sha256": "4dab35da7e96f6f228f4e55a991fdb998eb2f72a820f99004c3359402ae473b7"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1417/001/coverage-draft.jsonl",
+      "sha256": "f3d5eabb1e0cabdb40bdb7cf6504580a6b23ad3b27ab08bf74fa34d55c5baf86"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-295e0-29620-bounded.json",
+      "sha256": "8974296bb143f35353010e495d44ebf86e633ee0768675ed3cfdee41beac4e04"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_data_candidate_bytes_per_view": 64,
+    "rows": 10146
+  },
+  "limits": [
+    "Pointer and odd Thumb target semantics require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main rubber band direct literal pool raw [169440,169504) and wrapped [169472,169536); draft 1417.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
