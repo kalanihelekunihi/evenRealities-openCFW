@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The helper checks a cached controller byte and updates it after a successful guarded exchange.",
+    "Alignment and the cached byte array pointer follow."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 38,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1112/001/coverage-draft.jsonl",
+      "sha256": "9b15d673b343eec6f39dd6abf688989132afcc2e60927ead8689fd3b64115538"
+    }
+  },
+  "limits": [
+    "The cached controller byte update requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        39400,
+        39438
+      ],
+      "payload_span": [
+        39432,
+        39470
+      ],
+      "role": "cached controller byte update",
+      "runtime_span": [
+        "0x80099e8",
+        "0x8009a0e"
+      ],
+      "sha256": "066807352bd46b8efaabe9c847be6b09876aab8760ec30057bb5f381dfdd1a72"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        39438,
+        39440
+      ],
+      "payload_span": [
+        39470,
+        39472
+      ],
+      "role": "cached update alignment",
+      "runtime_span": [
+        "0x8009a0e",
+        "0x8009a10"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        39440,
+        39444
+      ],
+      "payload_span": [
+        39472,
+        39476
+      ],
+      "role": "cached byte array pointer",
+      "runtime_span": [
+        "0x8009a10",
+        "0x8009a14"
+      ],
+      "sha256": "90919f8866225c1734a99e0245b965c776f4e5ce195cab2d43d219dd3b7d8e06"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
