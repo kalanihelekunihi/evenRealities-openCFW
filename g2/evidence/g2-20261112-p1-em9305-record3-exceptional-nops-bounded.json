@@ -1,0 +1,94 @@
+{
+  "basis": [
+    "All four stock byte pairs decode exactly as nop_s at code boundaries.",
+    "Candidate code retains possible execution if the preceding break or reset call resumes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_opcode_candidates": 4,
+    "candidate_code_bytes_per_view": 8
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-744/001/coverage-draft.jsonl",
+      "sha256": "99de8d28626f611aef9c5ddeb3fe5b0ffa773acc70beb10a9d423f65a08ac3d0"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "Reset nonreturn behavior and post-break execution are not independently established.",
+    "This is a conservative noncanonical code classification, not a reviewed reachability proof.",
+    "Whole-artifact pseudocode review and source byte identity remain open; G1 remains not run."
+  ],
+  "routines": [
+    {
+      "bytes_hex": "e078",
+      "candidate_bytes": 2,
+      "record3_span": [
+        1090,
+        1092
+      ],
+      "role": "after brk_s in division helper",
+      "runtime_span": [
+        "0x302842",
+        "0x302844"
+      ],
+      "sha256": "ccf84481747c192349a30f8109c0a9bb223ace52c88de4e176315967424df8c2"
+    },
+    {
+      "bytes_hex": "e078",
+      "candidate_bytes": 2,
+      "record3_span": [
+        10302,
+        10304
+      ],
+      "role": "after ROM reset call in callback 0x304c30",
+      "runtime_span": [
+        "0x304c3e",
+        "0x304c40"
+      ],
+      "sha256": "ccf84481747c192349a30f8109c0a9bb223ace52c88de4e176315967424df8c2"
+    },
+    {
+      "bytes_hex": "e078",
+      "candidate_bytes": 2,
+      "record3_span": [
+        10354,
+        10356
+      ],
+      "role": "after ROM reset call in callback 0x304c64",
+      "runtime_span": [
+        "0x304c72",
+        "0x304c74"
+      ],
+      "sha256": "ccf84481747c192349a30f8109c0a9bb223ace52c88de4e176315967424df8c2"
+    },
+    {
+      "bytes_hex": "e078",
+      "candidate_bytes": 2,
+      "record3_span": [
+        10410,
+        10412
+      ],
+      "role": "after ROM reset call in callback 0x304c98",
+      "runtime_span": [
+        "0x304caa",
+        "0x304cac"
+      ],
+      "sha256": "ccf84481747c192349a30f8109c0a9bb223ace52c88de4e176315967424df8c2"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

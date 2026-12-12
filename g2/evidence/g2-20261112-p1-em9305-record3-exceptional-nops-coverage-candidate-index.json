@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-745/001/receipt.json",
+      "sha256": "4938ec6239f7675f6a534540ee4d7301a79398488923197b488ab33cc4cad22b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-745/001/classify.py",
+      "sha256": "34b9fa9c2e1af633fa159ec8818e5b435be2da3053a58317f1957ae6a8366d00"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-745/001/coverage-draft.jsonl",
+      "sha256": "c762bb362372aef58109521d1ee09a30735fd2d054de53192d79404c9af384d1"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-exceptional-nops-bounded.json",
+      "sha256": "997bdb3367e6fd4d867c294fd54f539c56de2d86660435606e3183670dde23af"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-exceptional-nops-001/001/reproduce.py",
+      "sha256": "4beb9db758149694ba72e2d8dd8cda1a847a7c147dafeeaadef6b3b58a031ef8"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_opcode_candidates": 4,
+    "new_code_candidate_bytes_per_view": 8,
+    "record3_code_candidate_bytes_total": 201048,
+    "record3_data_candidate_bytes_total": 7725,
+    "record3_padding_candidate_bytes_total": 2115,
+    "record3_unknown_bytes_total": 0,
+    "rows": 6711
+  },
+  "limits": [
+    "All record-3 bytes have candidate code, data, or padding classifications; reset return behavior, reachability, and independent review remain open.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 four exceptional NOP opcodes and two-view coverage draft 745.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
