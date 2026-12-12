@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Fractional peripheral divider setter matches its locked ledger hash, including validation and status branches.",
+    "Four following words are PC-relative constants after alignment."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 142,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-859/001/coverage-draft.jsonl",
+      "sha256": "ba596a4dd28d6645c7dc160207391de9f288be3118f5892048760f6be26c811d"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Fractional divider semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 142,
+      "candidate_kind": "code",
+      "flash_span": [
+        27932,
+        28074
+      ],
+      "payload_span": [
+        27964,
+        28106
+      ],
+      "role": "fractional peripheral divider setter",
+      "runtime_span": [
+        "0xa01c",
+        "0xa0aa"
+      ],
+      "sha256": "898711d12d0ffc463489b177b8909ba9704fbe38352325db7bce89299bb6dc52"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28074,
+        28076
+      ],
+      "payload_span": [
+        28106,
+        28108
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa0aa",
+        "0xa0ac"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        28076,
+        28092
+      ],
+      "payload_span": [
+        28108,
+        28124
+      ],
+      "role": "fractional divider register literals",
+      "runtime_span": [
+        "0xa0ac",
+        "0xa0bc"
+      ],
+      "sha256": "c29b09d9eb75bab9585f8e6025fcba7f0dee6209b5c94180430b5bc21d4d40d3"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
