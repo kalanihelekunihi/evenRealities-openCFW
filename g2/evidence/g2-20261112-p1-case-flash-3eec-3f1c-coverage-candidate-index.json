@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-988/001/receipt.json",
+      "sha256": "546bea55100295a0b11324d2741e903fad679b3caff2447af1d1d6632b6b7615"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-988/001/classify.py",
+      "sha256": "33a62b703491df7fdb942716c5beb3383952e9170f5bfd400442e77e5062f953"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-988/001/coverage-draft.jsonl",
+      "sha256": "1657f8d158cc2d175ea32d5e20c8b5bdae95936c7a90839029a2f42dd947b70c"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3eec-3f1c-bounded.json",
+      "sha256": "2d98ecc9ba553bb0044cb52ceb4570583d274c4e76e1b040c7b98c3fd8289246"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 36,
+    "new_data_candidate_bytes_per_view": 12,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8223
+  },
+  "limits": [
+    "The flash option control update behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case flash option control update at image offset 0x3eec-0x3f1c, coverage draft 988.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
