@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1205/001/receipt.json",
+      "sha256": "f0af037d96e8973331b6f4848748988c5f9db80960770f9d3946bfe9111e372b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1205/001/classify.py",
+      "sha256": "307fb5a812645d4ce5db2e35f557dec32173ea27eb5ec710c4d5b84ba35c8a21"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1205/001/coverage-draft.jsonl",
+      "sha256": "3b54d6eaf6503007287de1f89f033995191e4a61c4ad1c0b15dfa1f7b963c150"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-ba84-baa4-bounded.json",
+      "sha256": "7528e70c5ee4ad9c763af85ee70c1ff48950e29bb1ffcff6f695aa2cad85fbc7"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 24,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9537
+  },
+  "limits": [
+    "The sensor clock enable behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor clock enable at image offset 0xba84-0xbaa4, coverage draft 1205.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
