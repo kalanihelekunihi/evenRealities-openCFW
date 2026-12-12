@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1282/001/receipt.json",
+      "sha256": "878b33daaff61c02dac7c1f612ef0ee80799fc005034d41db24291ce4e2ac6c7"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1282/001/classify.py",
+      "sha256": "301e5c9e48823c4b8be580acb3a4fa665deb6502dc67e90babc0acde3c1188cb"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1282/001/coverage-draft.jsonl",
+      "sha256": "731b0971d64efc6e868ea733d53988f530794ccd489187ef84ac528bf4f5a92c"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-d154-d178-bounded.json",
+      "sha256": "ca2f7e2c6852e35af212111a12b2b22e3a0ee0edb88d67ae925299923c49f4bb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 36,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9821
+  },
+  "limits": [
+    "The sensor register reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor register reset at image offset 0xd154-0xd178, coverage draft 1282.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
