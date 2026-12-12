@@ -1,0 +1,201 @@
+{
+  "basis": [
+    "HF clock divider getter, setter and frequency getter match locked ledger hashes.",
+    "Each has a separate aligned PC-relative literal pool."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "code_candidate_bytes_per_view": 134,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 6
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-857/001/coverage-draft.jsonl",
+      "sha256": "554e68d8bccae1d2efe2133a281a7e2e5003eb904c03df41f64eb24b5c16db29"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "High frequency clock divider semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        27700,
+        27710
+      ],
+      "payload_span": [
+        27732,
+        27742
+      ],
+      "role": "HF clock divider getter",
+      "runtime_span": [
+        "0x9f34",
+        "0x9f3e"
+      ],
+      "sha256": "02427173a5483a3721c6b639b94143fce8a625374911f3172b8b692df0e12acd"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        27710,
+        27712
+      ],
+      "payload_span": [
+        27742,
+        27744
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9f3e",
+        "0x9f40"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27712,
+        27716
+      ],
+      "payload_span": [
+        27744,
+        27748
+      ],
+      "role": "divider register literal",
+      "runtime_span": [
+        "0x9f40",
+        "0x9f44"
+      ],
+      "sha256": "1cdb282e25894053218f55e30c1ad2bb0d752218ff7ad6f7c05a4b7ad30b97b5"
+    },
+    {
+      "candidate_bytes": 74,
+      "candidate_kind": "code",
+      "flash_span": [
+        27716,
+        27790
+      ],
+      "payload_span": [
+        27748,
+        27822
+      ],
+      "role": "HF clock divider setter",
+      "runtime_span": [
+        "0x9f44",
+        "0x9f8e"
+      ],
+      "sha256": "12dc0217a775b0b09dc835a771e22af7d262fada2788eea84b0114a8c3355947"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        27790,
+        27792
+      ],
+      "payload_span": [
+        27822,
+        27824
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9f8e",
+        "0x9f90"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        27792,
+        27804
+      ],
+      "payload_span": [
+        27824,
+        27836
+      ],
+      "role": "divider setter literals",
+      "runtime_span": [
+        "0x9f90",
+        "0x9f9c"
+      ],
+      "sha256": "f193bb52865880ca8d189be9af700a4b849e9a5ee0a84b4b0d90363f858dd108"
+    },
+    {
+      "candidate_bytes": 50,
+      "candidate_kind": "code",
+      "flash_span": [
+        27804,
+        27854
+      ],
+      "payload_span": [
+        27836,
+        27886
+      ],
+      "role": "HF clock frequency getter",
+      "runtime_span": [
+        "0x9f9c",
+        "0x9fce"
+      ],
+      "sha256": "16c515c07cf03bad811f057cd3c5fa31ca72d3a5ed28697483f94f337e08b0ad"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        27854,
+        27856
+      ],
+      "payload_span": [
+        27886,
+        27888
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9fce",
+        "0x9fd0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27856,
+        27860
+      ],
+      "payload_span": [
+        27888,
+        27892
+      ],
+      "role": "clock frequency register literal",
+      "runtime_span": [
+        "0x9fd0",
+        "0x9fd4"
+      ],
+      "sha256": "1cdb282e25894053218f55e30c1ad2bb0d752218ff7ad6f7c05a4b7ad30b97b5"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
