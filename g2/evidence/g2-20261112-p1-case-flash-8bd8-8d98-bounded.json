@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine configures controller receive registers and derives a clock value through 0x8d64.",
+    "Alignment and a table of masks, register bases, and timing pointers follow."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 398,
+    "data_candidate_bytes_per_view": 48,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1093/001/coverage-draft.jsonl",
+      "sha256": "f0037e88391b73dd01574d747817c49f2e0d67cc65a31763c327e31c9e9bfb62"
+    }
+  },
+  "limits": [
+    "The controller receive setup and clock selection requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 398,
+      "candidate_kind": "code",
+      "flash_span": [
+        35800,
+        36198
+      ],
+      "payload_span": [
+        35832,
+        36230
+      ],
+      "role": "controller receive setup and clock selection",
+      "runtime_span": [
+        "0x8008bd8",
+        "0x8008d66"
+      ],
+      "sha256": "915d51f66a53ac5d71435c44ac4b0d8bf1bc641f5e4e670736d2e2a3db3364ac"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        36198,
+        36200
+      ],
+      "payload_span": [
+        36230,
+        36232
+      ],
+      "role": "receive setup alignment",
+      "runtime_span": [
+        "0x8008d66",
+        "0x8008d68"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "data",
+      "flash_span": [
+        36200,
+        36248
+      ],
+      "payload_span": [
+        36232,
+        36280
+      ],
+      "role": "receive setup masks register bases and clock table pointer",
+      "runtime_span": [
+        "0x8008d68",
+        "0x8008d98"
+      ],
+      "sha256": "6e3bcfd79023545d8ca9e8edec548445a9914d0e0572c5f3dbb9b94645e447b0"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

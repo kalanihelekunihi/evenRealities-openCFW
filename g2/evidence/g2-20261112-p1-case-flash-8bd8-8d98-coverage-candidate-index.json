@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1094/001/receipt.json",
+      "sha256": "ee69a1ec009d2e3c041149c7a93abf94790f92a6c7fb1421306998b23d559094"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1094/001/classify.py",
+      "sha256": "ad1042f1d272cd65f4f4b91a100907f9629d3eaf7e53e4b204b99ec60e4a843f"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1094/001/coverage-draft.jsonl",
+      "sha256": "0385ecbacd9cfe24354ac8fa81476ed90ae749c3ad3def76ba20fe062294ca30"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-8bd8-8d98-bounded.json",
+      "sha256": "0c211e44b4ccc65c9e6fdd122a290a4589b43596f7fa7fbf4419460cbd3f63d8"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 398,
+    "new_data_candidate_bytes_per_view": 48,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9005
+  },
+  "limits": [
+    "The controller receive setup and clock selection requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller receive setup and clock selection at image offset 0x8bd8-0x8d98, coverage draft 1094.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
