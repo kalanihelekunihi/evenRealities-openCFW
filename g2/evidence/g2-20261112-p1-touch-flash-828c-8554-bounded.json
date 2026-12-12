@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The geometry and extended-read Thumb routines have bounded entries, exits, and distinct locked byte hashes.",
+    "The extended read routine has a trailing two-word status literal pool."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 704,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-831/001/coverage-draft.jsonl",
+      "sha256": "5a6bfc4ca40c001202227aa28e49e1ba290373b8bcd61c7bbae3e55554e63a66"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Extended read semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 84,
+      "candidate_kind": "code",
+      "flash_span": [
+        20364,
+        20448
+      ],
+      "payload_span": [
+        20396,
+        20480
+      ],
+      "role": "EEPROM geometry helper",
+      "runtime_span": [
+        "0x828c",
+        "0x82e0"
+      ],
+      "sha256": "e5a456e084b11a726daa13bbe2ad37278b68db5e8ce7c814e8e69787be2f7b40"
+    },
+    {
+      "candidate_bytes": 620,
+      "candidate_kind": "code",
+      "flash_span": [
+        20448,
+        21068
+      ],
+      "payload_span": [
+        20480,
+        21100
+      ],
+      "role": "EEPROM extended read",
+      "runtime_span": [
+        "0x82e0",
+        "0x854c"
+      ],
+      "sha256": "10dc591b37adac5c114142464a4ad4324af575b483f655ca6cb66ac0503c7ec7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        21068,
+        21076
+      ],
+      "payload_span": [
+        21100,
+        21108
+      ],
+      "role": "extended read status literals",
+      "runtime_span": [
+        "0x854c",
+        "0x8554"
+      ],
+      "sha256": "d994bd621a640b31e96fa5bb9d29a66bf09addb2971ccbf5c310ae00cc035e43"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
