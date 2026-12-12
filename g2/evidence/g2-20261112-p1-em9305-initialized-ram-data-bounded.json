@@ -1,0 +1,94 @@
+{
+  "basis": [
+    "Each child image exactly matches its source bytes in parent record 3.",
+    "Each child is mapped to initialized RAM and its parent bytes are already candidate data."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_data_bytes": 889,
+    "initialized_ram_images": 3
+  },
+  "images": [
+    {
+      "candidate_data_bytes": 69,
+      "image_id": "ble_em9305:ram-initialized-0",
+      "image_span": [
+        0,
+        69
+      ],
+      "loaded_mapping": {
+        "image_end": 69,
+        "image_start": 0,
+        "loaded_end": 8393469,
+        "loaded_start": 8393400
+      },
+      "parent_record3_span": [
+        209964,
+        210033
+      ],
+      "sha256": "72c72af0f2727ed0b2188fca6de6668e9c90c27a8eace1126a4307c9a8fb223d"
+    },
+    {
+      "candidate_data_bytes": 776,
+      "image_id": "ble_em9305:ram-initialized-1",
+      "image_span": [
+        0,
+        776
+      ],
+      "loaded_mapping": {
+        "image_end": 776,
+        "image_start": 0,
+        "loaded_end": 8453620,
+        "loaded_start": 8452844
+      },
+      "parent_record3_span": [
+        210044,
+        210820
+      ],
+      "sha256": "b0d0e122e43221e514b847df46b7f18eb08f3f0e94757e574d24486b39c3746b"
+    },
+    {
+      "candidate_data_bytes": 44,
+      "image_id": "ble_em9305:ram-initialized-2",
+      "image_span": [
+        0,
+        44
+      ],
+      "loaded_mapping": {
+        "image_end": 44,
+        "image_start": 0,
+        "loaded_end": 8453664,
+        "loaded_start": 8453620
+      },
+      "parent_record3_span": [
+        210828,
+        210872
+      ],
+      "sha256": "1a2dad76dc9de4334783462ea0b99870ad504ddfe3f7033c2ec2635d0e9a9b9d"
+    }
+  ],
+  "inputs": {
+    "image_manifest": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/images-candidate.jsonl",
+      "sha256": "af4adb23a557f1cf82447186e333797d31eb69f4fb5d40fe09d6a3703ffaf11a"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-746/001/coverage-draft.jsonl",
+      "sha256": "4802f5348fa89f8ccebd8116fb7d47f34538d54df20b03a4885e77eb188b2f57"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "The classification is noncanonical; RAM behavior and independent whole-artifact review remain open.",
+    "Source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

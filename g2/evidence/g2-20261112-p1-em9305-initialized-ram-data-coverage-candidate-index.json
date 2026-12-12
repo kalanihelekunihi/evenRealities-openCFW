@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-747/001/receipt.json",
+      "sha256": "a11a81a59b23b1627bc0e2097b06ffd07f7482c3bc587b2ecfe0bc467356bad1"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-747/001/classify.py",
+      "sha256": "856bda33362a234945ea983cbc271252e4874439aa1159ccb8e24448202545e5"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-747/001/coverage-draft.jsonl",
+      "sha256": "478353db9fe3cd6110f56da6b44c1dc5ad1c300b85d27c9ae3c90155564bc7a1"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-initialized-ram-data-bounded.json",
+      "sha256": "e7b3f684f7265026e4e6204a30fd687262cf5abe20ff7b4efd6c2202f6bcf425"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-ram-data-001/001/reproduce.py",
+      "sha256": "7771e62ef441733243da7593138ae825d37867879fee2e8230e7ab71be1eff68"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "initialized_ram_images_classified": 3,
+    "new_data_candidate_bytes": 889,
+    "rows": 6711
+  },
+  "limits": [
+    "Three initialized RAM child images match parent record-3 data byte for byte; independent review remains open.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 initialized RAM data and coverage draft 747.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
