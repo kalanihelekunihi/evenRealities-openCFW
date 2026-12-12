@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1215/001/receipt.json",
+      "sha256": "17c393e9d088979ae36b9058dc747c18c1a9ac4f0a4d948632131809863b6396"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1215/001/classify.py",
+      "sha256": "21cda835b405d60c615e8dd3fd4dcf88df0de9055600e34b02ca347e22f11a5a"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1215/001/coverage-draft.jsonl",
+      "sha256": "c16a7894b7d8944fcbb6317714cabb1674e23c6d24ec94c76396695d9f9a9ac0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-bb90-bd08-bounded.json",
+      "sha256": "261e983d20e5418d000f4be1af7fd50671d666fc2b1ed34cec30329703fc80e4"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 376,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9583
+  },
+  "limits": [
+    "The sensor mode transition state machine behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor mode transition state machine at image offset 0xbb90-0xbd08, coverage draft 1215.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
