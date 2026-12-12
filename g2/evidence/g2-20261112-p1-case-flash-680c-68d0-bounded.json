@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "The routine sends frame marker and payload bytes through the blocking writer, then optionally logs the result and payload.",
+    "A wait constant, controller and logging pointers, and a format string follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 166,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1049/001/coverage-draft.jsonl",
+      "sha256": "a82493d88c61ea996931a4ec65f280f8d23d34e847019948df6c3b3385121ec3"
+    }
+  },
+  "limits": [
+    "The framed response behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 166,
+      "candidate_kind": "code",
+      "flash_span": [
+        26636,
+        26802
+      ],
+      "payload_span": [
+        26668,
+        26834
+      ],
+      "role": "framed response transmit and optional logging",
+      "runtime_span": [
+        "0x800680c",
+        "0x80068b2"
+      ],
+      "sha256": "bcaca23a155a6cacdea854e25bf3ad04b8f53786489d95a9a84336a0b08d0d88"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        26802,
+        26804
+      ],
+      "payload_span": [
+        26834,
+        26836
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x80068b2",
+        "0x80068b4"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26804,
+        26808
+      ],
+      "payload_span": [
+        26836,
+        26840
+      ],
+      "role": "response transmit wait constant",
+      "runtime_span": [
+        "0x80068b4",
+        "0x80068b8"
+      ],
+      "sha256": "08efea1c0957a5a1fe019e6edb21fdc9fbe5de2213487eab7a05e06eca1c9784"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26808,
+        26812
+      ],
+      "payload_span": [
+        26840,
+        26844
+      ],
+      "role": "controller context pointer",
+      "runtime_span": [
+        "0x80068b8",
+        "0x80068bc"
+      ],
+      "sha256": "4e00ac6b77e99c948bc4f4b56d7054e046bf5231878edc19ce63872aac17acdd"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26812,
+        26816
+      ],
+      "payload_span": [
+        26844,
+        26848
+      ],
+      "role": "logging control pointer",
+      "runtime_span": [
+        "0x80068bc",
+        "0x80068c0"
+      ],
+      "sha256": "9a9b0ed79b0923811f6908e12ab69558e16bb95ec48bbb3f36528abc6871e0d1"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26816,
+        26820
+      ],
+      "payload_span": [
+        26848,
+        26852
+      ],
+      "role": "logging state pointer",
+      "runtime_span": [
+        "0x80068c0",
+        "0x80068c4"
+      ],
+      "sha256": "a126fa3d70e4eb3f162a97e42ba00d0c29bf54aa2debbb568a4fae40f8a5e519"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        26820,
+        26832
+      ],
+      "payload_span": [
+        26852,
+        26864
+      ],
+      "role": "response log format string",
+      "runtime_span": [
+        "0x80068c4",
+        "0x80068d0"
+      ],
+      "sha256": "7fc5bed13fd6a0a8545147611b535e308b9aa26231eca1f7e32ce098aaa4cae7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
