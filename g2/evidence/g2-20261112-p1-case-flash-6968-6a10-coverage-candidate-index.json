@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1053/001/receipt.json",
+      "sha256": "f8fa9b1da5461febecb3cdb1b56f32c9b55bd03d9f7ad1a016e2607807fb517d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1053/001/classify.py",
+      "sha256": "044c1a87af61058439b766f01e13da1b0c80e45ed2f23304f17fb86f48d48a81"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1053/001/coverage-draft.jsonl",
+      "sha256": "a0eea0b5c7089788c23100c87ab78042a225be4118f5e5c94ce81ce4497fb36d"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-6968-6a10-bounded.json",
+      "sha256": "0efcc7e7aad771ded93faccf09003cb54bf7a0cd669c8f02fa96beb0d79b9fbb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 166,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8747
+  },
+  "limits": [
+    "The RTOS initialization behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case RTOS object initialization and callbacks at image offset 0x6968-0x6a10, coverage draft 1053.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
