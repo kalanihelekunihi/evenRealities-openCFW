@@ -1,0 +1,59 @@
+{
+  "candidate_bundle_sha256": "d3285dec04a22956c3559b9502ea2f5a07cc0c0336d8822ad078518b21279ad5",
+  "candidate_payload_sha256": "4906f7e6811ce0f9435a03cfbe129366daf2017d70175885f791390f272fe07d",
+  "candidate_report_sha256": "8e674cae033d65a3f484939ba11c71dfc913b425d39e769a9ce89c1e0cb38e47",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main clock release-all consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868244,
+    "apollo_main_source_built_bytes": 1282
+  },
+  "provider_address": "0x4C45A4",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_clock_release_all_entries": 4195,
+    "candidate_hook_log_sha256": "440cc3b3f18ad4fb709da0b48fb97de719c59809503d0fe19d945b6edd668ba1",
+    "candidate_unhooked_log_sha256": "00c8edaaabf95ed90633c7501ae89a2957ffb13c80df504d0ed20d5540e33170",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "entry_count_note": "Candidate entered once more over fixed virtual time; this does not establish cycle-level equivalence.",
+    "hooked_display_frames_match_stock": true,
+    "hooked_hci_packets": 56,
+    "hooked_hci_sequence_matches_stock": true,
+    "stock_clock_release_all_entries": 4194,
+    "stock_hook_log_sha256": "f8b5e3042fd5d32047ad04897583ed623847efaba40612f3e97307228ad27ba4",
+    "unhooked_hci_packets": 56,
+    "unhooked_hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "unhooked_matches_prior_release_image": true,
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clkmgr-g2c/am_hal_clkmgr_g2.c",
+  "source_provider_bytes": 42,
+  "source_region_sha256": "186796359d693ba8803cd9675cb4e23655124578ef36272d46f7996e0aa53739",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 62,
+  "validation": {
+    "apollo_main_sources_build": "2738/2738 compiled, zero duplicate strong symbols, zero known failures",
+    "clock_release_overlay_regression": "exact recorded bundle SHA256",
+    "core_test": "pass",
+    "cumulative_overlay_build": "pass",
+    "sources_check": "pass"
+  }
+}
