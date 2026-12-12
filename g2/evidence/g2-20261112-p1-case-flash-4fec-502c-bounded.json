@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "Adjacent routines set and clear NVIC enable bits with barriers, then call the IRQ adapter.",
+    "The NVIC set and clear register addresses are separate literal words."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 52,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1009/001/coverage-draft.jsonl",
+      "sha256": "0d0902a02716442b905d9510d46fc5e29606626a2fa3f1c11b0daead5fa81be9"
+    }
+  },
+  "limits": [
+    "The NVIC enable disable and IRQ adapter behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 26,
+      "candidate_kind": "code",
+      "flash_span": [
+        20460,
+        20486
+      ],
+      "payload_span": [
+        20492,
+        20518
+      ],
+      "role": "NVIC enable and barrier",
+      "runtime_span": [
+        "0x8004fec",
+        "0x8005006"
+      ],
+      "sha256": "b2165405c4004a1a03af568aee6d740bee9510a301d1cd6c1c84d2175a7bef09"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20486,
+        20488
+      ],
+      "payload_span": [
+        20518,
+        20520
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8005006",
+        "0x8005008"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20488,
+        20492
+      ],
+      "payload_span": [
+        20520,
+        20524
+      ],
+      "role": "NVIC set enable pointer",
+      "runtime_span": [
+        "0x8005008",
+        "0x800500c"
+      ],
+      "sha256": "e22d6ea022584342e5814441c61b8713bcf0519324f26c7b4c5646cc0066cec8"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        20492,
+        20510
+      ],
+      "payload_span": [
+        20524,
+        20542
+      ],
+      "role": "NVIC disable action",
+      "runtime_span": [
+        "0x800500c",
+        "0x800501e"
+      ],
+      "sha256": "98fbcb9dc3dd773a89e7b619fd15f70ae95d40e7dcee100ea39ed1b7a274b9d8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20510,
+        20512
+      ],
+      "payload_span": [
+        20542,
+        20544
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x800501e",
+        "0x8005020"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20512,
+        20516
+      ],
+      "payload_span": [
+        20544,
+        20548
+      ],
+      "role": "NVIC clear enable pointer",
+      "runtime_span": [
+        "0x8005020",
+        "0x8005024"
+      ],
+      "sha256": "99a22127f6afbab18f1ad431ba755c6ecad2ad8850ef2752535e867d65ce25fa"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        20516,
+        20524
+      ],
+      "payload_span": [
+        20548,
+        20556
+      ],
+      "role": "IRQ configuration adapter",
+      "runtime_span": [
+        "0x8005024",
+        "0x800502c"
+      ],
+      "sha256": "6184af067579a437b117ef83ce6aa9ef83c11b2dc8568cb6de4d423b236db079"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

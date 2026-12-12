@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1010/001/receipt.json",
+      "sha256": "8276fc95d70531e5e7f5d9ec431c6500ab9b47e89d93a082b9a9e1438169fb93"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1010/001/classify.py",
+      "sha256": "86c589649b4f56ab89259a0d39b853814b7416e3f71819b5ab0f36be51b6c2a7"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1010/001/coverage-draft.jsonl",
+      "sha256": "aa6a45625ac438baefb6a9d6dc840f0c12d3300f83c81f0595d7ec9302155687"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-4fec-502c-bounded.json",
+      "sha256": "853a78a71b506ca256abe8105a042afb89d7bd0b460fe8c6ea06f5452d52a233"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "new_code_candidate_bytes_per_view": 52,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 8423
+  },
+  "limits": [
+    "The NVIC enable disable and IRQ adapter behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case NVIC enable disable and IRQ adapter at image offset 0x4fec-0x502c, coverage draft 1010.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
