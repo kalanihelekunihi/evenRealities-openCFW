@@ -1,0 +1,96 @@
+{
+  "basis": [
+    "Both helper spans match their locked symbol hashes and end in bx lr.",
+    "The zero halfword after the second return precedes the next aligned function."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 26,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-764/001/coverage-draft.jsonl",
+      "sha256": "e20f650c8ed7a83d2d40bf47de386de6582f283dde7eb09dc5cae669a67964b5"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Helper semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        3040,
+        3048
+      ],
+      "payload_span": [
+        3072,
+        3080
+      ],
+      "role": "compiled-out logger stub",
+      "runtime_span": [
+        "0x3ee0",
+        "0x3ee8"
+      ],
+      "sha256": "d5af164eb1253e2dc1faf4d9271ca5119221d2f156233a278dcbf632803173de"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        3048,
+        3066
+      ],
+      "payload_span": [
+        3080,
+        3098
+      ],
+      "role": "timeout default helper",
+      "runtime_span": [
+        "0x3ee8",
+        "0x3efa"
+      ],
+      "sha256": "e4383b80287ce886045ea4ff0d2bd15ef44c2a9aaf8048c3d6aa2c7c35e4f966"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        3066,
+        3068
+      ],
+      "payload_span": [
+        3098,
+        3100
+      ],
+      "role": "zero alignment halfword after return",
+      "runtime_span": [
+        "0x3efa",
+        "0x3efc"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
