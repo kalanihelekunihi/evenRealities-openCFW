@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Two routines shift 64-bit values left and right across register halves.",
+    "The third routine expands encoded byte runs into an output buffer."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 124,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-895/001/coverage-draft.jsonl",
+      "sha256": "b4ee7d677834de9335a7b5a143e45c66c9f25f9c5e08ab2fb13c9ad29a851752"
+    }
+  },
+  "limits": [
+    "Wide shifts and run expansion require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "code",
+      "flash_span": [
+        660,
+        692
+      ],
+      "payload_span": [
+        692,
+        724
+      ],
+      "role": "wide left shift",
+      "runtime_span": [
+        "0x294",
+        "0x2b4"
+      ],
+      "sha256": "903f3bc68dbe13c349444a3c1d639bbe2bed70e5ad42f57412ec952fb03339cd"
+    },
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        692,
+        726
+      ],
+      "payload_span": [
+        724,
+        758
+      ],
+      "role": "wide right shift",
+      "runtime_span": [
+        "0x2b4",
+        "0x2d6"
+      ],
+      "sha256": "a17868e5884e24c692e1c7b94176c1c1d7ef68c802de5a7af36026a9f1eff4dd"
+    },
+    {
+      "candidate_bytes": 58,
+      "candidate_kind": "code",
+      "flash_span": [
+        726,
+        784
+      ],
+      "payload_span": [
+        758,
+        816
+      ],
+      "role": "run expansion",
+      "runtime_span": [
+        "0x2d6",
+        "0x310"
+      ],
+      "sha256": "69fe36d77bb8c738e666160d85769990680fe1f0522b7fda0e3f31bd81b02dca"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
