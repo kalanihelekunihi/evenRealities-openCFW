@@ -1,0 +1,53 @@
+{
+  "basis": [
+    "The locked case startup transform decompresses 104 raw flash bytes into exactly this 420-byte SRAM span.",
+    "Paired emulation checked all writes, output bytes, and return state; this span is initialized runtime data."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes": 0,
+    "data_candidate_bytes": 420,
+    "padding_candidate_bytes": 0
+  },
+  "inputs": {
+    "decoded_image": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/attempts/P1-case-canonical-replay-014/001/ram-initialized-0x20000000.bin",
+      "sha256": "d91efcf9f5409364aa0e3791d1084418682e76414c5a7b588c3c484daa0dd89a"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1287/001/coverage-draft.jsonl",
+      "sha256": "7320c8de61b1c926fbb51fc0a5e426307c52234a83d5aa23b27a8acb85022b8a"
+    },
+    "transform_review": {
+      "path": "g2/evidence/g2-20261112-p1-case-transform-review.json",
+      "sha256": "7be5112e91c13348911c86e2a9e62a07afd4a76809dff7d7b8be08d487a7ef55"
+    }
+  },
+  "limits": [
+    "Initialized data field semantics and whole-artifact pseudocode need independent review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 420,
+      "candidate_kind": "data",
+      "image_span": [
+        0,
+        420
+      ],
+      "role": "initialized case SRAM output from reviewed startup transform",
+      "runtime_span": [
+        "0x20000000",
+        "0x200001a4"
+      ],
+      "sha256": "d91efcf9f5409364aa0e3791d1084418682e76414c5a7b588c3c484daa0dd89a"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

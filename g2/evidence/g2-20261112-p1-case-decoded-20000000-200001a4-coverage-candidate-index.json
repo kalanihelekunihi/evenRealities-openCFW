@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1288/001/receipt.json",
+      "sha256": "d60a2723e0155c82800d0b93be358250ce6f570ce42fa2d3040c83f223061d28"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1288/001/classify.py",
+      "sha256": "61de3e92c34d8c96b9ec83fdc03160608f086ee7e72f9a8db9326e66fc04257d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1288/001/coverage-draft.jsonl",
+      "sha256": "19ae7c5c4a726923dfcdacbec35a26b42dcb1952d6f7ae8444e881521c2b5825"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-decoded-20000000-200001a4-bounded.json",
+      "sha256": "4702ae2945781f03a4338aabe93bed616d47230fb19403deb11c96f9b971cc88"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes": 0,
+    "new_data_candidate_bytes": 420,
+    "new_padding_candidate_bytes": 0,
+    "rows": 9841
+  },
+  "limits": [
+    "Initialized data field semantics and whole-artifact pseudocode need independent review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical decoded case SRAM image [0,420), runtime 0x20000000-0x200001a4, coverage draft 1288.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
