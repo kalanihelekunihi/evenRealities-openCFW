@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The OTA execution span disassembles as Thumb without undefined encodings.",
+    "Its PC-relative loads target following literal and diagnostic data, while the final branch remains within the routine."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 508,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-915/001/coverage-draft.jsonl",
+      "sha256": "255c0427000f1a1b13b71fd3915affe81f4ddf1c4b41edda2f2b33f1548ba9b0"
+    }
+  },
+  "limits": [
+    "OTA execution behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 508,
+      "candidate_kind": "code",
+      "flash_span": [
+        5492,
+        6000
+      ],
+      "payload_span": [
+        5524,
+        6032
+      ],
+      "role": "case OTA execution",
+      "runtime_span": [
+        "0x1574",
+        "0x1770"
+      ],
+      "sha256": "91acbd2b09ab6031ccbd092097e8f1b1342cfe032f40a517b2f335c97b532641"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
