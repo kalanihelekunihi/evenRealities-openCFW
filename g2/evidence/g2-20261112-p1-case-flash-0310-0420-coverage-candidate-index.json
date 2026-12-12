@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-897/001/receipt.json",
+      "sha256": "37097fcf28a19de82b049bb38a7e1a9da0ed0dfc8c852d7511053047b065a18c"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-897/001/classify.py",
+      "sha256": "2fbb4fa1318a4382fc30a2685d5dc3a008f7a95393df083c4aefe32ef3e1a436"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-897/001/coverage-draft.jsonl",
+      "sha256": "24272ad3899b8a36965f1700b7a4df1736347fe0979db5f45dfeedfa5c5ab027"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-0310-0420-bounded.json",
+      "sha256": "4115e96a0e83b7c56242caad9967b69f96fa7a0992d849cf0455f0e785e2b5c5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 268,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7871
+  },
+  "limits": [
+    "Wire register behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case wire exchange at image offset 0x310-0x420, coverage draft 897.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
