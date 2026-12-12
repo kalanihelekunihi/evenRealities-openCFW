@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-994/001/receipt.json",
+      "sha256": "88dbd89923f280b4b39006f165dc7f7eb542fe05d3a90715a4f886c90aab14e2"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-994/001/classify.py",
+      "sha256": "f1472239ba3b726449e619bcff71b7e477b98bb03b449ebabd9eeb282f03aa0a"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-994/001/coverage-draft.jsonl",
+      "sha256": "016551424e4664f14c936bd7ceba623dacbf37c6fcfb3ebc527d97680b172a95"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-40f8-4100-bounded.json",
+      "sha256": "f7e9714391cfdf0001e68dc5c2b5cc9138846500d7c5dcf296fa336a87eb9447"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 8,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8247
+  },
+  "limits": [
+    "The four return veneers behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case four return veneers at image offset 0x40f8-0x4100, coverage draft 994.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
