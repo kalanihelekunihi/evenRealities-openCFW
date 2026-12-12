@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1161/001/receipt.json",
+      "sha256": "deb485285664ab25bf0cdc114f462310a786dbe34c0e439375b5ede7514143c1"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1161/001/classify.py",
+      "sha256": "9051a8def15156d233dd8b5e50590e678da2bc8a0e93b4a607548b386c49d470"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1161/001/coverage-draft.jsonl",
+      "sha256": "24c7c8836d691040be3a0bf6168f6a18d4ba258f7c251c3bdcc835e3ea224ae2"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-aa00-aa48-bounded.json",
+      "sha256": "3d69aaa0f496bcf88cc99e0d3e19dc27d378f8c628e51b254cfb1ef43fb6e4a7"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 72,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9349
+  },
+  "limits": [
+    "The thread control wrappers behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical thread control wrappers at image offset 0xaa00-0xaa48, coverage draft 1161.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
