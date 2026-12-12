@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1136/001/receipt.json",
+      "sha256": "471f3c8092ab30000b553ae92434ab152f8985c5f3f03ca88f7054175daf2eb5"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1136/001/classify.py",
+      "sha256": "6e61dad1b680cdc3a92622fc62b31112efe1931b5958b950aca862781ced9f88"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1136/001/coverage-draft.jsonl",
+      "sha256": "3a5fb30a47ac7cd1f0f7e8508782a63c3c73c63368f735ba7357eefe0a9554fb"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-a0ea-a124-bounded.json",
+      "sha256": "e77fd3dce1c95d7deebe248c3bc6e8e7128899c3af62c797a572ea2f78dbe569"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 58,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9203
+  },
+  "limits": [
+    "The sensor selector retry behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor selector retry at image offset 0xa0ea-0xa124, coverage draft 1136.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
