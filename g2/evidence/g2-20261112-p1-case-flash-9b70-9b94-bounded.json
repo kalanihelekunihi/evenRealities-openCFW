@@ -1,0 +1,56 @@
+{
+  "basis": [
+    "The helper appends a frame end marker and sums payload bytes into its checksum byte."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 36,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1116/001/coverage-draft.jsonl",
+      "sha256": "598ce843e74d1ff9eaf24d9d580f212ce1eb3cef358bb89105978ef0535ea57d"
+    }
+  },
+  "limits": [
+    "The frame checksum finalizer behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "code",
+      "flash_span": [
+        39792,
+        39828
+      ],
+      "payload_span": [
+        39824,
+        39860
+      ],
+      "role": "frame checksum finalizer and state transition",
+      "runtime_span": [
+        "0x8009b70",
+        "0x8009b94"
+      ],
+      "sha256": "b5f840cee803c0d19f8e2614dac602e70b60e78f6a383bc72dc97662d4681735"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

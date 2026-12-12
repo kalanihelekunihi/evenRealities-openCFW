@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1117/001/receipt.json",
+      "sha256": "6bd632bb7f3c734eb7bc221f000eb0143c6b7cf6be7e63b6ce158fdac69c9d2a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1117/001/classify.py",
+      "sha256": "4f266f49231024a9c629b7d7a1f42c158306da7f15e6c2f63d050a54ae9a3414"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1117/001/coverage-draft.jsonl",
+      "sha256": "e196e52aa02e8093b10566ef75546ef93a229e220dd2b27e2b7ccf506a487320"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9b70-9b94-bounded.json",
+      "sha256": "82bbbdd8bdde8e498ab800a5f0528fb391ace043b61a09ca9ac317f63defa75e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 36,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9125
+  },
+  "limits": [
+    "The frame checksum finalizer behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical frame checksum finalizer at image offset 0x9b70-0x9b94, coverage draft 1117.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
