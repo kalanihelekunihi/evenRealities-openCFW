@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The controlled UART transfer routine disassembles as Thumb without undefined encodings.",
+    "Its PC-relative loads target the following literal pool and it returns at 0x26ba."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 304,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-929/001/coverage-draft.jsonl",
+      "sha256": "5e3403a33a69fb815daa96e9a071c441092f22e1f9c2ccba9fc007a058aa0e12"
+    }
+  },
+  "limits": [
+    "Controlled UART transfer behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 304,
+      "candidate_kind": "code",
+      "flash_span": [
+        9612,
+        9916
+      ],
+      "payload_span": [
+        9644,
+        9948
+      ],
+      "role": "controlled glasses UART transfer",
+      "runtime_span": [
+        "0x258c",
+        "0x26bc"
+      ],
+      "sha256": "f1a710896f49f1e85035d77b4acf6400f04579e0600ed1d28bc4bb7a11616140"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
