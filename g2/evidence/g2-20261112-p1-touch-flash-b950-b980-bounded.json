@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The final 44 bytes before the terminal word are all 0xff.",
+    "The final word is preserved as data without asserting its checksum algorithm."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 44
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-888/001/coverage-draft.jsonl",
+      "sha256": "82abcbc4701979b0b10d1e08164856e73947a0274d0ff31839ce1af3b5bacefc"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Terminal word semantics require independent review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "padding",
+      "flash_span": [
+        34384,
+        34428
+      ],
+      "payload_span": [
+        34416,
+        34460
+      ],
+      "role": "erased flash fill",
+      "runtime_span": [
+        "0xb950",
+        "0xb97c"
+      ],
+      "sha256": "463d5921a6bfd5c98f6047f561495800372e627c07ce458c23b7ac164a22be51"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        34428,
+        34432
+      ],
+      "payload_span": [
+        34460,
+        34464
+      ],
+      "role": "terminal word",
+      "runtime_span": [
+        "0xb97c",
+        "0xb980"
+      ],
+      "sha256": "589f84e105896025c0a2a6c20d780e4e9618cb26072abc6b062630692812b52f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

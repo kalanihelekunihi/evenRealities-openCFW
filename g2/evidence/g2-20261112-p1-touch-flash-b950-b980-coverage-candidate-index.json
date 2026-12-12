@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-889/001/receipt.json",
+      "sha256": "fdb84960aa7d8d7ee8ba10840ee35470eb69a717332bf65f33d7486680517df5"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-889/001/classify.py",
+      "sha256": "73b35b4813e6628965862accb78ec1df0c076d3e5299a6dae63526f15c697410"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-889/001/coverage-draft.jsonl",
+      "sha256": "fa4fa7833616fab6eb7b9ea7f993f6e68f2f4445f867264ab3001d7396f02720"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-b950-b980-bounded.json",
+      "sha256": "729953c77ffd5c3ecdcded0656b507ff46a17f4c1346f81fd3dfe50ecb34c048"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 44,
+    "rows": 7815
+  },
+  "limits": [
+    "Terminal word semantics need independent review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch trailer at 0xb950-0xb980, coverage draft 889.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
