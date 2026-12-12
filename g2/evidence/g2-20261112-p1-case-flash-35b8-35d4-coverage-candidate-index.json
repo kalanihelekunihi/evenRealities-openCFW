@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-956/001/receipt.json",
+      "sha256": "0c2fdd7f6f84993de87f99f2f0253bcf7dc3bd084e0b8ba4eb18c9c15b982f8b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-956/001/classify.py",
+      "sha256": "3dd6d84467395dc73f15632bc45d5ef0e3238e43d59409c21563a3bdee00eac9"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-956/001/coverage-draft.jsonl",
+      "sha256": "13825f41a8d8b8ac81d4c3945b871f6d033b6028a35d8a361004110fd14f9cff"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-35b8-35d4-bounded.json",
+      "sha256": "b48d10f3c60eba712fee82e8a3ab5bb1f84016caecc9368e4c6b41b04d32fa22"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 24,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8109
+  },
+  "limits": [
+    "The guarded action reentrancy behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case guarded action reentrancy at image offset 0x35b8-0x35d4, coverage draft 956.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
