@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-870/001/receipt.json",
+      "sha256": "cc59a136f45521dc032c17c9c276f0ca00824d5add3e899947733456ddef9052"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-870/001/classify.py",
+      "sha256": "d3df9a14e38da2f68c9b59fc9899b1fb213ef4d00297fd4d08fee6f4957a319e"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-870/001/coverage-draft.jsonl",
+      "sha256": "541650f945c9c28115932fe5c8b8e971dac25525aabd9bf5543e37eae81bc0e2"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-a444-a528-bounded.json",
+      "sha256": "0e57990d3c98dd03a01abe4664a73d663687237cdcd9739eb95dc4799a8751d3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 210,
+    "new_data_candidate_bytes_per_view": 16,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7717
+  },
+  "limits": [
+    "system clock semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical power callback executor at 0xa444-0xa528, coverage draft 870.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
