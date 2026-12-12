@@ -1,0 +1,65 @@
+{
+  "basis": [
+    "Historical symbol census identifies this exact function start and end; the source map is a lead, not the oracle.",
+    "Fresh Thumb disassembly has contiguous instruction addresses from entry through terminal instruction. The locked raw image and wrapped payload bytes agree."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 72
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "historical_symbols": {
+      "path": "g2/symbols/apollo_main.tsv",
+      "sha256": "93f88d55489a9378835e666b17002e7f6ca045443d249c2aa77af4c74b02cece"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1952/001/coverage-draft.jsonl",
+      "sha256": "ee775030678b0dc4563f23210932979d76c5f6dd4d61944393ee5ab3e68f63ac"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 72,
+      "candidate_kind": "code",
+      "disassembly_instruction_count": 30,
+      "disassembly_sha256": "a906f23ddc06ac518f03568413a4f96a54c7a255eeb9cc066672860be67a92b3",
+      "flash_span": [
+        288530,
+        288602
+      ],
+      "payload_span": [
+        288562,
+        288634
+      ],
+      "role": "xTimerCreateStatic Thumb body",
+      "runtime_span": [
+        "0x0047E712",
+        "0x0047E75A"
+      ],
+      "sha256": "b8066fba80d446a511db2d2d98b3b57d2f14304ee69f0b26576a7289af15c10b"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
