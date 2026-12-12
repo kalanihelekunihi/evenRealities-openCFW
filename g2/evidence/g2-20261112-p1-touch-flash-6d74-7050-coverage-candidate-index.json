@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-817/001/receipt.json",
+      "sha256": "77c12634f847aa74697bd10f82c1dc294d43ef5330e16c9da337a25da136d6fc"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-817/001/classify.py",
+      "sha256": "fbdcc81b676e55efd75f33b1a7277595aacf151fb0583e1d4e027818a57817f3"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-817/001/coverage-draft.jsonl",
+      "sha256": "a4467eb4ba3f5bdb473bb2885a510572493f1a1bd0a163a8f31e6fd95a8399b8"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-6d74-7050-bounded.json",
+      "sha256": "e56e69f9cb2872a1ec7eb909e71f0171ad63a77f3179e0db5a7d66811e31824f"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-6d74-7050-001/001/reproduce.py",
+      "sha256": "9dbe034cf4d666280604ed0bbe10c38caf0f94dda384d45c4a7cb75ba13147cf"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 696,
+    "new_data_candidate_bytes_per_view": 36,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7283
+  },
+  "limits": [
+    "Long touch scan controller semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical long touch scan controller and literal pool at 0x6d74-0x7050, coverage draft 817.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The ledgered long Thumb routine has a bounded entry, return, and locked byte hash.",
+    "PC-relative loads target the following nine-word literal pool, so it is separate from code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 696,
+    "data_candidate_bytes_per_view": 36,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-816/001/coverage-draft.jsonl",
+      "sha256": "c1aeefdca32f616124bfd8ff9681ff095d82aac120e6278b064b9c54adb06abd"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 696,
+      "candidate_kind": "code",
+      "flash_span": [
+        14964,
+        15660
+      ],
+      "payload_span": [
+        14996,
+        15692
+      ],
+      "role": "long touch scan controller",
+      "runtime_span": [
+        "0x6d74",
+        "0x702c"
+      ],
+      "sha256": "030050811d575e469ab0b235461aff2e918bb7b78100d0f29a315f77cd40a85e"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "data",
+      "flash_span": [
+        15660,
+        15696
+      ],
+      "payload_span": [
+        15692,
+        15728
+      ],
+      "role": "touch scan controller literal pool",
+      "runtime_span": [
+        "0x702c",
+        "0x7050"
+      ],
+      "sha256": "1711ba8c4937e37907377157003bcc06d9b94f6cfb3b2561bced76fc97ca9f89"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
