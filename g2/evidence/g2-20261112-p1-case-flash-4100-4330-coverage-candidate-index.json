@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-995/001/receipt.json",
+      "sha256": "a3149ca0e876f59a40942739d494f810dbab353847a57d8038c66904c433ccae"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-995/001/classify.py",
+      "sha256": "d45281d41b69687200963bb52b20fddf3a35fd726f630f93c34eef7db3bbfd37"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-995/001/coverage-draft.jsonl",
+      "sha256": "ac27c7a10e565ab29a3ba1c33040e5258ffcaccaa0b23ed49aaee55bc1b36f51"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-4100-4330-bounded.json",
+      "sha256": "778a002147d599c7202b70b15d95d344a798c00138e3508ce716c85e7c661115"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "new_code_candidate_bytes_per_view": 532,
+    "new_data_candidate_bytes_per_view": 24,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 8257
+  },
+  "limits": [
+    "The pin and clock routing plus hooks behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case pin and clock routing plus hooks at image offset 0x4100-0x4330, coverage draft 995.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
