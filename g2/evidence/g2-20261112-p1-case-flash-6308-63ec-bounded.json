@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The routine selects one of two controller resources, initializes pin and IRQ configuration records, and applies clock routing.",
+    "Two instance pointers, the clock controller base, and a pin configuration constant follow the branch back into the routine."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 212,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1041/001/coverage-draft.jsonl",
+      "sha256": "69758f70677a80569097b68085150d5953b65ae08678a4d55ed595d58f39ee43"
+    }
+  },
+  "limits": [
+    "The resource IRQ routing behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 212,
+      "candidate_kind": "code",
+      "flash_span": [
+        25352,
+        25564
+      ],
+      "payload_span": [
+        25384,
+        25596
+      ],
+      "role": "selected resource IRQ and pin routing configuration",
+      "runtime_span": [
+        "0x8006308",
+        "0x80063dc"
+      ],
+      "sha256": "691d2eac1d6c524b0901e45290bb83ac5245b069926b6d1da3c399a35a806cbf"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25564,
+        25568
+      ],
+      "payload_span": [
+        25596,
+        25600
+      ],
+      "role": "peripheral instance pointer one",
+      "runtime_span": [
+        "0x80063dc",
+        "0x80063e0"
+      ],
+      "sha256": "5f9f36ca53ee2db981294b177ac919738d6959a4891c28ab67fb7feb2dda4889"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25568,
+        25572
+      ],
+      "payload_span": [
+        25600,
+        25604
+      ],
+      "role": "clock controller base pointer",
+      "runtime_span": [
+        "0x80063e0",
+        "0x80063e4"
+      ],
+      "sha256": "11fbabbe6be3e74f2236fda45d47641a112597779350c19179397c8f4c7135be"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25572,
+        25576
+      ],
+      "payload_span": [
+        25604,
+        25608
+      ],
+      "role": "peripheral instance pointer two",
+      "runtime_span": [
+        "0x80063e4",
+        "0x80063e8"
+      ],
+      "sha256": "60a02508fe731a368b79f2cd8ca326b5c3a81c1786989a2e8ba806fe077fd99d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25576,
+        25580
+      ],
+      "payload_span": [
+        25608,
+        25612
+      ],
+      "role": "pin configuration constant",
+      "runtime_span": [
+        "0x80063e8",
+        "0x80063ec"
+      ],
+      "sha256": "e8fd0a95676f1fea3218b0f40d9d2283c13de74d5e9700087251abce2c1d7054"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1042/001/receipt.json",
+      "sha256": "eba6ae4b1136ce8a6e5e1a56b14c973a8f026564ce5fb096832a20054d3eba81"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1042/001/classify.py",
+      "sha256": "def0321d241b64ecdb7a5e1ddf59e9f30e19d3096493e92fd31732039c5df211"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1042/001/coverage-draft.jsonl",
+      "sha256": "4be8888625089127a1338e694b6ddb84bfbfa5deb9c7c010825381d1834470b3"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-6308-63ec-bounded.json",
+      "sha256": "b3a21f3df17d35ba41e9f0abe76ffd6eb03b1b832e3851374a06ccb177c1840b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "new_code_candidate_bytes_per_view": 212,
+    "new_data_candidate_bytes_per_view": 16,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8671
+  },
+  "limits": [
+    "The resource IRQ routing behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case resource IRQ routing at image offset 0x6308-0x63ec, coverage draft 1042.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
