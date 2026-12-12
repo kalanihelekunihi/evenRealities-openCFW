@@ -1,0 +1,133 @@
+{
+  "basis": [
+    "Five touch target, timeout, and dispatch spans match their locked stock symbol hashes.",
+    "The routines calculate raw target and dispatch the touch callback."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 146,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-805/001/coverage-draft.jsonl",
+      "sha256": "25d5dd3a73af4bdb1eb62240eba22f20a9b7bfc4393e81466708e134b12c0dab"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 42,
+      "candidate_kind": "code",
+      "flash_span": [
+        11316,
+        11358
+      ],
+      "payload_span": [
+        11348,
+        11390
+      ],
+      "role": "minimum record value",
+      "runtime_span": [
+        "0x5f34",
+        "0x5f5e"
+      ],
+      "sha256": "bc68abc2591b4bcdfe85f0b0df81354f2c09fa05df09ccd87da310eeb30340cb"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        11358,
+        11370
+      ],
+      "payload_span": [
+        11390,
+        11402
+      ],
+      "role": "absolute delta",
+      "runtime_span": [
+        "0x5f5e",
+        "0x5f6a"
+      ],
+      "sha256": "6721f053029f5811f026624cfcc433421951358eaab64b3c6977b840b6415833"
+    },
+    {
+      "candidate_bytes": 58,
+      "candidate_kind": "code",
+      "flash_span": [
+        11370,
+        11428
+      ],
+      "payload_span": [
+        11402,
+        11460
+      ],
+      "role": "CapSense raw target",
+      "runtime_span": [
+        "0x5f6a",
+        "0x5fa4"
+      ],
+      "sha256": "d34248b1db522012dc2c8b3ea47f07e6f27ab9d584a7a23868208e43e8d83acf"
+    },
+    {
+      "candidate_bytes": 22,
+      "candidate_kind": "code",
+      "flash_span": [
+        11428,
+        11450
+      ],
+      "payload_span": [
+        11460,
+        11482
+      ],
+      "role": "timeout count scale",
+      "runtime_span": [
+        "0x5fa4",
+        "0x5fba"
+      ],
+      "sha256": "5b4ab633956e4b7b49d37ae01bc6084b9fd7eb84e63c9293224ffd883b1775fa"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        11450,
+        11462
+      ],
+      "payload_span": [
+        11482,
+        11494
+      ],
+      "role": "touch interrupt dispatch",
+      "runtime_span": [
+        "0x5fba",
+        "0x5fc6"
+      ],
+      "sha256": "093cea1446a2a041c7d4522cf907f0a8d94b34d66750a5164d39324b8175627b"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
