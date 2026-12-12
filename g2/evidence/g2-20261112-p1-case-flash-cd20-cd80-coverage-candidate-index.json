@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1276/001/receipt.json",
+      "sha256": "ceea5df4650ef9bb7a374198c33ccf3bc498f1a020e1eaaced41a0aabd1654e2"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1276/001/classify.py",
+      "sha256": "a6b4af187ad4606d11a931b8e4933ffe7925547d3f1bd45b763c19080efe64cb"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1276/001/coverage-draft.jsonl",
+      "sha256": "992b1d11930a85a81fccb0ad031d86aba25eec074e1e512130e80e0ac25737a2"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-cd20-cd80-bounded.json",
+      "sha256": "b11b8b3f24cd21f6b868ae75bf32557ac18251cb28dbfcf02e57cd3c3c2a526d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 80,
+    "new_data_candidate_bytes_per_view": 16,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9801
+  },
+  "limits": [
+    "The scheduler timer service task create behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler timer service task create at image offset 0xcd20-0xcd80, coverage draft 1276.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
