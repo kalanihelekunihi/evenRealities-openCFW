@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "Four ledgered Thumb routines have bounded entries and exits with locked byte hashes.",
+    "The word at 0x7b10 is a PC-relative literal read by the preceding widget calibration routine and follows an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 172,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-823/001/coverage-draft.jsonl",
+      "sha256": "533a41ddea8f6d7a678c50dfb46773f24081b73b4e260aedd9dc92dfa3da88c6"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Widget calibration dispatch semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        18446,
+        18448
+      ],
+      "payload_span": [
+        18478,
+        18480
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x7b0e",
+        "0x7b10"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        18448,
+        18452
+      ],
+      "payload_span": [
+        18480,
+        18484
+      ],
+      "role": "preceding widget calibration literal",
+      "runtime_span": [
+        "0x7b10",
+        "0x7b14"
+      ],
+      "sha256": "ec2740e861127885f37b9c71d5af5d928f162a53cd4708845029b943608ffae8"
+    },
+    {
+      "candidate_bytes": 78,
+      "candidate_kind": "code",
+      "flash_span": [
+        18452,
+        18530
+      ],
+      "payload_span": [
+        18484,
+        18562
+      ],
+      "role": "touch widget calibration dispatch first mode",
+      "runtime_span": [
+        "0x7b14",
+        "0x7b62"
+      ],
+      "sha256": "306f3541a2977a9b4b879e8022a325affac06fd9a1f66c9db00d03dd683821dd"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        18530,
+        18538
+      ],
+      "payload_span": [
+        18562,
+        18570
+      ],
+      "role": "first mode widget calibration wrapper",
+      "runtime_span": [
+        "0x7b62",
+        "0x7b6a"
+      ],
+      "sha256": "015f5632595b47df572676b6fa9b6d764ba21bf9e279ee9a51d0efb786f7a34a"
+    },
+    {
+      "candidate_bytes": 78,
+      "candidate_kind": "code",
+      "flash_span": [
+        18538,
+        18616
+      ],
+      "payload_span": [
+        18570,
+        18648
+      ],
+      "role": "touch widget calibration dispatch second mode",
+      "runtime_span": [
+        "0x7b6a",
+        "0x7bb8"
+      ],
+      "sha256": "ced67683db8de388bd41b1d5472366f15f40ca321a9a77d0c92a8fa95d2b5873"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        18616,
+        18624
+      ],
+      "payload_span": [
+        18648,
+        18656
+      ],
+      "role": "second mode widget calibration wrapper",
+      "runtime_span": [
+        "0x7bb8",
+        "0x7bc0"
+      ],
+      "sha256": "015f5632595b47df572676b6fa9b6d764ba21bf9e279ee9a51d0efb786f7a34a"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
