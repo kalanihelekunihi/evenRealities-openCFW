@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "The first two routines implement unsigned and signed division using shifts and subtraction.",
+    "Following routines copy and fill bytes and load a big endian word; all branch targets stay within code extents."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 176,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-893/001/coverage-draft.jsonl",
+      "sha256": "99548f1d7e655ebff1873d39bd713ea84f843300d9903daa7bafb08df5cef7fa"
+    }
+  },
+  "limits": [
+    "Runtime helper behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "code",
+      "flash_span": [
+        352,
+        396
+      ],
+      "payload_span": [
+        384,
+        428
+      ],
+      "role": "unsigned division",
+      "runtime_span": [
+        "0x160",
+        "0x18c"
+      ],
+      "sha256": "07cc1d5fec74f23dcbc258c5f37c5463333c99745fffb84bfa8fd112e0bd1673"
+    },
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "code",
+      "flash_span": [
+        396,
+        436
+      ],
+      "payload_span": [
+        428,
+        468
+      ],
+      "role": "signed division",
+      "runtime_span": [
+        "0x18c",
+        "0x1b4"
+      ],
+      "sha256": "c6975b12538fdffae39a034cbf26f0e6eef75de74099b4de4a511ccb49cbfd22"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "code",
+      "flash_span": [
+        436,
+        472
+      ],
+      "payload_span": [
+        468,
+        504
+      ],
+      "role": "memcpy",
+      "runtime_span": [
+        "0x1b4",
+        "0x1d8"
+      ],
+      "sha256": "3e386d94fb88fe5bba1837baa3843199deffe807e9915f72ecd2c412adfb4f1c"
+    },
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "flash_span": [
+        472,
+        486
+      ],
+      "payload_span": [
+        504,
+        518
+      ],
+      "role": "byte fill",
+      "runtime_span": [
+        "0x1d8",
+        "0x1e6"
+      ],
+      "sha256": "bca4e0f0d24f15ee0817eaf500098f163159d5e9e516d76847626e0078a32242"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        486,
+        490
+      ],
+      "payload_span": [
+        518,
+        522
+      ],
+      "role": "zero fill wrapper",
+      "runtime_span": [
+        "0x1e6",
+        "0x1ea"
+      ],
+      "sha256": "1311de2487040df90bfe306b77da90b01f0de5bc31960465f22203511ec4111d"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        490,
+        508
+      ],
+      "payload_span": [
+        522,
+        540
+      ],
+      "role": "fill wrapper",
+      "runtime_span": [
+        "0x1ea",
+        "0x1fc"
+      ],
+      "sha256": "665bf06b5ba37891038600df33666087e647629d0113039c9a37552393fb4c53"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        508,
+        528
+      ],
+      "payload_span": [
+        540,
+        560
+      ],
+      "role": "big endian word load",
+      "runtime_span": [
+        "0x1fc",
+        "0x210"
+      ],
+      "sha256": "375627a5aa09c7e5e2526fac8497e137d4296578e6a52c62cb7976f0ac603f4f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
