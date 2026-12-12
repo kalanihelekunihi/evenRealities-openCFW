@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Disassembly anchors bound scheduler table reset in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 64,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1177/001/coverage-draft.jsonl",
+      "sha256": "2002eb15e83176d4ffccd32f2c3e0276f2a72b3870d69ea32bb1c420bbeecf15"
+    }
+  },
+  "limits": [
+    "The scheduler table reset behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 64,
+      "candidate_kind": "code",
+      "flash_span": [
+        44912,
+        44976
+      ],
+      "payload_span": [
+        44944,
+        45008
+      ],
+      "role": "scheduler table reset",
+      "runtime_span": [
+        "0x800af70",
+        "0x800afb0"
+      ],
+      "sha256": "eba33e32b19a9187282c806a984c8bb3005175866958f1b705b14b8ac902cf19"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        44976,
+        45004
+      ],
+      "payload_span": [
+        45008,
+        45036
+      ],
+      "role": "scheduler reset address literals",
+      "runtime_span": [
+        "0x800afb0",
+        "0x800afcc"
+      ],
+      "sha256": "442fb900af5fbc3f88b257d3dbf594891c2bf52e90e39eaf7fbdebf1f76cc907"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

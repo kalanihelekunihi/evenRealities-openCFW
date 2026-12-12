@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1178/001/receipt.json",
+      "sha256": "732ed410be7260503d601d5fa416b6e99bedf73c215fd1ae66c5b2c9cfa9bb05"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1178/001/classify.py",
+      "sha256": "e39c962a68224c4f395cb8e7d5f36015d91c9dbe7c9eabeb8eb407370d9404dd"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1178/001/coverage-draft.jsonl",
+      "sha256": "eb78f59a04f370626642a30015fde12886bf14b552874d1eaa31cd6714a487f1"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-af70-afcc-bounded.json",
+      "sha256": "e86d0586a7be182daed37ae01e3f5eeead0921c5dd116acba3d0178ce861e58a"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 64,
+    "new_data_candidate_bytes_per_view": 28,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9417
+  },
+  "limits": [
+    "The scheduler table reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler table reset at image offset 0xaf70-0xafcc, coverage draft 1178.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
