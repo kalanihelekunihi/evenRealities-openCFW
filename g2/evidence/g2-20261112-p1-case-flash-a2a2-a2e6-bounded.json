@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Two adjacent helpers walk byte bits from high to low and route each bit to the respective sensor side.",
+    "Each helper has its own entry and return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 68,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1143/001/coverage-draft.jsonl",
+      "sha256": "5edf381575f1edc2ed40f4a80cb3e30e86eecc984ad7c0ffb505bef2743918e2"
+    }
+  },
+  "limits": [
+    "The sensor byte bit dispatch pair behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        41634,
+        41668
+      ],
+      "payload_span": [
+        41666,
+        41700
+      ],
+      "role": "left sensor byte bit dispatch",
+      "runtime_span": [
+        "0x800a2a2",
+        "0x800a2c4"
+      ],
+      "sha256": "637b227791b8df14c8c8ad6128163b7068e81fce8d62e7b216eabc9a36d5aa2d"
+    },
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        41668,
+        41702
+      ],
+      "payload_span": [
+        41700,
+        41734
+      ],
+      "role": "right sensor byte bit dispatch",
+      "runtime_span": [
+        "0x800a2c4",
+        "0x800a2e6"
+      ],
+      "sha256": "b082e39b937ce1787ca6890ee9342aec2ffd8ccd35163551967de6674f92ba5f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
