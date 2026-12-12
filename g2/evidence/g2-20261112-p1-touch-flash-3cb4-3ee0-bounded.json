@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "The product run loop matches its locked stock code hash and branches back within its extent.",
+    "Its PC-relative loads point into the following literal pool."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 494,
+    "data_candidate_bytes_per_view": 60,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-763/001/coverage-draft.jsonl",
+      "sha256": "4af571d52f6e9ac73031a13189272a585c419c7a61be9dafa2cc41600918aaa6"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Nonreturn behavior and routine semantics require whole-artifact pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 494,
+      "candidate_kind": "code",
+      "flash_span": [
+        2484,
+        2978
+      ],
+      "payload_span": [
+        2516,
+        3010
+      ],
+      "role": "product run loop",
+      "runtime_span": [
+        "0x3cb4",
+        "0x3ea2"
+      ],
+      "sha256": "afb8cc9dc05f7e2578341aa09459d0919ac527a7954ba84158c7145c33f18c66"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        2978,
+        2980
+      ],
+      "payload_span": [
+        3010,
+        3012
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x3ea2",
+        "0x3ea4"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 60,
+      "candidate_kind": "data",
+      "flash_span": [
+        2980,
+        3040
+      ],
+      "payload_span": [
+        3012,
+        3072
+      ],
+      "role": "product run literal pool",
+      "runtime_span": [
+        "0x3ea4",
+        "0x3ee0"
+      ],
+      "sha256": "02629c169313d8de72f29621510f5a54b3db369b34a429dc184f0187ff6f8115"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
