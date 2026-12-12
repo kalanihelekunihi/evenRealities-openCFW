@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1143/001/receipt.json",
+      "sha256": "2e9848a6707b6ce7d976faacc5632b9dcb7a690c0188b6ad3013370b9a462a63"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1143/001/classify.py",
+      "sha256": "111c9e43ffb31a1f34aac82fbc935c30ad014f2ed1cbe6b5bae38f87f1cda9e0"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1143/001/coverage-draft.jsonl",
+      "sha256": "5edf381575f1edc2ed40f4a80cb3e30e86eecc984ad7c0ffb505bef2743918e2"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-a224-a2a2-bounded.json",
+      "sha256": "766294231dc5c2242053aab7497fcb4f3e71a6517fd7a8dd601ab1071cbda5c7"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 126,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9237
+  },
+  "limits": [
+    "The sensor extended service trio behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor extended service trio at image offset 0xa224-0xa2a2, coverage draft 1143.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

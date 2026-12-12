@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Three adjacent service sequences operate the left and right sensor channels with delay and repetition.",
+    "Each sequence has its own entry and return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 126,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1142/001/coverage-draft.jsonl",
+      "sha256": "23a02e07b68ddf840c1e1281aa0d2c28c537c04bc0e28be265eaa808ad9b0555"
+    }
+  },
+  "limits": [
+    "The sensor extended service trio behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        41508,
+        41546
+      ],
+      "payload_span": [
+        41540,
+        41578
+      ],
+      "role": "left sensor extended service sequence",
+      "runtime_span": [
+        "0x800a224",
+        "0x800a24a"
+      ],
+      "sha256": "0a060acc777d3a4545473df0bde2742f76450c783d4037cd3894a0fcee8cffe2"
+    },
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        41546,
+        41584
+      ],
+      "payload_span": [
+        41578,
+        41616
+      ],
+      "role": "right sensor extended service sequence",
+      "runtime_span": [
+        "0x800a24a",
+        "0x800a270"
+      ],
+      "sha256": "7635a6838e1594418b00fbb978b103ceea76d6be49f77421de590633dffc891a"
+    },
+    {
+      "candidate_bytes": 50,
+      "candidate_kind": "code",
+      "flash_span": [
+        41584,
+        41634
+      ],
+      "payload_span": [
+        41616,
+        41666
+      ],
+      "role": "left sensor repeated service sequence",
+      "runtime_span": [
+        "0x800a270",
+        "0x800a2a2"
+      ],
+      "sha256": "87fa908d5ee529476006bdff2a44e7cf598e15f1eb048c2220c157a0eb4a234b"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
