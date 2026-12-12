@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "Startup code installs the vector stack pointer, branches to initialization, then loads a runtime entry address.",
+    "The first task port code restores PSP and CONTROL; adjacent interrupt mask helpers read and write PRIMASK."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 60,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-891/001/coverage-draft.jsonl",
+      "sha256": "6dc1588c62d6802339353b05a9e410b053ef4a8ab2cba9877f6ae22fc99e9c7a"
+    }
+  },
+  "limits": [
+    "Startup and port helper behavior require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        184,
+        196
+      ],
+      "payload_span": [
+        216,
+        228
+      ],
+      "role": "startup prefix",
+      "runtime_span": [
+        "0xb8",
+        "0xc4"
+      ],
+      "sha256": "99bad947bdf008a9edb996c8d5791c48f5cd17a9e8eceb5fb4ebf2594fdc9256"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        196,
+        204
+      ],
+      "payload_span": [
+        228,
+        236
+      ],
+      "role": "startup address literals",
+      "runtime_span": [
+        "0xc4",
+        "0xcc"
+      ],
+      "sha256": "53509fecea0d6f07ef505ad899ac2bf545177e7a8401bed35b4ed07ae24e53ec"
+    },
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        204,
+        238
+      ],
+      "payload_span": [
+        236,
+        270
+      ],
+      "role": "first task context restore",
+      "runtime_span": [
+        "0xcc",
+        "0xee"
+      ],
+      "sha256": "f49d8f8446de83a1745ce951d6c4acb16a4272d3a1a549fbc083b5806add6397"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        238,
+        240
+      ],
+      "payload_span": [
+        270,
+        272
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0xee",
+        "0xf0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        240,
+        244
+      ],
+      "payload_span": [
+        272,
+        276
+      ],
+      "role": "task state pointer literal",
+      "runtime_span": [
+        "0xf0",
+        "0xf4"
+      ],
+      "sha256": "8b21c33cfee0449829e17428cb4b9f354e5960933c8bbf20c0fd17611ca5e882"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        244,
+        252
+      ],
+      "payload_span": [
+        276,
+        284
+      ],
+      "role": "interrupt mask getter",
+      "runtime_span": [
+        "0xf4",
+        "0xfc"
+      ],
+      "sha256": "720733fcf19a5635fcab0791fcc2b007294712bb27536443ff79490821c168cf"
+    },
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        252,
+        258
+      ],
+      "payload_span": [
+        284,
+        290
+      ],
+      "role": "interrupt mask setter",
+      "runtime_span": [
+        "0xfc",
+        "0x102"
+      ],
+      "sha256": "379ef840451b3bf5f9903b215cd3fe49e26244e0b6b8afe47b9e5c37a1ee1ca2"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
