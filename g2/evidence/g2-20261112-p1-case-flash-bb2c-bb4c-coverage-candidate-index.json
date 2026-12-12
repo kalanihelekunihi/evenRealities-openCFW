@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1212/001/receipt.json",
+      "sha256": "4bb3aa8bb8cac3b29281436d0c92a249a43e827b6607e63ca532204611471569"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1212/001/classify.py",
+      "sha256": "89af51f06b969bffeb2fa089159580cbfcc736408780a7904376920f07efcb28"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1212/001/coverage-draft.jsonl",
+      "sha256": "20300a3608f1dfc5eea9eff21f25153d103632f2fd2a0ea97a87483ff21e3915"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-bb2c-bb4c-bounded.json",
+      "sha256": "97db5c978a59b5e876f17de23d15f7c5dc17444e775bb9da9791355297977b0f"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 26,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9569
+  },
+  "limits": [
+    "The sensor interface enable alternate behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor interface enable alternate at image offset 0xbb2c-0xbb4c, coverage draft 1212.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
