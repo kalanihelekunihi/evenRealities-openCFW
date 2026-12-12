@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1248/001/receipt.json",
+      "sha256": "ec1a730f61b33239477e96eed31cc04730adea01907c7744279fcd227b8879a6"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1248/001/classify.py",
+      "sha256": "2d503c461ba7a00380aba63c2ca593c6beb6f32a3a701ddb222c37754942b78c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1248/001/coverage-draft.jsonl",
+      "sha256": "30a357bde428bc9c3f8c21930e62b83467f31d32b1efd456a8703147ab02d6f1"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c3f8-c412-bounded.json",
+      "sha256": "e706e97afa6f8d649f7a5029060810951769b10c2767fed4fb0b394d7ea627a5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 26,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9709
+  },
+  "limits": [
+    "The byte parity fold one behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical byte parity fold one at image offset 0xc3f8-0xc412, coverage draft 1248.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
