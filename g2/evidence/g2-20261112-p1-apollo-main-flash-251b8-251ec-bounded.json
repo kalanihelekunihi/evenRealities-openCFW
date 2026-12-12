@@ -1,0 +1,122 @@
+{
+  "basis": [
+    "All 13 aligned words point within the locked image to printable NUL-terminated schedule framework messages.",
+    "The locked raw flash image and wrapped payload bytes agree exactly."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "data_candidate_bytes_per_view": 52
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1312/001/coverage-draft.jsonl",
+      "sha256": "337df99d44a376d8614f7fc044755840497a50eecea9ae1a5f4cdf8726c39499"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "Indirect references and string use sites require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "data",
+      "flash_span": [
+        151992,
+        152044
+      ],
+      "payload_span": [
+        152024,
+        152076
+      ],
+      "role": "13-word schedule handler string pointer pool",
+      "runtime_span": [
+        "0x0045d1b8",
+        "0x0045d1ec"
+      ],
+      "sha256": "a11600b4da2bd78b2938e724114fade68fa4b3a97250162b16df253dbd1e6229",
+      "string_pointer_words": {
+        "0x45d1b8": {
+          "string": "display start blocking flag is 1",
+          "string_sha256": "b1c349884a0d7b9418db548d377017b9336f31f46c4705f45f4523a55f67b90c",
+          "value": "0x75a6c8"
+        },
+        "0x45d1bc": {
+          "string": "[sync.module.framework]display start blocking flag is 1",
+          "string_sha256": "3774267882736859b4cfead24d7dcc84ced49536b29b366abb2282151d06a2e2",
+          "value": "0x723770"
+        },
+        "0x45d1c0": {
+          "string": "received touch bar double click event",
+          "string_sha256": "b222c81829830eb599040997508afbc82dda5842edf7944cb1660ebdd9e7fce5",
+          "value": "0x74ebdc"
+        },
+        "0x45d1c4": {
+          "string": "[sync.module.framework]received touch bar double click event",
+          "string_sha256": "faa0626b4f4e43e576749367b02588f782b7e91312359a92fda9b032f0876e85",
+          "value": "0x70f724"
+        },
+        "0x45d1c8": {
+          "string": "terminal mode,drop it,input event id = %d",
+          "string_sha256": "99f112489b64fe304fe54bd27791542f92f7fe58f0936180ba32d9d478c30554",
+          "value": "0x743fc0"
+        },
+        "0x45d1cc": {
+          "string": "[sync.module.framework]terminal mode,drop it,input event id = %d",
+          "string_sha256": "12cf8ddf2affe94ef5dc7661e8e2ece4f764dc023d5b8e39c5cce98f158e0180",
+          "value": "0x7061d8"
+        },
+        "0x45d1d0": {
+          "string": "received imu sensor lookup event",
+          "string_sha256": "2aca980729a6dc57a7af91be21ffd13f9cb2e76a812c511158b9d4aab07e2efd",
+          "value": "0x75a6ec"
+        },
+        "0x45d1d4": {
+          "string": "[sync.module.framework]received imu sensor lookup event",
+          "string_sha256": "09cb7eca2958fdb39ac3a8f875d66f629e84ec42bd31cbec96ab08e14ce42354",
+          "value": "0x7237a8"
+        },
+        "0x45d1d8": {
+          "string": "imu startup enable,start up dashboard app",
+          "string_sha256": "8f619cb290470b197ccee046e724c3634fd777d640d1e2e204316cff3619ba15",
+          "value": "0x743fec"
+        },
+        "0x45d1dc": {
+          "string": "[sync.module.framework]imu startup enable,start up dashboard app",
+          "string_sha256": "6cd0430203791dfbb17fbde18d2b415f9ab4de2e6a4eaa0821abc00da36a2aa2",
+          "value": "0x70621c"
+        },
+        "0x45d1e0": {
+          "string": "onboarding is running,drop it",
+          "string_sha256": "f9236ec113e07eb53288342507d955cd882e36487aa3d30f4af29512829ebb4e",
+          "value": "0x765830"
+        },
+        "0x45d1e4": {
+          "string": "[sync.module.framework]onboarding is running,drop it",
+          "string_sha256": "93d0e32378a8c27023c283f48b0cb2d3e0214df30eec547ac4b50ba5893d4d1e",
+          "value": "0x7237e0"
+        },
+        "0x45d1e8": {
+          "string": "received touch bar long press event",
+          "string_sha256": "5919e8cb69280dc7aa81481de89a532b95b6e64350b28efee9829065b1ab2d00",
+          "value": "0x75a710"
+        }
+      }
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
