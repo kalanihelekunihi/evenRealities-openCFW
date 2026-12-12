@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The routine branches through boot state setup, status handling, and peripheral initialization.",
+    "A large literal and diagnostic pool follows its return instruction."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 890,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-952/001/coverage-draft.jsonl",
+      "sha256": "8c85908a5a6886cfaf40af24a1c4d4bc365cf21597c59b6b63af27e28cf7e636"
+    }
+  },
+  "limits": [
+    "The case startup and state sequence behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 890,
+      "candidate_kind": "code",
+      "flash_span": [
+        12232,
+        13122
+      ],
+      "payload_span": [
+        12264,
+        13154
+      ],
+      "role": "case startup and state sequence",
+      "runtime_span": [
+        "0x8002fc8",
+        "0x8003342"
+      ],
+      "sha256": "0c4554b450ceafc61cf1bec8f74e06a0b6603344749af55da33e0d61f4a2166a"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        13122,
+        13124
+      ],
+      "payload_span": [
+        13154,
+        13156
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8003342",
+        "0x8003344"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
