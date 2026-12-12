@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine guards controller state, writes unlock words, checks ready status with a bounded counter, and configures peripheral and clock registers.",
+    "Peripheral status and clock control pointers follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 188,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1023/001/coverage-draft.jsonl",
+      "sha256": "7c4a8b8067690bcff5e3d812b38ef317b742fcf74adaee7737a1f706496152fd"
+    }
+  },
+  "limits": [
+    "The peripheral initialization behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 188,
+      "candidate_kind": "code",
+      "flash_span": [
+        22924,
+        23112
+      ],
+      "payload_span": [
+        22956,
+        23144
+      ],
+      "role": "peripheral controller initialization and bounded ready wait",
+      "runtime_span": [
+        "0x800598c",
+        "0x8005a48"
+      ],
+      "sha256": "6251bc0e3556a3971421d392a94d8cdf5271655fea29c47da33012de807bb326"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23112,
+        23116
+      ],
+      "payload_span": [
+        23144,
+        23148
+      ],
+      "role": "peripheral status register base",
+      "runtime_span": [
+        "0x8005a48",
+        "0x8005a4c"
+      ],
+      "sha256": "c1589732216856b8cdd61660b57f115864de1c06d6bc98f2a52a5bb1f8c48f5f"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23116,
+        23120
+      ],
+      "payload_span": [
+        23148,
+        23152
+      ],
+      "role": "clock control register pointer",
+      "runtime_span": [
+        "0x8005a4c",
+        "0x8005a50"
+      ],
+      "sha256": "17a5f4971cfe67e1bc4b96527e1fc5145899e61623b040c9578736fa08648cbc"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
