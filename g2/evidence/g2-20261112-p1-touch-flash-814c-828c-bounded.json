@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "Three ledgered Thumb routines have bounded entries, exits, and locked byte hashes.",
+    "The copy and validation routines read trailing PC-relative status literals, and the two alignment halfwords are separated."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 300,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-830/001/coverage-draft.jsonl",
+      "sha256": "31195311e3e66c27d7a755bcc3767da22f151975b005b3b8eea498c764ec5a08"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "EEPROM copy and validation semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 166,
+      "candidate_kind": "code",
+      "flash_span": [
+        20044,
+        20210
+      ],
+      "payload_span": [
+        20076,
+        20242
+      ],
+      "role": "EEPROM historic data copy",
+      "runtime_span": [
+        "0x814c",
+        "0x81f2"
+      ],
+      "sha256": "b6577dc61280a67322031caa3c723925d4e1e1c56e59cea9f3c84c7e65c85d48"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20210,
+        20212
+      ],
+      "payload_span": [
+        20242,
+        20244
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x81f2",
+        "0x81f4"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        20212,
+        20224
+      ],
+      "payload_span": [
+        20244,
+        20256
+      ],
+      "role": "historic copy status literals",
+      "runtime_span": [
+        "0x81f4",
+        "0x8200"
+      ],
+      "sha256": "6ac482366a17db67144e8957eddcc4aec4e196a44242c3f3a1e9bfa109fbe41e"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        20224,
+        20254
+      ],
+      "payload_span": [
+        20256,
+        20286
+      ],
+      "role": "EEPROM physical byte count",
+      "runtime_span": [
+        "0x8200",
+        "0x821e"
+      ],
+      "sha256": "564c428a19438282db3016f394c15413886c514ff3cef2c0d5f8f6880e5e50e4"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20254,
+        20256
+      ],
+      "payload_span": [
+        20286,
+        20288
+      ],
+      "role": "alignment zero word",
+      "runtime_span": [
+        "0x821e",
+        "0x8220"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 104,
+      "candidate_kind": "code",
+      "flash_span": [
+        20256,
+        20360
+      ],
+      "payload_span": [
+        20288,
+        20392
+      ],
+      "role": "EEPROM argument validator",
+      "runtime_span": [
+        "0x8220",
+        "0x8288"
+      ],
+      "sha256": "d415dbf85ae3aebab41a9368c141aab402e7115e1e6203b19d51dee4163ba7e5"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20360,
+        20364
+      ],
+      "payload_span": [
+        20392,
+        20396
+      ],
+      "role": "EEPROM validation failure literal",
+      "runtime_span": [
+        "0x8288",
+        "0x828c"
+      ],
+      "sha256": "6e342dbf593e24928a3f46c65d9ea60ca5fecba73c223b7ac6cad38d5a508fa8"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

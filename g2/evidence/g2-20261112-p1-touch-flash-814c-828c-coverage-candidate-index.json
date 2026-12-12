@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-831/001/receipt.json",
+      "sha256": "4d679b1211b4225609fc3a43dc4e08fe2c661c378b044d484923b3e25089804e"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-831/001/classify.py",
+      "sha256": "5beeceb5eff84f284c4b1127e235cb1cea6b8e30c593e78c3666b688600f376c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-831/001/coverage-draft.jsonl",
+      "sha256": "5a6bfc4ca40c001202227aa28e49e1ba290373b8bcd61c7bbae3e55554e63a66"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-814c-828c-bounded.json",
+      "sha256": "575ad89b375fa203c1d9bd299b84ca2db916bf16a23cb12b4ff4cb35ea852f85"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-814c-828c-001/001/reproduce.py",
+      "sha256": "f79f6f7d1c2eaa4fe7268f61aae4b94d03cef822be042297a8fb1963577210b7"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "new_code_candidate_bytes_per_view": 300,
+    "new_data_candidate_bytes_per_view": 16,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 7413
+  },
+  "limits": [
+    "EEPROM historic copy and validation semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EEPROM historic copy geometry and validation at 0x814c-0x828c, coverage draft 831.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
