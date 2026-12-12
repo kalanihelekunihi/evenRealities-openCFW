@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The descriptor tail repeats field constants seen in preceding records.",
+    "The mapping table contains eleven pairs of flash pointers and 0x100 lengths, targeting seven register value records."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 336,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-884/001/coverage-draft.jsonl",
+      "sha256": "909b24a40fd11a9dc22f51c1e7eb9a9389ec4f5efd1d54afef1af7b51efc9678"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Descriptor field semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 192,
+      "candidate_kind": "data",
+      "flash_span": [
+        32548,
+        32740
+      ],
+      "payload_span": [
+        32580,
+        32772
+      ],
+      "role": "touch descriptor tail",
+      "runtime_span": [
+        "0xb224",
+        "0xb2e4"
+      ],
+      "sha256": "bef1859b31a8b862abc68902cbdb050a3c176dda79c2fbe3b342018d76a3d1a1"
+    },
+    {
+      "candidate_bytes": 88,
+      "candidate_kind": "data",
+      "flash_span": [
+        32740,
+        32828
+      ],
+      "payload_span": [
+        32772,
+        32860
+      ],
+      "role": "touch register mapping pointers",
+      "runtime_span": [
+        "0xb2e4",
+        "0xb33c"
+      ],
+      "sha256": "37adb4ce86c794c18361b59b54567bb7519a5eeb6419f747c00abf49e06d0347"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "data",
+      "flash_span": [
+        32828,
+        32884
+      ],
+      "payload_span": [
+        32860,
+        32916
+      ],
+      "role": "touch register mapping values",
+      "runtime_span": [
+        "0xb33c",
+        "0xb374"
+      ],
+      "sha256": "171ef904a803c44be54b7655e2676d6aba733791b7ca4deb7a5a0f10c20e5d9d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
