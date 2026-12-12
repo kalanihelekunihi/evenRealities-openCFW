@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The routine resets and fills a mode four controller profile, enables it, and checks helper returns.",
+    "Profile and instance pointers plus a frequency constant follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 106,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1057/001/coverage-draft.jsonl",
+      "sha256": "172fb2c7e8af40798a1a687374d17a9bc0f3292bbda427ccb76d581c27892819"
+    }
+  },
+  "limits": [
+    "The controller profile mode four behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 106,
+      "candidate_kind": "code",
+      "flash_span": [
+        27776,
+        27882
+      ],
+      "payload_span": [
+        27808,
+        27914
+      ],
+      "role": "mode four controller profile reset and initialization",
+      "runtime_span": [
+        "0x8006c80",
+        "0x8006cea"
+      ],
+      "sha256": "4fbcc4a55d407c0a94f80664c930880bfe58188fdeee808b112dc022812d9e0c"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        27882,
+        27884
+      ],
+      "payload_span": [
+        27914,
+        27916
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8006cea",
+        "0x8006cec"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27884,
+        27888
+      ],
+      "payload_span": [
+        27916,
+        27920
+      ],
+      "role": "controller profile pointer",
+      "runtime_span": [
+        "0x8006cec",
+        "0x8006cf0"
+      ],
+      "sha256": "2b34a2fac9b2e1dafd7abc7201949e8673875d4085ff90704a4ffc8116dec4cc"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27888,
+        27892
+      ],
+      "payload_span": [
+        27920,
+        27924
+      ],
+      "role": "peripheral instance pointer",
+      "runtime_span": [
+        "0x8006cf0",
+        "0x8006cf4"
+      ],
+      "sha256": "60a02508fe731a368b79f2cd8ca326b5c3a81c1786989a2e8ba806fe077fd99d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27892,
+        27896
+      ],
+      "payload_span": [
+        27924,
+        27928
+      ],
+      "role": "frequency constant",
+      "runtime_span": [
+        "0x8006cf4",
+        "0x8006cf8"
+      ],
+      "sha256": "cee19cda5a705d63da91e2090a5ebb792a8ea1040f92b95717823e8aa9299830"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

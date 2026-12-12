@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1058/001/receipt.json",
+      "sha256": "754c7ac6d818d4cd2036d20b0f6543c92f978a522c876be8b0e96aab1bc302c0"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1058/001/classify.py",
+      "sha256": "2b69d712af266b17af6d4a5ec08bcf186f0c63a824a09088683074f5dea7ccca"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1058/001/coverage-draft.jsonl",
+      "sha256": "862e5343860530a7a2fae9cd1cb0d3cdd220aad165dbfd1939093dd7077569cd"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-6c80-6cf8-bounded.json",
+      "sha256": "147b82ac3a60ef74a56dfb52eb45965b86adb9b27c1eacd7cfdc75fe6ec397f9"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "new_code_candidate_bytes_per_view": 106,
+    "new_data_candidate_bytes_per_view": 12,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8793
+  },
+  "limits": [
+    "The controller profile mode four behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case controller profile mode four at image offset 0x6c80-0x6cf8, coverage draft 1058.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
