@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1004/001/receipt.json",
+      "sha256": "bce2cebc41ab474d3180b10c3e8dcff6bec43b0f8baeef24844515d9817575f1"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1004/001/classify.py",
+      "sha256": "f8ab5bb11297137fdd5a33561c025b58ea5f1be0e9e6c38e7ed013a24e84055d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1004/001/coverage-draft.jsonl",
+      "sha256": "fa4dddd64e28ac5322e18b4d155a47583559f124aa0ef7dee80b13cc5b3fd0f5"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-4b94-4c1c-bounded.json",
+      "sha256": "4fa8d12d14f15da9fc345f355150adbfc1d07f1a2c613d5b8c4c746e91e58e44"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 116,
+    "new_data_candidate_bytes_per_view": 20,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8341
+  },
+  "limits": [
+    "The guarded copy and flash unlock behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case guarded copy and flash unlock at image offset 0x4b94-0x4c1c, coverage draft 1004.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
