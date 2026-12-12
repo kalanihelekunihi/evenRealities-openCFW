@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The receive byte drain loop handles a protected controller receive path and re-arms state through 0x8bcc.",
+    "An alignment pad, clear mask, and byte callback pointer bound its code island."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 390,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1092/001/coverage-draft.jsonl",
+      "sha256": "530f1e55b49b4b3c534dfaa36ddd4b70a749c96ba9743d4d0263f955744d6a98"
+    }
+  },
+  "limits": [
+    "The controller receive byte drain requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 390,
+      "candidate_kind": "code",
+      "flash_span": [
+        35400,
+        35790
+      ],
+      "payload_span": [
+        35432,
+        35822
+      ],
+      "role": "controller receive byte drain loop",
+      "runtime_span": [
+        "0x8008a48",
+        "0x8008bce"
+      ],
+      "sha256": "20e584a13dd22d71a4a5a9c39b565c58c9b03381ce15208c665be02c164c9517"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        35790,
+        35792
+      ],
+      "payload_span": [
+        35822,
+        35824
+      ],
+      "role": "drain loop alignment",
+      "runtime_span": [
+        "0x8008bce",
+        "0x8008bd0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        35792,
+        35800
+      ],
+      "payload_span": [
+        35824,
+        35832
+      ],
+      "role": "drain clear mask and byte receive callback pointer",
+      "runtime_span": [
+        "0x8008bd0",
+        "0x8008bd8"
+      ],
+      "sha256": "c9416cb2c0ff49ebf4e637f5283b97553c92ad9d7678b55b2e642e2b5f5f4892"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
