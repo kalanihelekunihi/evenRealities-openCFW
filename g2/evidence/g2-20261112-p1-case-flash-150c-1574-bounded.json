@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "Three RAM pointer words lead aging status diagnostic strings and scalar words.",
+    "The next code entry begins with a push at 0x1574."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 104,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-914/001/coverage-draft.jsonl",
+      "sha256": "ee556cba285c363f169a092d36f326e6d4addbeaaa9f1bd60b2436d92bb4f979"
+    }
+  },
+  "limits": [
+    "Aging status data references require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 104,
+      "candidate_kind": "data",
+      "flash_span": [
+        5388,
+        5492
+      ],
+      "payload_span": [
+        5420,
+        5524
+      ],
+      "role": "aging status literals and diagnostics",
+      "runtime_span": [
+        "0x150c",
+        "0x1574"
+      ],
+      "sha256": "f15c18a0641004a2c648b22e54b2d1eaec7f26fff9b3a631b4a147212bc8ab85"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
