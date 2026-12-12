@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1033/001/receipt.json",
+      "sha256": "0d671f56bebae7e8e56c74f61dd238cfb5bdf619905b46657156ffeb260c9795"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1033/001/classify.py",
+      "sha256": "5630148b9a15e6bc25161bb0f491d6bb043bac67f000a590387b9f0cb1107464"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1033/001/coverage-draft.jsonl",
+      "sha256": "e8d7d97c426942e7732c0808ad44481b48cbe54120a7666c9df08fe4e3b5d728"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-5c90-5e14-bounded.json",
+      "sha256": "1692503f2aea90bc4335910e35957473539eb583044672c8a7f6f7e062cec5b8"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 382,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8605
+  },
+  "limits": [
+    "The interrupt dispatcher behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case peripheral interrupt dispatcher at image offset 0x5c90-0x5e14, coverage draft 1033.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

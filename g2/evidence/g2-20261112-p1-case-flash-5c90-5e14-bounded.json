@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine tests interrupt status bits, writes clear flags, and dispatches through several callback hooks.",
+    "An interrupt status mask literal follows the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 382,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1032/001/coverage-draft.jsonl",
+      "sha256": "fc8be49fc7647313b46251f302e8c81cf661a58dbf47f527805a6059c0507001"
+    }
+  },
+  "limits": [
+    "The interrupt dispatcher behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 382,
+      "candidate_kind": "code",
+      "flash_span": [
+        23696,
+        24078
+      ],
+      "payload_span": [
+        23728,
+        24110
+      ],
+      "role": "peripheral interrupt status and callback dispatcher",
+      "runtime_span": [
+        "0x8005c90",
+        "0x8005e0e"
+      ],
+      "sha256": "1be8bf97b50edee268f323cca817536d3cd5a3b34170d4431e68de38d552a341"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        24078,
+        24080
+      ],
+      "payload_span": [
+        24110,
+        24112
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8005e0e",
+        "0x8005e10"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        24080,
+        24084
+      ],
+      "payload_span": [
+        24112,
+        24116
+      ],
+      "role": "interrupt status mask literal",
+      "runtime_span": [
+        "0x8005e10",
+        "0x8005e14"
+      ],
+      "sha256": "8c7a3d4e61dfa3272e38bf76d7dd3a852b11a076cf5aaf2ddc0096e00bf123d4"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
