@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Peripheral divider assignment helper matches its locked ledger hash.",
+    "Two following words are PC-relative constants after alignment."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 62,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-860/001/coverage-draft.jsonl",
+      "sha256": "567b0b6982d1688149c9908bb69ed06e4cee3e6324b075744993f4f01a42739f"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Peripheral divider assignment semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 62,
+      "candidate_kind": "code",
+      "flash_span": [
+        28092,
+        28154
+      ],
+      "payload_span": [
+        28124,
+        28186
+      ],
+      "role": "peripheral divider assignment helper",
+      "runtime_span": [
+        "0xa0bc",
+        "0xa0fa"
+      ],
+      "sha256": "a186f5c93f6afc410cb3028b4d195f941f27f37b0c1ccc75b2ece22f1c69c0fb"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28154,
+        28156
+      ],
+      "payload_span": [
+        28186,
+        28188
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa0fa",
+        "0xa0fc"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        28156,
+        28164
+      ],
+      "payload_span": [
+        28188,
+        28196
+      ],
+      "role": "peripheral divider assignment literals",
+      "runtime_span": [
+        "0xa0fc",
+        "0xa104"
+      ],
+      "sha256": "b09fb4810226d97ffeaf971dcb47b4e4e3026636ac23101db18ee349087cd22e"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
