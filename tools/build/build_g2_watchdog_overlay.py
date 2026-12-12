@@ -32,6 +32,9 @@ PROVIDER_SIZE = 32
 ICACHE_SOURCE = Path("third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/mcu/am_hal_cachectrl.c")
 ICACHE_ADDRESS = 0x474EB4
 ICACHE_PROVIDER_SIZE = 68
+DELAY_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context_children.c")
+DELAY_ADDRESS = 0x4910F4
+DELAY_PROVIDER_SIZE = 12
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -54,7 +57,10 @@ def load_packager():
     return module
 
 
-def build(baseline: Path, output: Path, with_icache: bool = False) -> None:
+def build(baseline: Path, output: Path, with_icache: bool = False,
+          with_boot_delay: bool = False) -> None:
+    if with_boot_delay and not with_icache:
+        raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -143,6 +149,48 @@ def build(baseline: Path, output: Path, with_icache: bool = False) -> None:
                               "stock_sha256": digest(stock[icache_offset:icache_offset + ICACHE_PROVIDER_SIZE]),
                               "source_region_sha256": digest(icache_provider),
                               "link_command": icache_link}
+        delay_receipt = None
+        if with_boot_delay:
+            delay_offset = WRAPPER_SIZE + DELAY_ADDRESS - LOAD_ADDRESS
+            delay_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= delay_offset and
+                                delay_offset + DELAY_PROVIDER_SIZE <= region["end"]), None)
+            if delay_owner is None or delay_owner["owner"] != "binary-pull-through":
+                raise ValueError("boot delay region is not stock-backed in baseline")
+            delay_qualification = stage / "delay-qualification"
+            delay_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                             "--out", str(delay_qualification), "--source", str(DELAY_SOURCE),
+                             "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                             "--link-functions", "--match-functions"]
+            with (stage / "delay-compile.log").open("w") as log:
+                subprocess.run(delay_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            delay_report = json.loads((delay_qualification / "qualification.json").read_text())
+            if delay_report.get("candidate_units") != 1 or delay_report.get("compiled_units") != 1:
+                raise ValueError("boot delay source did not compile as one unit")
+            delay_obj = delay_qualification / "compilation/0000/unit.o"
+            delay_matches = [item for item in functions(delay_obj)
+                             if item["symbol"] == "audio_ble_hci_radio_reset_4910f4"]
+            if len(delay_matches) != 1 or delay_matches[0]["size"] != DELAY_PROVIDER_SIZE:
+                raise ValueError("boot delay provider is not a bounded 12-byte function")
+            if {item["symbol"] for item in delay_matches[0]["relocation_records"]} != {
+                    "audio_ble_vendor_yield_4807a0"}:
+                raise ValueError("boot delay callee binding changed")
+            delay_provider, delay_link = link_function(delay_obj, delay_matches[0],
+                                                       DELAY_ADDRESS,
+                                                       {"audio_ble_vendor_yield_4807a0": 0x4807A0},
+                                                       stage / "delay-linked")
+            if len(delay_provider) != DELAY_PROVIDER_SIZE:
+                raise ValueError("boot delay linked body changed size")
+            image[delay_offset:delay_offset + DELAY_PROVIDER_SIZE] = delay_provider
+            providers.append((delay_offset, DELAY_PROVIDER_SIZE))
+            (stage / "delay-provider.bin").write_bytes(delay_provider)
+            delay_receipt = {"source": str(DELAY_SOURCE),
+                             "source_sha256": digest((ROOT / DELAY_SOURCE).read_bytes()),
+                             "address": hex(DELAY_ADDRESS), "bytes": DELAY_PROVIDER_SIZE,
+                             "stock_sha256": digest(stock[delay_offset:delay_offset + DELAY_PROVIDER_SIZE]),
+                             "source_region_sha256": digest(delay_provider),
+                             "link_command": delay_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -186,6 +234,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False) -> None:
             "apollo_main_binary_pull_through_bytes": main_accounting["totals"]["binary-pull-through"] - sum(size for _, size in providers),
             "apollo_main_source_built_bytes": main_accounting["totals"]["source-built"] + sum(size for _, size in providers),
             "icache_provider": icache_receipt,
+            "boot_delay_provider": delay_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -202,5 +251,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--with-icache", action="store_true",
                         help="also replace the 68-byte instruction-cache enable function")
+    parser.add_argument("--with-boot-delay", action="store_true",
+                        help="also replace the 12-byte pre-scheduler millisecond delay function")
     args = parser.parse_args()
-    build(args.baseline, args.out, args.with_icache)
+    build(args.baseline, args.out, args.with_icache, args.with_boot_delay)

@@ -1,0 +1,51 @@
+{
+  "adjacent_stock_bytes_preserved": 2,
+  "candidate_bundle_sha256": "850f3cf984a5f192d67b68f3b35ec0fefd3e72e37a6230469cc8f6ffecf54c0e",
+  "candidate_payload_sha256": "5f7cfea8266cb06153e495674bbf9ed8a1e6cfbcaa6d7188825de158cfc52ce7",
+  "candidate_report_sha256": "b44a8814df089f6b96269c251c634bfc050fca7c9df0295d8212db6a63a3cd16",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main millisecond delay source overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868760,
+    "apollo_main_source_built_bytes": 766
+  },
+  "provider_address": "0x4910F4",
+  "schema_version": 1,
+  "simulator": {
+    "advertising_enable_packets": 1,
+    "candidate_log_sha256": "abedae905af13e0181fc5dc20ad4b2ea2882dcd9ead03552e9c17a1148df6b21",
+    "delay_entry_count": 13,
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packet_count": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_log_sha256": "221666491e2fa9cc0ceaf438f119a70d66b9f4d7e3b2d4305963b69e738d8f7b",
+    "virtual_seconds": 4
+  },
+  "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context_children.c",
+  "source_provider_bytes": 12,
+  "source_region_sha256": "3f5f4879f90c694f48ff8dd212474dfab8964f8eca6e8522a2991040efcfdf43",
+  "source_sha256": "f512d66b11c742d8c1d853fe0b9d900e46d906ca74b9d99eccd6ea194b210958",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 14,
+  "validation": {
+    "core_test": "pass",
+    "overlay_build": "pass",
+    "sources_check": "pass",
+    "watchdog_and_icache_overlay_regressions": "pass"
+  },
+  "watchdog_and_icache_provider_bytes_preserved": 100
+}

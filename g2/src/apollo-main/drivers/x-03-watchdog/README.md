@@ -13,7 +13,10 @@ bindings, replaces only the 32-byte stock function and literal slot, updates
 the application CRC, and repacks the OTA container. With `--with-icache`, it
 also links the pinned Ambiq HAL `am_hal_cachectrl_icache_enable` C at `0x474EB4`
 and replaces its 68-byte stock-backed prefix while leaving the two adjacent
-stock bytes intact. Both source bodies differ from stock bytes; the rest of
+stock bytes intact. With `--with-boot-delay`, it additionally replaces the
+12-byte prefix of the 14-byte `am_util_delay_ms` stock routine at `0x4910F4`
+with the consolidated C millisecond-to-microsecond wrapper; its stock return
+instruction remains adjacent. These source bodies differ from stock bytes; the rest of
 the baseline retains its existing ownership. These candidates are for
 simulator comparison and do not establish source completeness or device
 behavior.
