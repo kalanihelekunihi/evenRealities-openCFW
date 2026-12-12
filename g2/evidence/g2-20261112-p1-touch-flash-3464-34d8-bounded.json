@@ -1,0 +1,74 @@
+{
+  "basis": [
+    "The startup sequence decodes contiguously through its final direct call and NOP.",
+    "PC-relative loads select the adjacent eight-word literal pool."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 84,
+    "data_candidate_bytes_per_view": 32
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-751/001/coverage-draft.jsonl",
+      "sha256": "f38753ed988befa45c06d5f93a981eb1be1a7f698d49afa38ba6d88dda099265"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "The routine continuation/terminal behavior and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 84,
+      "candidate_kind": "code",
+      "flash_span": [
+        356,
+        440
+      ],
+      "payload_span": [
+        388,
+        472
+      ],
+      "role": "startup routine with direct helper calls",
+      "runtime_span": [
+        "0x3464",
+        "0x34b8"
+      ],
+      "sha256": "937cd35eec13e830403ffc7d022386760e4127562f6c47a80840597143575c5f"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "data",
+      "flash_span": [
+        440,
+        472
+      ],
+      "payload_span": [
+        472,
+        504
+      ],
+      "role": "startup literal pool",
+      "runtime_span": [
+        "0x34b8",
+        "0x34d8"
+      ],
+      "sha256": "fc38fa3c79b300cadb0d3f3c731c57963dfbaec98d41dc4bb1ce335c209c5a85"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
