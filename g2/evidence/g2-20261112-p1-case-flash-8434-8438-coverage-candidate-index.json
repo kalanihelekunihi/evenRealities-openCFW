@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1076/001/receipt.json",
+      "sha256": "c3afb4a13fa8a62a4a565f778cbb2b8bd07d9fd54fbaf8047f61b084ca7045d7"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1076/001/classify.py",
+      "sha256": "397466204894fe122ea7aa440897e49f72e2c24a75b4dbb401a550b04415d167"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1076/001/coverage-draft.jsonl",
+      "sha256": "53823d62fa60f926d18ce5d4183352191e115db5c4fc346aa0209b7c2ee7650b"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-8434-8438-bounded.json",
+      "sha256": "b9242a0cd690e6ac9fb9df705ff427d7dcd1dae1da8449a188e0fa3661c708e3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8943
+  },
+  "limits": [
+    "The SysTick control literal requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical SysTick system control literal at image offset 0x8434-0x8438, coverage draft 1076.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
