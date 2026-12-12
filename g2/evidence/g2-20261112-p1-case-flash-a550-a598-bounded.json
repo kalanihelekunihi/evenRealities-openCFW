@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Paired serial helpers select one of two register masks based on channel state and write it to the serial register.",
+    "Each helper has its own selector and register pointers."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 56,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1151/001/coverage-draft.jsonl",
+      "sha256": "a6866479547539b3111665df48d75033ace3a2d68cb78bae1a05cbb2240244e2"
+    }
+  },
+  "limits": [
+    "The serial selected mask writers behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        42320,
+        42348
+      ],
+      "payload_span": [
+        42352,
+        42380
+      ],
+      "role": "serial selected mask write",
+      "runtime_span": [
+        "0x800a550",
+        "0x800a56c"
+      ],
+      "sha256": "3610d639ce93caa6d84e1312a27de9a21266ea994d0ea6a1a513e6dc657a10d3"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        42348,
+        42356
+      ],
+      "payload_span": [
+        42380,
+        42388
+      ],
+      "role": "first serial selector pointers",
+      "runtime_span": [
+        "0x800a56c",
+        "0x800a574"
+      ],
+      "sha256": "63d670a85a3be3b171adeb4d757fa4151e02a9dd58b708057dd440512f304390"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        42356,
+        42384
+      ],
+      "payload_span": [
+        42388,
+        42416
+      ],
+      "role": "serial alternate selected mask write",
+      "runtime_span": [
+        "0x800a574",
+        "0x800a590"
+      ],
+      "sha256": "678003548a8695de93e16f300c9f81cb027bc7e7404560db6df91efaa7105eac"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        42384,
+        42392
+      ],
+      "payload_span": [
+        42416,
+        42424
+      ],
+      "role": "second serial selector pointers",
+      "runtime_span": [
+        "0x800a590",
+        "0x800a598"
+      ],
+      "sha256": "63d670a85a3be3b171adeb4d757fa4151e02a9dd58b708057dd440512f304390"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
