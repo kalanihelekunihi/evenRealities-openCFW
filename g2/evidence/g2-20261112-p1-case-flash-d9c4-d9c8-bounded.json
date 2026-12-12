@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "Four 0xff bytes follow the reviewed 104-byte startup transform source and end at the authenticated raw case image length.",
+    "The four bytes have no code entry, literal reference, or startup transform read in the reviewed case evidence."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1286/001/coverage-draft.jsonl",
+      "sha256": "fe309cf6d8489d67dad03f9d9d348bd1f02b48bec059a27b6b6fb3372bff588f"
+    },
+    "transform_review": {
+      "path": "g2/evidence/g2-20261112-p1-case-transform-review.json",
+      "sha256": "7be5112e91c13348911c86e2a9e62a07afd4a76809dff7d7b8be08d487a7ef55"
+    }
+  },
+  "limits": [
+    "The case flash erased tail interpretation requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "padding",
+      "flash_span": [
+        55748,
+        55752
+      ],
+      "payload_span": [
+        55780,
+        55784
+      ],
+      "role": "erased four-byte tail after the reviewed startup transform source",
+      "runtime_span": [
+        "0x800d9c4",
+        "0x800d9c8"
+      ],
+      "sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

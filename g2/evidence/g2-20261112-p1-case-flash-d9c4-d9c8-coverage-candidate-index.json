@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1287/001/receipt.json",
+      "sha256": "fb8c3e7a7bd21f97f5b4fab30134faece598a530aabfc937c1940d76a3068b21"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1287/001/classify.py",
+      "sha256": "6e64e093ec80fef72377630f8c343c74efc83efc1ac4a72b472a3ffb50064c2c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1287/001/coverage-draft.jsonl",
+      "sha256": "7320c8de61b1c926fbb51fc0a5e426307c52234a83d5aa23b27a8acb85022b8a"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-d9c4-d9c8-bounded.json",
+      "sha256": "5483ebe81d80e64d116fca8bad68ee5db4a7fc6edc41853d5ccc7e49996b3a96"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 9841
+  },
+  "limits": [
+    "The case flash erased tail interpretation requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical erased case flash tail at image offset 0xd9c4-0xd9c8, coverage draft 1287.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
