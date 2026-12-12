@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1182/001/receipt.json",
+      "sha256": "3517345b51dc2613907f55c3bcd20ee0c617ee4e671b4082a8140527c4f4fe8c"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1182/001/classify.py",
+      "sha256": "d970e73c2a72080ea01ff08784082fb224f01c8a91a4f2f7ba3c3d6c953da7fe"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1182/001/coverage-draft.jsonl",
+      "sha256": "6d83265d4c676a679d2db8e6a4be16e6b8b2face7c91d16076c5a80eb475001e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-b080-b0a0-bounded.json",
+      "sha256": "3bea4ce23169a18518e52de16daa6360992e143e55daf4ec69bbb9083bd625b1"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 30,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9433
+  },
+  "limits": [
+    "The scheduler task count check behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler task count check at image offset 0xb080-0xb0a0, coverage draft 1182.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
