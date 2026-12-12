@@ -89,6 +89,10 @@ CLOCK_SET_BINDINGS = CLOCK_USER_BINDINGS
 CLOCK_BIT_COUNT_SOURCE = CLOCK_USER_SOURCE
 CLOCK_BIT_COUNT_ADDRESS = 0x4C3750
 CLOCK_BIT_COUNT_PROVIDER_SIZE = 40
+CLOCK_ANY_SOURCE = CLOCK_USER_SOURCE
+CLOCK_ANY_ADDRESS = 0x4C377A
+CLOCK_ANY_PROVIDER_SIZE = 34
+CLOCK_ANY_BINDINGS = CLOCK_USER_BINDINGS
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -117,7 +121,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_wdt_stop: bool = False, with_wdt_restart: bool = False,
           with_clock_request: bool = False, with_clock_release: bool = False,
           with_clock_release_all: bool = False, with_clock_user: bool = False,
-          with_clock_set: bool = False, with_clock_bit_count: bool = False) -> None:
+          with_clock_set: bool = False, with_clock_bit_count: bool = False,
+          with_clock_any: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -142,6 +147,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("clock setter overlay requires the preceding user lookup overlay")
     if with_clock_bit_count and not with_clock_set:
         raise ValueError("clock bit-count overlay requires the preceding setter overlay")
+    if with_clock_any and not with_clock_bit_count:
+        raise ValueError("clock any overlay requires the preceding bit-count overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -710,6 +717,35 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                        "stock_sha256": digest(stock[bit_count_offset:bit_count_offset + CLOCK_BIT_COUNT_PROVIDER_SIZE]),
                                        "source_region_sha256": digest(bit_count_provider),
                                        "link_command": bit_count_link}
+        clock_any_receipt = None
+        if with_clock_any:
+            any_offset = WRAPPER_SIZE + CLOCK_ANY_ADDRESS - LOAD_ADDRESS
+            any_owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= any_offset and
+                              any_offset + CLOCK_ANY_PROVIDER_SIZE <= region["end"]), None)
+            if any_owner is None or any_owner["owner"] != "binary-pull-through":
+                raise ValueError("clock any region is not stock-backed in baseline")
+            any_matches = [item for item in functions(set_obj) if item["symbol"] == "audio_clock_any"]
+            if len(any_matches) != 1 or any_matches[0]["size"] != CLOCK_ANY_PROVIDER_SIZE:
+                raise ValueError("clock any is not a bounded 34-byte function")
+            if any(item["kind"] != "code" for item in any_matches[0]["content_ranges"]):
+                raise ValueError("clock any pure-code body contains embedded data")
+            if {item["symbol"] for item in any_matches[0]["relocation_records"]} != set(CLOCK_ANY_BINDINGS):
+                raise ValueError("clock any stock RAM binding changed")
+            any_provider, any_link = link_function(set_obj, any_matches[0], CLOCK_ANY_ADDRESS,
+                                                   CLOCK_ANY_BINDINGS, stage / "clock-any-linked")
+            if len(any_provider) != CLOCK_ANY_PROVIDER_SIZE:
+                raise ValueError("clock any linked body changed size")
+            image[any_offset:any_offset + CLOCK_ANY_PROVIDER_SIZE] = any_provider
+            providers.append((any_offset, CLOCK_ANY_PROVIDER_SIZE))
+            (stage / "clock-any-provider.bin").write_bytes(any_provider)
+            clock_any_receipt = {"source": str(CLOCK_ANY_SOURCE),
+                                 "source_sha256": digest((ROOT / CLOCK_ANY_SOURCE).read_bytes()),
+                                 "address": hex(CLOCK_ANY_ADDRESS), "bytes": CLOCK_ANY_PROVIDER_SIZE,
+                                 "stock_sha256": digest(stock[any_offset:any_offset + CLOCK_ANY_PROVIDER_SIZE]),
+                                 "source_region_sha256": digest(any_provider),
+                                 "bindings": {name: hex(value) for name, value in CLOCK_ANY_BINDINGS.items()},
+                                 "compile_command": set_command, "link_command": any_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -765,6 +801,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "clock_user_provider": clock_user_receipt,
             "clock_set_provider": clock_set_receipt,
             "clock_bit_count_provider": clock_bit_count_receipt,
+            "clock_any_provider": clock_any_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -805,9 +842,11 @@ if __name__ == "__main__":
                         help="also replace the 84-byte clock manager bitmap setter function")
     parser.add_argument("--with-clock-bit-count", action="store_true",
                         help="also replace the 40-byte clock manager population-count function")
+    parser.add_argument("--with-clock-any", action="store_true",
+                        help="also replace the 34-byte clock manager any-request function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
           args.with_wdt_stop, args.with_wdt_restart, args.with_clock_request,
           args.with_clock_release, args.with_clock_release_all, args.with_clock_user,
-          args.with_clock_set, args.with_clock_bit_count)
+          args.with_clock_set, args.with_clock_bit_count, args.with_clock_any)
