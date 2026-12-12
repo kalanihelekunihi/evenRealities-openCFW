@@ -1,0 +1,38 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-835/001/receipt.json",
+      "sha256": "ea232bfd4ca5cbdbdebec7a8f2549887614e1eda46b50492fdfaaf17cf79045a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-835/001/classify.py",
+      "sha256": "e47fc7356716600d4c1e85877ff647c6d3d305b3de6e10ae46bea83a2f93b071"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-835/001/coverage-draft.jsonl",
+      "sha256": "14316895953ff24112c3a4996c63fa4156e7dfdbf87468d673111b52475fc7d9"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-890c-8bf4-bounded.json",
+      "sha256": "c3f1cdf29411533218aa0322d3344fc141755aea716c904d16562754d38042ef"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 12,
+    "new_code_candidate_bytes_per_view": 720,
+    "new_data_candidate_bytes_per_view": 24,
+    "rows": 7461
+  },
+  "limits": [
+    "EEPROM semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EEPROM helpers at 0x890c-0x8bf4, coverage draft 835.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

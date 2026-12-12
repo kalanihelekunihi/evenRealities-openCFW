@@ -1,0 +1,254 @@
+{
+  "basis": [
+    "Six ledgered EEPROM routines have bounded entries, exits, and locked byte hashes.",
+    "Each interleaved word is loaded as a literal; objdump interpretations at those addresses are not instructions."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 12,
+    "code_candidate_bytes_per_view": 720,
+    "data_candidate_bytes_per_view": 24
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-834/001/coverage-draft.jsonl",
+      "sha256": "fa97844b6fd226b501005efd751cac7d18042a86cb0b3b12c7c23b1f8ac18bd1"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "EEPROM semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 124,
+      "candidate_kind": "code",
+      "flash_span": [
+        22028,
+        22152
+      ],
+      "payload_span": [
+        22060,
+        22184
+      ],
+      "role": "EEPROM row write helper",
+      "runtime_span": [
+        "0x890c",
+        "0x8988"
+      ],
+      "sha256": "6d39489b305efe864fc96ee452457917207990fd74c4f86aaa874204fde1ed12"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22152,
+        22156
+      ],
+      "payload_span": [
+        22184,
+        22188
+      ],
+      "role": "row write stack adjustment literal",
+      "runtime_span": [
+        "0x8988",
+        "0x898c"
+      ],
+      "sha256": "878af39061fee2a16cdc174477dca9598d38c0ecb2c1ec5c52f1d83d28b821f0"
+    },
+    {
+      "candidate_bytes": 168,
+      "candidate_kind": "code",
+      "flash_span": [
+        22156,
+        22324
+      ],
+      "payload_span": [
+        22188,
+        22356
+      ],
+      "role": "EEPROM initialization routine",
+      "runtime_span": [
+        "0x898c",
+        "0x8a34"
+      ],
+      "sha256": "6f8973b6e856d54bda4d0d5b5bec1aed8368285eb4fef5f3db0ff5731e386f51"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22324,
+        22328
+      ],
+      "payload_span": [
+        22356,
+        22360
+      ],
+      "role": "initialization status literal",
+      "runtime_span": [
+        "0x8a34",
+        "0x8a38"
+      ],
+      "sha256": "9f805131ff0ea5bf7fdcd53131fc240fa5bc69a53e912166ee6e6165d801bcbe"
+    },
+    {
+      "candidate_bytes": 60,
+      "candidate_kind": "code",
+      "flash_span": [
+        22328,
+        22388
+      ],
+      "payload_span": [
+        22360,
+        22420
+      ],
+      "role": "EEPROM initialization adapter",
+      "runtime_span": [
+        "0x8a38",
+        "0x8a74"
+      ],
+      "sha256": "504daff111be81fea96f9b6b092fd3bfc6119d00f1e4d86b5057b141ae870caf"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22388,
+        22392
+      ],
+      "payload_span": [
+        22420,
+        22424
+      ],
+      "role": "initialization context literal",
+      "runtime_span": [
+        "0x8a74",
+        "0x8a78"
+      ],
+      "sha256": "e5a516881baf3411762f038d2959481b5177fd2d5d02df5258c7d2ddc05cfb21"
+    },
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "code",
+      "flash_span": [
+        22392,
+        22440
+      ],
+      "payload_span": [
+        22424,
+        22472
+      ],
+      "role": "EEPROM read adapter",
+      "runtime_span": [
+        "0x8a78",
+        "0x8aa8"
+      ],
+      "sha256": "9a0a43f33cea65ee6728b819eba0b05f4add27dff5099727d50e87eaf7ea3f64"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22440,
+        22444
+      ],
+      "payload_span": [
+        22472,
+        22476
+      ],
+      "role": "read adapter status literal",
+      "runtime_span": [
+        "0x8aa8",
+        "0x8aac"
+      ],
+      "sha256": "9f805131ff0ea5bf7fdcd53131fc240fa5bc69a53e912166ee6e6165d801bcbe"
+    },
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "code",
+      "flash_span": [
+        22444,
+        22492
+      ],
+      "payload_span": [
+        22476,
+        22524
+      ],
+      "role": "Cy_Em_EEPROM_Read adapter",
+      "runtime_span": [
+        "0x8aac",
+        "0x8adc"
+      ],
+      "sha256": "3b247be7e00ea638850bb9640b5917cf80491914dba1cdd425432c943e05eaf7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22492,
+        22496
+      ],
+      "payload_span": [
+        22524,
+        22528
+      ],
+      "role": "Cy read status literal",
+      "runtime_span": [
+        "0x8adc",
+        "0x8ae0"
+      ],
+      "sha256": "9f805131ff0ea5bf7fdcd53131fc240fa5bc69a53e912166ee6e6165d801bcbe"
+    },
+    {
+      "candidate_bytes": 272,
+      "candidate_kind": "code",
+      "flash_span": [
+        22496,
+        22768
+      ],
+      "payload_span": [
+        22528,
+        22800
+      ],
+      "role": "EEPROM erase adapter",
+      "runtime_span": [
+        "0x8ae0",
+        "0x8bf0"
+      ],
+      "sha256": "c6ea5b3d14b8da0f22e832ffdac65d08c2049cdde62d014bf70b07214e5c6c7f"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22768,
+        22772
+      ],
+      "payload_span": [
+        22800,
+        22804
+      ],
+      "role": "erase scratch pointer literal",
+      "runtime_span": [
+        "0x8bf0",
+        "0x8bf4"
+      ],
+      "sha256": "92491ce5be8b98e6c726e0d96f0faa743dbf5b5e9e3d2d5d368589b084346f77"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
