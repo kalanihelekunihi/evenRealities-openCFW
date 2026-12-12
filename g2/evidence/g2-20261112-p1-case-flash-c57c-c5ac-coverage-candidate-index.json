@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1258/001/receipt.json",
+      "sha256": "36b062afdf6c543e6f8288335f49855b057970ba25085f3261b1a10a6aed175b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1258/001/classify.py",
+      "sha256": "0d8fb252f8e1d1d41fa14b29e7da29798442674e4834f03307ce69450fa529ac"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1258/001/coverage-draft.jsonl",
+      "sha256": "bf4ef61ce3bc23355361fe2284c29fb61cf34c6c9c88f0968323888d24f47949"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c57c-c5ac-bounded.json",
+      "sha256": "8d7cf08766059bbb482a30a9175592ff6207fb372371e51051c04d14acf263f3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 40,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9739
+  },
+  "limits": [
+    "The RTOS kernel interrupt setup behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical RTOS kernel interrupt setup at image offset 0xc57c-0xc5ac, coverage draft 1258.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
