@@ -1,0 +1,58 @@
+{
+  "adjacent_stock_bytes_preserved": 22,
+  "candidate_bundle_sha256": "8e685e2db9d7c8ca86846e59ec0be74787db776b5107a870471f02dff87a35b7",
+  "candidate_payload_sha256": "55080c21ed4b4d9ae826ea36b16abe50ddc2b2fb7b9923637a8657a5d1b913c4",
+  "candidate_report_sha256": "d167fcba04e7ac5602efc1b147554bcb7a5fd0a30084473f8e4088500f0c36a7",
+  "clock_request_binding": "0x4C44BC",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main watchdog HAL start source overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868512,
+    "apollo_main_source_built_bytes": 1014
+  },
+  "prior_provider_bytes_preserved": 288,
+  "provider_address": "0x52A32C",
+  "schema_version": 1,
+  "simulator": {
+    "advertising_enable_packets": 1,
+    "candidate_log_sha256": "f709148551bbd6c26cf4ae6e382d47f81cb5294c1230adc6d512c2ed1217ea9a",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packet_count": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_log_sha256": "221666491e2fa9cc0ceaf438f119a70d66b9f4d7e3b2d4305963b69e738d8f7b",
+    "stock_register_log_sha256": "91f01b4724f4bad8492114e4188e5dba56bdf264cffcc9ba75b5b3bf4d26ffff",
+    "virtual_seconds": 4,
+    "watchdog_registers_after_boot": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    },
+    "watchdog_registers_match_stock": true,
+    "wdt_start_entry_count": 1
+  },
+  "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_wdt.c",
+  "source_provider_bytes": 72,
+  "source_region_sha256": "813396ddb0c8347caf39d7e67735cb862eaaf46c2e149463f9fcb4cf9912fda0",
+  "source_sha256": "89bdac3560afebea8cb92f8d455e8ae6a1e3956c43da1a71ad3e17e5d7616c74",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 94,
+  "validation": {
+    "core_test": "pass",
+    "five_prior_overlay_regressions": "pass",
+    "overlay_build": "pass",
+    "sources_check": "pass"
+  }
+}

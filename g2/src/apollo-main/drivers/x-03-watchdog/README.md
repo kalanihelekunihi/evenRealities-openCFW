@@ -21,6 +21,9 @@ the 96-byte C reset-status capture described in the ring RTC source directory.
 With `--with-wdt-config`, it also links the pinned Ambiq HAL C watchdog
 configuration function at `0x52A2D8`, replacing 80 stock-backed bytes while
 preserving the adjacent four bytes of its stock span.
+With `--with-wdt-start`, it links the matching Ambiq HAL C watchdog start
+function at `0x52A32C`, binding its clock request to the recovered stock
+callee. This replaces 72 bytes of the 94-byte stock span.
 These source bodies differ from stock bytes; the rest of
 the baseline retains its existing ownership. These candidates are for
 simulator comparison and do not establish source completeness or device
