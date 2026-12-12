@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The wide division helper repeatedly invokes 64-bit shift helpers.",
+    "The startup initializer iterates a flash table bounded by 0x0800d93c and 0x0800d95c before entering the startup prefix."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 124,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-894/001/coverage-draft.jsonl",
+      "sha256": "6116562231db566dac40ac274633f17d632f9226688b88cdfcc0ba6a1775da1b"
+    }
+  },
+  "limits": [
+    "Wide division and startup behavior require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 96,
+      "candidate_kind": "code",
+      "flash_span": [
+        528,
+        624
+      ],
+      "payload_span": [
+        560,
+        656
+      ],
+      "role": "wide division helper",
+      "runtime_span": [
+        "0x210",
+        "0x270"
+      ],
+      "sha256": "aa226c7d67cba26a3a920bc2fe62ea2d83cb10e27dc487478ffb344d80bfe583"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        624,
+        652
+      ],
+      "payload_span": [
+        656,
+        684
+      ],
+      "role": "case startup initializer",
+      "runtime_span": [
+        "0x270",
+        "0x28c"
+      ],
+      "sha256": "1e8389efc3791f8f3d1f71418b61993aae2df2d0edd9e4a7aa4f4909e0e25cd4"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        652,
+        660
+      ],
+      "payload_span": [
+        684,
+        692
+      ],
+      "role": "initializer table bounds",
+      "runtime_span": [
+        "0x28c",
+        "0x294"
+      ],
+      "sha256": "6bc703db8fa87ae0febab97f0d9c867ac3eadda0854f79898421b5043b1fcf14"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
