@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1209/001/receipt.json",
+      "sha256": "6d6cb4038fe2d2c824815527c1576e8babb4aab3d56a93c02d492475d7e23357"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1209/001/classify.py",
+      "sha256": "2b5c9e55c4a67e8921840ba8d52c3b0cefe7107406df2157e9cb0e5df05b5fc8"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1209/001/coverage-draft.jsonl",
+      "sha256": "c2f5323c0b440c41826034b102247b07e3f5d1bb728d76fb0b028361cb49fc8b"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-bae8-bafc-bounded.json",
+      "sha256": "d260d747b09b524133469b328254fb7933c487c63ba391f77d5ae5d33d8557ae"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 14,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9557
+  },
+  "limits": [
+    "The sensor line disable behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor line disable at image offset 0xbae8-0xbafc, coverage draft 1209.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
