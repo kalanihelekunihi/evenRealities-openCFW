@@ -1,0 +1,169 @@
+{
+  "basis": [
+    "Five individual Thumb code spans match their locked stock symbol hashes and return boundaries.",
+    "The platform route routine loads nine literal words after an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 174,
+    "data_candidate_bytes_per_view": 36,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-768/001/coverage-draft.jsonl",
+      "sha256": "5e182d04691551daad0b60bc6eb74b6b1e24d9fc578a7cdc960159c19f7d8c6e"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 86,
+      "candidate_kind": "code",
+      "flash_span": [
+        4560,
+        4646
+      ],
+      "payload_span": [
+        4592,
+        4678
+      ],
+      "role": "clock divider configuration",
+      "runtime_span": [
+        "0x44d0",
+        "0x4526"
+      ],
+      "sha256": "9f9a8908f7cf8253a895b43699fbea82712a8b064151560b98966d4d18ae1abc"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        4646,
+        4648
+      ],
+      "payload_span": [
+        4678,
+        4680
+      ],
+      "role": "leaf passthrough",
+      "runtime_span": [
+        "0x4526",
+        "0x4528"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "flash_span": [
+        4648,
+        4662
+      ],
+      "payload_span": [
+        4680,
+        4694
+      ],
+      "role": "divider assignment",
+      "runtime_span": [
+        "0x4528",
+        "0x4536"
+      ],
+      "sha256": "118e26ff687066ec230781232a78eaec972ec446d79166867a0c2f4316c9d1ec"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        4662,
+        4664
+      ],
+      "payload_span": [
+        4694,
+        4696
+      ],
+      "role": "leaf passthrough",
+      "runtime_span": [
+        "0x4536",
+        "0x4538"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 70,
+      "candidate_kind": "code",
+      "flash_span": [
+        4664,
+        4734
+      ],
+      "payload_span": [
+        4696,
+        4766
+      ],
+      "role": "platform route configuration",
+      "runtime_span": [
+        "0x4538",
+        "0x457e"
+      ],
+      "sha256": "c40a8b088516ffc95ea6cb22359469689ef602bc734b541bac568dbd9ed831a2"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        4734,
+        4736
+      ],
+      "payload_span": [
+        4766,
+        4768
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x457e",
+        "0x4580"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "data",
+      "flash_span": [
+        4736,
+        4772
+      ],
+      "payload_span": [
+        4768,
+        4804
+      ],
+      "role": "nine platform route literals",
+      "runtime_span": [
+        "0x4580",
+        "0x45a4"
+      ],
+      "sha256": "c005409e4bfb365c0f0ef0defeacd396482720e2a7f603ffc2f93c649610ccf1"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
