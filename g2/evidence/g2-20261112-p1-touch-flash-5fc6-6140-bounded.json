@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Four unledgered Thumb routines have bounded entries, exits, and distinct locked byte hashes.",
+    "The routines use the prior bitfield writers, critical-section helpers, and stock breakpoint assertions to dispatch channel lists."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 378,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-806/001/coverage-draft.jsonl",
+      "sha256": "bfcfb4d0d75b94fb4170144274a6600a81de4c8d3535c6a48cffc1e6e027ba44"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine names and complete semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 126,
+      "candidate_kind": "code",
+      "flash_span": [
+        11462,
+        11588
+      ],
+      "payload_span": [
+        11494,
+        11620
+      ],
+      "role": "unledgered critical-section bitfield writer",
+      "runtime_span": [
+        "0x5fc6",
+        "0x6044"
+      ],
+      "sha256": "91c5e6e5a7f41040457e2048ee6f90053e84be4b8e0aeaddbbc020f68b2026d2"
+    },
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "code",
+      "flash_span": [
+        11588,
+        11640
+      ],
+      "payload_span": [
+        11620,
+        11672
+      ],
+      "role": "unledgered paired-channel wrapper",
+      "runtime_span": [
+        "0x6044",
+        "0x6078"
+      ],
+      "sha256": "80299dfa09100facf58571588c07a31fd81bc39c886268a94ecfa415fd2d924a"
+    },
+    {
+      "candidate_bytes": 114,
+      "candidate_kind": "code",
+      "flash_span": [
+        11640,
+        11754
+      ],
+      "payload_span": [
+        11672,
+        11786
+      ],
+      "role": "unledgered first channel-list dispatcher",
+      "runtime_span": [
+        "0x6078",
+        "0x60ea"
+      ],
+      "sha256": "54139067abcd80c9600d065607f2474a2785f3f153ee3495e9cf80821d4f1e91"
+    },
+    {
+      "candidate_bytes": 86,
+      "candidate_kind": "code",
+      "flash_span": [
+        11754,
+        11840
+      ],
+      "payload_span": [
+        11786,
+        11872
+      ],
+      "role": "unledgered second channel-list dispatcher",
+      "runtime_span": [
+        "0x60ea",
+        "0x6140"
+      ],
+      "sha256": "de0a2fbc5ee9e4245f64152c07cbd57b879c1b324e0df213e4deebc60ee78fbd"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
