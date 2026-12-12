@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-742/001/receipt.json",
+      "sha256": "fc4e4a2337d2f88e5f7e238f8330a5da35db3ac5bb90256e028ef67995955752"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-742/001/classify.py",
+      "sha256": "99ba2fb55df6bd59215585df18e4ad3e747ac348fab1c8947d434c388df522e1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-742/001/coverage-draft.jsonl",
+      "sha256": "0f9c41ecff19524816f531f74f52f266af586f711055c6c0a323082ffd4c1a87"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-nop-padding-bounded.json",
+      "sha256": "0f89698c01ff290bc3499773d9e462f757ad45b1b18ab628533beddd3ebfb4c1"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-nop-padding-001/001/reproduce.py",
+      "sha256": "fb44622f57e93af5a8fd1cb5fbc2fdf17ede326a027814b8b8262113be2bbb9b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_padding_candidates": 1039,
+    "new_padding_candidate_bytes_per_view": 2078,
+    "record3_code_candidate_bytes_total": 201038,
+    "rows": 6711
+  },
+  "limits": [
+    "Exact stock NOP bytes, no direct branch targets, and terminal boundaries support candidate padding; four NOP gaps and six exceptional two-byte values remain unknown.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 1039 NOP gaps after terminal instructions and two-view coverage draft 742.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
