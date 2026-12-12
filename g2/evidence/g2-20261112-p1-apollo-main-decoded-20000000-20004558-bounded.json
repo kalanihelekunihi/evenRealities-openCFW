@@ -1,0 +1,53 @@
+{
+  "basis": [
+    "The reviewed Apollo main startup transform writes exactly this 17752-byte DTCM span.",
+    "The span is an initialized .data image with dispatcher and logger tables; the zero-fill region begins at 0x20004558."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes": 0,
+    "data_candidate_bytes": 17752,
+    "padding_candidate_bytes": 0
+  },
+  "inputs": {
+    "decoded_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-main-ram-transform-replay-001/001/decoded-20000000.bin",
+      "sha256": "df1a1fdf7b2792a7c4ef7a2c5cc6d1423bc7833b556fdfcedb8d6d927fbbb743"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1290/001/coverage-draft.jsonl",
+      "sha256": "1acf6d322a4ddf250dea69a8f5f22cb64f51bad0922449d5a0090a4103ffbd8c"
+    },
+    "transform_review": {
+      "path": "g2/evidence/g2-20261112-p1-main-ram-transform-review.json",
+      "sha256": "71effb6dab9986a1038ad7bc5e5485d9199a63c9a81c5588461ba0cac3951385"
+    }
+  },
+  "limits": [
+    "Initialized data field semantics and whole-artifact pseudocode need independent review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 17752,
+      "candidate_kind": "data",
+      "image_span": [
+        0,
+        17752
+      ],
+      "role": "initialized Apollo main DTCM data output from reviewed startup transform",
+      "runtime_span": [
+        "0x20000000",
+        "0x20004558"
+      ],
+      "sha256": "df1a1fdf7b2792a7c4ef7a2c5cc6d1423bc7833b556fdfcedb8d6d927fbbb743"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
