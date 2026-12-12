@@ -1,0 +1,205 @@
+{
+  "basis": [
+    "Eight touch cap and scan spans match their locked stock symbol hashes.",
+    "The routines cap touch state and wrap the scan/provider calls."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "code_candidate_bytes_per_view": 168,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-798/001/coverage-draft.jsonl",
+      "sha256": "1f7a82fceec2e5db385ee0f07313c9fe245652baf171f2c0f29088f1dd1e622d"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        10498,
+        10526
+      ],
+      "payload_span": [
+        10530,
+        10558
+      ],
+      "role": "enabled object cap",
+      "runtime_span": [
+        "0x5c02",
+        "0x5c1e"
+      ],
+      "sha256": "3bc5ecfd4603fc037688ec466e5bbdff4ed365058d58ea1e6aeec6536c2552ab"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "code",
+      "flash_span": [
+        10526,
+        10582
+      ],
+      "payload_span": [
+        10558,
+        10614
+      ],
+      "role": "record cap",
+      "runtime_span": [
+        "0x5c1e",
+        "0x5c56"
+      ],
+      "sha256": "126f969a8e8081fcd3c50ce1a79199a64f1691488c9fbd65172ae1133264bb9c"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        10582,
+        10610
+      ],
+      "payload_span": [
+        10614,
+        10642
+      ],
+      "role": "enabled record cap",
+      "runtime_span": [
+        "0x5c56",
+        "0x5c72"
+      ],
+      "sha256": "bf3b2e7e2107a00105fe08681502e160870253262eb82e49eafb99f1b22ad350"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        10610,
+        10618
+      ],
+      "payload_span": [
+        10642,
+        10650
+      ],
+      "role": "provider call wrapper",
+      "runtime_span": [
+        "0x5c72",
+        "0x5c7a"
+      ],
+      "sha256": "7d6752dc97068c06f8f56798e8d8ac31a8c6c3bc67a184b918f1f5808a256030"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        10618,
+        10638
+      ],
+      "payload_span": [
+        10650,
+        10670
+      ],
+      "role": "scan all widgets wrapper",
+      "runtime_span": [
+        "0x5c7a",
+        "0x5c8e"
+      ],
+      "sha256": "e8785aa413c206fc4186a681f340067434ee03f7b086015c7478ee3892954952"
+    },
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        10638,
+        10648
+      ],
+      "payload_span": [
+        10670,
+        10680
+      ],
+      "role": "status bit 80",
+      "runtime_span": [
+        "0x5c8e",
+        "0x5c98"
+      ],
+      "sha256": "278d60a0d7df2f88cd8ef90bc8fae8dc33c5c281caffccd59b08a67e57529e1a"
+    },
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        10648,
+        10658
+      ],
+      "payload_span": [
+        10680,
+        10690
+      ],
+      "role": "subroutine wrapper",
+      "runtime_span": [
+        "0x5c98",
+        "0x5ca2"
+      ],
+      "sha256": "8449ee289c4747a37e1df142d499105d082510786152d15ec020347b606f3279"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        10658,
+        10666
+      ],
+      "payload_span": [
+        10690,
+        10698
+      ],
+      "role": "subroutine wrapper",
+      "runtime_span": [
+        "0x5ca2",
+        "0x5caa"
+      ],
+      "sha256": "6f8a68c8297071c8f8bbc92299e9558d82f7ece8429362fb3bba396a919a513a"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        10666,
+        10668
+      ],
+      "payload_span": [
+        10698,
+        10700
+      ],
+      "role": "halfword alignment",
+      "runtime_span": [
+        "0x5caa",
+        "0x5cac"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
