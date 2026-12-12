@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1119/001/receipt.json",
+      "sha256": "05894e4921b33022ec7b5fbb8e4cd6f9f98c2188b1732216d7ef6f6f81691447"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1119/001/classify.py",
+      "sha256": "6d40e6d80043ba8ecb32e2d4b91eacd718e14fa44848bebcc6c0529f7de37d54"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1119/001/coverage-draft.jsonl",
+      "sha256": "174894c30cea40dc99309a10d27b9771f8e14df61c556d12c7f42355137fe9a6"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9bbe-9c44-bounded.json",
+      "sha256": "fea63f2efe3c5c089723d1c3b706cd3a1d9dd217d215d7387ed1a74c8311f5b6"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 130,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 9133
+  },
+  "limits": [
+    "The GLS aging completion handler requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical GLS aging completion handler at image offset 0x9bbe-0x9c44, coverage draft 1119.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
