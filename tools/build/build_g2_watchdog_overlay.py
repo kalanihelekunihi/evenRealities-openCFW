@@ -78,6 +78,10 @@ CLOCK_RELEASE_ALL_BINDINGS = {
     "audio_clock_user": 0x4C37A8,
     "audio_clock_release": CLOCK_RELEASE_ADDRESS,
 }
+CLOCK_USER_SOURCE = Path("g2/src/apollo-main/hal/clock/clock/clock-manager-ownership/ownership.c")
+CLOCK_USER_ADDRESS = 0x4C37A8
+CLOCK_USER_PROVIDER_SIZE = 32
+CLOCK_USER_BINDINGS = {"g2_stock_ram_20073320": 0x20073320}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -105,7 +109,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_wdt_config: bool = False, with_wdt_start: bool = False,
           with_wdt_stop: bool = False, with_wdt_restart: bool = False,
           with_clock_request: bool = False, with_clock_release: bool = False,
-          with_clock_release_all: bool = False) -> None:
+          with_clock_release_all: bool = False, with_clock_user: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -124,6 +128,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("clock release overlay requires the preceding clock request overlay")
     if with_clock_release_all and not with_clock_release:
         raise ValueError("clock release-all overlay requires the preceding clock release overlay")
+    if with_clock_user and not with_clock_release_all:
+        raise ValueError("clock user overlay requires the preceding release-all overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -584,6 +590,45 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                          "source_region_sha256": digest(release_all_provider),
                                          "bindings": {name: hex(value) for name, value in CLOCK_RELEASE_ALL_BINDINGS.items()},
                                          "link_command": release_all_link}
+        clock_user_receipt = None
+        if with_clock_user:
+            user_offset = WRAPPER_SIZE + CLOCK_USER_ADDRESS - LOAD_ADDRESS
+            user_owner = next((region for region in main_accounting["regions"]
+                               if region["start"] <= user_offset and
+                               user_offset + CLOCK_USER_PROVIDER_SIZE <= region["end"]), None)
+            if user_owner is None or user_owner["owner"] != "binary-pull-through":
+                raise ValueError("clock user region is not stock-backed in baseline")
+            user_qualification = stage / "clock-user-qualification"
+            user_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                            "--out", str(user_qualification), "--source", str(CLOCK_USER_SOURCE),
+                            "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                            "--link-functions", "--match-functions"]
+            with (stage / "clock-user-compile.log").open("w") as log:
+                subprocess.run(user_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            user_report = json.loads((user_qualification / "qualification.json").read_text())
+            if user_report.get("candidate_units") != 1 or user_report.get("compiled_units") != 1:
+                raise ValueError("clock user source did not compile as one unit")
+            user_obj = user_qualification / "compilation/0000/unit.o"
+            user_matches = [item for item in functions(user_obj) if item["symbol"] == "audio_clock_user"]
+            if len(user_matches) != 1 or user_matches[0]["size"] != CLOCK_USER_PROVIDER_SIZE:
+                raise ValueError("clock user provider is not a bounded 32-byte function")
+            if {item["symbol"] for item in user_matches[0]["relocation_records"]} != set(CLOCK_USER_BINDINGS):
+                raise ValueError("clock user stock RAM binding set changed")
+            user_provider, user_link = link_function(user_obj, user_matches[0], CLOCK_USER_ADDRESS,
+                                                     CLOCK_USER_BINDINGS, stage / "clock-user-linked")
+            if len(user_provider) != CLOCK_USER_PROVIDER_SIZE:
+                raise ValueError("clock user linked body changed size")
+            image[user_offset:user_offset + CLOCK_USER_PROVIDER_SIZE] = user_provider
+            providers.append((user_offset, CLOCK_USER_PROVIDER_SIZE))
+            (stage / "clock-user-provider.bin").write_bytes(user_provider)
+            clock_user_receipt = {"source": str(CLOCK_USER_SOURCE),
+                                  "source_sha256": digest((ROOT / CLOCK_USER_SOURCE).read_bytes()),
+                                  "address": hex(CLOCK_USER_ADDRESS), "bytes": CLOCK_USER_PROVIDER_SIZE,
+                                  "stock_sha256": digest(stock[user_offset:user_offset + CLOCK_USER_PROVIDER_SIZE]),
+                                  "source_region_sha256": digest(user_provider),
+                                  "bindings": {name: hex(value) for name, value in CLOCK_USER_BINDINGS.items()},
+                                  "link_command": user_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -636,6 +681,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "clock_request_provider": clock_request_receipt,
             "clock_release_provider": clock_release_receipt,
             "clock_release_all_provider": clock_release_all_receipt,
+            "clock_user_provider": clock_user_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -670,8 +716,10 @@ if __name__ == "__main__":
                         help="also replace the 70-byte clock manager release function")
     parser.add_argument("--with-clock-release-all", action="store_true",
                         help="also replace the 42-byte clock manager release-all function")
+    parser.add_argument("--with-clock-user", action="store_true",
+                        help="also replace the 32-byte clock manager user lookup function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
           args.with_wdt_stop, args.with_wdt_restart, args.with_clock_request,
-          args.with_clock_release, args.with_clock_release_all)
+          args.with_clock_release, args.with_clock_release_all, args.with_clock_user)
