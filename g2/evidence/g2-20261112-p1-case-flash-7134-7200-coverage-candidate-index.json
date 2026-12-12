@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1064/001/receipt.json",
+      "sha256": "7807bfd154670ee95699927b924c5fb45aa890b8ac7a62108459c78863594260"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1064/001/classify.py",
+      "sha256": "854a34bcbe16e84269b94b35ec26bf6f96db5ebb3a3710aca6ed91411d4dcd1a"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1064/001/coverage-draft.jsonl",
+      "sha256": "3a2ad81839b3ca14597be7b2721fe583fa726bd58a4a53c973a7d1be9ad13234"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-7134-7200-bounded.json",
+      "sha256": "cd4035bb6868d16c8f81bccf266e11ada5c20591cf5953a704e2ee8815a21701"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 11,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 204,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8851
+  },
+  "limits": [
+    "The thread literal and string pool behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case thread entry literal and string pool at image offset 0x7134-0x7200, coverage draft 1064.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,237 @@
+{
+  "basis": [
+    "Five literal words are followed by six null terminated log string slots used by the thread entry.",
+    "String slot extents include alignment zeros between entries; the next code begins at 0x7200."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 11,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 204,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1063/001/coverage-draft.jsonl",
+      "sha256": "f4d0e3474b9103a75dc08ae365116d0d00374a480683ca5bd3736a7a076ae359"
+    }
+  },
+  "limits": [
+    "The thread literal and string pool behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28980,
+        28984
+      ],
+      "payload_span": [
+        29012,
+        29016
+      ],
+      "role": "thread wait constant",
+      "runtime_span": [
+        "0x8007134",
+        "0x8007138"
+      ],
+      "sha256": "0521fc68c1190727bec26a9b3811dc0a0504d360ec040e1d7b228f4412ef0d5a"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28984,
+        28988
+      ],
+      "payload_span": [
+        29016,
+        29020
+      ],
+      "role": "logging state pointer",
+      "runtime_span": [
+        "0x8007138",
+        "0x800713c"
+      ],
+      "sha256": "a126fa3d70e4eb3f162a97e42ba00d0c29bf54aa2debbb568a4fae40f8a5e519"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28988,
+        28992
+      ],
+      "payload_span": [
+        29020,
+        29024
+      ],
+      "role": "thread state pointer",
+      "runtime_span": [
+        "0x800713c",
+        "0x8007140"
+      ],
+      "sha256": "9a9b0ed79b0923811f6908e12ab69558e16bb95ec48bbb3f36528abc6871e0d1"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28992,
+        28996
+      ],
+      "payload_span": [
+        29024,
+        29028
+      ],
+      "role": "thread event pointer",
+      "runtime_span": [
+        "0x8007140",
+        "0x8007144"
+      ],
+      "sha256": "b25565f57312172c0a186682c1a5bb437e7b8bc86778121af82d7efb4fe0c830"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28996,
+        29000
+      ],
+      "payload_span": [
+        29028,
+        29032
+      ],
+      "role": "message buffer pointer",
+      "runtime_span": [
+        "0x8007144",
+        "0x8007148"
+      ],
+      "sha256": "7ef42d469239701911306934f1278d237871423c154b40140d375d9dc22dbae4"
+    },
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "data",
+      "flash_span": [
+        29000,
+        29024
+      ],
+      "payload_span": [
+        29032,
+        29056
+      ],
+      "role": "restart UART log string slot",
+      "runtime_span": [
+        "0x8007148",
+        "0x8007160"
+      ],
+      "sha256": "62b16d664ebde95d529320a3f0b38bcacb79b62130e13bb01fb013a93a9d8b7c"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "data",
+      "flash_span": [
+        29024,
+        29056
+      ],
+      "payload_span": [
+        29056,
+        29088
+      ],
+      "role": "reset glasses log string slot",
+      "runtime_span": [
+        "0x8007160",
+        "0x8007180"
+      ],
+      "sha256": "c092caa280d7580296fdbf2ea7a49d3a8aaa78ee7f8fe944f143c70e9baba999"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        29056,
+        29076
+      ],
+      "payload_span": [
+        29088,
+        29108
+      ],
+      "role": "reset glasses and box log string slot",
+      "runtime_span": [
+        "0x8007180",
+        "0x8007194"
+      ],
+      "sha256": "2156068c733264644c4750376fa53b0c13582a05d7b481e9d688df7ea90a19e1"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "data",
+      "flash_span": [
+        29076,
+        29108
+      ],
+      "payload_span": [
+        29108,
+        29140
+      ],
+      "role": "left aging exit log string slot",
+      "runtime_span": [
+        "0x8007194",
+        "0x80071b4"
+      ],
+      "sha256": "cc18c7ce60e6080bdf3a7cce459fd7175ed68929306d03fb1cad06617d0d1930"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "data",
+      "flash_span": [
+        29108,
+        29140
+      ],
+      "payload_span": [
+        29140,
+        29172
+      ],
+      "role": "right aging exit log string slot",
+      "runtime_span": [
+        "0x80071b4",
+        "0x80071d4"
+      ],
+      "sha256": "0b221111063bb0c5b2f397081ad470be010e49ebd94ee8b2436372876260cac5"
+    },
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "data",
+      "flash_span": [
+        29140,
+        29184
+      ],
+      "payload_span": [
+        29172,
+        29216
+      ],
+      "role": "aging exit failure log string slot",
+      "runtime_span": [
+        "0x80071d4",
+        "0x8007200"
+      ],
+      "sha256": "5b48b83a22ba78d740fc567a35b7c98384594fbdb8334a509ff83422dceadcf5"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
