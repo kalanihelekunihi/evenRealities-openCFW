@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "Four GPIO register helpers match locked ledger hashes and have explicit breakpoints for invalid arguments.",
+    "The HSIOM helper has two PC-relative literals; the next helper begins after two zero padding bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 178,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-838/001/coverage-draft.jsonl",
+      "sha256": "df44084160735ac104eb20a5acd67a791cb71035966bf1e003034056f3d5364c"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "GPIO semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "code",
+      "flash_span": [
+        23336,
+        23388
+      ],
+      "payload_span": [
+        23368,
+        23420
+      ],
+      "role": "GPIO HSIOM selector",
+      "runtime_span": [
+        "0x8e28",
+        "0x8e5c"
+      ],
+      "sha256": "954a66d658b678d166a0915d777d8ca5e5e8fc1c188fc81faafcae5ab9d5b90e"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        23388,
+        23396
+      ],
+      "payload_span": [
+        23420,
+        23428
+      ],
+      "role": "GPIO HSIOM literals",
+      "runtime_span": [
+        "0x8e5c",
+        "0x8e64"
+      ],
+      "sha256": "abb1d40ba5674f1946dbd67ca31c8cc929825fa8619b06e3f629b441aeb85871"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "code",
+      "flash_span": [
+        23396,
+        23428
+      ],
+      "payload_span": [
+        23428,
+        23460
+      ],
+      "role": "GPIO output writer",
+      "runtime_span": [
+        "0x8e64",
+        "0x8e84"
+      ],
+      "sha256": "d4986aa95d320e707b911f081eb3237dd64e1c03f05f00ecf9dac6c8232b2660"
+    },
+    {
+      "candidate_bytes": 58,
+      "candidate_kind": "code",
+      "flash_span": [
+        23428,
+        23486
+      ],
+      "payload_span": [
+        23460,
+        23518
+      ],
+      "role": "GPIO drive mode setter",
+      "runtime_span": [
+        "0x8e84",
+        "0x8ebe"
+      ],
+      "sha256": "430593a5b307bca1d4e239879bc208cf7f09e3feddfaac01da19e9fefe6fb2b5"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "code",
+      "flash_span": [
+        23486,
+        23522
+      ],
+      "payload_span": [
+        23518,
+        23554
+      ],
+      "role": "GPIO interrupt edge setter",
+      "runtime_span": [
+        "0x8ebe",
+        "0x8ee2"
+      ],
+      "sha256": "6cf558f6ba5da5d9bb2f348bfc3e91838df206b5862cbdd9ece652a2aa42f454"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        23522,
+        23524
+      ],
+      "payload_span": [
+        23554,
+        23556
+      ],
+      "role": "alignment halfword",
+      "runtime_span": [
+        "0x8ee2",
+        "0x8ee4"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

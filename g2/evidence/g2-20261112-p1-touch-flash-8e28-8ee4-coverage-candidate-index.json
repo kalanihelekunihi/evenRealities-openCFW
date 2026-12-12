@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-839/001/receipt.json",
+      "sha256": "aad7e09f9506f6cff20d41c640c82b2e983ff6c6dc93e9800a7f4274d9e7093a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-839/001/classify.py",
+      "sha256": "628dbb6d893e6355bcfaab2e86e6276981dd323f42dcd1a525d7c52e43071969"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-839/001/coverage-draft.jsonl",
+      "sha256": "6e40798e9a595735c075b5fa4ef0c787cc6cd161be18f20e268f3a6b75710f03"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-8e28-8ee4-bounded.json",
+      "sha256": "0e76dea31a3e02289782b4fff48f0c0a86b1efc719e908b5a4bdee09ffb7a730"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "new_code_candidate_bytes_per_view": 178,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7505
+  },
+  "limits": [
+    "GPIO semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical GPIO register helpers at 0x8e28-0x8ee4, coverage draft 839.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
