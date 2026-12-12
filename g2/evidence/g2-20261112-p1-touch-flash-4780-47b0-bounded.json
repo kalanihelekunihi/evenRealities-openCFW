@@ -1,0 +1,169 @@
+{
+  "basis": [
+    "Six Thumb leaf spans match their locked stock symbol hashes.",
+    "The bounded sum returns zero or one; a halfword alignment follows the final leaf."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 46,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-773/001/coverage-draft.jsonl",
+      "sha256": "36ee8db3a6790d052e8ebbc000b42ec69c8acb918635ca29cbad72c36f74f6d6"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        5248,
+        5252
+      ],
+      "payload_span": [
+        5280,
+        5284
+      ],
+      "role": "constant one",
+      "runtime_span": [
+        "0x4780",
+        "0x4784"
+      ],
+      "sha256": "64d23481cb6a254816fb9c4c9b22031f78ed0a6ece5a6b0f6849a3ee7f77a2bb"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        5252,
+        5256
+      ],
+      "payload_span": [
+        5284,
+        5288
+      ],
+      "role": "constant 128",
+      "runtime_span": [
+        "0x4784",
+        "0x4788"
+      ],
+      "sha256": "827664d7a48fb1b0d798876a8dc606e50de666cda171d709af4e14adbc6769cc"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        5256,
+        5260
+      ],
+      "payload_span": [
+        5288,
+        5292
+      ],
+      "role": "constant 128",
+      "runtime_span": [
+        "0x4788",
+        "0x478c"
+      ],
+      "sha256": "827664d7a48fb1b0d798876a8dc606e50de666cda171d709af4e14adbc6769cc"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        5260,
+        5264
+      ],
+      "payload_span": [
+        5292,
+        5296
+      ],
+      "role": "constant zero",
+      "runtime_span": [
+        "0x478c",
+        "0x4790"
+      ],
+      "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
+    },
+    {
+      "candidate_bytes": 26,
+      "candidate_kind": "code",
+      "flash_span": [
+        5264,
+        5290
+      ],
+      "payload_span": [
+        5296,
+        5322
+      ],
+      "role": "bounded sum",
+      "runtime_span": [
+        "0x4790",
+        "0x47aa"
+      ],
+      "sha256": "34d29269b688544ba949a8a1589744dfc00a8b9225b7759c751fcba94da396b5"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        5290,
+        5294
+      ],
+      "payload_span": [
+        5322,
+        5326
+      ],
+      "role": "constant zero",
+      "runtime_span": [
+        "0x47aa",
+        "0x47ae"
+      ],
+      "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        5294,
+        5296
+      ],
+      "payload_span": [
+        5326,
+        5328
+      ],
+      "role": "halfword alignment",
+      "runtime_span": [
+        "0x47ae",
+        "0x47b0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
