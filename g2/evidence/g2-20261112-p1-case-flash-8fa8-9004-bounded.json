@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The left frame packer retries a guarded send up to ten times and fills the destination with 0xff on failure.",
+    "Status and log format pointers follow."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 84,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1097/001/coverage-draft.jsonl",
+      "sha256": "60c84128557cf8f92bafb4c42fb08d64e0dc12a05e48fafaa5fefafd7bba8391"
+    }
+  },
+  "limits": [
+    "The GLS left frame pack and log requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 84,
+      "candidate_kind": "code",
+      "flash_span": [
+        36776,
+        36860
+      ],
+      "payload_span": [
+        36808,
+        36892
+      ],
+      "role": "GLS left frame pack and retry loop",
+      "runtime_span": [
+        "0x8008fa8",
+        "0x8008ffc"
+      ],
+      "sha256": "50efce392284f11d828dd64c9c1dcd693c2179ecf52aaf00036a66051b0e957a"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        36860,
+        36868
+      ],
+      "payload_span": [
+        36892,
+        36900
+      ],
+      "role": "frame status and log format pointers",
+      "runtime_span": [
+        "0x8008ffc",
+        "0x8009004"
+      ],
+      "sha256": "a0e4a072e794104a2276ef97bb99bd0b89db979a93592bcedace1ea769575873"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

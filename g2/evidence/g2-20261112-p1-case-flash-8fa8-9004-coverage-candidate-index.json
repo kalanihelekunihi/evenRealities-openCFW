@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1098/001/receipt.json",
+      "sha256": "c33aefb0e6e7dc5d690c7f5230a89e3512038271f1f7ca8edf80378322c00550"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1098/001/classify.py",
+      "sha256": "b39a340303d49c752aaae85deead1e5ebb6a2f1ecd38e021fc6c81911c6a359a"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1098/001/coverage-draft.jsonl",
+      "sha256": "f76e2fd6fd7fb64808e936f73685fb3a8cd621f0981f1ed4de85a6067749ff28"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-8fa8-9004-bounded.json",
+      "sha256": "cb05170dff6d0ae40709732ee784f8beb40423ab3db735ef56caee784b5f82cc"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 84,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9023
+  },
+  "limits": [
+    "The GLS left frame pack and log requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical GLS left frame pack and log at image offset 0x8fa8-0x9004, coverage draft 1098.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
