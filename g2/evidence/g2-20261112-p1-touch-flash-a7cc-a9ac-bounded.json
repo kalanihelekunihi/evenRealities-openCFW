@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The signed division routine matches its locked ledger hash.",
+    "The uidivmod and idivmod ledger spans overlap adjacent implementations; candidate boundaries follow actual entries and the shared divzero return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 478,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-874/001/coverage-draft.jsonl",
+      "sha256": "9cf80e8cbb059b6751aadbecb1b8c046c1526bc4709251da9febe970b2fed95e"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Division wrapper semantics and overlapping ledger aliases require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        29900,
+        29908
+      ],
+      "payload_span": [
+        29932,
+        29940
+      ],
+      "role": "unsigned division modulo wrapper",
+      "runtime_span": [
+        "0xa7cc",
+        "0xa7d4"
+      ],
+      "sha256": "e9c7b037f6a22fb69f7952f2b09d503357d9f7d4165be0d8d74e0dddf42b7339"
+    },
+    {
+      "candidate_bytes": 460,
+      "candidate_kind": "code",
+      "flash_span": [
+        29908,
+        30368
+      ],
+      "payload_span": [
+        29940,
+        30400
+      ],
+      "role": "signed division routine",
+      "runtime_span": [
+        "0xa7d4",
+        "0xa9a0"
+      ],
+      "sha256": "8079a3a6403221afb30eab6b2c2dd0eea0a536dbfefa46efb32fe07785007e96"
+    },
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        30368,
+        30378
+      ],
+      "payload_span": [
+        30400,
+        30410
+      ],
+      "role": "signed division modulo wrapper and shared divzero return",
+      "runtime_span": [
+        "0xa9a0",
+        "0xa9aa"
+      ],
+      "sha256": "f6fefaf1d5333cd95032dc24ce205e1df51433d7cfa293ef0727f04844e65f2f"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        30378,
+        30380
+      ],
+      "payload_span": [
+        30410,
+        30412
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa9aa",
+        "0xa9ac"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
