@@ -1,0 +1,115 @@
+{
+  "basis": [
+    "The NOP at 0x30003e precedes the return and may execute if the ROM reset call returns.",
+    "The other two NOPs follow completed returns; the erased final word follows a return at the image end."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_gaps": 4,
+    "code_candidate_bytes_per_view": 2,
+    "padding_candidate_bytes_per_view": 6
+  },
+  "gaps": [
+    {
+      "bytes_hex": "e078",
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "payload_span": [
+        186,
+        188
+      ],
+      "record0_span": [
+        62,
+        64
+      ],
+      "role": "NOP before j_s return",
+      "runtime_span": [
+        "0x30003e",
+        "0x300040"
+      ],
+      "sha256": "ccf84481747c192349a30f8109c0a9bb223ace52c88de4e176315967424df8c2"
+    },
+    {
+      "bytes_hex": "e078",
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "payload_span": [
+        202,
+        204
+      ],
+      "record0_span": [
+        78,
+        80
+      ],
+      "role": "NOP after delayed j_s return",
+      "runtime_span": [
+        "0x30004e",
+        "0x300050"
+      ],
+      "sha256": "ccf84481747c192349a30f8109c0a9bb223ace52c88de4e176315967424df8c2"
+    },
+    {
+      "bytes_hex": "e078",
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "payload_span": [
+        298,
+        300
+      ],
+      "record0_span": [
+        174,
+        176
+      ],
+      "role": "NOP after leave_s return",
+      "runtime_span": [
+        "0x3000ae",
+        "0x3000b0"
+      ],
+      "sha256": "ccf84481747c192349a30f8109c0a9bb223ace52c88de4e176315967424df8c2"
+    },
+    {
+      "bytes_hex": "ffff",
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "payload_span": [
+        346,
+        348
+      ],
+      "record0_span": [
+        222,
+        224
+      ],
+      "role": "erased word after leave_s return at image end",
+      "runtime_span": [
+        "0x3000de",
+        "0x3000e0"
+      ],
+      "sha256": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb"
+    }
+  ],
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-745/001/coverage-draft.jsonl",
+      "sha256": "c762bb362372aef58109521d1ee09a30735fd2d054de53192d79404c9af384d1"
+    },
+    "record0": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-0.bin",
+      "sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee"
+    }
+  },
+  "limits": [
+    "Reset nonreturn behavior and indirect branch reachability remain unproven.",
+    "Noncanonical candidates only; whole-artifact pseudocode review and source byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
