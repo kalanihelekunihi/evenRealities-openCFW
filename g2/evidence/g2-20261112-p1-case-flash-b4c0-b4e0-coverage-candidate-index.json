@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1195/001/receipt.json",
+      "sha256": "4e1aea64f4b9d0883e6d78258c2a6ae131af1408c18de7323cb4fd9314d6cc99"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1195/001/classify.py",
+      "sha256": "17862f89f5a39b2c17a6d0a65be31ac702b15e2b362724cbf0a7910ce951b8d0"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1195/001/coverage-draft.jsonl",
+      "sha256": "224ca288895f7cc9e1910ae0bb697887b979afd2a1f5b070ff625de3ff6d25c1"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-b4c0-b4e0-bounded.json",
+      "sha256": "0f0004dd19e25df51e057cdb9a1cc419738d3aa8923f754e71751e05ba08db35"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 26,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9495
+  },
+  "limits": [
+    "The scheduler stack frame setup behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler stack frame setup at image offset 0xb4c0-0xb4e0, coverage draft 1195.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
