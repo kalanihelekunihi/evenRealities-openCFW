@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1126/001/receipt.json",
+      "sha256": "4698183cee1373e780f5612a2f367d183a150c38bdc4b76366496985003c8158"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1126/001/classify.py",
+      "sha256": "d1b5b701f3465fb6a6b04bed73680230b0baeda13e58fd371504d2d9d54a72ed"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1126/001/coverage-draft.jsonl",
+      "sha256": "b33dc1cd7fea008116411a1ca07b76d772e42da16e91a6003e565ad49ca47e2f"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9e0c-9ebc-bounded.json",
+      "sha256": "fa09786b6590b0ce8edb8f93d79ff67dedf9bc16512974cea7787a80776041cd"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 170,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9177
+  },
+  "limits": [
+    "The sensor selector bank program requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor selector bank program at image offset 0x9e0c-0x9ebc, coverage draft 1126.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
