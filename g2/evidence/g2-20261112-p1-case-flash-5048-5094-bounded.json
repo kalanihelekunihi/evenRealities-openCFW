@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The function updates a controller mode register, tests a mode value, then polls a status bit with a computed counter.",
+    "The controller base, clock counter pointer, and duration scale are separate literals."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 62,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1011/001/coverage-draft.jsonl",
+      "sha256": "f0847c70da57a9f9f683b513aeb37abd3cc5be995fc34937e56e87ccfdec36f4"
+    }
+  },
+  "limits": [
+    "The mode configuration and wait behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 62,
+      "candidate_kind": "code",
+      "flash_span": [
+        20552,
+        20614
+      ],
+      "payload_span": [
+        20584,
+        20646
+      ],
+      "role": "mode configuration and bounded status wait",
+      "runtime_span": [
+        "0x8005048",
+        "0x8005086"
+      ],
+      "sha256": "6b55dd98ee196750c72b3a45c33dc4f0452e87a2d5a1fb18ff2262c5dda7efe1"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20614,
+        20616
+      ],
+      "payload_span": [
+        20646,
+        20648
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8005086",
+        "0x8005088"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20616,
+        20620
+      ],
+      "payload_span": [
+        20648,
+        20652
+      ],
+      "role": "controller register base",
+      "runtime_span": [
+        "0x8005088",
+        "0x800508c"
+      ],
+      "sha256": "9c8e929abd8460ec3e3b7672350765d937111e55a4a3dce3b5ce99d1cd514b3d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20620,
+        20624
+      ],
+      "payload_span": [
+        20652,
+        20656
+      ],
+      "role": "clock counter pointer",
+      "runtime_span": [
+        "0x800508c",
+        "0x8005090"
+      ],
+      "sha256": "8e2a782cbf03d677b7917e8cfd252056cb59ca481980ab0d9e3a83734ab538c3"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20624,
+        20628
+      ],
+      "payload_span": [
+        20656,
+        20660
+      ],
+      "role": "duration scaling constant",
+      "runtime_span": [
+        "0x8005090",
+        "0x8005094"
+      ],
+      "sha256": "cee19cda5a705d63da91e2090a5ebb792a8ea1040f92b95717823e8aa9299830"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

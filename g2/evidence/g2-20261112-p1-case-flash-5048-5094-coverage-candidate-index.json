@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1012/001/receipt.json",
+      "sha256": "ffb8c918310b464d9b29785f95d84d352b8aee338f636d81d9028b1a85545dfb"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1012/001/classify.py",
+      "sha256": "1d9398c1da80a3de8576ddb2ceb3802aff4b86635586a8e8f327b065ccdbbfc6"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1012/001/coverage-draft.jsonl",
+      "sha256": "da1d5afa5ffa78d57e4eb5f5a60c0a75a33404c70920843ba56aaba5617441d1"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-5048-5094-bounded.json",
+      "sha256": "feff7d6419dcfac063390dbb01f2077e1e3fe5f7aa31720eeaf12dc4cab16052"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "new_code_candidate_bytes_per_view": 62,
+    "new_data_candidate_bytes_per_view": 12,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8441
+  },
+  "limits": [
+    "The mode configuration and wait behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case mode configuration and wait at image offset 0x5048-0x5094, coverage draft 1012.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
