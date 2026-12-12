@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "Millisecond and microsecond delay routines match their locked ledger hashes.",
+    "Their PC-relative literals are separated from code, including an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 54,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-866/001/coverage-draft.jsonl",
+      "sha256": "bd21340b8cca15c7c2018eee717ebdf158ba36b5815f6072b0afe66bf70a3d2a"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "System delay semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "code",
+      "flash_span": [
+        28656,
+        28696
+      ],
+      "payload_span": [
+        28688,
+        28728
+      ],
+      "role": "millisecond delay helper",
+      "runtime_span": [
+        "0xa2f0",
+        "0xa318"
+      ],
+      "sha256": "ccddf11f013fe0689e0d64677177f9ec21ebcf0f59616be7aa29603d4ce2b9a7"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        28696,
+        28708
+      ],
+      "payload_span": [
+        28728,
+        28740
+      ],
+      "role": "millisecond delay literals",
+      "runtime_span": [
+        "0xa318",
+        "0xa324"
+      ],
+      "sha256": "07cf997681881ef99891c3a371b0424ee165c257ea4faca6c076b67ee4d9177f"
+    },
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "flash_span": [
+        28708,
+        28722
+      ],
+      "payload_span": [
+        28740,
+        28754
+      ],
+      "role": "microsecond delay helper",
+      "runtime_span": [
+        "0xa324",
+        "0xa332"
+      ],
+      "sha256": "ea5dc16e63fcc13363c2c5e46bb7625701840a0842b3f6e648f11e5e8c2af831"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        28722,
+        28724
+      ],
+      "payload_span": [
+        28754,
+        28756
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa332",
+        "0xa334"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28724,
+        28728
+      ],
+      "payload_span": [
+        28756,
+        28760
+      ],
+      "role": "microsecond delay literal",
+      "runtime_span": [
+        "0xa334",
+        "0xa338"
+      ],
+      "sha256": "cf079138b5aef90bc671734952321857cc06f7c9081eaeb57588ccf14091cd10"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
