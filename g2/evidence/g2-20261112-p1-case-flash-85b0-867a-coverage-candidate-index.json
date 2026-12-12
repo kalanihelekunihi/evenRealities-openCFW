@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1084/001/receipt.json",
+      "sha256": "23daee21d8bd905eb3b9487871808bd7aed0be51bb00ff3eb39da27b6e2ab07c"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1084/001/classify.py",
+      "sha256": "385aeb3b0a964720ed4d0be5501c07aeecace569202e0450bcb50c49606eca42"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1084/001/coverage-draft.jsonl",
+      "sha256": "587612ea1c61dad5c26dcafc51166fbe0fb34ce4d045eca86b33ae6b587b5965"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-85b0-867a-bounded.json",
+      "sha256": "7a6a57ca9d7dd6eebb367ea9d490e7befe48a533151d47bd7492ff3526aef8ab"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 202,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8967
+  },
+  "limits": [
+    "The controller context option behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller context option applicator at image offset 0x85b0-0x867a, coverage draft 1084.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
