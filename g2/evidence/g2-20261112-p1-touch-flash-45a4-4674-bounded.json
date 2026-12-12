@@ -1,0 +1,331 @@
+{
+  "basis": [
+    "Eleven individual Thumb code spans match their locked stock symbol hashes and return boundaries.",
+    "Clock and platform routines load bounded literal pools; the stock fault entry contains a breakpoint."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 16,
+    "code_candidate_bytes_per_view": 180,
+    "data_candidate_bytes_per_view": 24,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-769/001/coverage-draft.jsonl",
+      "sha256": "0451378c82cf160d18985af2c011a8095bc42bb0e321b9be0e92a86340ff4be3"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        4772,
+        4774
+      ],
+      "payload_span": [
+        4804,
+        4806
+      ],
+      "role": "leaf passthrough",
+      "runtime_span": [
+        "0x45a4",
+        "0x45a6"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        4774,
+        4778
+      ],
+      "payload_span": [
+        4806,
+        4810
+      ],
+      "role": "stock fault breakpoint and return",
+      "runtime_span": [
+        "0x45a6",
+        "0x45aa"
+      ],
+      "sha256": "1262b54900d7c03b982e9985409063fac8226d831429b16fcf3d3f95e0f88802"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "code",
+      "flash_span": [
+        4780,
+        4812
+      ],
+      "payload_span": [
+        4812,
+        4844
+      ],
+      "role": "clock validation",
+      "runtime_span": [
+        "0x45ac",
+        "0x45cc"
+      ],
+      "sha256": "3748d527662a5e99b1ee5fe46ee1e35e91b99b556047da03c4d0efc554b488db"
+    },
+    {
+      "candidate_bytes": 88,
+      "candidate_kind": "code",
+      "flash_span": [
+        4816,
+        4904
+      ],
+      "payload_span": [
+        4848,
+        4936
+      ],
+      "role": "clock transition",
+      "runtime_span": [
+        "0x45d0",
+        "0x4628"
+      ],
+      "sha256": "2706e1b6c528901e234b7a50d22b0277eb9c9fefddc0d6ab4f7654343b977e7d"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        4916,
+        4936
+      ],
+      "payload_span": [
+        4948,
+        4968
+      ],
+      "role": "platform probe",
+      "runtime_span": [
+        "0x4634",
+        "0x4648"
+      ],
+      "sha256": "d53925675ebba08094266765709a3857e0894709a29a5061d1bebaafb0b99f3d"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        4944,
+        4956
+      ],
+      "payload_span": [
+        4976,
+        4988
+      ],
+      "role": "platform initialize",
+      "runtime_span": [
+        "0x4650",
+        "0x465c"
+      ],
+      "sha256": "43b4395768731222b06671eddfcc5ce1d25b71eaeca6c2380fef0f9a1cd1cffa"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        4956,
+        4958
+      ],
+      "payload_span": [
+        4988,
+        4990
+      ],
+      "role": "default handler loop",
+      "runtime_span": [
+        "0x465c",
+        "0x465e"
+      ],
+      "sha256": "575fc8fa9e92ffe7d57a6aef6f1168f39da04f07d6bcd5b5e17883bff7b33165"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        4958,
+        4966
+      ],
+      "payload_span": [
+        4990,
+        4998
+      ],
+      "role": "hardfault halt handler",
+      "runtime_span": [
+        "0x465e",
+        "0x4666"
+      ],
+      "sha256": "76df2f1edb1a47699b952e59c124b1c2bc8f442272c16a4192c8adb94de54f3a"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        4966,
+        4968
+      ],
+      "payload_span": [
+        4998,
+        5000
+      ],
+      "role": "leaf passthrough",
+      "runtime_span": [
+        "0x4666",
+        "0x4668"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        4968,
+        4976
+      ],
+      "payload_span": [
+        5000,
+        5008
+      ],
+      "role": "terminal passthrough",
+      "runtime_span": [
+        "0x4668",
+        "0x4670"
+      ],
+      "sha256": "cb9a38e2220366bc501b6082ef6dce9752019d1b18f1c2380dd0b2312f27fc6b"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        4976,
+        4978
+      ],
+      "payload_span": [
+        5008,
+        5010
+      ],
+      "role": "leaf passthrough",
+      "runtime_span": [
+        "0x4670",
+        "0x4672"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        4778,
+        4780
+      ],
+      "payload_span": [
+        4810,
+        4812
+      ],
+      "role": "halfword alignment",
+      "runtime_span": [
+        "0x45aa",
+        "0x45ac"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        4812,
+        4816
+      ],
+      "payload_span": [
+        4844,
+        4848
+      ],
+      "role": "clock register literal",
+      "runtime_span": [
+        "0x45cc",
+        "0x45d0"
+      ],
+      "sha256": "1cdb282e25894053218f55e30c1ad2bb0d752218ff7ad6f7c05a4b7ad30b97b5"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        4904,
+        4916
+      ],
+      "payload_span": [
+        4936,
+        4948
+      ],
+      "role": "clock transition literals",
+      "runtime_span": [
+        "0x4628",
+        "0x4634"
+      ],
+      "sha256": "816d77918e8a9e34fe8f7ffd2d6c21b2caec8f992f15670c003a6fa17adc3b42"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        4936,
+        4944
+      ],
+      "payload_span": [
+        4968,
+        4976
+      ],
+      "role": "platform probe literals",
+      "runtime_span": [
+        "0x4648",
+        "0x4650"
+      ],
+      "sha256": "82ae3275716b3caeb2356b4cfbac0ead0153c590ab45b253ea696368df1b4d02"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        4978,
+        4980
+      ],
+      "payload_span": [
+        5010,
+        5012
+      ],
+      "role": "reset alignment",
+      "runtime_span": [
+        "0x4672",
+        "0x4674"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
