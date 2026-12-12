@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "Both Thumb helpers have explicit return branches and byte-checked PC-relative literals.",
+    "Two 0x46c0 NOPs separate terminal code from aligned literal words."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 48,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-754/001/coverage-draft.jsonl",
+      "sha256": "0530c141349f3e73cee126cc5d1428e603a3055867f3956ff5d3c8e3b372a633"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Called helper semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        688,
+        726
+      ],
+      "payload_span": [
+        720,
+        758
+      ],
+      "role": "bounded status helper",
+      "runtime_span": [
+        "0x35b0",
+        "0x35d6"
+      ],
+      "sha256": "02f2c939cd0e86a5ee5eb8ba6583471c37b866cf070a9e40eea62997d4ece8b1"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        726,
+        728
+      ],
+      "payload_span": [
+        758,
+        760
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x35d6",
+        "0x35d8"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        728,
+        740
+      ],
+      "payload_span": [
+        760,
+        772
+      ],
+      "role": "status helper three-word literal pool",
+      "runtime_span": [
+        "0x35d8",
+        "0x35e4"
+      ],
+      "sha256": "7f478890e4b10502ee3492aced8fbc8e1821c0dd7f90e463a2158b6fe7ce1a24"
+    },
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        740,
+        750
+      ],
+      "payload_span": [
+        772,
+        782
+      ],
+      "role": "counter increment helper",
+      "runtime_span": [
+        "0x35e4",
+        "0x35ee"
+      ],
+      "sha256": "c84096b2d05f8df35d37689b00abb03ece692951f81f89c2570155611834271c"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        750,
+        752
+      ],
+      "payload_span": [
+        782,
+        784
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x35ee",
+        "0x35f0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        752,
+        756
+      ],
+      "payload_span": [
+        784,
+        788
+      ],
+      "role": "counter address literal",
+      "runtime_span": [
+        "0x35f0",
+        "0x35f4"
+      ],
+      "sha256": "6fbf1e3c2cb99c1f636e7fc2824cb272b753827be1dcead13baf503010ab3975"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
