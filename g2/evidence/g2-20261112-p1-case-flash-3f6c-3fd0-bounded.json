@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The serial idle wait has a bounded Thumb entry and return.",
+    "Trailing control literals are separate from code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 82,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-990/001/coverage-draft.jsonl",
+      "sha256": "2359a1ba54291aaaa21e92011319db42623fc443fef904437a77a9a0f4962e04"
+    }
+  },
+  "limits": [
+    "The serial idle wait behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 82,
+      "candidate_kind": "code",
+      "flash_span": [
+        16236,
+        16318
+      ],
+      "payload_span": [
+        16268,
+        16350
+      ],
+      "role": "serial idle wait",
+      "runtime_span": [
+        "0x8003f6c",
+        "0x8003fbe"
+      ],
+      "sha256": "2cf1b7aa43c06cbf60de48cdfa02f471e7ec24ab40142b4e4242b3385f288fe9"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        16318,
+        16320
+      ],
+      "payload_span": [
+        16350,
+        16352
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8003fbe",
+        "0x8003fc0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        16320,
+        16336
+      ],
+      "payload_span": [
+        16352,
+        16368
+      ],
+      "role": "serial control pointer and masks",
+      "runtime_span": [
+        "0x8003fc0",
+        "0x8003fd0"
+      ],
+      "sha256": "99309495c7f1e667989eb8b04361bb01a0501d8b84c811d4d507ad0d0a7bb063"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
