@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine reads both side states and updates a cached indicator through the guarded byte exchange.",
+    "An alignment pad and two state pointers follow."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 126,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1113/001/coverage-draft.jsonl",
+      "sha256": "29da3922bd0db5085eb67932008f18ba49729662f0301aeceb56c8f1e0e41888"
+    }
+  },
+  "limits": [
+    "The dual side indicator update requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 126,
+      "candidate_kind": "code",
+      "flash_span": [
+        39444,
+        39570
+      ],
+      "payload_span": [
+        39476,
+        39602
+      ],
+      "role": "dual side indicator update",
+      "runtime_span": [
+        "0x8009a14",
+        "0x8009a92"
+      ],
+      "sha256": "23ea024ea82729df86b7db0299237940e093df6c1380750a66b86eaa1d8ab9fd"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        39570,
+        39572
+      ],
+      "payload_span": [
+        39602,
+        39604
+      ],
+      "role": "indicator update alignment",
+      "runtime_span": [
+        "0x8009a92",
+        "0x8009a94"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        39572,
+        39580
+      ],
+      "payload_span": [
+        39604,
+        39612
+      ],
+      "role": "indicator state pointers",
+      "runtime_span": [
+        "0x8009a94",
+        "0x8009a9c"
+      ],
+      "sha256": "f06da00a30e5ed4714d9289fdb5f6cdcff42555808ef35d3e2f233c1a1979292"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

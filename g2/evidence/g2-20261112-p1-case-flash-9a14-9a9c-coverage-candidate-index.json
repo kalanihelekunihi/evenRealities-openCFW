@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1114/001/receipt.json",
+      "sha256": "93fd9bba41427a264688bc9fd46d6b3c82d7882d5ed71e72116396756324ab39"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1114/001/classify.py",
+      "sha256": "13299b38e19e070dc90ab82b87657cfe9149eddf1d016782e088ea2622478b64"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1114/001/coverage-draft.jsonl",
+      "sha256": "6662ff36d55f4d6860621158a9ca59917f8adb58726dc7eb271d5d278f23a612"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9a14-9a9c-bounded.json",
+      "sha256": "622182429dfa19e744b71055062fee549a9efbd279eeb0c278f67f1bcdcd1a0d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 126,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9111
+  },
+  "limits": [
+    "The dual side indicator update requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical dual side indicator update at image offset 0x9a14-0x9a9c, coverage draft 1114.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
