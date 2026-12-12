@@ -1,0 +1,183 @@
+{
+  "basis": [
+    "Seven contiguous SCB FIFO helpers match their locked ledger hashes.",
+    "The next handler begins after two alignment bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 8,
+    "code_candidate_bytes_per_view": 298,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-843/001/coverage-draft.jsonl",
+      "sha256": "14232aa2ca6a11a645c685b35ae496c62afeee9064276fe7440259bb4cd80e2c"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SCB FIFO semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "code",
+      "flash_span": [
+        24344,
+        24400
+      ],
+      "payload_span": [
+        24376,
+        24432
+      ],
+      "role": "SCB FIFO array reader unchecked",
+      "runtime_span": [
+        "0x9218",
+        "0x9250"
+      ],
+      "sha256": "07627776d2bc275029e974a40d0944d6b87502cfea118880b8d60d6c3fa97cc7"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        24400,
+        24430
+      ],
+      "payload_span": [
+        24432,
+        24462
+      ],
+      "role": "SCB FIFO array reader",
+      "runtime_span": [
+        "0x9250",
+        "0x926e"
+      ],
+      "sha256": "c7729e5dfb38b7391112b5eeeb9e0a8b0fc0d2ad0bc2e1e9b53b353b401e5e49"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "code",
+      "flash_span": [
+        24430,
+        24486
+      ],
+      "payload_span": [
+        24462,
+        24518
+      ],
+      "role": "SCB FIFO array writer unchecked",
+      "runtime_span": [
+        "0x926e",
+        "0x92a6"
+      ],
+      "sha256": "ba8eabab79e5f3cf46e4b9b7bd76456a262ed1ff7d3780885a747f9eb6e1b434"
+    },
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "code",
+      "flash_span": [
+        24486,
+        24534
+      ],
+      "payload_span": [
+        24518,
+        24566
+      ],
+      "role": "SCB FIFO array writer",
+      "runtime_span": [
+        "0x92a6",
+        "0x92d6"
+      ],
+      "sha256": "e3bd934582667c74ed28fa5a43ce49d2a70802d22b01b6f01ff19994fa474ce9"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "code",
+      "flash_span": [
+        24534,
+        24550
+      ],
+      "payload_span": [
+        24566,
+        24582
+      ],
+      "role": "SCB default array writer unchecked",
+      "runtime_span": [
+        "0x92d6",
+        "0x92e6"
+      ],
+      "sha256": "ec65352149705e5d99247c6304f60772bc6feacccd2c020952f45b32e2c531b1"
+    },
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "code",
+      "flash_span": [
+        24550,
+        24598
+      ],
+      "payload_span": [
+        24582,
+        24630
+      ],
+      "role": "SCB default array writer",
+      "runtime_span": [
+        "0x92e6",
+        "0x9316"
+      ],
+      "sha256": "a138965686502bfecef80f1c8972059b8ea8379e3ea2f23ffd3ad471f749284b"
+    },
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "code",
+      "flash_span": [
+        24598,
+        24642
+      ],
+      "payload_span": [
+        24630,
+        24674
+      ],
+      "role": "SCB RX FIFO level setter",
+      "runtime_span": [
+        "0x9316",
+        "0x9342"
+      ],
+      "sha256": "1fdc6e20657ebf1efbbf7423c354904526f55af9f31d09ad5cd700d69ecdb993"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        24642,
+        24644
+      ],
+      "payload_span": [
+        24674,
+        24676
+      ],
+      "role": "alignment halfword",
+      "runtime_span": [
+        "0x9342",
+        "0x9344"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-844/001/receipt.json",
+      "sha256": "31e62688c3611c0ccaba3aa52814e1f5982df77b792834fb7be078c96ed4a9a6"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-844/001/classify.py",
+      "sha256": "ffe1344d0d77d1f28bc6f4de38d06c01228195b73e6ea4396f40c2e75187d47d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-844/001/coverage-draft.jsonl",
+      "sha256": "ad876f24d5a363de7b579846a9d6edb213d5a08d15d7c347f089ecf84e13aa21"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-9218-9344-bounded.json",
+      "sha256": "7d66106e40a7f365dd558adea9566751c0983a9b8b7f562db222c1b7a5c69cb3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 8,
+    "new_code_candidate_bytes_per_view": 298,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7539
+  },
+  "limits": [
+    "SCB FIFO semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical SCB FIFO array helpers at 0x9218-0x9344, coverage draft 844.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
