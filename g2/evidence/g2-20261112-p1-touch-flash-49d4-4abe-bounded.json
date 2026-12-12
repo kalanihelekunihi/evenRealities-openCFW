@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "Three touch record Thumb spans match their locked stock symbol hashes.",
+    "The routines copy, blend, and synchronize touch record coordinate pairs."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 234,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-778/001/coverage-draft.jsonl",
+      "sha256": "4c3a8c8d4a4ac702510808d384ec9b579042f1ebc592fde04ef194924e7b404b"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        5844,
+        5862
+      ],
+      "payload_span": [
+        5876,
+        5894
+      ],
+      "role": "copy eight bytes",
+      "runtime_span": [
+        "0x49d4",
+        "0x49e6"
+      ],
+      "sha256": "ed87531e7414a254e0b1f489b3906154e2c4217a2142de821812545f95ab257a"
+    },
+    {
+      "candidate_bytes": 68,
+      "candidate_kind": "code",
+      "flash_span": [
+        5862,
+        5930
+      ],
+      "payload_span": [
+        5894,
+        5962
+      ],
+      "role": "blend coordinate pair",
+      "runtime_span": [
+        "0x49e6",
+        "0x4a2a"
+      ],
+      "sha256": "8b50573446b065196b3fde09b622f91d1694af4cda40b71054fa058b1009770d"
+    },
+    {
+      "candidate_bytes": 148,
+      "candidate_kind": "code",
+      "flash_span": [
+        5930,
+        6078
+      ],
+      "payload_span": [
+        5962,
+        6110
+      ],
+      "role": "synchronize records",
+      "runtime_span": [
+        "0x4a2a",
+        "0x4abe"
+      ],
+      "sha256": "bd6e8773c2a58500ba327f2e8bc86c3beef1ed58beb754437299e0418295c39d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
