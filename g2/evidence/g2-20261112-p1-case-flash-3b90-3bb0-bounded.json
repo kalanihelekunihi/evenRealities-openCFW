@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The peripheral status probe has a bounded Thumb entry and return.",
+    "Two trailing literal words identify the status source and state pointer."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 24,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-975/001/coverage-draft.jsonl",
+      "sha256": "3ec6d145784d2b54c57c0e4dd7a219e2b86348fb966b79a62b10dc3882af1f64"
+    }
+  },
+  "limits": [
+    "The peripheral status probe behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "code",
+      "flash_span": [
+        15248,
+        15272
+      ],
+      "payload_span": [
+        15280,
+        15304
+      ],
+      "role": "peripheral status probe",
+      "runtime_span": [
+        "0x8003b90",
+        "0x8003ba8"
+      ],
+      "sha256": "cf480f6f459b4c7222b2204c50320cb735c6dc7e2211053f2de1ea816ab62381"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        15272,
+        15280
+      ],
+      "payload_span": [
+        15304,
+        15312
+      ],
+      "role": "record address and state literals",
+      "runtime_span": [
+        "0x8003ba8",
+        "0x8003bb0"
+      ],
+      "sha256": "bcccb1376cdfb70da6f7b41ccfaed4886a1ca5ad0e1755396a734283c8ccbb4b"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
