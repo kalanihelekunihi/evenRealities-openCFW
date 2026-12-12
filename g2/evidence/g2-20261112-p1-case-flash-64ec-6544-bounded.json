@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The routine checks context policy, updates transfer state with a PRIMASK protected register write, and calls a transfer helper.",
+    "No trailing literal words occur in this span."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 88,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1043/001/coverage-draft.jsonl",
+      "sha256": "b3b7cb9a1e880382c9f7415402bfa222140d7cd4f6f16c6e5f3bcddc94b5e77e"
+    }
+  },
+  "limits": [
+    "The protected transfer start behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 88,
+      "candidate_kind": "code",
+      "flash_span": [
+        25836,
+        25924
+      ],
+      "payload_span": [
+        25868,
+        25956
+      ],
+      "role": "protected controller context transfer start",
+      "runtime_span": [
+        "0x80064ec",
+        "0x8006544"
+      ],
+      "sha256": "2302ddc0cc79d3abb0ef4f3aa42ecc79ac7750d36f5f747c4c006b62b56d90fa"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

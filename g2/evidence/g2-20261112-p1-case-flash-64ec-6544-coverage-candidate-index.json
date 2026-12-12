@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1044/001/receipt.json",
+      "sha256": "24b591e735fee3c991a42dab43d756d19787d1bec06fff29630821080ac9020a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1044/001/classify.py",
+      "sha256": "57f6a9a7a9000bb0eedd273b45ce872c9e6250acc91ece8839f424c4cfa57e30"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1044/001/coverage-draft.jsonl",
+      "sha256": "ed37d44f704f10d6b268c97be92b70459ebb2e1dfdd1de3765c8b17b2fd58d94"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-64ec-6544-bounded.json",
+      "sha256": "4c1b2c7e7d73e9d11f6c609f897ceddd5acecaefebe8e3309ab10d0890e9adbd"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 88,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8677
+  },
+  "limits": [
+    "The protected transfer start behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case protected context transfer start at image offset 0x64ec-0x6544, coverage draft 1044.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
