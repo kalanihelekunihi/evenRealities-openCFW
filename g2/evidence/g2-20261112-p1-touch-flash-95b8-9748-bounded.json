@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "SCB slave address handler matches its locked ledger hash and includes an ACK handler call.",
+    "Nine following words are PC-relative constants."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 364,
+    "data_candidate_bytes_per_view": 36,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-847/001/coverage-draft.jsonl",
+      "sha256": "3814616ae04f9fa76910b1581d1b47d571c4207b1bdc38e59a5b42961ae837fd"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SCB address semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 364,
+      "candidate_kind": "code",
+      "flash_span": [
+        25272,
+        25636
+      ],
+      "payload_span": [
+        25304,
+        25668
+      ],
+      "role": "SCB slave address handler",
+      "runtime_span": [
+        "0x95b8",
+        "0x9724"
+      ],
+      "sha256": "234ef42883fba8d5e7e25c1658ddf6a10d3e75ae871b3b1d77850b42665b197e"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "data",
+      "flash_span": [
+        25636,
+        25672
+      ],
+      "payload_span": [
+        25668,
+        25704
+      ],
+      "role": "SCB slave address literals",
+      "runtime_span": [
+        "0x9724",
+        "0x9748"
+      ],
+      "sha256": "120028463111bcc4b6aac674584dcd7e21df1fa082c59eef8fd5c93a5ae9cb4d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
