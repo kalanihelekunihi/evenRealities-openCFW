@@ -1,0 +1,151 @@
+{
+  "basis": [
+    "Three Thumb code spans match their locked stock symbol hashes.",
+    "The measurement and handoff routines load bounded clock and platform literals."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 46,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-771/001/coverage-draft.jsonl",
+      "sha256": "df61f75a20fb68b99790dafccf2bcf97dfabc90f31c3d883a5efcaa5f96e5197"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        5112,
+        5140
+      ],
+      "payload_span": [
+        5144,
+        5172
+      ],
+      "role": "rounded platform measurement",
+      "runtime_span": [
+        "0x46f8",
+        "0x4714"
+      ],
+      "sha256": "7d79fc3ba594114c6cb89e4a3f73be1243fda24450b79b06523ed2920312dbc1"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        5144,
+        5146
+      ],
+      "payload_span": [
+        5176,
+        5178
+      ],
+      "role": "leaf passthrough",
+      "runtime_span": [
+        "0x4718",
+        "0x471a"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "code",
+      "flash_span": [
+        5148,
+        5164
+      ],
+      "payload_span": [
+        5180,
+        5196
+      ],
+      "role": "runtime handoff",
+      "runtime_span": [
+        "0x471c",
+        "0x472c"
+      ],
+      "sha256": "88ecb1cfa051967f0c30929aec666a5817e96cb58bbaed7d5350568cbadc36eb"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        5140,
+        5144
+      ],
+      "payload_span": [
+        5172,
+        5176
+      ],
+      "role": "clock register literal",
+      "runtime_span": [
+        "0x4714",
+        "0x4718"
+      ],
+      "sha256": "1cdb282e25894053218f55e30c1ad2bb0d752218ff7ad6f7c05a4b7ad30b97b5"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        5146,
+        5148
+      ],
+      "payload_span": [
+        5178,
+        5180
+      ],
+      "role": "alignment halfword",
+      "runtime_span": [
+        "0x471a",
+        "0x471c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        5164,
+        5172
+      ],
+      "payload_span": [
+        5196,
+        5204
+      ],
+      "role": "runtime handoff literals",
+      "runtime_span": [
+        "0x472c",
+        "0x4734"
+      ],
+      "sha256": "f9d6593a2457140b071c123b008258cea73857c993cf69c410fde8d697e583f4"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
