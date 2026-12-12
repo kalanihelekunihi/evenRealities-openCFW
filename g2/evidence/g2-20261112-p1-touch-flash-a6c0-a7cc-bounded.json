@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Unsigned division routine matches its locked ledger hash, including the divide-by-zero helper arm.",
+    "The next routine starts after an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 266,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-873/001/coverage-draft.jsonl",
+      "sha256": "141f6e28aa097da5ff1f96a810386ee22e5ffe66ed43b6db3bd7551d1d6d8857"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Unsigned division semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 266,
+      "candidate_kind": "code",
+      "flash_span": [
+        29632,
+        29898
+      ],
+      "payload_span": [
+        29664,
+        29930
+      ],
+      "role": "unsigned division routine with divide-zero arm",
+      "runtime_span": [
+        "0xa6c0",
+        "0xa7ca"
+      ],
+      "sha256": "ebc05060fd50223e912775e546927af8692b8efe9f0c2b37185595315901dafb"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        29898,
+        29900
+      ],
+      "payload_span": [
+        29930,
+        29932
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa7ca",
+        "0xa7cc"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
