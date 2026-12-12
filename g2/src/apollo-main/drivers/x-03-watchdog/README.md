@@ -18,6 +18,9 @@ stock bytes intact. With `--with-boot-delay`, it additionally replaces the
 with the consolidated C millisecond-to-microsecond wrapper; its stock return
 instruction remains adjacent. With `--with-reset-status`, the builder adds
 the 96-byte C reset-status capture described in the ring RTC source directory.
+With `--with-wdt-config`, it also links the pinned Ambiq HAL C watchdog
+configuration function at `0x52A2D8`, replacing 80 stock-backed bytes while
+preserving the adjacent four bytes of its stock span.
 These source bodies differ from stock bytes; the rest of
 the baseline retains its existing ownership. These candidates are for
 simulator comparison and do not establish source completeness or device

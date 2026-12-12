@@ -38,6 +38,9 @@ DELAY_PROVIDER_SIZE = 12
 RESET_SOURCE = Path("g2/src/apollo-main/drivers/peripherals/ring-rtc/display_ring_rtc_snapshot.c")
 RESET_ADDRESS = 0x4D3554
 RESET_PROVIDER_SIZE = 96
+WDT_SOURCE = Path("third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_wdt.c")
+WDT_CONFIG_ADDRESS = 0x52A2D8
+WDT_CONFIG_PROVIDER_SIZE = 80
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -61,11 +64,14 @@ def load_packager():
 
 
 def build(baseline: Path, output: Path, with_icache: bool = False,
-          with_boot_delay: bool = False, with_reset_status: bool = False) -> None:
+          with_boot_delay: bool = False, with_reset_status: bool = False,
+          with_wdt_config: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
         raise ValueError("reset status overlay requires the preceding boot delay overlay")
+    if with_wdt_config and not with_reset_status:
+        raise ValueError("watchdog configuration overlay requires the preceding reset status overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -238,6 +244,45 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                              "stock_sha256": digest(stock[reset_offset:reset_offset + RESET_PROVIDER_SIZE]),
                              "source_region_sha256": digest(reset_provider),
                              "link_command": reset_link}
+        wdt_config_receipt = None
+        if with_wdt_config:
+            config_offset = WRAPPER_SIZE + WDT_CONFIG_ADDRESS - LOAD_ADDRESS
+            config_owner = next((region for region in main_accounting["regions"]
+                                 if region["start"] <= config_offset and
+                                 config_offset + WDT_CONFIG_PROVIDER_SIZE <= region["end"]), None)
+            if config_owner is None or config_owner["owner"] != "binary-pull-through":
+                raise ValueError("watchdog configuration region is not stock-backed in baseline")
+            wdt_qualification = stage / "wdt-qualification"
+            wdt_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                           "--out", str(wdt_qualification), "--source", str(WDT_SOURCE),
+                           "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                           "--link-functions", "--match-functions"]
+            with (stage / "wdt-compile.log").open("w") as log:
+                subprocess.run(wdt_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            wdt_report = json.loads((wdt_qualification / "qualification.json").read_text())
+            if wdt_report.get("candidate_units") != 1 or wdt_report.get("compiled_units") != 1:
+                raise ValueError("watchdog HAL source did not compile as one unit")
+            wdt_obj = wdt_qualification / "compilation/0000/unit.o"
+            config_matches = [item for item in functions(wdt_obj)
+                              if item["symbol"] == "am_hal_wdt_config"]
+            if len(config_matches) != 1 or config_matches[0]["size"] != WDT_CONFIG_PROVIDER_SIZE:
+                raise ValueError("watchdog configuration provider is not a bounded 80-byte function")
+            if config_matches[0]["relocation_records"]:
+                raise ValueError("watchdog configuration function unexpectedly needs relocations")
+            config_provider, config_link = link_function(wdt_obj, config_matches[0],
+                                                         WDT_CONFIG_ADDRESS, {}, stage / "wdt-config-linked")
+            if len(config_provider) != WDT_CONFIG_PROVIDER_SIZE:
+                raise ValueError("watchdog configuration linked body changed size")
+            image[config_offset:config_offset + WDT_CONFIG_PROVIDER_SIZE] = config_provider
+            providers.append((config_offset, WDT_CONFIG_PROVIDER_SIZE))
+            (stage / "wdt-config-provider.bin").write_bytes(config_provider)
+            wdt_config_receipt = {"source": str(WDT_SOURCE),
+                                  "source_sha256": digest((ROOT / WDT_SOURCE).read_bytes()),
+                                  "address": hex(WDT_CONFIG_ADDRESS), "bytes": WDT_CONFIG_PROVIDER_SIZE,
+                                  "stock_sha256": digest(stock[config_offset:config_offset + WDT_CONFIG_PROVIDER_SIZE]),
+                                  "source_region_sha256": digest(config_provider),
+                                  "link_command": config_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -283,6 +328,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "icache_provider": icache_receipt,
             "boot_delay_provider": delay_receipt,
             "reset_status_provider": reset_receipt,
+            "wdt_config_provider": wdt_config_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -303,6 +349,8 @@ if __name__ == "__main__":
                         help="also replace the 12-byte pre-scheduler millisecond delay function")
     parser.add_argument("--with-reset-status", action="store_true",
                         help="also replace the 96-byte reset-status capture function")
+    parser.add_argument("--with-wdt-config", action="store_true",
+                        help="also replace the 80-byte watchdog HAL configuration function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
-          args.with_reset_status)
+          args.with_reset_status, args.with_wdt_config)
