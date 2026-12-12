@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1189/001/receipt.json",
+      "sha256": "fa2ccb7b5d8deab2f95a8fa9fa5a598c4657ba04ee994d9b22a964fc051301a0"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1189/001/classify.py",
+      "sha256": "a9455b61338533fbef092e0e3fc7d7e8502645974c1cb750789993e092e6ff99"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1189/001/coverage-draft.jsonl",
+      "sha256": "d929173b9334187c07af54ce8ea79cc65fb29c511d5194c6e396eee384e9edf3"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-b31c-b330-bounded.json",
+      "sha256": "823fb6a6bc644392a44f91b46e11bdda59d6a4492012d535be2aaa06e19736a3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 16,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9469
+  },
+  "limits": [
+    "The scheduler fatal guard behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler fatal guard at image offset 0xb31c-0xb330, coverage draft 1189.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
