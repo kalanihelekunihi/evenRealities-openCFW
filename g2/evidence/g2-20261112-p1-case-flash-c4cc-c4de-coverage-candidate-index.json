@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1255/001/receipt.json",
+      "sha256": "4ab94ae0a4f82c6533e6e820fd9e1694bda014527d7421ca218debfebf473074"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1255/001/classify.py",
+      "sha256": "3a01d266773823a867efc5c219ad3d4ab6d11880e14e92a630803d0f5f5ab7c7"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1255/001/coverage-draft.jsonl",
+      "sha256": "772d2cf93a3c992f3117572079daa2be97033fe25105b2515cb56dd3c9d1f054"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c4cc-c4de-bounded.json",
+      "sha256": "904cb9deadb528a66e69c7038a9ae3edd1f7d95d38cfb8a31000f1663bae8dfd"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 18,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9729
+  },
+  "limits": [
+    "The RTOS event flag value read behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical RTOS event flag value read at image offset 0xc4cc-0xc4de, coverage draft 1255.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
