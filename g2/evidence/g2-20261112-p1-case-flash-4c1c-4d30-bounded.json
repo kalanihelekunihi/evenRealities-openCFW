@@ -1,0 +1,201 @@
+{
+  "basis": [
+    "The pin release routine and pending status dispatcher are separated by a hook and literal pool.",
+    "A second hook follows the dispatcher; padding and pointer words are classified separately."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "code_candidate_bytes_per_view": 246,
+    "data_candidate_bytes_per_view": 24,
+    "padding_candidate_bytes_per_view": 6
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1004/001/coverage-draft.jsonl",
+      "sha256": "fa4dddd64e28ac5322e18b4d155a47583559f124aa0ef7dee80b13cc5b3fd0f5"
+    }
+  },
+  "limits": [
+    "The pin ownership release and status dispatch behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 206,
+      "candidate_kind": "code",
+      "flash_span": [
+        19484,
+        19690
+      ],
+      "payload_span": [
+        19516,
+        19722
+      ],
+      "role": "selected pin ownership release",
+      "runtime_span": [
+        "0x8004c1c",
+        "0x8004cea"
+      ],
+      "sha256": "c62357aa9de403c382874f6f9d7fe95e510c0a3d96a8f4e6275a3baa8dcf1cc5"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19690,
+        19692
+      ],
+      "payload_span": [
+        19722,
+        19724
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004cea",
+        "0x8004cec"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        19692,
+        19712
+      ],
+      "payload_span": [
+        19724,
+        19744
+      ],
+      "role": "pin register pointer literals",
+      "runtime_span": [
+        "0x8004cec",
+        "0x8004d00"
+      ],
+      "sha256": "1a8021ba1c166695688c5c6139d471e946fe288dd20983d1154637954da2487f"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        19712,
+        19714
+      ],
+      "payload_span": [
+        19744,
+        19746
+      ],
+      "role": "reserved hook return",
+      "runtime_span": [
+        "0x8004d00",
+        "0x8004d02"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19714,
+        19716
+      ],
+      "payload_span": [
+        19746,
+        19748
+      ],
+      "role": "function alignment",
+      "runtime_span": [
+        "0x8004d02",
+        "0x8004d04"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "code",
+      "flash_span": [
+        19716,
+        19752
+      ],
+      "payload_span": [
+        19748,
+        19784
+      ],
+      "role": "pending status dispatch",
+      "runtime_span": [
+        "0x8004d04",
+        "0x8004d28"
+      ],
+      "sha256": "8daf57e9c9c177b56cb7dbab499dc0a739e12667e6fcf727716151e3fc764aad"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19752,
+        19756
+      ],
+      "payload_span": [
+        19784,
+        19788
+      ],
+      "role": "status register pointer",
+      "runtime_span": [
+        "0x8004d28",
+        "0x8004d2c"
+      ],
+      "sha256": "6ff5927deb8cb132681d60f562262185db83f150d5da1900fafaf1aa9c4bb817"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        19756,
+        19758
+      ],
+      "payload_span": [
+        19788,
+        19790
+      ],
+      "role": "reserved hook return",
+      "runtime_span": [
+        "0x8004d2c",
+        "0x8004d2e"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19758,
+        19760
+      ],
+      "payload_span": [
+        19790,
+        19792
+      ],
+      "role": "function alignment",
+      "runtime_span": [
+        "0x8004d2e",
+        "0x8004d30"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

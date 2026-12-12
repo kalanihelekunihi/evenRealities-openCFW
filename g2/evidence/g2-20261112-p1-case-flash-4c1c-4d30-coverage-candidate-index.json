@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1005/001/receipt.json",
+      "sha256": "2c6e18dde1eea249b9a0eb42bba6ecdfff6d0c8042df7689f391575fd6d87888"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1005/001/classify.py",
+      "sha256": "dbeba8bddaf41ed595975a67839ef47cccaa32a962535e9e53a263d67a659016"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1005/001/coverage-draft.jsonl",
+      "sha256": "177c259946cb3b4fcca811a9a65eec774f07d10b7c061340c5fd03843898bf19"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-4c1c-4d30-bounded.json",
+      "sha256": "ef0910f23a565b2b274e21ae2306ea32cb5dcd41eb5ae961bd1922ab696d090f"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "new_code_candidate_bytes_per_view": 246,
+    "new_data_candidate_bytes_per_view": 24,
+    "new_padding_candidate_bytes_per_view": 6,
+    "rows": 8359
+  },
+  "limits": [
+    "The pin ownership release and status dispatch behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case pin ownership release and status dispatch at image offset 0x4c1c-0x4d30, coverage draft 1005.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
