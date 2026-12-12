@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1046/001/receipt.json",
+      "sha256": "b36f067aac42030719b0fab9a546f4b0607af32c18b518e8a9519847e1e2ba67"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1046/001/classify.py",
+      "sha256": "3659ae55074668780101745430a81ee72f7fe90cd88c7a42f0f4e2108c55cba1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1046/001/coverage-draft.jsonl",
+      "sha256": "08782bd22a1b621610123cff43a5fd2a9a2ca61d706423b45f5897c29694f277"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-66ac-677a-bounded.json",
+      "sha256": "1260601c90082abf0459be28c4fe9c45b85180ce12034c88be45218f43006088"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 206,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8697
+  },
+  "limits": [
+    "The blocking transmit and hook behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case blocking controller write and hooks at image offset 0x66ac-0x677a, coverage draft 1046.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

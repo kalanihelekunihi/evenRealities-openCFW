@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "A bounded blocking transmit routine is followed by a return veneer and a stationary branch loop.",
+    "No trailing literal words occur in this span."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 206,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1045/001/coverage-draft.jsonl",
+      "sha256": "a5527bcb9c564991f286f64e041ea6a0aff05d40e03230705a150b59fede4594"
+    }
+  },
+  "limits": [
+    "The blocking transmit and hook behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 202,
+      "candidate_kind": "code",
+      "flash_span": [
+        26284,
+        26486
+      ],
+      "payload_span": [
+        26316,
+        26518
+      ],
+      "role": "bounded blocking controller transmit",
+      "runtime_span": [
+        "0x80066ac",
+        "0x8006776"
+      ],
+      "sha256": "699a3dd41d29724d9da4692d36641a196020431358c6ac71bc0044d586bbe325"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        26486,
+        26488
+      ],
+      "payload_span": [
+        26518,
+        26520
+      ],
+      "role": "empty callback return",
+      "runtime_span": [
+        "0x8006776",
+        "0x8006778"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        26488,
+        26490
+      ],
+      "payload_span": [
+        26520,
+        26522
+      ],
+      "role": "stationary branch loop",
+      "runtime_span": [
+        "0x8006778",
+        "0x800677a"
+      ],
+      "sha256": "575fc8fa9e92ffe7d57a6aef6f1168f39da04f07d6bcd5b5e17883bff7b33165"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
