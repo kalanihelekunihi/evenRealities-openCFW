@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The serial write routine has success and failure paths and a trailing RAM buffer literal.",
+    "The byte reader loads a second RAM pointer after alignment and returns the third byte."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 94,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-937/001/coverage-draft.jsonl",
+      "sha256": "8bf34816aba266ea31e2d2ffde2dfbecd158456b810c443581ae407826887975"
+    }
+  },
+  "limits": [
+    "Serial write and byte read behavior require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 88,
+      "candidate_kind": "code",
+      "flash_span": [
+        10752,
+        10840
+      ],
+      "payload_span": [
+        10784,
+        10872
+      ],
+      "role": "serial write pair 70",
+      "runtime_span": [
+        "0x2a00",
+        "0x2a58"
+      ],
+      "sha256": "5a0ee6537e10cc82fc9919562d0c553081b6b974e2f8e2d1897b936cb6fd9e0c"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        10840,
+        10844
+      ],
+      "payload_span": [
+        10872,
+        10876
+      ],
+      "role": "serial buffer literal",
+      "runtime_span": [
+        "0x2a58",
+        "0x2a5c"
+      ],
+      "sha256": "363bdfbf7f970524b2d8b195067ab9d31f9a95df8404ac9f1a415ac649e6ba39"
+    },
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        10844,
+        10850
+      ],
+      "payload_span": [
+        10876,
+        10882
+      ],
+      "role": "byte three reader",
+      "runtime_span": [
+        "0x2a5c",
+        "0x2a62"
+      ],
+      "sha256": "20b7429ad4a2738d10a7e021499fe6fbd4639a76beaaf5ed8b3606a713b8de36"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        10850,
+        10852
+      ],
+      "payload_span": [
+        10882,
+        10884
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x2a62",
+        "0x2a64"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        10852,
+        10856
+      ],
+      "payload_span": [
+        10884,
+        10888
+      ],
+      "role": "byte reader pointer literal",
+      "runtime_span": [
+        "0x2a64",
+        "0x2a68"
+      ],
+      "sha256": "a126fa3d70e4eb3f162a97e42ba00d0c29bf54aa2debbb568a4fae40f8a5e519"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
