@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1201/001/receipt.json",
+      "sha256": "6b216f5d374e918c330741eb90f3c1fd7a99a0ed3270325a8a8c0ba42ad2dc21"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1201/001/classify.py",
+      "sha256": "6b24910eb203bb606af7374c7d9d6795d8696f5ffe0b1a95abf1442fe860710c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1201/001/coverage-draft.jsonl",
+      "sha256": "e50d8cd95078a81ae9a9eb40ce4a75bab706b957a504e5e55104a0d91e6e02bf"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-b678-b7ec-bounded.json",
+      "sha256": "32dc8f6b2470f09e21806e0859de572ece3b0e2bd4a88b98826a3a520919582d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 362,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9517
+  },
+  "limits": [
+    "The sensor timing pulse train behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor timing pulse train at image offset 0xb678-0xb7ec, coverage draft 1201.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
