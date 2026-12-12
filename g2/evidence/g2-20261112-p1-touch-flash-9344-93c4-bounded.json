@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "SCB slave high speed mode handler matches its locked ledger hash and has callback and register branches.",
+    "Two following words are PC-relative register masks."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 120,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-844/001/coverage-draft.jsonl",
+      "sha256": "ad876f24d5a363de7b579846a9d6edb213d5a08d15d7c347f089ecf84e13aa21"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SCB high speed mode semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 120,
+      "candidate_kind": "code",
+      "flash_span": [
+        24644,
+        24764
+      ],
+      "payload_span": [
+        24676,
+        24796
+      ],
+      "role": "SCB slave high speed mode handler",
+      "runtime_span": [
+        "0x9344",
+        "0x93bc"
+      ],
+      "sha256": "a6007b1cc6684384e762beb4b8eb90a9888dd3675abc343dc44cbf30a91b1198"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        24764,
+        24772
+      ],
+      "payload_span": [
+        24796,
+        24804
+      ],
+      "role": "high speed mode register masks",
+      "runtime_span": [
+        "0x93bc",
+        "0x93c4"
+      ],
+      "sha256": "c1e017e932bc3be4569f4c69eb0205f315ff7ee75f6cc00f14c3ae22d9515a01"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
