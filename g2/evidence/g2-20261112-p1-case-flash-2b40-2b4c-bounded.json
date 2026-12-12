@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The short wrapper invokes command 0xA2 with zero value.",
+    "Its return is the direct branch back to the caller."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 12,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-939/001/coverage-draft.jsonl",
+      "sha256": "a4638ba254adb7ee06f59cadd89bdc4cb363c4eaefeedb0a5d1cd8f7c0465d9c"
+    }
+  },
+  "limits": [
+    "Command A2 clear behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        11072,
+        11084
+      ],
+      "payload_span": [
+        11104,
+        11116
+      ],
+      "role": "command A2 clear",
+      "runtime_span": [
+        "0x8002b40",
+        "0x8002b4c"
+      ],
+      "sha256": "69ef164f8c63b9c7793147e3673441b81c056c7f0ef08dd135e778d36e7c74dc"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

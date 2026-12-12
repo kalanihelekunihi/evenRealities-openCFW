@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-940/001/receipt.json",
+      "sha256": "ce61df03cecafe6b4edf5198a710f43eeebeaacdcf2e3d6d63155bd30f0edc7c"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-940/001/classify.py",
+      "sha256": "a30cb33e19c0a2365b4b5df7ef6d1c2d2f6d7fc6e8ed37a46cc8fefda299bc18"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-940/001/coverage-draft.jsonl",
+      "sha256": "cc196bfbead3edc3c13950b8443776968cd2d47dc9561f16f49cba857ae49cdb"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-2b40-2b4c-bounded.json",
+      "sha256": "6ff99c3d5241a5409017e5dbcdd0eb16e4eeae27d715a77caf1197c94dd4c4e9"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 12,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8033
+  },
+  "limits": [
+    "Command A2 clear behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case serial write and byte reader at image offset 0x2b40-0x2b4c, coverage draft 940.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
