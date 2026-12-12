@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine fills a fixed channel profile and invokes peripheral initialization and start helpers.",
+    "Peripheral instance and channel profile pointers follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 72,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1055/001/coverage-draft.jsonl",
+      "sha256": "bde6241d49a278c6398040aaee6e14fe757bbb0dcb2e1368b19282850589ed15"
+    }
+  },
+  "limits": [
+    "The channel profile initialization behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 72,
+      "candidate_kind": "code",
+      "flash_span": [
+        27568,
+        27640
+      ],
+      "payload_span": [
+        27600,
+        27672
+      ],
+      "role": "fixed channel profile setup and start",
+      "runtime_span": [
+        "0x8006bb0",
+        "0x8006bf8"
+      ],
+      "sha256": "8e8f3848aa8ac1e9e2acd42dfc30417d7ddd1b774f55abf64f8d5372e7454546"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27640,
+        27644
+      ],
+      "payload_span": [
+        27672,
+        27676
+      ],
+      "role": "peripheral instance pointer",
+      "runtime_span": [
+        "0x8006bf8",
+        "0x8006bfc"
+      ],
+      "sha256": "c1589732216856b8cdd61660b57f115864de1c06d6bc98f2a52a5bb1f8c48f5f"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27644,
+        27648
+      ],
+      "payload_span": [
+        27676,
+        27680
+      ],
+      "role": "channel profile pointer",
+      "runtime_span": [
+        "0x8006bfc",
+        "0x8006c00"
+      ],
+      "sha256": "e5092648a9dca37cff288c8cb4451907f93653470efbca3bc6b728a749641360"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
