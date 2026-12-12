@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "Four ledgered Thumb routines have bounded entries and exits; the aligned gaps are a zero word, a NOP, and a PC-relative literal.",
+    "Distinct byte hashes and instruction landmarks anchor the ranges to the locked touch image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 268,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-808/001/coverage-draft.jsonl",
+      "sha256": "f22bd32343f40b74b03d1ed5ea6199fa8560475444c30587ba653b9c8cbb6ccd"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine names and complete semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        12144,
+        12178
+      ],
+      "payload_span": [
+        12176,
+        12210
+      ],
+      "role": "touch scaled difference helper",
+      "runtime_span": [
+        "0x6270",
+        "0x6292"
+      ],
+      "sha256": "d5e81db2f8506baafef83ab8a06000de82e137d4352ac399c0cecc86c742ca9b"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        12178,
+        12180
+      ],
+      "payload_span": [
+        12210,
+        12212
+      ],
+      "role": "alignment zero word",
+      "runtime_span": [
+        "0x6292",
+        "0x6294"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 150,
+      "candidate_kind": "code",
+      "flash_span": [
+        12180,
+        12330
+      ],
+      "payload_span": [
+        12212,
+        12362
+      ],
+      "role": "touch threshold and range evaluator",
+      "runtime_span": [
+        "0x6294",
+        "0x632a"
+      ],
+      "sha256": "81e4f844929b4a9d7bbf85adc93b0e350560cbe851dfdf7caef67bb2b43a7a39"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        12330,
+        12332
+      ],
+      "payload_span": [
+        12362,
+        12364
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x632a",
+        "0x632c"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        12332,
+        12336
+      ],
+      "payload_span": [
+        12364,
+        12368
+      ],
+      "role": "saturation literal",
+      "runtime_span": [
+        "0x632c",
+        "0x6330"
+      ],
+      "sha256": "08efea1c0957a5a1fe019e6edb21fdc9fbe5de2213487eab7a05e06eca1c9784"
+    },
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        12336,
+        12370
+      ],
+      "payload_span": [
+        12368,
+        12402
+      ],
+      "role": "touch threshold class mapper",
+      "runtime_span": [
+        "0x6330",
+        "0x6352"
+      ],
+      "sha256": "bdaf730080ef382a414ab9db2fe9e190145548b1850038b914479259e8be8173"
+    },
+    {
+      "candidate_bytes": 50,
+      "candidate_kind": "code",
+      "flash_span": [
+        12370,
+        12420
+      ],
+      "payload_span": [
+        12402,
+        12452
+      ],
+      "role": "touch threshold mode wrapper",
+      "runtime_span": [
+        "0x6352",
+        "0x6384"
+      ],
+      "sha256": "b752aea3fa37fad8cde35b0f858146915326a8eacede44f1c9b02f6f5a7459df"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
