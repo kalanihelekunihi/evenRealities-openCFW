@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-748/001/receipt.json",
+      "sha256": "7bbfc7d40a7f83f822f46c8e0a8f7166c8be6f8ee53ac63a7633955b6c4dc81a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-748/001/classify.py",
+      "sha256": "2b1e25d53c1c16a2557a42cd0ab762ae8e81a4eec6b7187cbdbe25a27b70f6b6"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-748/001/coverage-draft.jsonl",
+      "sha256": "1697da52bd13144a203a75d179c3b2212386b0b0c3b9901138453bbbc7dafd2e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-startup-ram-data-bounded.json",
+      "sha256": "8627e8f16acd264465d9f4df897ea1792f0f2fa261fdf324cb1515e76fcf2d2b"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-ram-data-001/001/reproduce.py",
+      "sha256": "fdf1154a1156864532b2241449af41ecb3f3ae380b251e12cb636c33b7d1faaa"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "new_data_candidate_bytes": 1156,
+    "rows": 6711,
+    "startup_ram_images_classified": 2
+  },
+  "limits": [
+    "Two touch RAM child images match reset-time vector and initialized data copies; other copy callsites remain unresolved.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch startup RAM data and coverage draft 748.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

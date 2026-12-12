@@ -1,0 +1,80 @@
+{
+  "basis": [
+    "Locked RAM child images exactly match the audited flash source slices.",
+    "The bounded reset path copies these slices into SRAM as vectors and initialized data."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_data_bytes": 1156,
+    "startup_ram_images": 2
+  },
+  "images": [
+    {
+      "candidate_data_bytes": 192,
+      "flash_source_span": [
+        0,
+        192
+      ],
+      "image_id": "touch:ram-vectors",
+      "image_span": [
+        0,
+        192
+      ],
+      "ram_destination": "0x20000400",
+      "role": "primary vector table copy",
+      "sha256": "62575e83fb7b4718742d51d7b5e007ef00a51604b7ed801f4e59a748956e8261"
+    },
+    {
+      "candidate_data_bytes": 964,
+      "flash_source_span": [
+        33420,
+        34384
+      ],
+      "image_id": "touch:ram-initialized",
+      "image_span": [
+        0,
+        964
+      ],
+      "ram_destination": "0x200004C0",
+      "role": "initialized data copy",
+      "sha256": "201d8c71916eb1169ef32e05464ea73b4dd535f018f97b84441919ba4091233d"
+    }
+  ],
+  "inputs": {
+    "independent_bounded_review": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-residual-review-001/001/review.md",
+      "sha256": "90ee1a7048d2ff91d429288b9007f3af17081c287871e0e057469f9804b0844b"
+    },
+    "initialized_child": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/05-touch-ram-initialized.bin",
+      "sha256": "201d8c71916eb1169ef32e05464ea73b4dd535f018f97b84441919ba4091233d"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-747/001/coverage-draft.jsonl",
+      "sha256": "478353db9fe3cd6110f56da6b44c1dc5ad1c300b85d27c9ae3c90155564bc7a1"
+    },
+    "startup_audit": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-residual-audit-001/002/report.json",
+      "sha256": "77f32137f04dfe8ab421967a90b6604e912df9ee8406185e87d82a19eb608361"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    },
+    "vector_child": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/04-touch-ram-vectors.bin",
+      "sha256": "62575e83fb7b4718742d51d7b5e007ef00a51604b7ed801f4e59a748956e8261"
+    }
+  },
+  "limits": [
+    "The other 13 byte-copy callsites and any executable RAM copies remain unresolved.",
+    "Noncanonical classification only; whole-artifact pseudocode review and source byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
