@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1030/001/receipt.json",
+      "sha256": "c8e59b5ca8fa4c0a0b8a30babc911ba6cdedf6dbfee73c8ee8cae91793cc92c4"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1030/001/classify.py",
+      "sha256": "f081bc5d703de468a1fec7e9941a71b3511b816133aac5c6833ce7e93a9ddb2d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1030/001/coverage-draft.jsonl",
+      "sha256": "014fe2f831f0598da558e12ce73dbac6e8a2b0bfd30e45b3d23cef1e06dff11b"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-5bda-5c28-bounded.json",
+      "sha256": "7049943bf4d3750ac254d87ed5513f76b40e9867505fbbf620d6084983da6b9d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 78,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8583
+  },
+  "limits": [
+    "The peripheral context initialization behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case peripheral context initialization and hook at image offset 0x5bda-0x5c28, coverage draft 1030.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
