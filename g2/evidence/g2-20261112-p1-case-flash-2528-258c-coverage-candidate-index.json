@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-929/001/receipt.json",
+      "sha256": "b478e98b0c02114d629222117a57dcc4732c8b5bc30495aafc11776528311a1f"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-929/001/classify.py",
+      "sha256": "fb3e306ad10f4a105e859fbaf161c5660455697b00419b89a9b2f2aa10e3cd58"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-929/001/coverage-draft.jsonl",
+      "sha256": "5e3403a33a69fb815daa96e9a071c441092f22e1f9c2ccba9fc007a058aa0e12"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-2528-258c-bounded.json",
+      "sha256": "4bcd43ff262eacbb4516fef363af0fd1fbf8d448bf5c15cd45cac8234e9cb51a"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 100,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7983
+  },
+  "limits": [
+    "Right aging status data references need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case right aging status data at image offset 0x2528-0x258c, coverage draft 929.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
