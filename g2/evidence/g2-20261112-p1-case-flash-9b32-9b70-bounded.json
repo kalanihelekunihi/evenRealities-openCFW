@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "Alignment, a state pointer, a busy log string, and three context pointers follow the GLS reset body.",
+    "Length checksum finalization begins at 0x9b70."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 60,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1115/001/coverage-draft.jsonl",
+      "sha256": "27fc17c62c134f6d0e1cc3bb6809bf01664009c8ea0b4d7dcb16ed094a9f9cd7"
+    }
+  },
+  "limits": [
+    "The GLS reset literal data behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        39730,
+        39732
+      ],
+      "payload_span": [
+        39762,
+        39764
+      ],
+      "role": "GLS reset alignment",
+      "runtime_span": [
+        "0x8009b32",
+        "0x8009b34"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        39732,
+        39736
+      ],
+      "payload_span": [
+        39764,
+        39768
+      ],
+      "role": "GLS state pointer",
+      "runtime_span": [
+        "0x8009b34",
+        "0x8009b38"
+      ],
+      "sha256": "a126fa3d70e4eb3f162a97e42ba00d0c29bf54aa2debbb568a4fae40f8a5e519"
+    },
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "data",
+      "flash_span": [
+        39736,
+        39776
+      ],
+      "payload_span": [
+        39768,
+        39808
+      ],
+      "role": "GLS reset busy log string",
+      "runtime_span": [
+        "0x8009b38",
+        "0x8009b60"
+      ],
+      "sha256": "dbbea75c90128dfb4d2ee1471da6bca06bab694b11549d7caea2226457e52aad"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        39776,
+        39780
+      ],
+      "payload_span": [
+        39808,
+        39812
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x8009b60",
+        "0x8009b64"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        39780,
+        39792
+      ],
+      "payload_span": [
+        39812,
+        39824
+      ],
+      "role": "GLS reset context pointers",
+      "runtime_span": [
+        "0x8009b64",
+        "0x8009b70"
+      ],
+      "sha256": "dc3bda13d5e7cbfdfb503bde1d63176af0609d9d77de9cf2b004e3f5eabfbb4d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
