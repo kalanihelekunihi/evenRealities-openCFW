@@ -1,0 +1,65 @@
+{
+  "basis": [
+    "Historical symbol census identifies this exact function start and end; the source map is a lead, not the oracle.",
+    "Fresh Thumb disassembly has contiguous instruction addresses from entry through terminal pop to PC. The locked raw image and wrapped payload bytes agree."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 156
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "historical_symbols": {
+      "path": "g2/symbols/apollo_main.tsv",
+      "sha256": "93f88d55489a9378835e666b17002e7f6ca045443d249c2aa77af4c74b02cece"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1367/001/coverage-draft.jsonl",
+      "sha256": "3ddfae2c36cd01a943e2ad15038aeb57d735058ae054acdaf5aac4c9ea05d4c3"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "The unnamed body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 156,
+      "candidate_kind": "code",
+      "disassembly_instruction_count": 73,
+      "disassembly_sha256": "bd675999e9df958ab3bfe10246712c384186da4b136e3736a51fed5de03ca6f8",
+      "flash_span": [
+        162472,
+        162628
+      ],
+      "payload_span": [
+        162504,
+        162660
+      ],
+      "role": "unnamed_display_audio_route_neighbor Thumb body",
+      "runtime_span": [
+        "0x0045faa8",
+        "0x0045fb44"
+      ],
+      "sha256": "50970f99817910716eddd8b1d902b033faa05bf52a64a4df2c5ccd9d0af3d5b6"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
