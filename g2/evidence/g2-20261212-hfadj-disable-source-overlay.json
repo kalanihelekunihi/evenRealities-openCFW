@@ -1,0 +1,70 @@
+{
+  "bindings": {
+    "audio_hfrc_config": "0x4c38a0"
+  },
+  "candidate_bundle_sha256": "adba0c81661b5d2c2c8f718636f65dde7025c9f7091880631f8aadeac9a71485",
+  "candidate_payload_sha256": "a4a86a8282553d3ba858b74a567be91370a8ec6a966a006ad791f7a73d967d28",
+  "candidate_report_sha256": "07a3544404dd05580592e0c460473be61df1a49a5bc9ec21f99500eff3b48977",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The direct test checks the stock callee arguments; HFRC register effects are delegated to unchanged stock code.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main HFADJ disable consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2867612,
+    "apollo_main_source_built_bytes": 1914
+  },
+  "provider_address": "0x4c465c",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "8f35689667d077683111423ed6027e8ee7187785d5ac564c4e35b23e5f9ea948",
+    "direct_case": {
+      "boundary": "audio_hfrc_config entry, common stock callee",
+      "candidate_callee_args": [
+        0,
+        0
+      ],
+      "candidate_log_sha256": "9ee5bdf6623221764d0c072c69b12dec883c3c1fbcc826bf50d2dc51d952aaf9",
+      "stock_callee_args": [
+        0,
+        0
+      ],
+      "stock_log_sha256": "818245a342a70895bc4a8542e8a1e8155a79b952d0e3f0169d724b0a98e48fd7"
+    },
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clkmgr-g2c/am_hal_clkmgr_g2.c",
+  "source_provider_bytes": 8,
+  "source_region_sha256": "9c8c67598d7e46f7e79c43da3de261ddbe4671eb2eb0b601b8f1c6b7353ca0ff",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 12,
+  "validation": {
+    "core_test": "pass",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_counter_wait_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass"
+  }
+}
