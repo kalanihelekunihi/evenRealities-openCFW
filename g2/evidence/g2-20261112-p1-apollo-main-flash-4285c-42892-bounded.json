@@ -1,0 +1,65 @@
+{
+  "basis": [
+    "Historical symbol census identifies this exact function start and end; the source map is a lead, not the oracle.",
+    "Fresh Thumb disassembly has contiguous instruction addresses from entry through terminal instruction. The locked raw image and wrapped payload bytes agree."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 54
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "historical_symbols": {
+      "path": "g2/symbols/apollo_main.tsv",
+      "sha256": "93f88d55489a9378835e666b17002e7f6ca045443d249c2aa77af4c74b02cece"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1864/001/coverage-draft.jsonl",
+      "sha256": "3e9cff5294a426594238e3ee602dc88b8cfcd24ac9c39c2c9eae1806b2e63aaf"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 54,
+      "candidate_kind": "code",
+      "disassembly_instruction_count": 22,
+      "disassembly_sha256": "c6accec2095f01eaaa9d603a39e9d18a60da627064605cd2d809d56243876fc5",
+      "flash_span": [
+        272476,
+        272530
+      ],
+      "payload_span": [
+        272508,
+        272562
+      ],
+      "role": "AppDbInit Thumb body",
+      "runtime_span": [
+        "0x0047A85C",
+        "0x0047A892"
+      ],
+      "sha256": "9bd24387808db56b0f1702f1613ea480f0af970836ad4e2f9b964be58b788c82"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
