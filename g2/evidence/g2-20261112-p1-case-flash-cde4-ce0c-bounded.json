@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Disassembly anchors bound scheduler timer state check in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 38,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1277/001/coverage-draft.jsonl",
+      "sha256": "013bf686bd8e9e8a63d4654970f90a9d865f2c2d0a6216d47d08af842ebe9508"
+    }
+  },
+  "limits": [
+    "The scheduler timer state check behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        52708,
+        52746
+      ],
+      "payload_span": [
+        52740,
+        52778
+      ],
+      "role": "scheduler timer state check",
+      "runtime_span": [
+        "0x800cde4",
+        "0x800ce0a"
+      ],
+      "sha256": "61bf76266be446eb56986da77e7a82f37f09f370a51d642f1cf6138ceca87f75"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        52746,
+        52748
+      ],
+      "payload_span": [
+        52778,
+        52780
+      ],
+      "role": "timer state alignment",
+      "runtime_span": [
+        "0x800ce0a",
+        "0x800ce0c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
