@@ -1,0 +1,183 @@
+{
+  "basis": [
+    "The routine takes clock configuration and target source inputs, performs bounded status waits, updates controller fields, and derives a clock value through a lookup table.",
+    "Controller pointers, a lookup table pointer, clock state pointers, and a wait constant follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 8,
+    "code_candidate_bytes_per_view": 318,
+    "data_candidate_bytes_per_view": 24,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1017/001/coverage-draft.jsonl",
+      "sha256": "de76b575b1bc40b0a0291b7f81f1a6e13658a7b79c4904b20f39976816ac0b64"
+    }
+  },
+  "limits": [
+    "The clock path selection behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 318,
+      "candidate_kind": "code",
+      "flash_span": [
+        21220,
+        21538
+      ],
+      "payload_span": [
+        21252,
+        21570
+      ],
+      "role": "clock path selection and bounded status waits",
+      "runtime_span": [
+        "0x80052e4",
+        "0x8005422"
+      ],
+      "sha256": "ee30a871f376066fafc98b8f843c3963c9d975eff9e095998ec2d8cf809e5241"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        21538,
+        21540
+      ],
+      "payload_span": [
+        21570,
+        21572
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8005422",
+        "0x8005424"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21540,
+        21544
+      ],
+      "payload_span": [
+        21572,
+        21576
+      ],
+      "role": "clock controller alternate register pointer",
+      "runtime_span": [
+        "0x8005424",
+        "0x8005428"
+      ],
+      "sha256": "bbcb7ace04dd7a4debc3df9d84e1e69c84366d013e6efd71e08c5c389cd73df8"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21544,
+        21548
+      ],
+      "payload_span": [
+        21576,
+        21580
+      ],
+      "role": "wait scale constant",
+      "runtime_span": [
+        "0x8005428",
+        "0x800542c"
+      ],
+      "sha256": "54f5e9a6fa1fb0c3a91e62aea526a2a4efb5a3103ead6377d78be8109fb27e52"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21548,
+        21552
+      ],
+      "payload_span": [
+        21580,
+        21584
+      ],
+      "role": "clock controller register base",
+      "runtime_span": [
+        "0x800542c",
+        "0x8005430"
+      ],
+      "sha256": "11fbabbe6be3e74f2236fda45d47641a112597779350c19179397c8f4c7135be"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21552,
+        21556
+      ],
+      "payload_span": [
+        21584,
+        21588
+      ],
+      "role": "clock lookup table pointer",
+      "runtime_span": [
+        "0x8005430",
+        "0x8005434"
+      ],
+      "sha256": "1b14361af463e0fd21ecfcf1d352e7a7138c47aae758996e1780e004610cffdd"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21556,
+        21560
+      ],
+      "payload_span": [
+        21588,
+        21592
+      ],
+      "role": "clock counter pointer",
+      "runtime_span": [
+        "0x8005434",
+        "0x8005438"
+      ],
+      "sha256": "8e2a782cbf03d677b7917e8cfd252056cb59ca481980ab0d9e3a83734ab538c3"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21560,
+        21564
+      ],
+      "payload_span": [
+        21592,
+        21596
+      ],
+      "role": "clock result pointer",
+      "runtime_span": [
+        "0x8005438",
+        "0x800543c"
+      ],
+      "sha256": "0f4d94b768cd0e5f64dd9758552d634724307d869918a50db9d1687af12e125f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
