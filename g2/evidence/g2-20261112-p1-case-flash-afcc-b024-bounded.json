@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Disassembly anchors bound scheduler free list merge in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 78,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1178/001/coverage-draft.jsonl",
+      "sha256": "eb78f59a04f370626642a30015fde12886bf14b552874d1eaa31cd6714a487f1"
+    }
+  },
+  "limits": [
+    "The scheduler free list merge behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 78,
+      "candidate_kind": "code",
+      "flash_span": [
+        45004,
+        45082
+      ],
+      "payload_span": [
+        45036,
+        45114
+      ],
+      "role": "scheduler free list merge",
+      "runtime_span": [
+        "0x800afcc",
+        "0x800b01a"
+      ],
+      "sha256": "0116780524d174c649cbc4b3d06b3764de0049c48df77aee06a48da894168938"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        45082,
+        45084
+      ],
+      "payload_span": [
+        45114,
+        45116
+      ],
+      "role": "free list alignment",
+      "runtime_span": [
+        "0x800b01a",
+        "0x800b01c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        45084,
+        45092
+      ],
+      "payload_span": [
+        45116,
+        45124
+      ],
+      "role": "free list state literals",
+      "runtime_span": [
+        "0x800b01c",
+        "0x800b024"
+      ],
+      "sha256": "9288cc88f96fd3a0428391033ee0e603c5f156837b1253886c0a4ede678ee129"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1179/001/receipt.json",
+      "sha256": "0d7ac42b0b731ac8c607ed405bde9c3bf3bb1a9a51c41a62c0091fd5bb956072"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1179/001/classify.py",
+      "sha256": "f066ff693cb8fe49655b59acbd6d52f1ff2fba15eb88e5be8b8a3ea201315041"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1179/001/coverage-draft.jsonl",
+      "sha256": "283ea43ab914ed6d3f3deded8bbd0b62a6f6896b265c93f5e1ccd00aa35974f7"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-afcc-b024-bounded.json",
+      "sha256": "7733923f6c39baea17225dcfd0af986c9f36c35131aa8729e46e17db68f5b734"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 78,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9423
+  },
+  "limits": [
+    "The scheduler free list merge behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler free list merge at image offset 0xafcc-0xb024, coverage draft 1179.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
