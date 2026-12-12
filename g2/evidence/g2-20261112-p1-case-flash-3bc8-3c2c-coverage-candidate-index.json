@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-978/001/receipt.json",
+      "sha256": "3e3282d4d08b59aeadeaef71a2d87a2c443cced031699f5cbb507b869c200fa4"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-978/001/classify.py",
+      "sha256": "cb3c2e6939a95953f72f104b798ed4faafbbb38e3f10075edc8d434879d85379"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-978/001/coverage-draft.jsonl",
+      "sha256": "0e2eec52561a8b56d9b9a1c0891e027be251c21a77fbb75d19181c8fe9df0ad3"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3bc8-3c2c-bounded.json",
+      "sha256": "255df798ee0824e7fbdc2d3edbaf1480dace4f65dd33a1ccea0becf87674e55e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 76,
+    "new_data_candidate_bytes_per_view": 24,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8187
+  },
+  "limits": [
+    "The case charge line control behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case case charge line control at image offset 0x3bc8-0x3c2c, coverage draft 978.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
