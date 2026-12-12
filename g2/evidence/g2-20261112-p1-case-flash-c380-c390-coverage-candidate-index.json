@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1246/001/receipt.json",
+      "sha256": "823a252c247617a69907b05e58341b1472415fad408b4d434935eec515a8b2f0"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1246/001/classify.py",
+      "sha256": "27fd1abb76906fb5a64f7d1c865dae6633d2204011df20b1293cd7b140865752"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1246/001/coverage-draft.jsonl",
+      "sha256": "62b033c270273974650647ee81f8a32989c153547dca617704674116672682be"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c380-c390-bounded.json",
+      "sha256": "d2841db44128522ff819c10e11d6e7159f91d260076e46ee2dacc28f4691aff2"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 10,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9701
+  },
+  "limits": [
+    "The scheduler lock depth increment behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler lock depth increment at image offset 0xc380-0xc390, coverage draft 1246.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
