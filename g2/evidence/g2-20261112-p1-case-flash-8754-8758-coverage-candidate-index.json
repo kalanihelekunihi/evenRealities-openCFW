@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1089/001/receipt.json",
+      "sha256": "29835eedfc09fb43e61d3f7ee4fd0874455d52077fc7c013aad86c87effc03bf"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1089/001/classify.py",
+      "sha256": "bc8d5cd550202a04c51d84f78d9cde585b72afcdab1b5e397437ed96cd44af26"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1089/001/coverage-draft.jsonl",
+      "sha256": "776e1dc759b9767c1566380240483dcd5d84c6323882a8963277d84deb209c9a"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-8754-8758-bounded.json",
+      "sha256": "cb165a223366d5bd316f04ad39c4e762555786884fb1a42764e414d559bc122a"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8979
+  },
+  "limits": [
+    "The controller transfer clear mask literal requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller transfer clear mask literal at image offset 0x8754-0x8758, coverage draft 1089.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
