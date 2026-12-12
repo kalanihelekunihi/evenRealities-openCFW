@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "Memcopy, halt and the first runtime stub match locked ledger hashes.",
+    "The unledgered second runtime stub is byte identical to the first."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 44,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-877/001/coverage-draft.jsonl",
+      "sha256": "0127841d3b9917f3d1f426d093a365160619eef9cb40e03b1f98d753618a102d"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Runtime helper semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        30508,
+        30526
+      ],
+      "payload_span": [
+        30540,
+        30558
+      ],
+      "role": "memcpy",
+      "runtime_span": [
+        "0xaa2c",
+        "0xaa3e"
+      ],
+      "sha256": "05508cada1cce08a14d3a0b7aac6c14bab56f11f7da13eea7f4956a51fd0cfdf"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        30526,
+        30528
+      ],
+      "payload_span": [
+        30558,
+        30560
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0xaa3e",
+        "0xaa40"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        30528,
+        30530
+      ],
+      "payload_span": [
+        30560,
+        30562
+      ],
+      "role": "exit halt",
+      "runtime_span": [
+        "0xaa40",
+        "0xaa42"
+      ],
+      "sha256": "575fc8fa9e92ffe7d57a6aef6f1168f39da04f07d6bcd5b5e17883bff7b33165"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        30530,
+        30532
+      ],
+      "payload_span": [
+        30562,
+        30564
+      ],
+      "role": "alignment nop",
+      "runtime_span": [
+        "0xaa42",
+        "0xaa44"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        30532,
+        30544
+      ],
+      "payload_span": [
+        30564,
+        30576
+      ],
+      "role": "runtime init stub",
+      "runtime_span": [
+        "0xaa44",
+        "0xaa50"
+      ],
+      "sha256": "2034bae0c12b24c25cc89225f45f5e09ac7564f739f03f71b96fc5e1aecc0000"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        30544,
+        30556
+      ],
+      "payload_span": [
+        30576,
+        30588
+      ],
+      "role": "matching runtime stub",
+      "runtime_span": [
+        "0xaa50",
+        "0xaa5c"
+      ],
+      "sha256": "2034bae0c12b24c25cc89225f45f5e09ac7564f739f03f71b96fc5e1aecc0000"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
