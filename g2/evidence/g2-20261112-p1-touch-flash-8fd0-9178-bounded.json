@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "MSCLP configuration routine matches its locked ledger hash, including the repeated register setup loop and terminal status arms.",
+    "Seven following words are used as PC-relative constants."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 396,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-841/001/coverage-draft.jsonl",
+      "sha256": "aecd8057f7559da32604366cf3c2e1e45facaf01ca8d6531398596a809e1ad21"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "MSCLP configuration semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 396,
+      "candidate_kind": "code",
+      "flash_span": [
+        23760,
+        24156
+      ],
+      "payload_span": [
+        23792,
+        24188
+      ],
+      "role": "MSCLP configuration routine",
+      "runtime_span": [
+        "0x8fd0",
+        "0x915c"
+      ],
+      "sha256": "397fa8d2bbcc3c9cbe33fdc00330571f489b963538fd0da09ae438603fb3d0cd"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        24156,
+        24184
+      ],
+      "payload_span": [
+        24188,
+        24216
+      ],
+      "role": "MSCLP configuration literal pool",
+      "runtime_span": [
+        "0x915c",
+        "0x9178"
+      ],
+      "sha256": "5b39f387329b5199a574b53b80272e05fbe5df33853d232f248c8df59e8b131e"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
