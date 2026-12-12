@@ -1,0 +1,205 @@
+{
+  "basis": [
+    "Seven individual Thumb code spans match their locked stock symbol hashes and return boundaries.",
+    "The proximity helper loads two adjacent literal words after an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "code_candidate_bytes_per_view": 170,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-767/001/coverage-draft.jsonl",
+      "sha256": "cc002c180b8cc420efb2a511b73d90d5c17e3785ab2071384ddfbe57ed8998fc"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 90,
+      "candidate_kind": "code",
+      "flash_span": [
+        4380,
+        4470
+      ],
+      "payload_span": [
+        4412,
+        4502
+      ],
+      "role": "proximity baseline update",
+      "runtime_span": [
+        "0x441c",
+        "0x4476"
+      ],
+      "sha256": "5a2bb79ea819a1be4aed5603f754cb2304ace76727633e535eab05aab07b12a3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        4470,
+        4472
+      ],
+      "payload_span": [
+        4502,
+        4504
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x4476",
+        "0x4478"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        4472,
+        4480
+      ],
+      "payload_span": [
+        4504,
+        4512
+      ],
+      "role": "proximity helper two-word literals",
+      "runtime_span": [
+        "0x4478",
+        "0x4480"
+      ],
+      "sha256": "6622eb0a97180dc0c0a8b0d260a90ee99f56d7d20c1bcca62c47976066f24888"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        4480,
+        4498
+      ],
+      "payload_span": [
+        4512,
+        4530
+      ],
+      "role": "Cy_SysLib_DelayCycles",
+      "runtime_span": [
+        "0x4480",
+        "0x4492"
+      ],
+      "sha256": "a8b62136d338c6dc91e6f900f19cb30344601be2bc97b168940ca57281293760"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        4498,
+        4506
+      ],
+      "payload_span": [
+        4530,
+        4538
+      ],
+      "role": "Cy_SysLib_EnterCriticalSection",
+      "runtime_span": [
+        "0x4492",
+        "0x449a"
+      ],
+      "sha256": "720733fcf19a5635fcab0791fcc2b007294712bb27536443ff79490821c168cf"
+    },
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        4506,
+        4512
+      ],
+      "payload_span": [
+        4538,
+        4544
+      ],
+      "role": "Cy_SysLib_ExitCriticalSection",
+      "runtime_span": [
+        "0x449a",
+        "0x44a0"
+      ],
+      "sha256": "379ef840451b3bf5f9903b215cd3fe49e26244e0b6b8afe47b9e5c37a1ee1ca2"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        4512,
+        4532
+      ],
+      "payload_span": [
+        4544,
+        4564
+      ],
+      "role": "platform sequence",
+      "runtime_span": [
+        "0x44a0",
+        "0x44b4"
+      ],
+      "sha256": "d83fed792389ee352cf5cc6f61a748bf07db6d500eee10e3ae3d84e9119f188d"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "code",
+      "flash_span": [
+        4532,
+        4548
+      ],
+      "payload_span": [
+        4564,
+        4580
+      ],
+      "role": "startup passthrough sequence",
+      "runtime_span": [
+        "0x44b4",
+        "0x44c4"
+      ],
+      "sha256": "b4189e98cd6e625662281356f2bb4dad76c65525006ac02f4ed67690594f54cd"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        4548,
+        4560
+      ],
+      "payload_span": [
+        4580,
+        4592
+      ],
+      "role": "platform sequence wrapper",
+      "runtime_span": [
+        "0x44c4",
+        "0x44d0"
+      ],
+      "sha256": "c6aa537f5fd796298d8cced036f927788ac3ac35918d192bf92bf80476ab9287"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
