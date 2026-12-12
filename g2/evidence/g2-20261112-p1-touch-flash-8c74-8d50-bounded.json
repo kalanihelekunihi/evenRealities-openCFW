@@ -1,0 +1,237 @@
+{
+  "basis": [
+    "Flash address validation and row number routines match locked ledger hashes.",
+    "Three flash clock routines match their locked hashes and have separate literal pools."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 11,
+    "code_candidate_bytes_per_view": 162,
+    "data_candidate_bytes_per_view": 56,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-836/001/coverage-draft.jsonl",
+      "sha256": "ba2eb9ed139f00a8d0215b0aa3fc22ad5392ec610f6e145e87e540091edd54e0"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Flash clock semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "code",
+      "flash_span": [
+        22900,
+        22948
+      ],
+      "payload_span": [
+        22932,
+        22980
+      ],
+      "role": "flash address validator",
+      "runtime_span": [
+        "0x8c74",
+        "0x8ca4"
+      ],
+      "sha256": "cbd3a9c41a0cf160f7a5b575f7d39cfd0e50a6acbc5f680a318b5a155240c08a"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22948,
+        22952
+      ],
+      "payload_span": [
+        22980,
+        22984
+      ],
+      "role": "flash address bound literal",
+      "runtime_span": [
+        "0x8ca4",
+        "0x8ca8"
+      ],
+      "sha256": "69b89f75a405c4d3493cea7b0ee57c46fc0a9d4bd5942e53cdb42f498ae7b731"
+    },
+    {
+      "candidate_bytes": 22,
+      "candidate_kind": "code",
+      "flash_span": [
+        22952,
+        22974
+      ],
+      "payload_span": [
+        22984,
+        23006
+      ],
+      "role": "flash row number helper",
+      "runtime_span": [
+        "0x8ca8",
+        "0x8cbe"
+      ],
+      "sha256": "aadf0c1f880872ec675b3b2ef2cf8c5949bf577678585f172e7f3225c86f64af"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        22974,
+        22976
+      ],
+      "payload_span": [
+        23006,
+        23008
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x8cbe",
+        "0x8cc0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22976,
+        22980
+      ],
+      "payload_span": [
+        23008,
+        23012
+      ],
+      "role": "row number offset literal",
+      "runtime_span": [
+        "0x8cc0",
+        "0x8cc4"
+      ],
+      "sha256": "69b89f75a405c4d3493cea7b0ee57c46fc0a9d4bd5942e53cdb42f498ae7b731"
+    },
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "code",
+      "flash_span": [
+        22980,
+        23020
+      ],
+      "payload_span": [
+        23012,
+        23052
+      ],
+      "role": "flash clock backup",
+      "runtime_span": [
+        "0x8cc4",
+        "0x8cec"
+      ],
+      "sha256": "00608f73dbd6cebaab852b754fc9b15d20673411d188209d5de7fc66746b7650"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        23020,
+        23040
+      ],
+      "payload_span": [
+        23052,
+        23072
+      ],
+      "role": "flash clock backup literals",
+      "runtime_span": [
+        "0x8cec",
+        "0x8d00"
+      ],
+      "sha256": "951b527ba9bf7f489b3150668a47a68d4815f09c9dc5fb31df8b28fb0fda4dfa"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        23040,
+        23060
+      ],
+      "payload_span": [
+        23072,
+        23092
+      ],
+      "role": "flash clock configuration",
+      "runtime_span": [
+        "0x8d00",
+        "0x8d14"
+      ],
+      "sha256": "a8feabbc230d42d4f6130efb6d2f3fdaccf354b2968d2c01a43f9354416c3a65"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        23060,
+        23072
+      ],
+      "payload_span": [
+        23092,
+        23104
+      ],
+      "role": "flash clock configuration literals",
+      "runtime_span": [
+        "0x8d14",
+        "0x8d20"
+      ],
+      "sha256": "802d4311a35e1c633515a47bd525a9cec19fde4cea88fb006073e88b235b4ded"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "code",
+      "flash_span": [
+        23072,
+        23104
+      ],
+      "payload_span": [
+        23104,
+        23136
+      ],
+      "role": "flash clock restore",
+      "runtime_span": [
+        "0x8d20",
+        "0x8d40"
+      ],
+      "sha256": "87c90c6fccc8b1a732773938d6a3bda4fc1f6b0e6696aaa03ad290f741211af3"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        23104,
+        23120
+      ],
+      "payload_span": [
+        23136,
+        23152
+      ],
+      "role": "flash clock restore literals",
+      "runtime_span": [
+        "0x8d40",
+        "0x8d50"
+      ],
+      "sha256": "76804b7219dcd6a47d019254d38fd34e2f05c6c8587ef5f66bc0dedf2ada5990"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
