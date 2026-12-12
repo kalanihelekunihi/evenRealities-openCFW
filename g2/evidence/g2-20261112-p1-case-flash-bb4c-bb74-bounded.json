@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Disassembly anchors bound sensor mode toggle in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 30,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1212/001/coverage-draft.jsonl",
+      "sha256": "20300a3608f1dfc5eea9eff21f25153d103632f2fd2a0ea97a87483ff21e3915"
+    }
+  },
+  "limits": [
+    "The sensor mode toggle behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        47948,
+        47978
+      ],
+      "payload_span": [
+        47980,
+        48010
+      ],
+      "role": "sensor mode toggle",
+      "runtime_span": [
+        "0x800bb4c",
+        "0x800bb6a"
+      ],
+      "sha256": "0700ee7eef7774955dfb0b4524bdb6af6d7f7f8dbfe48907def20dadf5972f1d"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        47978,
+        47980
+      ],
+      "payload_span": [
+        48010,
+        48012
+      ],
+      "role": "mode toggle alignment",
+      "runtime_span": [
+        "0x800bb6a",
+        "0x800bb6c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        47980,
+        47988
+      ],
+      "payload_span": [
+        48012,
+        48020
+      ],
+      "role": "mode state literals",
+      "runtime_span": [
+        "0x800bb6c",
+        "0x800bb74"
+      ],
+      "sha256": "7588cd7aa0a45ed4a19c4177ef80a1c0ef9fdff544dee557f70533d459cbb111"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

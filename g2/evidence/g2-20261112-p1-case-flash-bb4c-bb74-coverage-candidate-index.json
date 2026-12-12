@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1213/001/receipt.json",
+      "sha256": "03711516fca8d0757c3d1d9be0df1ed5e5808171cfe0408cce2497d1f0155f0f"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1213/001/classify.py",
+      "sha256": "679a79413e9015821025f1aa72d1cd18970b83404a921a92acc88d73e82737a9"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1213/001/coverage-draft.jsonl",
+      "sha256": "c7fef4973c77bdb68a972a0dae1e4a4ddf191f5209e8bcc7a4f23889bf26fcb6"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-bb4c-bb74-bounded.json",
+      "sha256": "9ec32c9b947527814f8beba592e70cf1566fabffc8710b6b2adef3cac2d145ca"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 30,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9575
+  },
+  "limits": [
+    "The sensor mode toggle behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor mode toggle at image offset 0xbb4c-0xbb74, coverage draft 1213.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
