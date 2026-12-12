@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1415/001/receipt.json",
+      "sha256": "e93c0bf19c5aaef8bf2a8f1c96fd2fedd9c91e6438596a5c18bc4f06951924b5"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1415/001/classify.py",
+      "sha256": "eb540ace5035da4e88f145961be025f261c549b8e88d90894c977e24fa2df0e6"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1415/001/coverage-draft.jsonl",
+      "sha256": "ea97cba3a4f32ef98e3b041a55e92f2845503dcb1355213001b8b932cc2e5e17"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-29374-2937c-bounded.json",
+      "sha256": "0d4569f964b1cd5aeadbada378303ac72fe1f99fa5609be065ab9d2348838dd1"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 8,
+    "rows": 10140
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main menu rubber band animation exec callback raw [168820,168828) and wrapped [168852,168860) candidate; draft 1415.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
