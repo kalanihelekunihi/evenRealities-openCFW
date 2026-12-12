@@ -1,0 +1,99 @@
+{
+  "bindings": {
+    "audio_clock_set": "0x4c37fe",
+    "audio_clock_user": "0x4c37a8",
+    "audio_xtal_status": "0x480c56",
+    "audio_xtal_wait": "0x4c3d70",
+    "g2_stock_ram_200001c8": "0x200001c8",
+    "g2_stock_ram_20074228": "0x20074228",
+    "g2_stock_ram_20074f30": "0x20074f30",
+    "stock_oscillator": "0x4809c4",
+    "stock_save_irq": "0x473940"
+  },
+  "candidate_bundle_sha256": "5e3c10893d0f76e56f0a8ae331974df1ae9bf9183bd89d87adf0d1a06625846a",
+  "candidate_payload_sha256": "03a06b0be9abcc4a91c0397b70c80f22c5c7258d1624c3869311a5d055aaee5f",
+  "candidate_report_sha256": "bfbf3220b7c56dc2f30e43c845db4c8df5210a6066f4d3e5e9f32b61483f91ab",
+  "compile_mode": "GNU pure code, two-byte alignment, size optimization for this caller",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The alternate oscillator startup branch and a stabilizing wait were not directly stimulated in this milestone.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main XTAL request consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2867652,
+    "apollo_main_source_built_bytes": 1874
+  },
+  "provider_address": "0x4c3d9e",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "81fbc2e6ac72f2a7d898615f21472f76eccc3e67a2edbc48f42717c24b35760c",
+    "direct_case_method": "Capture first R0 and bitmap at stock or candidate return instruction; later stepping after return is excluded.",
+    "direct_cases": [
+      {
+        "bitmap_word_after": 0,
+        "candidate_log_sha256": "46db93c167f9f3487b1c8e237bde2c79c51c3c63dfde0672d498dae057141c99",
+        "case": "missing_board",
+        "return": 7,
+        "stock_log_sha256": "abb92041765765a87b2e17b40548f53bfc423226d68fd8282279d6c990a81238"
+      },
+      {
+        "bitmap_word_after": 2,
+        "candidate_log_sha256": "67d7f77d81b2f46594707a9c28337f9ca3b6f21adff4e4fce9f922a6a54250db",
+        "case": "already_held",
+        "return": 0,
+        "stock_log_sha256": "72ce18a934fab30d8b2432c6b9ac0f81d616d21c20ec988153e095d99af3a615"
+      },
+      {
+        "bitmap_word_after": 0,
+        "candidate_log_sha256": "373203132a2038f8b3ccea583a2e969bd3c19767662c414447c0b2a68e43db1b",
+        "case": "conflicting_mode",
+        "return": 3,
+        "stock_log_sha256": "b6c80e8b75a5510fc62bc0a7197095b294bc3870bb480c386cfe327710b494c6"
+      },
+      {
+        "bitmap_word_after": 2,
+        "candidate_log_sha256": "a2f32405cce5ad8b0a423c5d2915616cc613dceaba0c404bebfc59bae8248a9a",
+        "case": "first_request",
+        "return": 0,
+        "stock_log_sha256": "73705444b25af9046d548b74ddc5d381a155e54397708550c79d4929a238722b"
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clock/xtal-request/request.c",
+  "source_provider_bytes": 246,
+  "source_region_sha256": "365cb0a62ac67ed63d7d167dcda7448a04ea2f1a9aaa79c30a024138a6de63e0",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 252,
+  "validation": {
+    "apollo_main_sources_build": "2738/2738 compiled, zero duplicate strong symbols, zero known failures from unchanged C sources in preceding milestone",
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_clock_provider_bytes": "all seven preceding clock/XTAL source providers unchanged",
+    "prior_xtal_release_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
