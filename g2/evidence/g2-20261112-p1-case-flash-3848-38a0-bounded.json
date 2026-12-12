@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The glasses charge side select span has a distinct Thumb entry and return.",
+    "Its data or alignment follows the return instruction."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 82,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-963/001/coverage-draft.jsonl",
+      "sha256": "4229f56b82f552d8becbf235c76a3ac267cf3af03f0628ee4c5f6a836005b4ed"
+    }
+  },
+  "limits": [
+    "The glasses charge side select behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 82,
+      "candidate_kind": "code",
+      "flash_span": [
+        14408,
+        14490
+      ],
+      "payload_span": [
+        14440,
+        14522
+      ],
+      "role": "glasses charge side select",
+      "runtime_span": [
+        "0x8003848",
+        "0x800389a"
+      ],
+      "sha256": "e89e5d0054e1a24a64dff9a6a90f6cb838ad38fb1d52843c3362bb040410e791"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        14490,
+        14492
+      ],
+      "payload_span": [
+        14522,
+        14524
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x800389a",
+        "0x800389c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        14492,
+        14496
+      ],
+      "payload_span": [
+        14524,
+        14528
+      ],
+      "role": "charge state pointer literal",
+      "runtime_span": [
+        "0x800389c",
+        "0x80038a0"
+      ],
+      "sha256": "9a9b0ed79b0923811f6908e12ab69558e16bb95ec48bbb3f36528abc6871e0d1"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

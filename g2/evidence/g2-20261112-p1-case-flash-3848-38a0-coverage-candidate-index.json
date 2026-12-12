@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-964/001/receipt.json",
+      "sha256": "90a6deea098bbfe7cca6b35767a2d3c0dc0b9efec609b69ea20f1c6aff15ed6d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-964/001/classify.py",
+      "sha256": "f1f580dae218bdd491a59a02a3e79da0927b665995d0ba639c136b06c53d93d9"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-964/001/coverage-draft.jsonl",
+      "sha256": "c71a5882e9e33cc017eadb65b1f5043743b58d9dadafe7816f7daac257e2aa2d"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3848-38a0-bounded.json",
+      "sha256": "33392a1da7f94f2963e0070f0358ad64e78af4a0c748d14674425ecf12e6e06d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 82,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8137
+  },
+  "limits": [
+    "The glasses charge side select behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case glasses charge side select at image offset 0x3848-0x38a0, coverage draft 964.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
