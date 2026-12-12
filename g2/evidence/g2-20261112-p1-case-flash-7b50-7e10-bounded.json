@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The inline island holds OTA, charge, reset, and response logging strings plus a fixed command template.",
+    "The next executable island resumes at 0x7e10."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 704,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1067/001/coverage-draft.jsonl",
+      "sha256": "d9a02c022e7e86fb866820528a8a8400276a5ae48285687b9cb71167bc01705f"
+    }
+  },
+  "limits": [
+    "The policy thread second inline data behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "data",
+      "flash_span": [
+        31568,
+        31620
+      ],
+      "payload_span": [
+        31600,
+        31652
+      ],
+      "role": "OTA failure log string slot",
+      "runtime_span": [
+        "0x8007b50",
+        "0x8007b84"
+      ],
+      "sha256": "9f0b66c366339423ab38c8918d8e4ae4696c9f546ee441fc35eea4d925f31cb8"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        31620,
+        31624
+      ],
+      "payload_span": [
+        31652,
+        31656
+      ],
+      "role": "line ending string slot",
+      "runtime_span": [
+        "0x8007b84",
+        "0x8007b88"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        31624,
+        31628
+      ],
+      "payload_span": [
+        31656,
+        31660
+      ],
+      "role": "logging state pointer",
+      "runtime_span": [
+        "0x8007b88",
+        "0x8007b8c"
+      ],
+      "sha256": "a126fa3d70e4eb3f162a97e42ba00d0c29bf54aa2debbb568a4fae40f8a5e519"
+    },
+    {
+      "candidate_bytes": 632,
+      "candidate_kind": "data",
+      "flash_span": [
+        31628,
+        32260
+      ],
+      "payload_span": [
+        31660,
+        32292
+      ],
+      "role": "charging standby reset and OTA diagnostic strings",
+      "runtime_span": [
+        "0x8007b8c",
+        "0x8007e04"
+      ],
+      "sha256": "95f779d90bb7d20341a7a923bb685219eb8edee4a1324cf13ae0ee138c7bcc7f"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        32260,
+        32272
+      ],
+      "payload_span": [
+        32292,
+        32304
+      ],
+      "role": "fixed policy command template",
+      "runtime_span": [
+        "0x8007e04",
+        "0x8007e10"
+      ],
+      "sha256": "2c9565eb68b8b6ded580939ab22d1ee71b4ec6d40fea0d779c0ddce653d84eea"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

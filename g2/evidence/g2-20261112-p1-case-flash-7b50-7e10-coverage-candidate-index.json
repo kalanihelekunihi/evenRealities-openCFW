@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1068/001/receipt.json",
+      "sha256": "2347ffbcdd1f0913b665404853142a29b06be2599e290483afc260abdc9d2b33"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1068/001/classify.py",
+      "sha256": "1868d319ee4278e42ade4cdbeb43b0bfca6284f2b53d39f9d09ab4a5dc760249"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1068/001/coverage-draft.jsonl",
+      "sha256": "bfd4367c8b9ec4c22fcf96020f02d02173fc4ed471b19a0f93b09bcd0935e2de"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-7b50-7e10-bounded.json",
+      "sha256": "212b3d2d6f1dfc166656acac8357cc34832d6db8fd1660ad9747cc24922a9408"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 704,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8885
+  },
+  "limits": [
+    "The policy thread second inline data behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case policy thread second inline data island at image offset 0x7b50-0x7e10, coverage draft 1068.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
