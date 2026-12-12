@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "Seven contiguous ledgered Thumb routines have distinct locked byte hashes and bounded entries and exits.",
+    "The routines cover widget active checks, raw count access, data pointer lookup, and configuration integrity."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 284,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-825/001/coverage-draft.jsonl",
+      "sha256": "ba89a61ea4e24ca35276113fac5e5f79a7a53e597aab8541a1c2b21f6d21d768"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        18936,
+        18948
+      ],
+      "payload_span": [
+        18968,
+        18980
+      ],
+      "role": "CapSense any low-power widget active",
+      "runtime_span": [
+        "0x7cf8",
+        "0x7d04"
+      ],
+      "sha256": "f7ac013b016d26823e8e0794daa3efa0443dceb9a4993dd9afc3f555fc2cb06d"
+    },
+    {
+      "candidate_bytes": 50,
+      "candidate_kind": "code",
+      "flash_span": [
+        18948,
+        18998
+      ],
+      "payload_span": [
+        18980,
+        19030
+      ],
+      "role": "CapSense widget active check",
+      "runtime_span": [
+        "0x7d04",
+        "0x7d36"
+      ],
+      "sha256": "e891e275255ea5adb71dfc1f5cff7b17f749f9331bfbab43e8ffa4e39bd84cca"
+    },
+    {
+      "candidate_bytes": 54,
+      "candidate_kind": "code",
+      "flash_span": [
+        18998,
+        19052
+      ],
+      "payload_span": [
+        19030,
+        19084
+      ],
+      "role": "CapSense sensor raw count read",
+      "runtime_span": [
+        "0x7d36",
+        "0x7d6c"
+      ],
+      "sha256": "7a3c8b8de900c494da9962bd076682f53545e63cd6234e5ec3c11e43b68cb94c"
+    },
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        19052,
+        19090
+      ],
+      "payload_span": [
+        19084,
+        19122
+      ],
+      "role": "CapSense widget data pointer",
+      "runtime_span": [
+        "0x7d6c",
+        "0x7d92"
+      ],
+      "sha256": "5481d8910d37b64d4cc0f223089f50fb3a50fa998e95a14425da38ee602fdab0"
+    },
+    {
+      "candidate_bytes": 76,
+      "candidate_kind": "code",
+      "flash_span": [
+        19090,
+        19166
+      ],
+      "payload_span": [
+        19122,
+        19198
+      ],
+      "role": "CapSense configuration integrity check",
+      "runtime_span": [
+        "0x7d92",
+        "0x7dde"
+      ],
+      "sha256": "305059b8256a3c4645a944b46d59cb48a7a0b2c6f146cd4c43fdd6a96f565e5a"
+    },
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        19166,
+        19204
+      ],
+      "payload_span": [
+        19198,
+        19236
+      ],
+      "role": "CapSense widget enabled check",
+      "runtime_span": [
+        "0x7dde",
+        "0x7e04"
+      ],
+      "sha256": "04863cc89e87cbbf1c246de7a064379bdf28500b2bff60ede7f1037845b65bf6"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "code",
+      "flash_span": [
+        19204,
+        19220
+      ],
+      "payload_span": [
+        19236,
+        19252
+      ],
+      "role": "touch small status helper",
+      "runtime_span": [
+        "0x7e04",
+        "0x7e14"
+      ],
+      "sha256": "f70ee582797134cef238fbfc65c959c65794400cb5f8a2901f64e4750ed6a61f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
