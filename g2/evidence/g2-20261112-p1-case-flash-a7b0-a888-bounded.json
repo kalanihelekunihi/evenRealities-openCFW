@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "Four adjacent RTOS wrappers handle delay, event flag clearing, retrieval, and creation.",
+    "Each checks context or arguments before returning; alignment follows."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 214,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1155/001/coverage-draft.jsonl",
+      "sha256": "bbe595bf8ec097155d960d942c1720c3781ac24809ceffd9c1c1b86cfa3291fc"
+    }
+  },
+  "limits": [
+    "The RTOS delay and event flag wrappers behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        42928,
+        42962
+      ],
+      "payload_span": [
+        42960,
+        42994
+      ],
+      "role": "RTOS delay wrapper",
+      "runtime_span": [
+        "0x800a7b0",
+        "0x800a7d2"
+      ],
+      "sha256": "808e919e6d5d21b4817bbde276082ae67f0c6f4aa562b5bb2cf2b59456d46a72"
+    },
+    {
+      "candidate_bytes": 68,
+      "candidate_kind": "code",
+      "flash_span": [
+        42962,
+        43030
+      ],
+      "payload_span": [
+        42994,
+        43062
+      ],
+      "role": "RTOS event flag clear",
+      "runtime_span": [
+        "0x800a7d2",
+        "0x800a816"
+      ],
+      "sha256": "1a6854fcf36bc6bdefc403296ff9db1b488119733498a84abf8d067015df695f"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "code",
+      "flash_span": [
+        43030,
+        43062
+      ],
+      "payload_span": [
+        43062,
+        43094
+      ],
+      "role": "RTOS event flag get",
+      "runtime_span": [
+        "0x800a816",
+        "0x800a836"
+      ],
+      "sha256": "600b85e2b8ef544741867cdcedd07d07e3e2111e354809e224ca75614c08aa65"
+    },
+    {
+      "candidate_bytes": 80,
+      "candidate_kind": "code",
+      "flash_span": [
+        43062,
+        43142
+      ],
+      "payload_span": [
+        43094,
+        43174
+      ],
+      "role": "RTOS event flag create wrapper",
+      "runtime_span": [
+        "0x800a836",
+        "0x800a886"
+      ],
+      "sha256": "2cb7cb0293c372554e3750c8cd3d54940e3af720ecf61e0abb0ef847c1d9b6d5"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        43142,
+        43144
+      ],
+      "payload_span": [
+        43174,
+        43176
+      ],
+      "role": "event wrapper alignment",
+      "runtime_span": [
+        "0x800a886",
+        "0x800a888"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
