@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The ledgered event dispatcher has a bounded Thumb entry, return, and distinct locked byte hash.",
+    "The aligned trailing NOP and two literal words are separated from its routine body."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 266,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-814/001/coverage-draft.jsonl",
+      "sha256": "e3fc237365cd10cea7c44c12041f8a66248ecbfff1b68b7b91fb5b5f6d5ec2ab"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Dispatcher semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 266,
+      "candidate_kind": "code",
+      "flash_span": [
+        14272,
+        14538
+      ],
+      "payload_span": [
+        14304,
+        14570
+      ],
+      "role": "touch event dispatcher",
+      "runtime_span": [
+        "0x6ac0",
+        "0x6bca"
+      ],
+      "sha256": "a23e3a5e51a9e09ff72ba298701931212de059c566c48432f7898e2bbcdb3cc5"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        14538,
+        14540
+      ],
+      "payload_span": [
+        14570,
+        14572
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x6bca",
+        "0x6bcc"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        14540,
+        14548
+      ],
+      "payload_span": [
+        14572,
+        14580
+      ],
+      "role": "event dispatcher stack and register literals",
+      "runtime_span": [
+        "0x6bcc",
+        "0x6bd4"
+      ],
+      "sha256": "afc33967b5e488a3da2e1a4a37a5f5c0bb71417fb6c5ad51f0a196ae8bdee42d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
