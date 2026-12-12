@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The Thumb bringup path branches to its local return and loads four adjacent literal words.",
+    "The short wrapper returns after a direct call and loads two adjacent literal words."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 98,
+    "data_candidate_bytes_per_view": 24,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-758/001/coverage-draft.jsonl",
+      "sha256": "e895761666d7a377d5bf0797ffa9824d147f30e13176981d0c355adc54a1f105"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Called routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 86,
+      "candidate_kind": "code",
+      "flash_span": [
+        1504,
+        1590
+      ],
+      "payload_span": [
+        1536,
+        1622
+      ],
+      "role": "product bringup routine",
+      "runtime_span": [
+        "0x38e0",
+        "0x3936"
+      ],
+      "sha256": "4f0dd0098f258592123cdb89a2ccda97f650c40d37b97a7b732d71f5d82cc0fd"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        1590,
+        1592
+      ],
+      "payload_span": [
+        1622,
+        1624
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x3936",
+        "0x3938"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        1592,
+        1608
+      ],
+      "payload_span": [
+        1624,
+        1640
+      ],
+      "role": "bringup four-word literal pool",
+      "runtime_span": [
+        "0x3938",
+        "0x3948"
+      ],
+      "sha256": "0493b69926704af1142b3328a785102baa9bc6cf0daee09cf23b836c7410d035"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        1608,
+        1620
+      ],
+      "payload_span": [
+        1640,
+        1652
+      ],
+      "role": "platform configuration wrapper",
+      "runtime_span": [
+        "0x3948",
+        "0x3954"
+      ],
+      "sha256": "22cf82a138649f908101fbfa91f91a3322e7b067c6d1795eee222790db44d52e"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        1620,
+        1628
+      ],
+      "payload_span": [
+        1652,
+        1660
+      ],
+      "role": "wrapper two-word literal pool",
+      "runtime_span": [
+        "0x3954",
+        "0x395c"
+      ],
+      "sha256": "fb1c9469910a59ab7f9a65ebb6eb4bca0bb39dbeb3120fe8826bac3d38b5b597"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
