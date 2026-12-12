@@ -1,0 +1,83 @@
+{
+  "bindings": {
+    "stock_delay": "0x4807a0"
+  },
+  "candidate_bundle_sha256": "827b3c9c905530f396b69a5b4b5a7036b305c4c57c3d281a22dbe4609cb8d0f3",
+  "candidate_payload_sha256": "0e6cb83e51d7a4bc77d62723ef0c38fdee55f57d7f4aee034ab6e74e8b45aba7",
+  "candidate_report_sha256": "372410fcc1ab496b666c15b214fbab9414ad04195c093e399c256a62e4d7329a",
+  "compile_mode": "GNU pure code, two-byte alignment, size optimization for this caller",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main oscillator counter wait consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2867620,
+    "apollo_main_source_built_bytes": 1906
+  },
+  "provider_address": "0x4c387e",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "7c84a6479acd90b3b435dddab5962cf8caedbbb9d1dc31f1eab3d7736a90ca45",
+    "countdown_method": "Run stock and candidate after four virtual seconds of normal boot to initialize delay timing; capture counter at the return hook before scratch RAM reuse.",
+    "direct_cases": [
+      {
+        "candidate_counter_at_return": 0,
+        "candidate_log_sha256": "052767953747167070d32df01a96a395b20fe3be894381933e8819398c4930b9",
+        "case": "zero_counter",
+        "stock_counter_at_return": 0,
+        "stock_log_sha256": "3cc3f939f1df38da8aa7684fefabbbe229042200c278799ab19f8aa03c7ff98f"
+      },
+      {
+        "candidate_counter_at_return": 5,
+        "candidate_log_sha256": "2222fd139927a961941b29b277dd124da2cac06647128b9cc1da7b64508e87a3",
+        "case": "cleared_flag",
+        "stock_counter_at_return": 5,
+        "stock_log_sha256": "8c46b5d94f8281d7519db08c8f1a396089218d3c7d6351ea65073e7a3234afbf"
+      },
+      {
+        "candidate_counter_at_return": 0,
+        "candidate_log_sha256": "db43358e169dd25045d2a42c49dea21a244a2a9a5a8dd36a3dd90ac1884150d7",
+        "case": "countdown_after_boot",
+        "stock_counter_at_return": 0,
+        "stock_log_sha256": "d5a1c52c7197ce28cbe3c23f60f5ee80ffe2e49b6b694128b7af82cc0feba141"
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clock/xtal-request/request.c",
+  "source_provider_bytes": 32,
+  "source_region_sha256": "7430dfb5554d73ad53f78a2b22ab7a50293612a9a9f567b23fcabbf678fb61a9",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 34,
+  "validation": {
+    "apollo_main_sources_build": "2738/2738 compiled, zero duplicate strong symbols, zero known failures from unchanged C sources in preceding milestone",
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_clock_provider_bytes": "all eight preceding clock/XTAL source providers unchanged",
+    "prior_xtal_request_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}

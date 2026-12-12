@@ -126,6 +126,10 @@ XTAL_REQUEST_BINDINGS = {
     "stock_oscillator": 0x4809C4,
     "stock_save_irq": 0x473940,
 }
+CLOCK_COUNTER_WAIT_SOURCE = XTAL_REQUEST_SOURCE
+CLOCK_COUNTER_WAIT_ADDRESS = 0x4C387E
+CLOCK_COUNTER_WAIT_PROVIDER_SIZE = 32
+CLOCK_COUNTER_WAIT_BINDINGS = {"stock_delay": 0x4807A0}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -157,7 +161,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_clock_set: bool = False, with_clock_bit_count: bool = False,
           with_clock_any: bool = False, with_clock_count: bool = False,
           with_xtal_status: bool = False, with_xtal_release: bool = False,
-          with_xtal_request: bool = False) -> None:
+          with_xtal_request: bool = False,
+          with_clock_counter_wait: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -192,6 +197,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("XTAL release overlay requires the preceding status overlay")
     if with_xtal_request and not with_xtal_release:
         raise ValueError("XTAL request overlay requires the preceding release overlay")
+    if with_clock_counter_wait and not with_xtal_request:
+        raise ValueError("clock counter wait overlay requires the preceding XTAL request overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -938,6 +945,38 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                     "source_region_sha256": digest(request_provider),
                                     "bindings": {name: hex(value) for name, value in XTAL_REQUEST_BINDINGS.items()},
                                     "compile_command": request_command, "link_command": request_link}
+        clock_counter_wait_receipt = None
+        if with_clock_counter_wait:
+            counter_offset = WRAPPER_SIZE + CLOCK_COUNTER_WAIT_ADDRESS - LOAD_ADDRESS
+            counter_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= counter_offset and
+                                  counter_offset + CLOCK_COUNTER_WAIT_PROVIDER_SIZE <= region["end"]), None)
+            if counter_owner is None or counter_owner["owner"] != "binary-pull-through":
+                raise ValueError("clock counter wait region is not stock-backed in baseline")
+            counter_matches = [item for item in functions(request_obj)
+                               if item["symbol"] == "audio_clock_counter_wait"]
+            if len(counter_matches) != 1 or counter_matches[0]["size"] != CLOCK_COUNTER_WAIT_PROVIDER_SIZE:
+                raise ValueError("clock counter wait is not a bounded 32-byte function")
+            if any(item["kind"] != "code" for item in counter_matches[0]["content_ranges"]):
+                raise ValueError("clock counter wait pure-code body contains embedded data")
+            if {item["symbol"] for item in counter_matches[0]["relocation_records"]} != set(CLOCK_COUNTER_WAIT_BINDINGS):
+                raise ValueError("clock counter wait stock binding set changed")
+            counter_provider, counter_link = link_function(request_obj, counter_matches[0],
+                                                           CLOCK_COUNTER_WAIT_ADDRESS, CLOCK_COUNTER_WAIT_BINDINGS,
+                                                           stage / "clock-counter-wait-linked")
+            if len(counter_provider) != CLOCK_COUNTER_WAIT_PROVIDER_SIZE:
+                raise ValueError("clock counter wait linked body changed size")
+            image[counter_offset:counter_offset + CLOCK_COUNTER_WAIT_PROVIDER_SIZE] = counter_provider
+            providers.append((counter_offset, CLOCK_COUNTER_WAIT_PROVIDER_SIZE))
+            (stage / "clock-counter-wait-provider.bin").write_bytes(counter_provider)
+            clock_counter_wait_receipt = {"source": str(CLOCK_COUNTER_WAIT_SOURCE),
+                                          "source_sha256": digest((ROOT / CLOCK_COUNTER_WAIT_SOURCE).read_bytes()),
+                                          "address": hex(CLOCK_COUNTER_WAIT_ADDRESS),
+                                          "bytes": CLOCK_COUNTER_WAIT_PROVIDER_SIZE,
+                                          "stock_sha256": digest(stock[counter_offset:counter_offset + CLOCK_COUNTER_WAIT_PROVIDER_SIZE]),
+                                          "source_region_sha256": digest(counter_provider),
+                                          "bindings": {name: hex(value) for name, value in CLOCK_COUNTER_WAIT_BINDINGS.items()},
+                                          "compile_command": request_command, "link_command": counter_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -998,6 +1037,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "xtal_status_provider": xtal_status_receipt,
             "xtal_release_provider": xtal_release_receipt,
             "xtal_request_provider": xtal_request_receipt,
+            "clock_counter_wait_provider": clock_counter_wait_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1048,6 +1088,8 @@ if __name__ == "__main__":
                         help="also replace the 88-byte XTAL release function")
     parser.add_argument("--with-xtal-request", action="store_true",
                         help="also replace the 246-byte XTAL request function")
+    parser.add_argument("--with-clock-counter-wait", action="store_true",
+                        help="also replace the 32-byte oscillator counter wait function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1055,4 +1097,4 @@ if __name__ == "__main__":
           args.with_clock_release, args.with_clock_release_all, args.with_clock_user,
           args.with_clock_set, args.with_clock_bit_count, args.with_clock_any,
           args.with_clock_count, args.with_xtal_status, args.with_xtal_release,
-          args.with_xtal_request)
+          args.with_xtal_request, args.with_clock_counter_wait)
