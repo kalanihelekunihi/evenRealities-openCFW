@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The routine initializes a transport record, applies a policy constant, attaches it, and routes errors to a fail stop helper.",
+    "Peripheral, record, and policy literals follow the return instruction."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 108,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1051/001/coverage-draft.jsonl",
+      "sha256": "921f460fcf8db1b681487cbeed56dc53713e7b3f06bc51c5718f34a59d877c25"
+    }
+  },
+  "limits": [
+    "The transport record initialization behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 108,
+      "candidate_kind": "code",
+      "flash_span": [
+        26864,
+        26972
+      ],
+      "payload_span": [
+        26896,
+        27004
+      ],
+      "role": "transport record initialization and attach",
+      "runtime_span": [
+        "0x80068f0",
+        "0x800695c"
+      ],
+      "sha256": "5b0936ba3ab04ff69515498ef3da358167ad5f4e2b0b577ff04532562d498945"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26972,
+        26976
+      ],
+      "payload_span": [
+        27004,
+        27008
+      ],
+      "role": "peripheral register pointer",
+      "runtime_span": [
+        "0x800695c",
+        "0x8006960"
+      ],
+      "sha256": "2e93e362c6b84fef67ef7cf6b989240ebfa8e3fe92d0c7ece846194534404a52"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26976,
+        26980
+      ],
+      "payload_span": [
+        27008,
+        27012
+      ],
+      "role": "transport record pointer",
+      "runtime_span": [
+        "0x8006960",
+        "0x8006964"
+      ],
+      "sha256": "10ba876900c1bf2eaebf113aa3eae3aa220708042d461ccd40f4d49eea398087"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26980,
+        26984
+      ],
+      "payload_span": [
+        27012,
+        27016
+      ],
+      "role": "transport policy constant",
+      "runtime_span": [
+        "0x8006964",
+        "0x8006968"
+      ],
+      "sha256": "1d64915fe00dd580412d46f4eac81889f433fa1804c1467e9233f1276ad44cb3"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
