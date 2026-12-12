@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The serial read routine loops over a bounded length and calls UART providers.",
+    "An alignment halfword precedes the RAM buffer pointer loaded by the routine."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 114,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-935/001/coverage-draft.jsonl",
+      "sha256": "e18800b4428f2a5b49d3a76670914a3e2e1ad0d8a1a0a2adb33c88393e35bdb0"
+    }
+  },
+  "limits": [
+    "Serial read behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 114,
+      "candidate_kind": "code",
+      "flash_span": [
+        10540,
+        10654
+      ],
+      "payload_span": [
+        10572,
+        10686
+      ],
+      "role": "serial read 70",
+      "runtime_span": [
+        "0x292c",
+        "0x299e"
+      ],
+      "sha256": "d83acd2a7f2e817ff14dd8b3c575054abbcb6e8d13aada6b485e05e0a2095815"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        10654,
+        10656
+      ],
+      "payload_span": [
+        10686,
+        10688
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x299e",
+        "0x29a0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        10656,
+        10660
+      ],
+      "payload_span": [
+        10688,
+        10692
+      ],
+      "role": "serial buffer literal",
+      "runtime_span": [
+        "0x29a0",
+        "0x29a4"
+      ],
+      "sha256": "363bdfbf7f970524b2d8b195067ab9d31f9a95df8404ac9f1a415ac649e6ba39"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
