@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The first routine drives a flash control transaction; the second enables its peripheral path.",
+    "Literal pools follow each return and precede the next entry."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 188,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1008/001/coverage-draft.jsonl",
+      "sha256": "119dc5291ee34438612dc6f48ce08ddda64d934900800d5ea4aacd8adb011b8f"
+    }
+  },
+  "limits": [
+    "The flash transaction and peripheral enable behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 132,
+      "candidate_kind": "code",
+      "flash_span": [
+        20244,
+        20376
+      ],
+      "payload_span": [
+        20276,
+        20408
+      ],
+      "role": "flash control transaction",
+      "runtime_span": [
+        "0x8004f14",
+        "0x8004f98"
+      ],
+      "sha256": "bca22a8ea417589bad100c47034c672dedc6e750e3f179fd33e61c458eaf73b7"
+    },
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "data",
+      "flash_span": [
+        20376,
+        20400
+      ],
+      "payload_span": [
+        20408,
+        20432
+      ],
+      "role": "flash transaction pointers and masks",
+      "runtime_span": [
+        "0x8004f98",
+        "0x8004fb0"
+      ],
+      "sha256": "efcc746b6e6f725e939e124a3a10e9f2b5ce9edea9741b6ebb1846bf865966bd"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "code",
+      "flash_span": [
+        20400,
+        20456
+      ],
+      "payload_span": [
+        20432,
+        20488
+      ],
+      "role": "flash peripheral enable action",
+      "runtime_span": [
+        "0x8004fb0",
+        "0x8004fe8"
+      ],
+      "sha256": "f65f32b467c14ba4213ba37eaac1f2dbc783e73bd9bfab5ac2fd2bd9bcd5b41c"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20456,
+        20460
+      ],
+      "payload_span": [
+        20488,
+        20492
+      ],
+      "role": "flash peripheral register pointer",
+      "runtime_span": [
+        "0x8004fe8",
+        "0x8004fec"
+      ],
+      "sha256": "8f98e3a2ed50c77ca99b75f79332c4ebeb6ed262fc4bfd07d0147de6c0d9467d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
