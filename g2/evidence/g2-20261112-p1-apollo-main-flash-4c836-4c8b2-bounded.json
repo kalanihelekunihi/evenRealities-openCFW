@@ -1,0 +1,65 @@
+{
+  "basis": [
+    "Historical symbol census identifies this exact function start and end; the source map is a lead, not the oracle.",
+    "Fresh Thumb disassembly has contiguous instruction addresses from entry through terminal instruction. The locked raw image and wrapped payload bytes agree."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 124
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "historical_symbols": {
+      "path": "g2/symbols/apollo_main.tsv",
+      "sha256": "93f88d55489a9378835e666b17002e7f6ca045443d249c2aa77af4c74b02cece"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-2132/001/coverage-draft.jsonl",
+      "sha256": "0332656a850d4087f8949d0a4230e7e7a314179eea05e7714a56152eda9fc9a4"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 124,
+      "candidate_kind": "code",
+      "disassembly_instruction_count": 51,
+      "disassembly_sha256": "3c7a409c60103b949e26d5c8082bacf227f61f452207c56f67733493a9e682c4",
+      "flash_span": [
+        313398,
+        313522
+      ],
+      "payload_span": [
+        313430,
+        313554
+      ],
+      "role": "lv_draw_layer_alloc_buf Thumb body",
+      "runtime_span": [
+        "0x00484836",
+        "0x004848B2"
+      ],
+      "sha256": "0078349c629b344466413d6656bd525a40c76a10b5dae5fe15f2afd9e7a82074"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
