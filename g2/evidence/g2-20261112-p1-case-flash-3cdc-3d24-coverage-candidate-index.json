@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-980/001/receipt.json",
+      "sha256": "78fa5bbb2b118dce11d359cc9a8ef06f69dbe974e07232d8cac687b04e0f0f98"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-980/001/classify.py",
+      "sha256": "2c48f770c467660ac60b658992bf70b22839c0f43dde516fc926357c836b7382"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-980/001/coverage-draft.jsonl",
+      "sha256": "850058c5ca14f57aa205ff14ffe0d00d6e5f1cb031328a9f1e8ac4b35bace004"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3cdc-3d24-bounded.json",
+      "sha256": "43ddc936b46bf3dec2a262ce715bc3d41c9042822085d6a8e404a019852f6d1a"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 72,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8191
+  },
+  "limits": [
+    "The charge state diagnostics behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case charge state diagnostics at image offset 0x3cdc-0x3d24, coverage draft 980.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
