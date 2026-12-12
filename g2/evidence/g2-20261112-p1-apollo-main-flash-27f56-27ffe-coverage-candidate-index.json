@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1382/001/receipt.json",
+      "sha256": "cbfe85bbdbdbcbe4d869fe32169d11e0a6d6244f10624acd13767bb3a8ea5cd0"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1382/001/classify.py",
+      "sha256": "ed1d5161a74a0caa930bcd3d96d628f9ddda025f71d65c169770ec1f810a8fd0"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1382/001/coverage-draft.jsonl",
+      "sha256": "7bfe7d518640378ff7ad55478ecd38006ba00a39f08df74c766a2381e2444c15"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-27f56-27ffe-bounded.json",
+      "sha256": "2eca4d8df5ee199619c675f9e334033fdd6f59f06b312017373108188f25d060"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 168,
+    "rows": 10060
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main French Italian East Asian plural function group raw [163670,163838) and wrapped [163702,163870) candidate; draft 1382.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
