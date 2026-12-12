@@ -1,0 +1,345 @@
+{
+  "basis": [
+    "Several short helpers read status, write selected registers, and increment a counter.",
+    "Each trailing pointer or alignment is separated from its helper code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 17,
+    "code_candidate_bytes_per_view": 58,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 10
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1006/001/coverage-draft.jsonl",
+      "sha256": "65b85e20d6fea250411e95dd55563734c3bd3b7adc121668a98b074fd5801f08"
+    }
+  },
+  "limits": [
+    "The controller register and counter helpers behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        20116,
+        20126
+      ],
+      "payload_span": [
+        20148,
+        20158
+      ],
+      "role": "controller bit test",
+      "runtime_span": [
+        "0x8004e94",
+        "0x8004e9e"
+      ],
+      "sha256": "5dec2b510091957cd310155535f989998e09b1bda69697f9ddacdea44fbd9024"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        20126,
+        20138
+      ],
+      "payload_span": [
+        20158,
+        20170
+      ],
+      "role": "selected controller register write",
+      "runtime_span": [
+        "0x8004e9e",
+        "0x8004eaa"
+      ],
+      "sha256": "249cd8559567dea2085da166fd295e516469beb26a4114fee4bd90a65f3b5cad"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20138,
+        20140
+      ],
+      "payload_span": [
+        20170,
+        20172
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x8004eaa",
+        "0x8004eac"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        20140,
+        20146
+      ],
+      "payload_span": [
+        20172,
+        20178
+      ],
+      "role": "counter read",
+      "runtime_span": [
+        "0x8004eac",
+        "0x8004eb2"
+      ],
+      "sha256": "f9e9ed7deab97ba770020418c839a3824257d2e29c2f736e873b7a50a3efaeb8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20146,
+        20148
+      ],
+      "payload_span": [
+        20178,
+        20180
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004eb2",
+        "0x8004eb4"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20148,
+        20152
+      ],
+      "payload_span": [
+        20180,
+        20184
+      ],
+      "role": "counter pointer",
+      "runtime_span": [
+        "0x8004eb4",
+        "0x8004eb8"
+      ],
+      "sha256": "23ebc2c878fdf780badb1e36c94ee99039116328466a4bf89483273e8bb05bda"
+    },
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        20152,
+        20158
+      ],
+      "payload_span": [
+        20184,
+        20190
+      ],
+      "role": "controller status read one",
+      "runtime_span": [
+        "0x8004eb8",
+        "0x8004ebe"
+      ],
+      "sha256": "895117144ca352baa99d948bb32fc9b248631e995c4d281cb77b6ddb3e9ce023"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20158,
+        20160
+      ],
+      "payload_span": [
+        20190,
+        20192
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004ebe",
+        "0x8004ec0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20160,
+        20164
+      ],
+      "payload_span": [
+        20192,
+        20196
+      ],
+      "role": "controller status pointer",
+      "runtime_span": [
+        "0x8004ec0",
+        "0x8004ec4"
+      ],
+      "sha256": "423e65917619011775e19c4e0eefa56810096aea39dd40688fd42271294ae007"
+    },
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        20164,
+        20170
+      ],
+      "payload_span": [
+        20196,
+        20202
+      ],
+      "role": "controller status read two",
+      "runtime_span": [
+        "0x8004ec4",
+        "0x8004eca"
+      ],
+      "sha256": "2eff6063dea135fb41d902919548885c3ba486df44d32f50edfd77f765a2b127"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20170,
+        20172
+      ],
+      "payload_span": [
+        20202,
+        20204
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004eca",
+        "0x8004ecc"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20172,
+        20176
+      ],
+      "payload_span": [
+        20204,
+        20208
+      ],
+      "role": "controller status pointer",
+      "runtime_span": [
+        "0x8004ecc",
+        "0x8004ed0"
+      ],
+      "sha256": "423e65917619011775e19c4e0eefa56810096aea39dd40688fd42271294ae007"
+    },
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "flash_span": [
+        20176,
+        20182
+      ],
+      "payload_span": [
+        20208,
+        20214
+      ],
+      "role": "controller status read three",
+      "runtime_span": [
+        "0x8004ed0",
+        "0x8004ed6"
+      ],
+      "sha256": "0894173b4e7a6a728281b8d682734935f48057b84f831256ceb9fd35c9a13825"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20182,
+        20184
+      ],
+      "payload_span": [
+        20214,
+        20216
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004ed6",
+        "0x8004ed8"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20184,
+        20188
+      ],
+      "payload_span": [
+        20216,
+        20220
+      ],
+      "role": "controller status pointer",
+      "runtime_span": [
+        "0x8004ed8",
+        "0x8004edc"
+      ],
+      "sha256": "423e65917619011775e19c4e0eefa56810096aea39dd40688fd42271294ae007"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        20188,
+        20200
+      ],
+      "payload_span": [
+        20220,
+        20232
+      ],
+      "role": "counter increment",
+      "runtime_span": [
+        "0x8004edc",
+        "0x8004ee8"
+      ],
+      "sha256": "c8202e38b6bec0513269ceb7e7eb7852e3917486a78c89c8fea68d61c7c59c09"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20200,
+        20204
+      ],
+      "payload_span": [
+        20232,
+        20236
+      ],
+      "role": "counter pointer",
+      "runtime_span": [
+        "0x8004ee8",
+        "0x8004eec"
+      ],
+      "sha256": "23ebc2c878fdf780badb1e36c94ee99039116328466a4bf89483273e8bb05bda"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
