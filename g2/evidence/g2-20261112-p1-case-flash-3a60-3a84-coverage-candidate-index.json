@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-973/001/receipt.json",
+      "sha256": "5251ef07e966091be980ca50ce0bbfbc98d57b1d832195d0c8e57e7f7494d67a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-973/001/classify.py",
+      "sha256": "66a1f0dd513ad95516e5d32f438303a845851a95e12a5d6813e37b332a2ac741"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-973/001/coverage-draft.jsonl",
+      "sha256": "fe9c35e01d5bcf565631343bec56d55ee7c4032ef0b2928b79bfac43a7812a76"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3a60-3a84-bounded.json",
+      "sha256": "0bfad9bf735d0709e67d0e680f3ef763f580a59b1e4dde4c6f43b078a4a853d2"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 30,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8169
+  },
+  "limits": [
+    "The right glasses state reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case right glasses state reset at image offset 0x3a60-0x3a84, coverage draft 973.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
