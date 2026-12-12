@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1222/001/receipt.json",
+      "sha256": "9cd4c8b5e5ac8bad5e1b1673e1d4aed0c26ce0ab6eb026236a570e9c4d11c52a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1222/001/classify.py",
+      "sha256": "a0ed555f1e2c988985b8c19a62949f67c12472f892ae9e204650bb18997871e4"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1222/001/coverage-draft.jsonl",
+      "sha256": "c95b7119320870cd77e88d694bdb152e5071fb1a26b7b2cfdcddf6e410d41649"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-bf2c-bf54-bounded.json",
+      "sha256": "4642633dfdee4101d5d1eb8fd0629cf25ccb33204189102d50895674b889a2fe"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 38,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9599
+  },
+  "limits": [
+    "The scheduler list removal behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler list removal at image offset 0xbf2c-0xbf54, coverage draft 1222.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
