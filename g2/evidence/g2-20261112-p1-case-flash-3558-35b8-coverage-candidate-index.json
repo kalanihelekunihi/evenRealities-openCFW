@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-955/001/receipt.json",
+      "sha256": "73d463f4fd1dda967f6c9e527c92ffb36a3aaa49ea3926292933c3d7ee36e6b3"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-955/001/classify.py",
+      "sha256": "e000cae5e565991c7d1356465c7cbd20c3b32e994aed7839c3476887a546b9dc"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-955/001/coverage-draft.jsonl",
+      "sha256": "3f24e83fef60586a9a26b340eccce2e55faaac98f264ddf36d48d110ddd4109b"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3558-35b8-bounded.json",
+      "sha256": "b8214b51a37b8a3ca39ca85a74ede4410d0c1fa137af2ac893291db00fe53757"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 66,
+    "new_data_candidate_bytes_per_view": 28,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8105
+  },
+  "limits": [
+    "The PMIC register dump behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case PMIC register dump at image offset 0x2f88-0x2fc8, coverage draft 955.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine reads PMIC registers 0x10 through 0x1B and logs their values.",
+    "A state pointer and diagnostic strings follow the return instruction."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 66,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-954/001/coverage-draft.jsonl",
+      "sha256": "6f13b3910e32604a36643726e604943b7bb406abcf28df07955ed69e312ead18"
+    }
+  },
+  "limits": [
+    "The PMIC register dump behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 66,
+      "candidate_kind": "code",
+      "flash_span": [
+        13656,
+        13722
+      ],
+      "payload_span": [
+        13688,
+        13754
+      ],
+      "role": "PMIC register dump",
+      "runtime_span": [
+        "0x8003558",
+        "0x800359a"
+      ],
+      "sha256": "eddc02b5217a6ec424860ee432b3a306d060807a5ca1741eb9e185c593d50449"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        13722,
+        13724
+      ],
+      "payload_span": [
+        13754,
+        13756
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x800359a",
+        "0x800359c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        13724,
+        13752
+      ],
+      "payload_span": [
+        13756,
+        13784
+      ],
+      "role": "PMIC diagnostics and state pointer",
+      "runtime_span": [
+        "0x800359c",
+        "0x80035b8"
+      ],
+      "sha256": "fab9cf3b1cb3a4ad5c306194c5c6f7acb926264dd102dce5b74952fe58d66c20"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
