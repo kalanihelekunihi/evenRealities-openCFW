@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine compares up to eighty selector bytes against a local state bank and returns mismatch status.",
+    "Alignment and a selector state pointer follow."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 106,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1130/001/coverage-draft.jsonl",
+      "sha256": "4592d506a5ded928f23b4bdaea84ed2c4b9e3676c43730136765063142903a60"
+    }
+  },
+  "limits": [
+    "The sensor selector bank verification requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 106,
+      "candidate_kind": "code",
+      "flash_span": [
+        40832,
+        40938
+      ],
+      "payload_span": [
+        40864,
+        40970
+      ],
+      "role": "sensor selector bank verification",
+      "runtime_span": [
+        "0x8009f80",
+        "0x8009fea"
+      ],
+      "sha256": "b3fc1e4f07a94342a1257e65f585a12f5a1ba60becb33bc9cefb83c5a93138e9"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        40938,
+        40940
+      ],
+      "payload_span": [
+        40970,
+        40972
+      ],
+      "role": "selector verify alignment",
+      "runtime_span": [
+        "0x8009fea",
+        "0x8009fec"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        40940,
+        40944
+      ],
+      "payload_span": [
+        40972,
+        40976
+      ],
+      "role": "sensor selector state pointer",
+      "runtime_span": [
+        "0x8009fec",
+        "0x8009ff0"
+      ],
+      "sha256": "510adec39547095a2c2ac8e8497c2562aa87bc32591a04b199967611b04b0915"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
