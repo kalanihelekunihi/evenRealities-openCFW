@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "Two ledgered extended EEPROM read routines have bounded entries, exits, and locked byte hashes.",
+    "The first has a trailing status literal; the second is followed by alignment and a chunk-size literal."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 642,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-833/001/coverage-draft.jsonl",
+      "sha256": "59d8736244d6cdd321de96bcb43782edda6c0c165c91e2d380e5fb28460a15f3"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Extended mode read semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 388,
+      "candidate_kind": "code",
+      "flash_span": [
+        21376,
+        21764
+      ],
+      "payload_span": [
+        21408,
+        21796
+      ],
+      "role": "EEPROM extended row read helper",
+      "runtime_span": [
+        "0x8680",
+        "0x8804"
+      ],
+      "sha256": "bc17e537a95f85a8537369b7468149e9647e69b7453214c9cb61d188e04836f4"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21764,
+        21768
+      ],
+      "payload_span": [
+        21796,
+        21800
+      ],
+      "role": "extended row read status literal",
+      "runtime_span": [
+        "0x8804",
+        "0x8808"
+      ],
+      "sha256": "c63dcd0bcd9d1d69dafa93a3d7db53c93db70c203784d41d78e68836b83dca5a"
+    },
+    {
+      "candidate_bytes": 254,
+      "candidate_kind": "code",
+      "flash_span": [
+        21768,
+        22022
+      ],
+      "payload_span": [
+        21800,
+        22054
+      ],
+      "role": "EEPROM extended-mode reader",
+      "runtime_span": [
+        "0x8808",
+        "0x8906"
+      ],
+      "sha256": "60985df86ae3d8c597541ea38c0af5679b35597bd59ec54d793fc321492bdf53"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        22022,
+        22024
+      ],
+      "payload_span": [
+        22054,
+        22056
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x8906",
+        "0x8908"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22024,
+        22028
+      ],
+      "payload_span": [
+        22056,
+        22060
+      ],
+      "role": "extended mode chunk-size literal",
+      "runtime_span": [
+        "0x8908",
+        "0x890c"
+      ],
+      "sha256": "92491ce5be8b98e6c726e0d96f0faa743dbf5b5e9e3d2d5d368589b084346f77"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
