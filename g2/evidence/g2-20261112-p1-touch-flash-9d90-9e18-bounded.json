@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "ILO measurement start and stop routines match their locked ledger hashes.",
+    "Each has separate PC-relative register constants; start has an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 82,
+    "data_candidate_bytes_per_view": 52,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-855/001/coverage-draft.jsonl",
+      "sha256": "d6449eb173d8e42c4aac734b805514486d61ebb71b423d2d4d3406accb84a00a"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "ILO measurement semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 46,
+      "candidate_kind": "code",
+      "flash_span": [
+        27280,
+        27326
+      ],
+      "payload_span": [
+        27312,
+        27358
+      ],
+      "role": "ILO measurement start",
+      "runtime_span": [
+        "0x9d90",
+        "0x9dbe"
+      ],
+      "sha256": "7791350b7898ceff802c6673b4599f55d78d220ff430dc8dc7722a0102720c0f"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        27326,
+        27328
+      ],
+      "payload_span": [
+        27358,
+        27360
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9dbe",
+        "0x9dc0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        27328,
+        27356
+      ],
+      "payload_span": [
+        27360,
+        27388
+      ],
+      "role": "ILO start register literals",
+      "runtime_span": [
+        "0x9dc0",
+        "0x9ddc"
+      ],
+      "sha256": "70acc82aa415690bbcdb9cc000344767546cfdc7289cd3d9c73c19e49bb96eb7"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "code",
+      "flash_span": [
+        27356,
+        27392
+      ],
+      "payload_span": [
+        27388,
+        27424
+      ],
+      "role": "ILO measurement stop",
+      "runtime_span": [
+        "0x9ddc",
+        "0x9e00"
+      ],
+      "sha256": "166b239c35f6bde04960673c8cb2e914b6ba619f7330532a572eff72411ffa35"
+    },
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "data",
+      "flash_span": [
+        27392,
+        27416
+      ],
+      "payload_span": [
+        27424,
+        27448
+      ],
+      "role": "ILO stop register literals",
+      "runtime_span": [
+        "0x9e00",
+        "0x9e18"
+      ],
+      "sha256": "ffc2aed0f43ecd44e31f29d1f9aee51e6ebd1ffa67fa729fbac860243cfea9fe"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
