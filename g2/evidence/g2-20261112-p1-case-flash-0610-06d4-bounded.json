@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "The register write routine uses a PC-relative RAM state literal; the short forwarder loads a second RAM pointer.",
+    "Alignment halfwords separate both code bodies from their literals."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 184,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-900/001/coverage-draft.jsonl",
+      "sha256": "2f12efbb537bb054e38a3cf775fbfe93136c57d85497633d6ce22119865ad85c"
+    }
+  },
+  "limits": [
+    "Register write and resource forwarding require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 174,
+      "candidate_kind": "code",
+      "flash_span": [
+        1552,
+        1726
+      ],
+      "payload_span": [
+        1584,
+        1758
+      ],
+      "role": "wire register write",
+      "runtime_span": [
+        "0x610",
+        "0x6be"
+      ],
+      "sha256": "4edcb69facf78728167aafc9f3b6061061110a1c0c935f81d7c11b303eae1bc7"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        1726,
+        1728
+      ],
+      "payload_span": [
+        1758,
+        1760
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x6be",
+        "0x6c0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        1728,
+        1732
+      ],
+      "payload_span": [
+        1760,
+        1764
+      ],
+      "role": "wire state literal",
+      "runtime_span": [
+        "0x6c0",
+        "0x6c4"
+      ],
+      "sha256": "00a3747c927edd7b387da1f544c3d6c56dfd9f53698563327a5e028dc5e715e1"
+    },
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        1732,
+        1742
+      ],
+      "payload_span": [
+        1764,
+        1774
+      ],
+      "role": "resource forwarder",
+      "runtime_span": [
+        "0x6c4",
+        "0x6ce"
+      ],
+      "sha256": "9e4bbf68eeea3e149e8cb97bda79dad3dbe5c7aa9d363be5bb536ad28074e4c1"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        1742,
+        1744
+      ],
+      "payload_span": [
+        1774,
+        1776
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x6ce",
+        "0x6d0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        1744,
+        1748
+      ],
+      "payload_span": [
+        1776,
+        1780
+      ],
+      "role": "resource pointer literal",
+      "runtime_span": [
+        "0x6d0",
+        "0x6d4"
+      ],
+      "sha256": "10ba876900c1bf2eaebf113aa3eae3aa220708042d461ccd40f4d49eea398087"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
