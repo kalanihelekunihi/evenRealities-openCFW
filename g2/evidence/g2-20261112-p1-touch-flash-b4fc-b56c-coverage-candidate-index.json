@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-887/001/receipt.json",
+      "sha256": "458b4b1e044e41e8d030221e167ec8fcb0c277295c4d262d28a3a60bc78a929b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-887/001/classify.py",
+      "sha256": "0579f2e0f34e3fabaeee07e927578b2be1f70291c0d931d599f0af395b174797"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-887/001/coverage-draft.jsonl",
+      "sha256": "a26bf38e65b9c6bad0aa2032d0086ebb24089c731c4086dd3d58df3ac374dd8a"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-b4fc-b56c-bounded.json",
+      "sha256": "995922d7e2c897c7ecbd842e20b3040ae99fe3c9f99f1a84a324e74d184cf5d6"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 112,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7813
+  },
+  "limits": [
+    "Address table roles need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch address table at 0xb4fc-0xb56c, coverage draft 887.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

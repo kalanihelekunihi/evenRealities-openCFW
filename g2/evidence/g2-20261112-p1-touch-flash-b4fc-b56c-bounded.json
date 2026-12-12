@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "All 28 aligned words point inside the locked touch image and cluster at known code locations.",
+    "Repeated entries are preserved as table data."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 112,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-886/001/coverage-draft.jsonl",
+      "sha256": "4b158af51dcb9f882dd7ad2a687d2b986c8f6aba02196e01a8a68e51faebd331"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Address table roles require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 112,
+      "candidate_kind": "data",
+      "flash_span": [
+        33276,
+        33388
+      ],
+      "payload_span": [
+        33308,
+        33420
+      ],
+      "role": "touch flash address table",
+      "runtime_span": [
+        "0xb4fc",
+        "0xb56c"
+      ],
+      "sha256": "6a3ee10cb0b4846ad83431891049b058f979fda027dabfd06c79e5804d2df0d9"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
