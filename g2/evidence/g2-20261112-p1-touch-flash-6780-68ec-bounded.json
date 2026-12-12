@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The named scan ISR and adjacent reset helper have bounded Thumb routines and distinct locked byte hashes.",
+    "Their PC-relative loads identify two intervening literal pools."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 346,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-811/001/coverage-draft.jsonl",
+      "sha256": "0970b2491c2ac2298523c16ad179730d0a838a3cc3082db411a65488e714ceaf"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 216,
+      "candidate_kind": "code",
+      "flash_span": [
+        13440,
+        13656
+      ],
+      "payload_span": [
+        13472,
+        13688
+      ],
+      "role": "touch scan interrupt handler",
+      "runtime_span": [
+        "0x6780",
+        "0x6858"
+      ],
+      "sha256": "e0e5c5ad6ef3ab1d56fbb70beb78d5e43a2c71efbdcf4f888422b1584bedf647"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        13656,
+        13660
+      ],
+      "payload_span": [
+        13688,
+        13692
+      ],
+      "role": "scan interrupt register mask literal",
+      "runtime_span": [
+        "0x6858",
+        "0x685c"
+      ],
+      "sha256": "07c13650eda259a4b5277410d1f5b354e3228838a0dd0283da8ec440f22e9d34"
+    },
+    {
+      "candidate_bytes": 130,
+      "candidate_kind": "code",
+      "flash_span": [
+        13660,
+        13790
+      ],
+      "payload_span": [
+        13692,
+        13822
+      ],
+      "role": "touch scan stop and reset helper",
+      "runtime_span": [
+        "0x685c",
+        "0x68de"
+      ],
+      "sha256": "f1ea69bc9324de3bc7a7226a405e37a68a5bab22855fa48ede99898b68d41519"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        13790,
+        13792
+      ],
+      "payload_span": [
+        13822,
+        13824
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x68de",
+        "0x68e0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        13792,
+        13804
+      ],
+      "payload_span": [
+        13824,
+        13836
+      ],
+      "role": "scan reset register mask literals",
+      "runtime_span": [
+        "0x68e0",
+        "0x68ec"
+      ],
+      "sha256": "811ce5b84fa6fa79b701ec2d9de4a00fb2c3213b19eacd133db4fa0fac9a5011"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
