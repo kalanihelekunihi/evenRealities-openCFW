@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "A short masked register update is followed by three one instruction return veneers.",
+    "The register base is a literal word between the update routine and return veneers."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 22,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1028/001/coverage-draft.jsonl",
+      "sha256": "6fadef96f8c65da4595e2637a40191669418b11f12aaee2c75d9cc6b91bb7e18"
+    }
+  },
+  "limits": [
+    "The register update and veneer behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "code",
+      "flash_span": [
+        23488,
+        23504
+      ],
+      "payload_span": [
+        23520,
+        23536
+      ],
+      "role": "register field update",
+      "runtime_span": [
+        "0x8005bc0",
+        "0x8005bd0"
+      ],
+      "sha256": "91c28a2fab1acdd24f8950acc8e091bf5167b62a14b727113c2fb6f3570309f6"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23504,
+        23508
+      ],
+      "payload_span": [
+        23536,
+        23540
+      ],
+      "role": "register base pointer",
+      "runtime_span": [
+        "0x8005bd0",
+        "0x8005bd4"
+      ],
+      "sha256": "122256c273fcf60e77f13560864727bedd1b818c8c0bea96012415596cea2856"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        23508,
+        23510
+      ],
+      "payload_span": [
+        23540,
+        23542
+      ],
+      "role": "empty return veneer one",
+      "runtime_span": [
+        "0x8005bd4",
+        "0x8005bd6"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        23510,
+        23512
+      ],
+      "payload_span": [
+        23542,
+        23544
+      ],
+      "role": "empty return veneer two",
+      "runtime_span": [
+        "0x8005bd6",
+        "0x8005bd8"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "flash_span": [
+        23512,
+        23514
+      ],
+      "payload_span": [
+        23544,
+        23546
+      ],
+      "role": "empty return veneer three",
+      "runtime_span": [
+        "0x8005bd8",
+        "0x8005bda"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
