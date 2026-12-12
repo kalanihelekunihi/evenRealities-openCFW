@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "SysTick initializer and callback setter match locked ledger hashes.",
+    "Their PC-relative literals follow separate alignment NOPs."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 88,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-872/001/coverage-draft.jsonl",
+      "sha256": "2e80ba1412cf7a65a84b04f3e9a6409e16057a27c7c768ba08d7b009bcfca737"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SysTick initialization semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 70,
+      "candidate_kind": "code",
+      "flash_span": [
+        29520,
+        29590
+      ],
+      "payload_span": [
+        29552,
+        29622
+      ],
+      "role": "SysTick initializer",
+      "runtime_span": [
+        "0xa650",
+        "0xa696"
+      ],
+      "sha256": "922d6cde0f9ca45972dd69c5c5f8d10cb87f3ea517176b413e88656b4983fbae"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        29590,
+        29592
+      ],
+      "payload_span": [
+        29622,
+        29624
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa696",
+        "0xa698"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        29592,
+        29608
+      ],
+      "payload_span": [
+        29624,
+        29640
+      ],
+      "role": "SysTick initialization literals",
+      "runtime_span": [
+        "0xa698",
+        "0xa6a8"
+      ],
+      "sha256": "b3f634ce9473771c6b1f5ca61fec240e57595267c551d62c1f1ddac2568034a1"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        29608,
+        29626
+      ],
+      "payload_span": [
+        29640,
+        29658
+      ],
+      "role": "SysTick callback setter",
+      "runtime_span": [
+        "0xa6a8",
+        "0xa6ba"
+      ],
+      "sha256": "b88dd21f71847063c4d508a5bece3857cdbdb019d445b6830eaf825d57efc5f3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        29626,
+        29628
+      ],
+      "payload_span": [
+        29658,
+        29660
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0xa6ba",
+        "0xa6bc"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        29628,
+        29632
+      ],
+      "payload_span": [
+        29660,
+        29664
+      ],
+      "role": "SysTick callback table literal",
+      "runtime_span": [
+        "0xa6bc",
+        "0xa6c0"
+      ],
+      "sha256": "92ee6c1c5a15bc64fcecdce5cb4b3b78e41f73abe099054fee955b1cd11b3033"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
