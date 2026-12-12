@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-969/001/receipt.json",
+      "sha256": "847569290d180046e6954aadbd41c0ae469fd74acee465b1aadc38783899943b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-969/001/classify.py",
+      "sha256": "2e1b151449bde5a133be9c856049e9e382a2dab54bd8c885cbc66e2d7780658a"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-969/001/coverage-draft.jsonl",
+      "sha256": "9a7f80953979a38f97dfb807b0e70f0a08a74695ba0062244cbf16545a3130a4"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-39e4-3a00-bounded.json",
+      "sha256": "7a1cd4074abe5eb81fc8e442ba430ebee17d9a9f2c33d64f61c413e69f33356b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 24,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8153
+  },
+  "limits": [
+    "The right channel transaction guard behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case right channel transaction guard at image offset 0x39e4-0x3a00, coverage draft 969.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
