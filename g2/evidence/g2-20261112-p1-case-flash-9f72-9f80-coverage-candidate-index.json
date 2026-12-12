@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1130/001/receipt.json",
+      "sha256": "31b363b8fdd1fcd80ba4f2fb62def6f2dff0b270e5d8b7b7e4ca6666ec352da8"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1130/001/classify.py",
+      "sha256": "a02ffe50f1fe37208c6cde8917fc4b113f698a81b88da938fb28af3fc172a9a5"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1130/001/coverage-draft.jsonl",
+      "sha256": "4592d506a5ded928f23b4bdaea84ed2c4b9e3676c43730136765063142903a60"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9f72-9f80-bounded.json",
+      "sha256": "0e1418da432a319db6199f535c66a6c11e810b2ddb8ca77dd137ebc4dff046ec"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 12,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9187
+  },
+  "limits": [
+    "The sensor calibration scale constants requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor calibration scale literals at image offset 0x9f72-0x9f80, coverage draft 1130.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
