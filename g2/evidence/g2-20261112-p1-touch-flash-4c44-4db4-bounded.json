@@ -1,0 +1,133 @@
+{
+  "basis": [
+    "Three touch configuration spans match their locked stock symbol hashes.",
+    "The initializer populates touch configuration and loads three adjacent literals."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 354,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-781/001/coverage-draft.jsonl",
+      "sha256": "733d26c3224b28ee267c3a678ccd48303f40adb06a800cadb61e75b66da531ea"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 46,
+      "candidate_kind": "code",
+      "flash_span": [
+        6468,
+        6514
+      ],
+      "payload_span": [
+        6500,
+        6546
+      ],
+      "role": "configuration start",
+      "runtime_span": [
+        "0x4c44",
+        "0x4c72"
+      ],
+      "sha256": "3461246ba6213d31f876fbb96cb91eb0d314495f8d01248b9c45085901e16188"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        6514,
+        6522
+      ],
+      "payload_span": [
+        6546,
+        6554
+      ],
+      "role": "configuration wrapper",
+      "runtime_span": [
+        "0x4c72",
+        "0x4c7a"
+      ],
+      "sha256": "c192ba6ac26c5c2ec12fc70f7f717fdbf59280540dcaa17cf2c438eb6b038c9b"
+    },
+    {
+      "candidate_bytes": 300,
+      "candidate_kind": "code",
+      "flash_span": [
+        6524,
+        6824
+      ],
+      "payload_span": [
+        6556,
+        6856
+      ],
+      "role": "configuration initializer",
+      "runtime_span": [
+        "0x4c7c",
+        "0x4da8"
+      ],
+      "sha256": "514688af9c869b04f86e00d2f4ad220572124bef71dbf8ed5bcda146a3ba83ea"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        6522,
+        6524
+      ],
+      "payload_span": [
+        6554,
+        6556
+      ],
+      "role": "halfword alignment",
+      "runtime_span": [
+        "0x4c7a",
+        "0x4c7c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        6824,
+        6836
+      ],
+      "payload_span": [
+        6856,
+        6868
+      ],
+      "role": "configuration initializer literals",
+      "runtime_span": [
+        "0x4da8",
+        "0x4db4"
+      ],
+      "sha256": "38c838aac03b797d05fd8ead00c016be48f2f432df2fc98d0c24e0c5a99f7c79"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
