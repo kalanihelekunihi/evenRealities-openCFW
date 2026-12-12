@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1140/001/receipt.json",
+      "sha256": "7e0a4fd52a467674a8a4850307e56a92879fea747ce2a870d18941250f5960a3"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1140/001/classify.py",
+      "sha256": "abc7490eeb7cfabde5930c694516f4fad0183721a5252d4933f707d91f82ebb8"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1140/001/coverage-draft.jsonl",
+      "sha256": "19fcb8a10b4aa6aecd28b621ef2eb176e8a90633bc3b05a98a003db5aec0fbf9"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-a148-a164-bounded.json",
+      "sha256": "3b68ef157bccac009b1d6ba036fa09cfcf5d66eae9ab9196a72770c8df02e523"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 24,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9215
+  },
+  "limits": [
+    "The nested busy wait delay requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical nested busy wait delay at image offset 0xa148-0xa164, coverage draft 1140.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

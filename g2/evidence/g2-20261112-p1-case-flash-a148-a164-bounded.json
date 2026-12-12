@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The routine spins in nested loops up to its input count, with a fixed inner loop bound.",
+    "The bound is stored as a following literal."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 24,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1139/001/coverage-draft.jsonl",
+      "sha256": "e826a213ec7c34fb8881f7bb6dc0854a32676dac70fc19f904469cb80f768a4a"
+    }
+  },
+  "limits": [
+    "The nested busy wait delay requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "code",
+      "flash_span": [
+        41288,
+        41312
+      ],
+      "payload_span": [
+        41320,
+        41344
+      ],
+      "role": "nested busy wait delay",
+      "runtime_span": [
+        "0x800a148",
+        "0x800a160"
+      ],
+      "sha256": "2dc05d0d2dc7caf019571f90eff1d33766fa77d1404b60cb0ba152449ac67b77"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        41312,
+        41316
+      ],
+      "payload_span": [
+        41344,
+        41348
+      ],
+      "role": "inner loop bound",
+      "runtime_span": [
+        "0x800a160",
+        "0x800a164"
+      ],
+      "sha256": "2801ef647fb59435eaeecbde6ee47f7560924c0df420534fe4300b79bbc10ef3"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
