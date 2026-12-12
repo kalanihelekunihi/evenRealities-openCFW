@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Three adjacent routines initialize a guarded context, enable it, and disable it.",
+    "Only two alignment bytes follow the third return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 282,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-999/001/coverage-draft.jsonl",
+      "sha256": "502e3728089c89e890c3b870f1221b834406a269c2d8e95ad75cbc6c5bc1a9c1"
+    }
+  },
+  "limits": [
+    "The peripheral context init enable disable behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 62,
+      "candidate_kind": "code",
+      "flash_span": [
+        18492,
+        18554
+      ],
+      "payload_span": [
+        18524,
+        18586
+      ],
+      "role": "guarded two stage context init",
+      "runtime_span": [
+        "0x800483c",
+        "0x800487a"
+      ],
+      "sha256": "aa5a5e8fc99d7f398bc93aedc8621955eaf48781ca2ae1fa674bdcaa3f5baca7"
+    },
+    {
+      "candidate_bytes": 108,
+      "candidate_kind": "code",
+      "flash_span": [
+        18554,
+        18662
+      ],
+      "payload_span": [
+        18586,
+        18694
+      ],
+      "role": "peripheral context enable",
+      "runtime_span": [
+        "0x800487a",
+        "0x80048e6"
+      ],
+      "sha256": "edbac6f519e107de9c074e2710cf16c5fc8d963acb5141e291c3ec9f561f7c14"
+    },
+    {
+      "candidate_bytes": 112,
+      "candidate_kind": "code",
+      "flash_span": [
+        18662,
+        18774
+      ],
+      "payload_span": [
+        18694,
+        18806
+      ],
+      "role": "peripheral context disable",
+      "runtime_span": [
+        "0x80048e6",
+        "0x8004956"
+      ],
+      "sha256": "abe2f458a2e0cbadb1c05905e702163cfb50c49377f0f1a2866b219be2e19589"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        18774,
+        18776
+      ],
+      "payload_span": [
+        18806,
+        18808
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004956",
+        "0x8004958"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
