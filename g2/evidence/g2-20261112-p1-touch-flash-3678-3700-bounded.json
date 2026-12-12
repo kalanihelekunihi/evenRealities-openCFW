@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The Thumb I2C routine has a bounded return and references nine adjacent literal words.",
+    "An alignment NOP follows its terminal branch."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 98,
+    "data_candidate_bytes_per_view": 36,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-756/001/coverage-draft.jsonl",
+      "sha256": "0d1e062b14267fdefe53465591fef41ef06d55c2c32c54058cffa33046f44308"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Called helper semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 98,
+      "candidate_kind": "code",
+      "flash_span": [
+        888,
+        986
+      ],
+      "payload_span": [
+        920,
+        1018
+      ],
+      "role": "I2C initialization routine",
+      "runtime_span": [
+        "0x3678",
+        "0x36da"
+      ],
+      "sha256": "14859a32e5cb14c433222df6ddf0e50eccc68a424161e9088db386d03f6da026"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        986,
+        988
+      ],
+      "payload_span": [
+        1018,
+        1020
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x36da",
+        "0x36dc"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "data",
+      "flash_span": [
+        988,
+        1024
+      ],
+      "payload_span": [
+        1020,
+        1056
+      ],
+      "role": "nine-word I2C initialization literal pool",
+      "runtime_span": [
+        "0x36dc",
+        "0x3700"
+      ],
+      "sha256": "3ca47767e74c0293317d06e88d6aa5a57cc58076627d5900db7c29ac3c3267f9"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
