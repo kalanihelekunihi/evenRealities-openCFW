@@ -1,0 +1,273 @@
+{
+  "basis": [
+    "The callback is followed by state pointers, a debounce threshold, and eight aging transition log strings.",
+    "A timer log pointer ends the pool before the next helper at 0x99e8."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 13,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 436,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1111/001/coverage-draft.jsonl",
+      "sha256": "b8622ae550a58d0b8a727537e54e0d929093bc7da9d4258ed853adfa7cd89136"
+    }
+  },
+  "limits": [
+    "The aging timer callback literal data behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        38962,
+        38964
+      ],
+      "payload_span": [
+        38994,
+        38996
+      ],
+      "role": "timer callback alignment",
+      "runtime_span": [
+        "0x8009832",
+        "0x8009834"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        38964,
+        38972
+      ],
+      "payload_span": [
+        38996,
+        39004
+      ],
+      "role": "aging state pointers",
+      "runtime_span": [
+        "0x8009834",
+        "0x800983c"
+      ],
+      "sha256": "ced1eda626a25ebbb50a179dac5477d7573339cd1d56cf0281d83a29eec2e55b"
+    },
+    {
+      "candidate_bytes": 64,
+      "candidate_kind": "data",
+      "flash_span": [
+        38972,
+        39036
+      ],
+      "payload_span": [
+        39004,
+        39068
+      ],
+      "role": "GLS ready transition log string",
+      "runtime_span": [
+        "0x800983c",
+        "0x800987c"
+      ],
+      "sha256": "bd361f3fab125d1a1e201867b60f7fc3935c6b46002f44c647c4a1e06a98668f"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "data",
+      "flash_span": [
+        39036,
+        39092
+      ],
+      "payload_span": [
+        39068,
+        39124
+      ],
+      "role": "GLS inbox wait log string",
+      "runtime_span": [
+        "0x800987c",
+        "0x80098b4"
+      ],
+      "sha256": "5c4ce0decd447fb26fa04e65dd1ca2893d2ee233f216fc5f6fe2a749991c3333"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        39092,
+        39096
+      ],
+      "payload_span": [
+        39124,
+        39128
+      ],
+      "role": "aging debounce threshold",
+      "runtime_span": [
+        "0x80098b4",
+        "0x80098b8"
+      ],
+      "sha256": "5e6d28526516452b3123c928d8e98ac3f31f961fd28bc28651ed2ef0ff0768ac"
+    },
+    {
+      "candidate_bytes": 64,
+      "candidate_kind": "data",
+      "flash_span": [
+        39096,
+        39160
+      ],
+      "payload_span": [
+        39128,
+        39192
+      ],
+      "role": "battery debounce log string",
+      "runtime_span": [
+        "0x80098b8",
+        "0x80098f8"
+      ],
+      "sha256": "281990f735e1dc357cd55f98a2d1af90b34f5fa773cebe2093ee51a7e0d18b56"
+    },
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "data",
+      "flash_span": [
+        39160,
+        39212
+      ],
+      "payload_span": [
+        39192,
+        39244
+      ],
+      "role": "charging aging transition log string",
+      "runtime_span": [
+        "0x80098f8",
+        "0x800992c"
+      ],
+      "sha256": "254681305a8f324bdd8bbba49a804c5a8774431acbaef0a4edbd49b1a8c87cd3"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        39212,
+        39216
+      ],
+      "payload_span": [
+        39244,
+        39248
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x800992c",
+        "0x8009930"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    },
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "data",
+      "flash_span": [
+        39216,
+        39256
+      ],
+      "payload_span": [
+        39248,
+        39288
+      ],
+      "role": "aging only time log string",
+      "runtime_span": [
+        "0x8009930",
+        "0x8009958"
+      ],
+      "sha256": "9ddc0918294d7a67d866a7c634bd18f26c14f06a526ee6a2284fe1f31878077b"
+    },
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "data",
+      "flash_span": [
+        39256,
+        39308
+      ],
+      "payload_span": [
+        39288,
+        39340
+      ],
+      "role": "charge done transition log string",
+      "runtime_span": [
+        "0x8009958",
+        "0x800998c"
+      ],
+      "sha256": "0e61a147f4811add4f68ce95b788a39e050ed9baeb097b2ab6711241ab9da9c9"
+    },
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "data",
+      "flash_span": [
+        39308,
+        39352
+      ],
+      "payload_span": [
+        39340,
+        39384
+      ],
+      "role": "charging aging time log string",
+      "runtime_span": [
+        "0x800998c",
+        "0x80099b8"
+      ],
+      "sha256": "bf5693a5b3231635152817683a7bff8921842f7f2090ecba9de9be1d40af7157"
+    },
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "data",
+      "flash_span": [
+        39352,
+        39396
+      ],
+      "payload_span": [
+        39384,
+        39428
+      ],
+      "role": "aging timeout log string",
+      "runtime_span": [
+        "0x80099b8",
+        "0x80099e4"
+      ],
+      "sha256": "3d98cbadadcdac48d7352b1e190a05e750b8826e0d6166d2dcf90e348ac5645d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        39396,
+        39400
+      ],
+      "payload_span": [
+        39428,
+        39432
+      ],
+      "role": "aging timer log pointer",
+      "runtime_span": [
+        "0x80099e4",
+        "0x80099e8"
+      ],
+      "sha256": "e0f89f0c48f9d5b43dc47fe80bc26070c89e73aa7bf0e6fc36490e57618a16c9"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

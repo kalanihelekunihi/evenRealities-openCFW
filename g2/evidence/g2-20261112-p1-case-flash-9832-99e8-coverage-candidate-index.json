@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1112/001/receipt.json",
+      "sha256": "4bfb1b6c44930606ee983d96ae2d8b3e506ce07c6a911137e27cb4a3aab5ec57"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1112/001/classify.py",
+      "sha256": "d214f7c61be362eff4f39810e33456894ece110c526de57e9efa75fcc4e3fdcc"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1112/001/coverage-draft.jsonl",
+      "sha256": "9b15d673b343eec6f39dd6abf688989132afcc2e60927ead8689fd3b64115538"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9832-99e8-bounded.json",
+      "sha256": "9bc01432cb63c3a7ad11060131449245387e0134f851cc443d5f4f5daf05e501"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 13,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 436,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9099
+  },
+  "limits": [
+    "The aging timer callback literal data behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical aging timer callback literal and log pool at image offset 0x9832-0x99e8, coverage draft 1112.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
