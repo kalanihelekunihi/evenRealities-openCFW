@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Power callback registration routine matches its locked ledger hash and has bounded return arms.",
+    "Its trailing word is a PC-relative callback table literal."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 144,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-868/001/coverage-draft.jsonl",
+      "sha256": "0d93ff7c8a0032aea02def5e16182dccd2cf1f5e0d465995ad723e678a6961f4"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Power callback registration semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 144,
+      "candidate_kind": "code",
+      "flash_span": [
+        28848,
+        28992
+      ],
+      "payload_span": [
+        28880,
+        29024
+      ],
+      "role": "system power callback registrar",
+      "runtime_span": [
+        "0xa3b0",
+        "0xa440"
+      ],
+      "sha256": "ff9bbe83f7bf4d7e8c13f6db34eb34c60f3ffcb40791f1f20401992ea4228fc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28992,
+        28996
+      ],
+      "payload_span": [
+        29024,
+        29028
+      ],
+      "role": "power callback table literal",
+      "runtime_span": [
+        "0xa440",
+        "0xa444"
+      ],
+      "sha256": "d951d0d2c45cfae1be3ec4889e8a31fe340a002f9fa5cdee98803ea0dfa7bfcc"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
