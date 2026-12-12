@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The ledgered Thumb routine has a bounded entry, return, and locked byte hash.",
+    "Two PC-relative loads target the following literal words; an alignment NOP separates them from the routine."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 302,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-824/001/coverage-draft.jsonl",
+      "sha256": "e3da89cb17dffcd71ff7569498c4c10d27ac078bb32ec9812c15901053de3109"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Measurement semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 302,
+      "candidate_kind": "code",
+      "flash_span": [
+        18624,
+        18926
+      ],
+      "payload_span": [
+        18656,
+        18958
+      ],
+      "role": "touch scan measurement helper",
+      "runtime_span": [
+        "0x7bc0",
+        "0x7cee"
+      ],
+      "sha256": "1e753b5307645b1aca6b024be1f9b0bf56b3f922c9957e592c89a6138fec6b6d"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        18926,
+        18928
+      ],
+      "payload_span": [
+        18958,
+        18960
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x7cee",
+        "0x7cf0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        18928,
+        18936
+      ],
+      "payload_span": [
+        18960,
+        18968
+      ],
+      "role": "scan measurement mask literals",
+      "runtime_span": [
+        "0x7cf0",
+        "0x7cf8"
+      ],
+      "sha256": "5bab0d09498c84683935cb325621c114803a5a72a6a395fe12c5a43c1ecbe051"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
