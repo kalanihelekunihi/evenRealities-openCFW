@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1577/001/receipt.json",
+      "sha256": "c1ee8c5317bed138fef0ac8bcaf61759c605a0aba954c21f68d4bbb9e2da9f36"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1577/001/classify.py",
+      "sha256": "abed9958287d6f8185fc34dd24fd131772a9a8b1755c96ca3371aebce4f00ce9"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1577/001/coverage-draft.jsonl",
+      "sha256": "3006c1bb02137f3bc5891694c0c171c6a9b1b7839172a285dd8e884e7021d0f2"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-34984-349aa-bounded.json",
+      "sha256": "1e78e29f5e48ad0c9d5a05d1f27eb5e4d2fdcd3241d71df0e14423ca0d0614b3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 38,
+    "rows": 10576
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main display driver display driver set brightness raw [215428,215466) and wrapped [215460,215498) candidate; draft 1577.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
