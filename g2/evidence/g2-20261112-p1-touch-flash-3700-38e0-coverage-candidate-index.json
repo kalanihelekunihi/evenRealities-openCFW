@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-758/001/receipt.json",
+      "sha256": "872ab2ce0c1efc1af2e9bea645d5e22d54defdae5ea3095172288b4fbd953a5b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-758/001/classify.py",
+      "sha256": "8955f68e6ebcb79f5e83175cda3036c116574a854ef493a9e2ce1a76aec9306d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-758/001/coverage-draft.jsonl",
+      "sha256": "e895761666d7a377d5bf0797ffa9824d147f30e13176981d0c355adc54a1f105"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-3700-38e0-bounded.json",
+      "sha256": "dea9a0ea3949d7118aec5173abf2efdc0c792d130bc170c0ebe64110378f49f6"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-3700-38e0-001/001/reproduce.py",
+      "sha256": "21277bc13c673759bc9b56a17b9d66c3746f89923f528ae68d0e388b589c73cb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "dispatch_targets_checked": 9,
+    "new_code_candidate_bytes_per_view": 416,
+    "new_data_candidate_bytes_per_view": 64,
+    "rows": 6801
+  },
+  "limits": [
+    "The handler, nine jump-table targets, and literal pool are bounded; remaining touch flash review remains open.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch I2C IRQ handler and literal pool at 0x3700-0x38e0, coverage draft 758.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

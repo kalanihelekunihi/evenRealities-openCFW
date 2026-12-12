@@ -1,0 +1,79 @@
+{
+  "basis": [
+    "The current-campaign handler review, stock hashes, nine jump-table words, and terminal boundary agree.",
+    "The adjacent 64-byte literal pool ends at the next function entry."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 416,
+    "data_candidate_bytes_per_view": 64,
+    "dispatch_targets_checked": 9
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-757/001/coverage-draft.jsonl",
+      "sha256": "79697325e4fea903cb7e5ba8c9ced0829076a03816e992a75360b185b2f20278"
+    },
+    "prior_span_review": {
+      "path": "g2/evidence/g2-20261112-p1-touch-i2c-handler-full-span.json",
+      "sha256": "b5974aab587fad3f3bb2f0c5afe69627c7a77a172b9524105b26fb4fb5d6955b"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "This local dispatch review does not prove all indirect targets or complete touch behavior.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 416,
+      "candidate_kind": "code",
+      "flash_span": [
+        1024,
+        1440
+      ],
+      "payload_span": [
+        1056,
+        1472
+      ],
+      "role": "complete I2C IRQ handler with nine dispatch targets",
+      "runtime_span": [
+        "0x3700",
+        "0x38a0"
+      ],
+      "sha256": "d8911073cd4696cc8e93bf1d15bda36ec7fe5f654837b3421b49ac58ca088076"
+    },
+    {
+      "candidate_bytes": 64,
+      "candidate_kind": "data",
+      "flash_span": [
+        1440,
+        1504
+      ],
+      "payload_span": [
+        1472,
+        1536
+      ],
+      "role": "handler literal pool",
+      "runtime_span": [
+        "0x38a0",
+        "0x38e0"
+      ],
+      "sha256": "37520b3ef86a9e4f25fbdce26f3ab1274d30eb2afaf1ccdd2fb936fee5ffaf14"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
