@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1088/001/receipt.json",
+      "sha256": "8bcb1b2b011f6f9a886261c57e3f16d70791bac1d6afe42b8ee5ef78c3e9ae94"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1088/001/classify.py",
+      "sha256": "50d66858050b8fe3fc516ef9074a6f4f0bba1c06c075e0c747ab54ff167e97b1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1088/001/coverage-draft.jsonl",
+      "sha256": "f7a9f9ac52a2d3e32affd84df002e71207e2c38d253c253c24e7be50c220ec04"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-86f4-8754-bounded.json",
+      "sha256": "05f3fe23307c37a1dde77adbc092169f4c00a309b890b5b27598282c51a853fa"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 96,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8977
+  },
+  "limits": [
+    "The controller context transfer reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller context transfer reset at image offset 0x86f4-0x8754, coverage draft 1088.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
