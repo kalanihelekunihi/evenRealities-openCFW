@@ -1,0 +1,110 @@
+{
+  "basis": [
+    "The configuration bootstrap returns through a common pop and selects adjacent literal words.",
+    "The state getter has its own return and two referenced literals."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 176,
+    "data_candidate_bytes_per_view": 44
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-759/001/coverage-draft.jsonl",
+      "sha256": "b67553e81c3121512d1ddbe054cc882b5d09ef69d6e97c4922feebd450ca42d5"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Configuration semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 156,
+      "candidate_kind": "code",
+      "flash_span": [
+        1628,
+        1784
+      ],
+      "payload_span": [
+        1660,
+        1816
+      ],
+      "role": "configuration bootstrap routine",
+      "runtime_span": [
+        "0x395c",
+        "0x39f8"
+      ],
+      "sha256": "4261f999cf4b91b43edff85c2731fe71ce1399d559473976b877c76ad87f5a48"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "data",
+      "flash_span": [
+        1784,
+        1820
+      ],
+      "payload_span": [
+        1816,
+        1852
+      ],
+      "role": "bootstrap nine-word literal pool",
+      "runtime_span": [
+        "0x39f8",
+        "0x3a1c"
+      ],
+      "sha256": "b87cda3dd375f150b03e8dd469d05d547c8a00d56d69c3e0616dd3d2f089b4e0"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "code",
+      "flash_span": [
+        1820,
+        1840
+      ],
+      "payload_span": [
+        1852,
+        1872
+      ],
+      "role": "configuration state getter",
+      "runtime_span": [
+        "0x3a1c",
+        "0x3a30"
+      ],
+      "sha256": "db4ba4dcad45d6ea43ca7973565cb8b0a5057bf4bc095e5c6b3d0802241700eb"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        1840,
+        1848
+      ],
+      "payload_span": [
+        1872,
+        1880
+      ],
+      "role": "getter two-word literal pool",
+      "runtime_span": [
+        "0x3a30",
+        "0x3a38"
+      ],
+      "sha256": "020dcc5d4d00b9f54bae8fbf9246201e79627d0fec2537ddf0ef50a952aa86da"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
