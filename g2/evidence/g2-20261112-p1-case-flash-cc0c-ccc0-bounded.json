@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Disassembly anchors bound scheduler lock depth decrement in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 168,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1272/001/coverage-draft.jsonl",
+      "sha256": "3b6be97e90304f5388e81655c1d9408a1618d694c745f4d927286cfc0e27a7f5"
+    }
+  },
+  "limits": [
+    "The scheduler lock depth decrement behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 168,
+      "candidate_kind": "code",
+      "flash_span": [
+        52236,
+        52404
+      ],
+      "payload_span": [
+        52268,
+        52436
+      ],
+      "role": "scheduler lock depth decrement",
+      "runtime_span": [
+        "0x800cc0c",
+        "0x800ccb4"
+      ],
+      "sha256": "aba0472991866dee9a67e2e86ce11173b2f5e625c630008f9d0ab843cc81e3c3"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        52404,
+        52416
+      ],
+      "payload_span": [
+        52436,
+        52448
+      ],
+      "role": "scheduler state and queue literals",
+      "runtime_span": [
+        "0x800ccb4",
+        "0x800ccc0"
+      ],
+      "sha256": "c9c4310cd1c9c876dcc66959696a5528e06e138de0a285b2c910825c5466b93a"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
