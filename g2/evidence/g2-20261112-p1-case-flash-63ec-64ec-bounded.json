@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The routine checks controller state and arguments, receives bytes or halfwords under a bounded wait, and updates transfer state.",
+    "A receive width mask follows the branch back to the return path."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 252,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1042/001/coverage-draft.jsonl",
+      "sha256": "4be8888625089127a1338e694b6ddb84bfbfa5deb9c7c010825381d1834470b3"
+    }
+  },
+  "limits": [
+    "The blocking receive behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 252,
+      "candidate_kind": "code",
+      "flash_span": [
+        25580,
+        25832
+      ],
+      "payload_span": [
+        25612,
+        25864
+      ],
+      "role": "bounded blocking controller receive",
+      "runtime_span": [
+        "0x80063ec",
+        "0x80064e8"
+      ],
+      "sha256": "c32c4b071020034a62984a0c08a0ba774b7c444da16e5f8d062df02ab93c5d85"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25832,
+        25836
+      ],
+      "payload_span": [
+        25864,
+        25868
+      ],
+      "role": "receive data width mask",
+      "runtime_span": [
+        "0x80064e8",
+        "0x80064ec"
+      ],
+      "sha256": "a8d9e571a3f6f79da5fff4bda27926a1870031369ec137d6587305c8efec80d2"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
