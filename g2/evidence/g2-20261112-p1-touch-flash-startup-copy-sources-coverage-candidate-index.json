@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-749/001/receipt.json",
+      "sha256": "1f61849ade96aa27955faff333f4558b92f3caade60b0f5d511b29a3467fb454"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-749/001/classify.py",
+      "sha256": "0739d2c760ce52f8f0c200d92811547329bf0982abc2a4409e1a5feb6025982f"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-749/001/coverage-draft.jsonl",
+      "sha256": "2566154f187ef746b0af90050d536c33c7c80c28670b0c3a6cd2b028e3a67187"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-startup-copy-sources-bounded.json",
+      "sha256": "65a2dfc25fea870838e4f3b00bce4c4faedbaf1241aa1926e75b9146e1bede28"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-copy-sources-001/001/reproduce.py",
+      "sha256": "a5cff208f450bfa82c34b0f4e18c45e8db00ce57759a96f60014508d21b2b3e5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_source_slices": 2,
+    "new_data_candidate_bytes_per_view": 1156,
+    "rows": 6717
+  },
+  "limits": [
+    "The vector and initialized data source slices match audited RAM copies; other touch flash bytes remain unknown.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch flash startup copy sources and coverage draft 749.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

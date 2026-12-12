@@ -1,0 +1,63 @@
+{
+  "basis": [
+    "Both flash slices exactly match the startup RAM child images and their audited reset-time copies."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_source_slices": 2,
+    "candidate_data_bytes_per_view": 1156
+  },
+  "inputs": {
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-748/001/coverage-draft.jsonl",
+      "sha256": "1697da52bd13144a203a75d179c3b2212386b0b0c3b9901138453bbbc7dafd2e"
+    },
+    "startup_copy_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-startup-ram-data-bounded.json",
+      "sha256": "8627e8f16acd264465d9f4df897ea1792f0f2fa261fdf324cb1515e76fcf2d2b"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "The other touch flash bytes and 13 non-reset byte-copy callsites remain unresolved.",
+    "Candidate classification only; whole-artifact pseudocode review and source byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "sources": [
+    {
+      "candidate_data_bytes": 192,
+      "flash_span": [
+        0,
+        192
+      ],
+      "payload_span": [
+        32,
+        224
+      ],
+      "sha256": "62575e83fb7b4718742d51d7b5e007ef00a51604b7ed801f4e59a748956e8261",
+      "source_role": "primary vector table copy"
+    },
+    {
+      "candidate_data_bytes": 964,
+      "flash_span": [
+        33420,
+        34384
+      ],
+      "payload_span": [
+        33452,
+        34416
+      ],
+      "sha256": "201d8c71916eb1169ef32e05464ea73b4dd535f018f97b84441919ba4091233d",
+      "source_role": "initialized data copy"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
