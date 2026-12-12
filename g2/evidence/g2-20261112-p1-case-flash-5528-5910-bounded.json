@@ -1,0 +1,237 @@
+{
+  "basis": [
+    "The routine checks configuration flags, updates clock and power controller fields, and verifies the requested system clock policy.",
+    "Clock and power controller pointers, frequency and wait constants, and two masks follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 11,
+    "code_candidate_bytes_per_view": 962,
+    "data_candidate_bytes_per_view": 36,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1021/001/coverage-draft.jsonl",
+      "sha256": "c2ff7fb9f54f6e3f647a883badda240cb026c7cf8922c69b94144ece55534013"
+    }
+  },
+  "limits": [
+    "The system clock policy behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 962,
+      "candidate_kind": "code",
+      "flash_span": [
+        21800,
+        22762
+      ],
+      "payload_span": [
+        21832,
+        22794
+      ],
+      "role": "system clock policy application and validation",
+      "runtime_span": [
+        "0x8005528",
+        "0x80058ea"
+      ],
+      "sha256": "050691a5e1ddeb35e98eecd2c46e744259131c8936ce45dca88495da0e0bc4dd"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        22762,
+        22764
+      ],
+      "payload_span": [
+        22794,
+        22796
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x80058ea",
+        "0x80058ec"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22764,
+        22768
+      ],
+      "payload_span": [
+        22796,
+        22800
+      ],
+      "role": "RCC register base",
+      "runtime_span": [
+        "0x80058ec",
+        "0x80058f0"
+      ],
+      "sha256": "11fbabbe6be3e74f2236fda45d47641a112597779350c19179397c8f4c7135be"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22768,
+        22772
+      ],
+      "payload_span": [
+        22800,
+        22804
+      ],
+      "role": "base frequency constant",
+      "runtime_span": [
+        "0x80058f0",
+        "0x80058f4"
+      ],
+      "sha256": "a61b5c835be8bf1eb11a38077c078278909fdd4ad9dbd7a7f619a26cfa037c7b"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22772,
+        22776
+      ],
+      "payload_span": [
+        22804,
+        22808
+      ],
+      "role": "clock counter pointer",
+      "runtime_span": [
+        "0x80058f4",
+        "0x80058f8"
+      ],
+      "sha256": "8e2a782cbf03d677b7917e8cfd252056cb59ca481980ab0d9e3a83734ab538c3"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22776,
+        22780
+      ],
+      "payload_span": [
+        22808,
+        22812
+      ],
+      "role": "clock result pointer",
+      "runtime_span": [
+        "0x80058f8",
+        "0x80058fc"
+      ],
+      "sha256": "0f4d94b768cd0e5f64dd9758552d634724307d869918a50db9d1687af12e125f"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22780,
+        22784
+      ],
+      "payload_span": [
+        22812,
+        22816
+      ],
+      "role": "RCC peripheral register pointer",
+      "runtime_span": [
+        "0x80058fc",
+        "0x8005900"
+      ],
+      "sha256": "8f98e3a2ed50c77ca99b75f79332c4ebeb6ed262fc4bfd07d0147de6c0d9467d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22784,
+        22788
+      ],
+      "payload_span": [
+        22816,
+        22820
+      ],
+      "role": "power controller base",
+      "runtime_span": [
+        "0x8005900",
+        "0x8005904"
+      ],
+      "sha256": "9c8e929abd8460ec3e3b7672350765d937111e55a4a3dce3b5ce99d1cd514b3d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22788,
+        22792
+      ],
+      "payload_span": [
+        22820,
+        22824
+      ],
+      "role": "wait scale constant",
+      "runtime_span": [
+        "0x8005904",
+        "0x8005908"
+      ],
+      "sha256": "54f5e9a6fa1fb0c3a91e62aea526a2a4efb5a3103ead6377d78be8109fb27e52"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22792,
+        22796
+      ],
+      "payload_span": [
+        22824,
+        22828
+      ],
+      "role": "clock configuration mask",
+      "runtime_span": [
+        "0x8005908",
+        "0x800590c"
+      ],
+      "sha256": "0b29440dc4e4f38e4532026c307db85098cd22c178ebc16d2a90af2a90a579c3"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        22796,
+        22800
+      ],
+      "payload_span": [
+        22828,
+        22832
+      ],
+      "role": "clock configuration mask",
+      "runtime_span": [
+        "0x800590c",
+        "0x8005910"
+      ],
+      "sha256": "64136dc2eaf6239be7d8c2f6f0f3496be7051cbf85cb45f68d11eff9b432dc45"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
