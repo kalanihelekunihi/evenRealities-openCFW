@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "The routine checks context state, sets an enable bit, and applies a special mode rule for four peripheral instances.",
+    "Four peripheral instance pointers and a special mode mask follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 80,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1030/001/coverage-draft.jsonl",
+      "sha256": "014fe2f831f0598da558e12ce73dbac6e8a2b0bfd30e45b3d23cef1e06dff11b"
+    }
+  },
+  "limits": [
+    "The peripheral context enable behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 80,
+      "candidate_kind": "code",
+      "flash_span": [
+        23592,
+        23672
+      ],
+      "payload_span": [
+        23624,
+        23704
+      ],
+      "role": "peripheral context enable with instance policy",
+      "runtime_span": [
+        "0x8005c28",
+        "0x8005c78"
+      ],
+      "sha256": "7197db954be995225d23781b86f44a8b8c639c1c1d9aa748b40abdcb4a2641a4"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23672,
+        23676
+      ],
+      "payload_span": [
+        23704,
+        23708
+      ],
+      "role": "peripheral instance pointer one",
+      "runtime_span": [
+        "0x8005c78",
+        "0x8005c7c"
+      ],
+      "sha256": "96e9a8a8d27c3f20399a749c2b8e49bd5038b3ac82af02333aed4c919c0bd8e6"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23676,
+        23680
+      ],
+      "payload_span": [
+        23708,
+        23712
+      ],
+      "role": "peripheral instance pointer two",
+      "runtime_span": [
+        "0x8005c7c",
+        "0x8005c80"
+      ],
+      "sha256": "c4a8167a8d19ba17b800b57075a0f338c1b33a6bd649774d99042fd9c66b2147"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23680,
+        23684
+      ],
+      "payload_span": [
+        23712,
+        23716
+      ],
+      "role": "peripheral instance pointer three",
+      "runtime_span": [
+        "0x8005c80",
+        "0x8005c84"
+      ],
+      "sha256": "c47ef91e745dd0c10d243b53d74cfb1780f61f22d9e69c524a3cc8f4a35eaf3b"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23684,
+        23688
+      ],
+      "payload_span": [
+        23716,
+        23720
+      ],
+      "role": "peripheral instance pointer four",
+      "runtime_span": [
+        "0x8005c84",
+        "0x8005c88"
+      ],
+      "sha256": "7d6d821deeaa997930b4f13a606d4706b8821083bb1f5b8a92fb2014243bc7d8"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23688,
+        23692
+      ],
+      "payload_span": [
+        23720,
+        23724
+      ],
+      "role": "special mode mask",
+      "runtime_span": [
+        "0x8005c88",
+        "0x8005c8c"
+      ],
+      "sha256": "2f91863e166a6cc59ea422dcb7704b65fdd58ebe1f35af973d07c194eb8881cc"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
