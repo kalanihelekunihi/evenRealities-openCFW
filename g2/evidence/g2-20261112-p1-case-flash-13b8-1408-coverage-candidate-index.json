@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-913/001/receipt.json",
+      "sha256": "cff01f5e724009158588953deec30bc0c1f283f65d822b34561c8245acd926ec"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-913/001/classify.py",
+      "sha256": "45f33728fca2fbbe63dab16377b17474e9ef23bf6452ae6e707ea2752a17ed94"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-913/001/coverage-draft.jsonl",
+      "sha256": "14fb2058210645ad53bb4f2d1f34452f57d9550c83e357399f12887412ec22d3"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-13b8-1408-bounded.json",
+      "sha256": "a045bcada59db04d899f24a7b9e9152ba219f9d6e7699370e5c350846acfeca3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 50,
+    "new_data_candidate_bytes_per_view": 28,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7947
+  },
+  "limits": [
+    "Idle mode exit behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case idle mode exit at image offset 0x13b8-0x1408, coverage draft 913.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
