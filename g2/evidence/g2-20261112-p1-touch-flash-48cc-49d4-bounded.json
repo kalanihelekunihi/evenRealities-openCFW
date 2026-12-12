@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "The peak selector Thumb span matches its locked stock symbol hash.",
+    "The selector scans record peaks and compares an adjacent sentinel literal."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 258,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-777/001/coverage-draft.jsonl",
+      "sha256": "690912b9cdd5cd2b29a05a2b4f29243e35abc0f683885f52351523d6b8c41d1b"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 258,
+      "candidate_kind": "code",
+      "flash_span": [
+        5580,
+        5838
+      ],
+      "payload_span": [
+        5612,
+        5870
+      ],
+      "role": "peak selector",
+      "runtime_span": [
+        "0x48cc",
+        "0x49ce"
+      ],
+      "sha256": "8c75635fda809a3e1e93276cacc12fde908a9e5e03a65fa4728069ad2c1c3ee1"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        5838,
+        5840
+      ],
+      "payload_span": [
+        5870,
+        5872
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x49ce",
+        "0x49d0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        5840,
+        5844
+      ],
+      "payload_span": [
+        5872,
+        5876
+      ],
+      "role": "selection sentinel literal",
+      "runtime_span": [
+        "0x49d0",
+        "0x49d4"
+      ],
+      "sha256": "08efea1c0957a5a1fe019e6edb21fdc9fbe5de2213487eab7a05e06eca1c9784"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
