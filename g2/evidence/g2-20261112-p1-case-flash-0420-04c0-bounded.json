@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The wire register write routine has a PC-relative load targeting the 0x20000000 literal.",
+    "Two zero bytes align that literal after the final branch."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 154,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-897/001/coverage-draft.jsonl",
+      "sha256": "24272ad3899b8a36965f1700b7a4df1736347fe0979db5f45dfeedfa5c5ab027"
+    }
+  },
+  "limits": [
+    "Wire register write behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 154,
+      "candidate_kind": "code",
+      "flash_span": [
+        1056,
+        1210
+      ],
+      "payload_span": [
+        1088,
+        1242
+      ],
+      "role": "wire register write",
+      "runtime_span": [
+        "0x420",
+        "0x4ba"
+      ],
+      "sha256": "7356df893b6f3e7c4e335cb96d27b5194f139fdfbe6df7369d887edb8de9d77c"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        1210,
+        1212
+      ],
+      "payload_span": [
+        1242,
+        1244
+      ],
+      "role": "alignment",
+      "runtime_span": [
+        "0x4ba",
+        "0x4bc"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        1212,
+        1216
+      ],
+      "payload_span": [
+        1244,
+        1248
+      ],
+      "role": "wire controller base literal",
+      "runtime_span": [
+        "0x4bc",
+        "0x4c0"
+      ],
+      "sha256": "2de44621c76edf2debbc2df62ccb52c5036b1919dca3af0c0a886cc48dbfaeba"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
