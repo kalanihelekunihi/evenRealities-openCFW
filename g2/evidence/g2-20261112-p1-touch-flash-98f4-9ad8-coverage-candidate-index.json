@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-851/001/receipt.json",
+      "sha256": "cc0bd08cc8285db1fa1f438eaec0b56d58ec7a01ab8bacab2e7790a1013b090d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-851/001/classify.py",
+      "sha256": "c4829dc41ecb777f2add9102f7d8e6e4e7c14fe69a4d00331805c70daa074ab1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-851/001/coverage-draft.jsonl",
+      "sha256": "28afcc49768e9b97d5d7613c6c60dc7062cd17801709950dfc7d8cb4ef35e723"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-98f4-9ad8-bounded.json",
+      "sha256": "ef2239be374ea214dcd2cd575c86eed1e777230a56c53e6263448e16b4da9c2e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 438,
+    "new_data_candidate_bytes_per_view": 44,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7571
+  },
+  "limits": [
+    "SCB I2C initialization semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical SCB I2C initializer at 0x98f4-0x9ad8, coverage draft 851.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "SCB I2C initialization routine matches its locked ledger hash and includes three terminal error branches.",
+    "Eleven following words are PC-relative constants after an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 438,
+    "data_candidate_bytes_per_view": 44,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-850/001/coverage-draft.jsonl",
+      "sha256": "026339a201caebead18d74a94351e3d273c8a372434e939177a0436a2d8b5a38"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SCB I2C initialization semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 438,
+      "candidate_kind": "code",
+      "flash_span": [
+        26100,
+        26538
+      ],
+      "payload_span": [
+        26132,
+        26570
+      ],
+      "role": "SCB I2C initializer",
+      "runtime_span": [
+        "0x98f4",
+        "0x9aaa"
+      ],
+      "sha256": "971123ed88874e9c7e1cf50da5d6252a22131bd1dd2f67d8c7b0d0e2d17457d3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        26538,
+        26540
+      ],
+      "payload_span": [
+        26570,
+        26572
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9aaa",
+        "0x9aac"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "data",
+      "flash_span": [
+        26540,
+        26584
+      ],
+      "payload_span": [
+        26572,
+        26616
+      ],
+      "role": "SCB I2C initialization literal pool",
+      "runtime_span": [
+        "0x9aac",
+        "0x9ad8"
+      ],
+      "sha256": "9b4a3e361706ad86b5bf577782d76589c524098d4009c7e22eae1d0d42e86520"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
