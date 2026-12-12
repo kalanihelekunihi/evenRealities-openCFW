@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-989/001/receipt.json",
+      "sha256": "2cb5ed4863fef1b8259f4ee078041c2958c60a005a6ade2bdf0acf945bda0749"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-989/001/classify.py",
+      "sha256": "35299f1e4dd54cd4a35f51d587f6fce013edcfd1bbb289a939bc9a437b2a4a19"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-989/001/coverage-draft.jsonl",
+      "sha256": "4cfcf04bb399c1eacae4dae5a916c84d66ef2a0267f5f7ae163be0f0955c4a7e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3f1c-3f38-bounded.json",
+      "sha256": "35337883933a81c091d1e6acac8693aa17dcd3927945cb849d95dd1d67904c9c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 22,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8229
+  },
+  "limits": [
+    "The flash option commit behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case flash option commit at image offset 0x3f1c-0x3f38, coverage draft 989.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
