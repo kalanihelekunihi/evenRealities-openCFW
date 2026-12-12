@@ -1,0 +1,237 @@
+{
+  "basis": [
+    "Five small Thumb routines have byte-checked returns and PC-relative literal references.",
+    "Two 0x46c0 NOPs separate returned code from aligned literals."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 11,
+    "code_candidate_bytes_per_view": 100,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-755/001/coverage-draft.jsonl",
+      "sha256": "061ea059c0cdc4bb0e6834ed691344e0826cc9c3e461aeedd1c20b25d91f3753"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 38,
+      "candidate_kind": "code",
+      "flash_span": [
+        756,
+        794
+      ],
+      "payload_span": [
+        788,
+        826
+      ],
+      "role": "sensor read mux",
+      "runtime_span": [
+        "0x35f4",
+        "0x361a"
+      ],
+      "sha256": "86fc9c778fddca63851f08f780c7998d6de9451c428bde861696cb61bc637355"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        794,
+        796
+      ],
+      "payload_span": [
+        826,
+        828
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x361a",
+        "0x361c"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        796,
+        800
+      ],
+      "payload_span": [
+        828,
+        832
+      ],
+      "role": "sensor context literal",
+      "runtime_span": [
+        "0x361c",
+        "0x3620"
+      ],
+      "sha256": "f1b68d70fe767a811430a59ed9ad92161ee9b308aeb4a83c4d52080d5ed0ba4f"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        800,
+        804
+      ],
+      "payload_span": [
+        832,
+        836
+      ],
+      "role": "constant-zero callback",
+      "runtime_span": [
+        "0x3620",
+        "0x3624"
+      ],
+      "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        804,
+        816
+      ],
+      "payload_span": [
+        836,
+        848
+      ],
+      "role": "platform configuration wrapper",
+      "runtime_span": [
+        "0x3624",
+        "0x3630"
+      ],
+      "sha256": "76cdace20c6436259e5a8420e9c6b8f850ee7ec6b259669c2a8466ab8ec14989"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        816,
+        824
+      ],
+      "payload_span": [
+        848,
+        856
+      ],
+      "role": "configuration wrapper literals",
+      "runtime_span": [
+        "0x3630",
+        "0x3638"
+      ],
+      "sha256": "b405919863df7c9eb8c142fa22e636c52e5bee2cf26b758c1348cd722effeba8"
+    },
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "code",
+      "flash_span": [
+        824,
+        848
+      ],
+      "payload_span": [
+        856,
+        880
+      ],
+      "role": "platform install wrapper",
+      "runtime_span": [
+        "0x3638",
+        "0x3650"
+      ],
+      "sha256": "74f0aae50b2c2628970da5f6aece85398447cda4ad80b487febae56a6ef7ecea"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        848,
+        856
+      ],
+      "payload_span": [
+        880,
+        888
+      ],
+      "role": "platform install literals",
+      "runtime_span": [
+        "0x3650",
+        "0x3658"
+      ],
+      "sha256": "d23122cbfe870aff2ba25d917188c82c8eb7df09dcf393349c95cc1722a740b9"
+    },
+    {
+      "candidate_bytes": 22,
+      "candidate_kind": "code",
+      "flash_span": [
+        856,
+        878
+      ],
+      "payload_span": [
+        888,
+        910
+      ],
+      "role": "platform sampling wrapper",
+      "runtime_span": [
+        "0x3658",
+        "0x366e"
+      ],
+      "sha256": "cd8fae838ff4b175d15f11644012d868bfc45f41d139cd0878ead30f4db43dff"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        878,
+        880
+      ],
+      "payload_span": [
+        910,
+        912
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x366e",
+        "0x3670"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        880,
+        888
+      ],
+      "payload_span": [
+        912,
+        920
+      ],
+      "role": "sampling wrapper literals",
+      "runtime_span": [
+        "0x3670",
+        "0x3678"
+      ],
+      "sha256": "76ce15ad2885866784eda76abdaf77f48c0298d0bb748f1200abc76365fb152f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
