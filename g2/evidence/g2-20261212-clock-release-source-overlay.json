@@ -1,0 +1,59 @@
+{
+  "candidate_bundle_sha256": "c8517d27f1aa1c63fc3b451d21f9222eb42fd90ad6d31e693bf7b5179c6789a5",
+  "candidate_payload_sha256": "7295452f4ab12a2898f617b019c132988fa067e3377c2636c7febac68ab78cbc",
+  "candidate_report_sha256": "c06026e1f5ff8717baf55015ef263adc132e6bc1c751e81d88493cd82c29182c",
+  "implementation": "g2/src/apollo-main/hal/clock/clock/clock-public-dispatch/dispatch.c",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main clock release consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868286,
+    "apollo_main_source_built_bytes": 1240
+  },
+  "provider_address": "0x4C4530",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_clock_release_entries": 5423,
+    "candidate_hook_log_sha256": "f38b14f471f93551d8d949fce5aaec8af38e7be194fa020c9f672727b141fcd5",
+    "candidate_unhooked_log_sha256": "699fbde373e539212100d0c5f50551a4eb3737da68c8acc2ae627b618de9f3eb",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "entry_count_note": "Candidate entered once more over fixed virtual time; this does not establish cycle-level equivalence.",
+    "hooked_hci_packets": 56,
+    "hooked_hci_sequence_matches_stock": true,
+    "stock_clock_release_entries": 5422,
+    "stock_hook_log_sha256": "59f43d9dee1aec3371fbc7bcc026b5937601929385af9f1288447e7f02517b44",
+    "unhooked_hci_packets": 56,
+    "unhooked_hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "unhooked_matches_prior_request_image": true,
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/system/glue/clock_public_aliases.c",
+  "source_provider_bytes": 70,
+  "source_region_sha256": "e7ef189c770f1af5cfe08cf73a7cd370eff973978959a7fbb8317ed4953b7814",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 116,
+  "validation": {
+    "apollo_main_sources_build": "2738/2738 compiled, zero duplicate strong symbols, zero known failures",
+    "clock_request_overlay_regression": "exact recorded bundle SHA256",
+    "core_test": "pass",
+    "cumulative_overlay_build": "pass",
+    "sources_check": "pass"
+  }
+}

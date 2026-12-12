@@ -59,6 +59,18 @@ CLOCK_REQUEST_BINDINGS = {
     "audio_hfrc2_request": 0x4C4086,
     "audio_syspll_request": 0x4C427E,
 }
+CLOCK_RELEASE_SOURCE = CLOCK_REQUEST_SOURCE
+CLOCK_RELEASE_ADDRESS = 0x4C4530
+CLOCK_RELEASE_PROVIDER_SIZE = 70
+CLOCK_RELEASE_BINDINGS = {
+    "audio_lfrc_release": 0x4C3C2E,
+    "audio_xtal_ls_release": 0x4C3CA2,
+    "audio_xtal_release": 0x4C3E9A,
+    "audio_ext_release": 0x4C3D28,
+    "audio_hfrc_release": 0x4C4016,
+    "audio_hfrc2_release": 0x4C420C,
+    "audio_syspll_release": 0x4C43EC,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -85,7 +97,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_boot_delay: bool = False, with_reset_status: bool = False,
           with_wdt_config: bool = False, with_wdt_start: bool = False,
           with_wdt_stop: bool = False, with_wdt_restart: bool = False,
-          with_clock_request: bool = False) -> None:
+          with_clock_request: bool = False, with_clock_release: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -100,6 +112,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("watchdog restart overlay requires the preceding stop overlay")
     if with_clock_request and not with_wdt_restart:
         raise ValueError("clock request overlay requires the preceding watchdog restart overlay")
+    if with_clock_release and not with_clock_request:
+        raise ValueError("clock release overlay requires the preceding clock request overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -489,6 +503,36 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                      "source_region_sha256": digest(clock_provider),
                                      "bindings": {name: hex(value) for name, value in CLOCK_REQUEST_BINDINGS.items()},
                                      "link_command": clock_link}
+        clock_release_receipt = None
+        if with_clock_release:
+            release_offset = WRAPPER_SIZE + CLOCK_RELEASE_ADDRESS - LOAD_ADDRESS
+            release_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= release_offset and
+                                  release_offset + CLOCK_RELEASE_PROVIDER_SIZE <= region["end"]), None)
+            if release_owner is None or release_owner["owner"] != "binary-pull-through":
+                raise ValueError("clock release region is not stock-backed in baseline")
+            release_obj = clock_qualification / "compilation/0000/unit.o"
+            release_matches = [item for item in functions(release_obj)
+                               if item["symbol"] == "am_hal_clkmgr_clock_release"]
+            if len(release_matches) != 1 or release_matches[0]["size"] != CLOCK_RELEASE_PROVIDER_SIZE:
+                raise ValueError("clock release provider is not a bounded 70-byte function")
+            if {item["symbol"] for item in release_matches[0]["relocation_records"]} != set(CLOCK_RELEASE_BINDINGS):
+                raise ValueError("clock release stock callee binding set changed")
+            release_provider, release_link = link_function(release_obj, release_matches[0],
+                                                           CLOCK_RELEASE_ADDRESS, CLOCK_RELEASE_BINDINGS,
+                                                           stage / "clock-release-linked")
+            if len(release_provider) != CLOCK_RELEASE_PROVIDER_SIZE:
+                raise ValueError("clock release linked body changed size")
+            image[release_offset:release_offset + CLOCK_RELEASE_PROVIDER_SIZE] = release_provider
+            providers.append((release_offset, CLOCK_RELEASE_PROVIDER_SIZE))
+            (stage / "clock-release-provider.bin").write_bytes(release_provider)
+            clock_release_receipt = {"source": str(CLOCK_RELEASE_SOURCE),
+                                     "source_sha256": digest((ROOT / CLOCK_RELEASE_SOURCE).read_bytes()),
+                                     "address": hex(CLOCK_RELEASE_ADDRESS), "bytes": CLOCK_RELEASE_PROVIDER_SIZE,
+                                     "stock_sha256": digest(stock[release_offset:release_offset + CLOCK_RELEASE_PROVIDER_SIZE]),
+                                     "source_region_sha256": digest(release_provider),
+                                     "bindings": {name: hex(value) for name, value in CLOCK_RELEASE_BINDINGS.items()},
+                                     "link_command": release_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -539,6 +583,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "wdt_stop_provider": wdt_stop_receipt,
             "wdt_restart_provider": wdt_restart_receipt,
             "clock_request_provider": clock_request_receipt,
+            "clock_release_provider": clock_release_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -569,7 +614,10 @@ if __name__ == "__main__":
                         help="also replace the 20-byte watchdog HAL restart function")
     parser.add_argument("--with-clock-request", action="store_true",
                         help="also replace the 70-byte clock manager request function")
+    parser.add_argument("--with-clock-release", action="store_true",
+                        help="also replace the 70-byte clock manager release function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
-          args.with_wdt_stop, args.with_wdt_restart, args.with_clock_request)
+          args.with_wdt_stop, args.with_wdt_restart, args.with_clock_request,
+          args.with_clock_release)
