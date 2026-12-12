@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "ILO compensation routine matches its locked ledger hash and includes bounded status arms.",
+    "Sixteen following words are PC-relative register and mask constants after alignment."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 218,
+    "data_candidate_bytes_per_view": 64,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-856/001/coverage-draft.jsonl",
+      "sha256": "79179941d654c90d63e9110a7fb446d4aca86befaea4bf4d12bc37513d6e9045"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "ILO compensation semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 218,
+      "candidate_kind": "code",
+      "flash_span": [
+        27416,
+        27634
+      ],
+      "payload_span": [
+        27448,
+        27666
+      ],
+      "role": "ILO compensation routine",
+      "runtime_span": [
+        "0x9e18",
+        "0x9ef2"
+      ],
+      "sha256": "6d62d61ff7504fd2e3f182aabffe143b149d3f75a41c10a0185b73b63c3fff94"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        27634,
+        27636
+      ],
+      "payload_span": [
+        27666,
+        27668
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x9ef2",
+        "0x9ef4"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 64,
+      "candidate_kind": "data",
+      "flash_span": [
+        27636,
+        27700
+      ],
+      "payload_span": [
+        27668,
+        27732
+      ],
+      "role": "ILO compensation register and mask literals",
+      "runtime_span": [
+        "0x9ef4",
+        "0x9f34"
+      ],
+      "sha256": "98ac834a9c44409c7dbfc4c4f7a9a555bb31b7f2719c335f40eca948b427c73d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
