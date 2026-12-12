@@ -1,0 +1,133 @@
+{
+  "basis": [
+    "The report builder matches the corrected stock symbol span and returns at 0x3c5e.",
+    "PC-relative loads select the following literal pool; the wrapper has a separate return and literal."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 326,
+    "data_candidate_bytes_per_view": 72,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-762/001/coverage-draft.jsonl",
+      "sha256": "8d7e41635c29c973ed8753a67f679004949a83a6ab3d7a6c4160211aa0bcf0c8"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Report semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 316,
+      "candidate_kind": "code",
+      "flash_span": [
+        2084,
+        2400
+      ],
+      "payload_span": [
+        2116,
+        2432
+      ],
+      "role": "touch report builder",
+      "runtime_span": [
+        "0x3b24",
+        "0x3c60"
+      ],
+      "sha256": "2dfdebfc817b8de4a5cab6d0e046511c89edd817a8f5d51cc42575f352074128"
+    },
+    {
+      "candidate_bytes": 68,
+      "candidate_kind": "data",
+      "flash_span": [
+        2400,
+        2468
+      ],
+      "payload_span": [
+        2432,
+        2500
+      ],
+      "role": "report builder seventeen-word literal pool",
+      "runtime_span": [
+        "0x3c60",
+        "0x3ca4"
+      ],
+      "sha256": "c81cb2811fee81251c08351e9c0d53b3ac608084a8590479b5e6caa6b3bbc927"
+    },
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        2468,
+        2478
+      ],
+      "payload_span": [
+        2500,
+        2510
+      ],
+      "role": "platform start wrapper",
+      "runtime_span": [
+        "0x3ca4",
+        "0x3cae"
+      ],
+      "sha256": "9e0b35cfee377b9eca5d0d1cb4ddb063e6582ed7a4d0ef733aecb57c6b410a82"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        2478,
+        2480
+      ],
+      "payload_span": [
+        2510,
+        2512
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x3cae",
+        "0x3cb0"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        2480,
+        2484
+      ],
+      "payload_span": [
+        2512,
+        2516
+      ],
+      "role": "wrapper address literal",
+      "runtime_span": [
+        "0x3cb0",
+        "0x3cb4"
+      ],
+      "sha256": "9924b99b2e803920cc4011bad48eb150353da05293e15c53875a121357315ea3"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
