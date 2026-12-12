@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-997/001/receipt.json",
+      "sha256": "8070c9fde5294acf9b74a1d587ba6863dfed5852cf546dc5a58451ab4267c278"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-997/001/classify.py",
+      "sha256": "a86358cc2a4c14f138daf8dda5125f84266fae6c0e9d46bea6e013061ce3f4f1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-997/001/coverage-draft.jsonl",
+      "sha256": "908d1ea22f460c6e124945617589e8d0e034b101e8d9bf5ba89e067d16e38242"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-4480-46a4-bounded.json",
+      "sha256": "3fdb119be326c99a87bf4390a9d353ff712f99f97dc3844433aba0bb7bb69fcc"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "new_code_candidate_bytes_per_view": 516,
+    "new_data_candidate_bytes_per_view": 28,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 8273
+  },
+  "limits": [
+    "The controller transmit and state handler behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case controller transmit and state handler at image offset 0x4480-0x46a4, coverage draft 997.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
