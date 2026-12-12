@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-943/001/receipt.json",
+      "sha256": "019cc05d0c8e623263968367f274477eb9351e4cc8490c69262ecff0f458cfdc"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-943/001/classify.py",
+      "sha256": "1beb8619af0718485261ae4aedbc190a4aaaf9448143ac6155e8b36b440d61c7"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-943/001/coverage-draft.jsonl",
+      "sha256": "ab59955c24d4b2c00b9f1dda2b92adca64696e6d5fc7c560ba17edb0fadf78a0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-2c8e-2cb8-bounded.json",
+      "sha256": "ec4205054cf52a429f7f87947763a70a61d7bf2d273c0ac97cac8d67513bf386"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 42,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8047
+  },
+  "limits": [
+    "Glasses channel command pack behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case serial write and byte reader at image offset 0x2b4c-0x2c30, coverage draft 943.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
