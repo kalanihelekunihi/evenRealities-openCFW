@@ -1,0 +1,115 @@
+{
+  "basis": [
+    "Four touch reset and record replication spans match their locked stock symbol hashes.",
+    "The routines reset three records and replicate sample words under a copy gate."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 80,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-783/001/coverage-draft.jsonl",
+      "sha256": "b99042fadbaafe67cd837332cd2a3091dd3c69f108525aed4c93db5dc9a9e018"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 26,
+      "candidate_kind": "code",
+      "flash_span": [
+        6940,
+        6966
+      ],
+      "payload_span": [
+        6972,
+        6998
+      ],
+      "role": "reset three",
+      "runtime_span": [
+        "0x4e1c",
+        "0x4e36"
+      ],
+      "sha256": "8c309820c09233925017542520fe0ce94d76468edb7de8165f149f3bfcc4e0fe"
+    },
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        6966,
+        7000
+      ],
+      "payload_span": [
+        6998,
+        7032
+      ],
+      "role": "record copy gate",
+      "runtime_span": [
+        "0x4e36",
+        "0x4e58"
+      ],
+      "sha256": "d811ceaa152cf0a58ad62e2d6aadfdef8fea4f426682e2f4f45f02f61ea0ea1e"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "code",
+      "flash_span": [
+        7000,
+        7008
+      ],
+      "payload_span": [
+        7032,
+        7040
+      ],
+      "role": "replicate two",
+      "runtime_span": [
+        "0x4e58",
+        "0x4e60"
+      ],
+      "sha256": "6065fa536920957c036a7313c37554bec38e55e933092b7a0f8e766dc96a5eb8"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "code",
+      "flash_span": [
+        7008,
+        7020
+      ],
+      "payload_span": [
+        7040,
+        7052
+      ],
+      "role": "replicate three",
+      "runtime_span": [
+        "0x4e60",
+        "0x4e6c"
+      ],
+      "sha256": "3c5642dcc3cf7cbc06ff8d00956e95211d7dd2b285f28a93b68a68d384521499"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
