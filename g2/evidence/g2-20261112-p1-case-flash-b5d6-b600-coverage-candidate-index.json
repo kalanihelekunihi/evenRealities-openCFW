@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1199/001/receipt.json",
+      "sha256": "30c7ca6ddc0da76072cbc44192320c0f49e2f8d4b5a165e138758c8a37222b7f"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1199/001/classify.py",
+      "sha256": "d1ff6b3133d57c7b4928ba1051e713c41fb2fbbf0bbc9d30ecff08ef7f83df0d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1199/001/coverage-draft.jsonl",
+      "sha256": "30faf0183560c9ef889fd093076e53b9ec7985729c9890499a9f213dd55a75bf"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-b5d6-b600-bounded.json",
+      "sha256": "3cd89fd7449c349c6d66e6aec4686aa2f8747914de06772967faa1f22651cb78"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 42,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9507
+  },
+  "limits": [
+    "The sensor byte read secondary behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor byte read secondary at image offset 0xb5d6-0xb600, coverage draft 1199.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
