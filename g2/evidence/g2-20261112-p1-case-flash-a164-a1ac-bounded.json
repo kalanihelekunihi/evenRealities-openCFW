@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Two parity probes feed left and right boolean routes, each with its own entry and return.",
+    "The routes occupy four adjacent eighteen-byte functions."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 72,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1140/001/coverage-draft.jsonl",
+      "sha256": "19fcb8a10b4aa6aecd28b621ef2eb176e8a90633bc3b05a98a003db5aec0fbf9"
+    }
+  },
+  "limits": [
+    "The sensor route quartet behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        41316,
+        41334
+      ],
+      "payload_span": [
+        41348,
+        41366
+      ],
+      "role": "left sensor parity route",
+      "runtime_span": [
+        "0x800a164",
+        "0x800a176"
+      ],
+      "sha256": "d7443ede69ac6e42703e43047d6e8c013672549c81e978c9fdc6d54b4efcadcc"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        41334,
+        41352
+      ],
+      "payload_span": [
+        41366,
+        41384
+      ],
+      "role": "right sensor parity route",
+      "runtime_span": [
+        "0x800a176",
+        "0x800a188"
+      ],
+      "sha256": "3fe00ddfffb93244b5c210cc7045d9adf53ab0e2626cbf4e7e17e5f69c3d4f15"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        41352,
+        41370
+      ],
+      "payload_span": [
+        41384,
+        41402
+      ],
+      "role": "left sensor boolean route",
+      "runtime_span": [
+        "0x800a188",
+        "0x800a19a"
+      ],
+      "sha256": "c53e8ae884f8d2bfbc3322c7be826c64caeb4e9594df9492742442f5b9313d41"
+    },
+    {
+      "candidate_bytes": 18,
+      "candidate_kind": "code",
+      "flash_span": [
+        41370,
+        41388
+      ],
+      "payload_span": [
+        41402,
+        41420
+      ],
+      "role": "right sensor boolean route",
+      "runtime_span": [
+        "0x800a19a",
+        "0x800a1ac"
+      ],
+      "sha256": "c005f621a8e49f08f00b0ed83e852117e1687f997f02a0d42adc567cf68e82ea"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

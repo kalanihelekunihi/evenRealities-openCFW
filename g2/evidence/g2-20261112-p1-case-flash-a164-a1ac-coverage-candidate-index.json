@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1141/001/receipt.json",
+      "sha256": "3398c83afe0e347bc9fc6b59cdd495ead1b6d37230d2d9326ff9feb2645c6851"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1141/001/classify.py",
+      "sha256": "ac0d052ef9a38194bd85fcf7ef7bbea285c9fd29ba96f01290e931e29071cb1b"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1141/001/coverage-draft.jsonl",
+      "sha256": "1289f81e0e6d34806c83e77fd8e7e6ef61eb7f47658b382036ce942978a59a16"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-a164-a1ac-bounded.json",
+      "sha256": "9e7269b422929169931adbe4b543dbf872feefd8736bb40a6f5c9f97ba191f79"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 72,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9223
+  },
+  "limits": [
+    "The sensor route quartet behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor route quartet at image offset 0xa164-0xa1ac, coverage draft 1141.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
