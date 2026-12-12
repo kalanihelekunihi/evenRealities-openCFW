@@ -1,0 +1,183 @@
+{
+  "basis": [
+    "Three ledgered Thumb routines have bounded entries and exits; PC-relative references identify two literal pools.",
+    "The three alignment halfwords are separate from the routine bodies and literal data."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 8,
+    "code_candidate_bytes_per_view": 568,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 6
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-810/001/coverage-draft.jsonl",
+      "sha256": "8810cc4482703ecf550c305c45cc92bb6e872788f6a0735a0b407585d33720ec"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine names and complete semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        12846,
+        12848
+      ],
+      "payload_span": [
+        12878,
+        12880
+      ],
+      "role": "alignment zero word",
+      "runtime_span": [
+        "0x652e",
+        "0x6530"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 208,
+      "candidate_kind": "code",
+      "flash_span": [
+        12848,
+        13056
+      ],
+      "payload_span": [
+        12880,
+        13088
+      ],
+      "role": "touch acquisition range setup",
+      "runtime_span": [
+        "0x6530",
+        "0x6600"
+      ],
+      "sha256": "a944095fc5431efd1f4b455a95147ba9d51906cb3ff466e96e6b3cb6c6bd53de"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        13056,
+        13064
+      ],
+      "payload_span": [
+        13088,
+        13096
+      ],
+      "role": "register offset literals",
+      "runtime_span": [
+        "0x6600",
+        "0x6608"
+      ],
+      "sha256": "542700f355888600d70120a9be4cd53ee2144fe41ca982feec2af9365eb12d32"
+    },
+    {
+      "candidate_bytes": 66,
+      "candidate_kind": "code",
+      "flash_span": [
+        13064,
+        13130
+      ],
+      "payload_span": [
+        13096,
+        13162
+      ],
+      "role": "touch status wait loop",
+      "runtime_span": [
+        "0x6608",
+        "0x664a"
+      ],
+      "sha256": "504465a9abd68f613257e10c8412382cd814ebf5c20a1541b6658c4b99536311"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        13130,
+        13132
+      ],
+      "payload_span": [
+        13162,
+        13164
+      ],
+      "role": "alignment zero word",
+      "runtime_span": [
+        "0x664a",
+        "0x664c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 294,
+      "candidate_kind": "code",
+      "flash_span": [
+        13132,
+        13426
+      ],
+      "payload_span": [
+        13164,
+        13458
+      ],
+      "role": "touch channel acquisition setup",
+      "runtime_span": [
+        "0x664c",
+        "0x6772"
+      ],
+      "sha256": "7968506420daf89a93a0dc491f81dd97a81e5d265967749dc59b63723351500a"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        13426,
+        13428
+      ],
+      "payload_span": [
+        13458,
+        13460
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x6772",
+        "0x6774"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        13428,
+        13440
+      ],
+      "payload_span": [
+        13460,
+        13472
+      ],
+      "role": "channel acquisition mask literals",
+      "runtime_span": [
+        "0x6774",
+        "0x6780"
+      ],
+      "sha256": "29260a8639bd1728835d8e41cf0d82370aa5f56d5f91e270f5b14b7ea2c09d00"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
