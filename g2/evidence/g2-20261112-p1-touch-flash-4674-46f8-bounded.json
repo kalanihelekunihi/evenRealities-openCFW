@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "The reset handler span matches its locked stock symbol hash.",
+    "The reset handler copies initialized data, zeroes BSS, then enters startup; seven literals follow alignment."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 102,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-770/001/coverage-draft.jsonl",
+      "sha256": "2765d73bbe84c230863d45ca4fa22cf56cd9b290e15c5d543c14021bc42e889a"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 102,
+      "candidate_kind": "code",
+      "flash_span": [
+        4980,
+        5082
+      ],
+      "payload_span": [
+        5012,
+        5114
+      ],
+      "role": "reset startup handler body",
+      "runtime_span": [
+        "0x4674",
+        "0x46da"
+      ],
+      "sha256": "79a351a1404680dc114bc10aeb50387df2ff15fbd03ee7553e493545563297f3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        5082,
+        5084
+      ],
+      "payload_span": [
+        5114,
+        5116
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x46da",
+        "0x46dc"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        5084,
+        5112
+      ],
+      "payload_span": [
+        5116,
+        5144
+      ],
+      "role": "reset startup literal pool",
+      "runtime_span": [
+        "0x46dc",
+        "0x46f8"
+      ],
+      "sha256": "7402dd73720b886b87598e8f6c3ba1666a91c16a7c4990a37610a8b295f22119"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
