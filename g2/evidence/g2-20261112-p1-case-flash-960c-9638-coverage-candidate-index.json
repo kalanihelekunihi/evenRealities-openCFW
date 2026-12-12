@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1108/001/receipt.json",
+      "sha256": "03a7fb6f3740c571e3e9f8eeb5d832cef96c3c27e5928ef1f1d6a2bc178852ec"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1108/001/classify.py",
+      "sha256": "6d0468260427f7eb8e8b796f392bd79d67b9e4ea9fcc98e17c22e2204b5445b8"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1108/001/coverage-draft.jsonl",
+      "sha256": "b82befb7e11a2c94ae4cabc4243eea7694b20793edbad8e024ff563f30780222"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-960c-9638-bounded.json",
+      "sha256": "3d12910d1c804781482e65041c1590a2f154b485cd8e85afa98ae67951bb472c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 44,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9067
+  },
+  "limits": [
+    "The formatter digit table behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical formatter conversion mask and digit alphabets at image offset 0x960c-0x9638, coverage draft 1108.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

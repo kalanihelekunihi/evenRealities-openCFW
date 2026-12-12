@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "A conversion flag mask and lowercase and uppercase hexadecimal alphabets follow the formatter body.",
+    "The left padding helper begins at 0x9638."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 44,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1107/001/coverage-draft.jsonl",
+      "sha256": "73761bb9eec4694a78c34cd427abeee3a755f4347fb8f77524e56d162b433511"
+    }
+  },
+  "limits": [
+    "The formatter digit table behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        38412,
+        38416
+      ],
+      "payload_span": [
+        38444,
+        38448
+      ],
+      "role": "formatter conversion flag mask",
+      "runtime_span": [
+        "0x800960c",
+        "0x8009610"
+      ],
+      "sha256": "aa7575869f591bdd67305caeb319051bdf4817aba804e02397ff41f59b4334f0"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        38416,
+        38436
+      ],
+      "payload_span": [
+        38448,
+        38468
+      ],
+      "role": "lowercase hexadecimal digit alphabet",
+      "runtime_span": [
+        "0x8009610",
+        "0x8009624"
+      ],
+      "sha256": "3453b940792df16f962c01f9a3ddc38e1d9e618277189d83ad677d917b648055"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        38436,
+        38456
+      ],
+      "payload_span": [
+        38468,
+        38488
+      ],
+      "role": "uppercase hexadecimal digit alphabet",
+      "runtime_span": [
+        "0x8009624",
+        "0x8009638"
+      ],
+      "sha256": "f0ba6a2825921e27a550f8797e9d3e3d2ce03d79dc7434b7a3ce4fa5077bd88a"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
