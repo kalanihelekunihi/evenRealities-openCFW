@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The Thumb helper has explicit early and shared returns, and the literal loads select five adjacent words.",
+    "The intervening 0x46c0 is an alignment NOP after a terminal branch."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 50,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-752/001/coverage-draft.jsonl",
+      "sha256": "e792e47820dcd12ad95bac00514cd742df78d2971052b99da698dfaaed033efe"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Helper call semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 50,
+      "candidate_kind": "code",
+      "flash_span": [
+        472,
+        522
+      ],
+      "payload_span": [
+        504,
+        554
+      ],
+      "role": "status helper with two return paths",
+      "runtime_span": [
+        "0x34d8",
+        "0x350a"
+      ],
+      "sha256": "c77270785c905dd1d4d1d876cd49736efaffd29367825d8dcdef024be97a2a1e"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        522,
+        524
+      ],
+      "payload_span": [
+        554,
+        556
+      ],
+      "role": "alignment NOP after terminal branch",
+      "runtime_span": [
+        "0x350a",
+        "0x350c"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        524,
+        544
+      ],
+      "payload_span": [
+        556,
+        576
+      ],
+      "role": "five-word PC-relative literal pool",
+      "runtime_span": [
+        "0x350c",
+        "0x3520"
+      ],
+      "sha256": "e145fd28c2aff2e821f098350fca126505dc5a27573eea79f7359230aac7c8c4"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
