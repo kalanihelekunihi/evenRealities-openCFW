@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1085/001/receipt.json",
+      "sha256": "c3826c77419a8af707884bc8a4f9e06f4d6cc8b3b410ea1870f798d2c1492469"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1085/001/classify.py",
+      "sha256": "3fec94da3e0ea8255bc0a7c2c2ec7d513b27dde99c85de65df8d239102ce104c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1085/001/coverage-draft.jsonl",
+      "sha256": "ea5963fe3cbbd5c5586aa54b777c67c35b3ba8c0ffb194eca6341cc3de32d34d"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-867a-86dc-bounded.json",
+      "sha256": "dc76685595886ccbdc68780b5ffd3234c1b205f5b21db7c914a1978f0b5b132c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 96,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8971
+  },
+  "limits": [
+    "The controller channel wait requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller channel wait and alignment at image offset 0x867a-0x86dc, coverage draft 1085.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
