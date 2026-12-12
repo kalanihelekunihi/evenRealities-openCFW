@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1017/001/receipt.json",
+      "sha256": "05dd554b3a96ddf88b31e7894d67247115b68d353e2987766d05975a3d0a4f3d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1017/001/classify.py",
+      "sha256": "379c14e20bf5ab60bdf4c8f7ca1491de362f1281f802eb803d0614d846e76a57"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1017/001/coverage-draft.jsonl",
+      "sha256": "de76b575b1bc40b0a0291b7f81f1a6e13658a7b79c4904b20f39976816ac0b64"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-5128-52e4-bounded.json",
+      "sha256": "4fbc01be1ced7a0d78651d5b0c9c73470b3c6a8928ff9f7f6a63678f82ff60fc"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "new_code_candidate_bytes_per_view": 422,
+    "new_data_candidate_bytes_per_view": 20,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8481
+  },
+  "limits": [
+    "The power mode option behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case power mode configuration routine at image offset 0x5128-0x52e4, coverage draft 1017.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

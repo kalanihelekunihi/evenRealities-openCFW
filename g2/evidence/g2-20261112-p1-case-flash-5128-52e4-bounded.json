@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "The routine takes a configuration pointer, checks option flags, performs bounded status waits, and updates power and RCC register fields.",
+    "RCC and power controller pointers plus two mask constants follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 422,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1016/001/coverage-draft.jsonl",
+      "sha256": "ecb1aaeca574201a57da642a3d9050f005c1e1d4f15bd93f1a0b699f5e07a290"
+    }
+  },
+  "limits": [
+    "The power mode option behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 422,
+      "candidate_kind": "code",
+      "flash_span": [
+        20776,
+        21198
+      ],
+      "payload_span": [
+        20808,
+        21230
+      ],
+      "role": "power mode option application and bounded status waits",
+      "runtime_span": [
+        "0x8005128",
+        "0x80052ce"
+      ],
+      "sha256": "093955fc7bac27c278dd69d5eb1d7e7579ca85f86670fc28fdf86d755c44a3c6"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        21198,
+        21200
+      ],
+      "payload_span": [
+        21230,
+        21232
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x80052ce",
+        "0x80052d0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21200,
+        21204
+      ],
+      "payload_span": [
+        21232,
+        21236
+      ],
+      "role": "RCC peripheral register pointer",
+      "runtime_span": [
+        "0x80052d0",
+        "0x80052d4"
+      ],
+      "sha256": "8f98e3a2ed50c77ca99b75f79332c4ebeb6ed262fc4bfd07d0147de6c0d9467d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21204,
+        21208
+      ],
+      "payload_span": [
+        21236,
+        21240
+      ],
+      "role": "RCC register base pointer",
+      "runtime_span": [
+        "0x80052d4",
+        "0x80052d8"
+      ],
+      "sha256": "11fbabbe6be3e74f2236fda45d47641a112597779350c19179397c8f4c7135be"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21208,
+        21212
+      ],
+      "payload_span": [
+        21240,
+        21244
+      ],
+      "role": "power controller base pointer",
+      "runtime_span": [
+        "0x80052d8",
+        "0x80052dc"
+      ],
+      "sha256": "9c8e929abd8460ec3e3b7672350765d937111e55a4a3dce3b5ce99d1cd514b3d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21212,
+        21216
+      ],
+      "payload_span": [
+        21244,
+        21248
+      ],
+      "role": "wait scale constant",
+      "runtime_span": [
+        "0x80052dc",
+        "0x80052e0"
+      ],
+      "sha256": "54f5e9a6fa1fb0c3a91e62aea526a2a4efb5a3103ead6377d78be8109fb27e52"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21216,
+        21220
+      ],
+      "payload_span": [
+        21248,
+        21252
+      ],
+      "role": "power mode mask constant",
+      "runtime_span": [
+        "0x80052e0",
+        "0x80052e4"
+      ],
+      "sha256": "9cd7985384eb6927c87e44c0f300203f51fdee284d96f7804d664f21b1f3e074"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
