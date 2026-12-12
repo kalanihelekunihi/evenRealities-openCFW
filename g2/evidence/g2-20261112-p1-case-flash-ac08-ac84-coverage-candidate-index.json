@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1166/001/receipt.json",
+      "sha256": "042648dabb7f813414464ff6e9b5911fc505cf2387cd491bc0034e4ea4f24a1a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1166/001/classify.py",
+      "sha256": "ebbb1bf2e7e2cc9b8997d00928195985c5baa60a1ba4cf89502e12123e429539"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1166/001/coverage-draft.jsonl",
+      "sha256": "4d2b97cf6eaa510194f2d18c7dba5c1bad6b735a3696192560aa3d822ef5ca11"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-ac08-ac84-bounded.json",
+      "sha256": "5b6e4ae2ec608011c1cdade3231ddf979b62323e80c5f58e81475cbc31ca8ca8"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 114,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9373
+  },
+  "limits": [
+    "The scheduler task switch accounting behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler task switch accounting at image offset 0xac08-0xac84, coverage draft 1166.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
