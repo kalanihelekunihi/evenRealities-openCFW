@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1171/001/receipt.json",
+      "sha256": "3f8c83a1c436bd2fb6381a507373d3c7dba8921afebaf4348382a0523fbad830"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1171/001/classify.py",
+      "sha256": "e170f980fe2ff37c126ec13828bc9e9ee33061c6d71cdece4c3cf343ca6db453"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1171/001/coverage-draft.jsonl",
+      "sha256": "3f9287b8822fa706571f4a339c90ac90125308a015c1391fb50ff590273f9dfb"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-adb8-ade8-bounded.json",
+      "sha256": "3353e9c25fa4f526ac4085ef8e333b27ce0a2f62dd35da22c7ac604330e472d3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 46,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9391
+  },
+  "limits": [
+    "The scheduler object disposal behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler object disposal at image offset 0xadb8-0xade8, coverage draft 1171.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
