@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-775/001/receipt.json",
+      "sha256": "55cdae273a95730dbb7c255acc4dd2c3d58124ed36e9e54ca5f35a00a224f209"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-775/001/classify.py",
+      "sha256": "bd4c2e65c43e0e83f69e96e0b44ebc90eea82061543c51a5d5dfd5dc2a35e001"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-775/001/coverage-draft.jsonl",
+      "sha256": "1a711f641a2600d010be10c6bb01db7d615c3c1da7624f2bc92272e65d1fa8c5"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-47b0-4810-bounded.json",
+      "sha256": "8d3069664ca962a902f33d5affa4323a67ac25fb7f588470755dc802e4fa3a37"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-47b0-4810-001/001/reproduce.py",
+      "sha256": "f78a40b62d7da752cb612b52e98f097c92562bb6dbaa7f3ebc56a3b087a6593d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 86,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 6979
+  },
+  "limits": [
+    "This span is bounded; remaining touch flash review remains open.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch flash row zeroing at 0x47b0-0x4810, coverage draft 775.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
