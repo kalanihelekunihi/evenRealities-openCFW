@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The routine sums image words and compares the result with the received checksum.",
+    "The trailing pool holds image and state pointers plus a checksum diagnostic string."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 80,
+    "data_candidate_bytes_per_view": 56,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-944/001/coverage-draft.jsonl",
+      "sha256": "d243f9993a00ef3771bbfb824431d0b5fe4d8e3422402888ee217b2149f5d1c2"
+    }
+  },
+  "limits": [
+    "OTA image checksum verify behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 80,
+      "candidate_kind": "code",
+      "flash_span": [
+        11456,
+        11536
+      ],
+      "payload_span": [
+        11488,
+        11568
+      ],
+      "role": "OTA image checksum verify",
+      "runtime_span": [
+        "0x8002cc0",
+        "0x8002d10"
+      ],
+      "sha256": "ea6c67e6c0eea95e6bc8ea10f2f6b39b040f5c5cf4c733c17f55f08879a531af"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        11536,
+        11548
+      ],
+      "payload_span": [
+        11568,
+        11580
+      ],
+      "role": "image and state pointer literals",
+      "runtime_span": [
+        "0x8002d10",
+        "0x8002d1c"
+      ],
+      "sha256": "95cc4af4f616a803b71b50b4503127e4f235b6f1b153de820e99ec13a59aca7f"
+    },
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "data",
+      "flash_span": [
+        11548,
+        11588
+      ],
+      "payload_span": [
+        11580,
+        11620
+      ],
+      "role": "OTA checksum diagnostic",
+      "runtime_span": [
+        "0x8002d1c",
+        "0x8002d44"
+      ],
+      "sha256": "9828efc0e6580acad29374d5c503c4e53fb0f860d69a920b980ecbdec53dafb7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        11588,
+        11592
+      ],
+      "payload_span": [
+        11620,
+        11624
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x8002d44",
+        "0x8002d48"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
