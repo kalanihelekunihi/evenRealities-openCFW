@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1145/001/receipt.json",
+      "sha256": "5cc29af78d4d173758eb731e916a45ce0195e28e2563923be6969ee4007e4d44"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1145/001/classify.py",
+      "sha256": "69ce4c51aeac80d7d3cabe343a64a9c3b94076af2744626dfb9ec0243c979ef9"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1145/001/coverage-draft.jsonl",
+      "sha256": "143464961f3033706ed848da88893e647a157a8a54f1edc013ae3ed1ecdeb986"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-a2e6-a358-bounded.json",
+      "sha256": "285cd9b32a3e3291dfafe8ac96becda456784658144dfc4a8bcef9b1643921e4"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 112,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9247
+  },
+  "limits": [
+    "The sensor repeated service pair behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor repeated service pair at image offset 0xa2e6-0xa358, coverage draft 1145.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
