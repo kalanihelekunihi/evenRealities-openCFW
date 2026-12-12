@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-982/001/receipt.json",
+      "sha256": "ac1e9ebeb236f0624af1e5f211b9d77360a9a48c9f997327eb09e4869de1ed4f"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-982/001/classify.py",
+      "sha256": "8fa557db437adb7529bcb66dda365fecfa987ed2f9dcbd9e8bcf44e61dc3ccfc"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-982/001/coverage-draft.jsonl",
+      "sha256": "be57b06eeab2b0af7c3c86fc1ce0beca2440d84b6ef1c5f0774d2563585d6540"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3e28-3e90-bounded.json",
+      "sha256": "5acfde2716ceeff89d9e368504e3b25719918a292d96a31764a1b73100698a56"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 104,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8197
+  },
+  "limits": [
+    "The USB and charge diagnostics behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case USB and charge diagnostics at image offset 0x3e28-0x3e90, coverage draft 982.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
