@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 local CRC function and table C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_crc_local_4d34f8",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_crc_local.c",
+    "source_sha256": "e62dab5298a9d56b439a4a29e0d0ee0e22c158cf8fe8962395e309417a0c1413",
+    "address": "0x4d34f8",
+    "bytes": 48,
+    "stock_span_bytes": 52,
+    "stock_sha256": "a7fffc8d14da2855d22cb80bcff8da6eae0e45636e344ad260d008e7005e91ee",
+    "source_region_sha256": "88e17e33b3cc2e31d5e8a23a4b8e6715445bf6ac6c0436ecd15f4794305669b1",
+    "stock_bindings": {
+      "audio_ble_radio_crc_table_699fa8": "0x699fa8"
+    },
+    "table_address": "0x699fa8",
+    "table_bytes": 1024,
+    "table_source_sha256": "12f3e0576d447eb37b36d82ba0c1c5481b8f0d12fdc70347ce4a076b229d4c86",
+    "table_stock_byte_identical": true,
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_crc_local.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-hrcor3l8/radio-crc-local.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-hrcor3l8/radio-crc-local-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-hrcor3l8/radio-crc-local-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-hrcor3l8/radio-crc-local.o",
+      "--defsym=audio_ble_radio_crc_table_699fa8=0x699fa8"
+    ]
+  },
+  "candidate_payload_sha256": "80b89132edbd510709ca5ddc799c718dbf628924ebe1824a1c57255412d394dc",
+  "candidate_bundle_sha256": "06f13c60af0963c826a86eef16079c6b173e1a408e3bf27994de6c025fdee11b",
+  "ownership": {
+    "apollo_main_source_built_bytes": 13220,
+    "apollo_main_binary_pull_through_bytes": 2856306
+  },
+  "simulator": {
+    "direct_crc": {
+      "empty": {
+        "input_hex": "",
+        "seed": null,
+        "prior": {
+          "log": "radio-crc-local-prior-empty.log",
+          "log_sha256": "ab10892947f65c36cc6edca61cf0babf105d0f2773ae2b098764a1a25768d6dc",
+          "return": 0
+        },
+        "candidate": {
+          "log": "radio-crc-local-candidate-empty.log",
+          "log_sha256": "4c399c81642489c4111b848fc547275f4420cbb96c7380ba8e792eb1914b9c42",
+          "return": 0
+        },
+        "return_match": true
+      },
+      "ascii": {
+        "input_hex": "313233343536373839",
+        "seed": null,
+        "prior": {
+          "log": "radio-crc-local-prior-ascii.log",
+          "log_sha256": "91003c864d11538499d0bc7a8b8c13f06d3f75a8bc428f9db8fe05b4c5eb2aeb",
+          "return": 3421780262
+        },
+        "candidate": {
+          "log": "radio-crc-local-candidate-ascii.log",
+          "log_sha256": "4b6b93d0a6b03892e68721577c43181d27e542bbf1e1189a19cd44647d89ec0e",
+          "return": 3421780262
+        },
+        "return_match": true
+      },
+      "binary": {
+        "input_hex": "00ff55aa0180",
+        "seed": null,
+        "prior": {
+          "log": "radio-crc-local-prior-binary.log",
+          "log_sha256": "689e8411ed64a62adfc9132488811ebee0f8d10a7e702e09eaaedaa0e210a111",
+          "return": 2805592936
+        },
+        "candidate": {
+          "log": "radio-crc-local-candidate-binary.log",
+          "log_sha256": "95ef2abeec26ae96a2b0413d6fe975d30e4c14e097f632eb5511e74685a68778",
+          "return": 2805592936
+        },
+        "return_match": true
+      },
+      "incremental": {
+        "input_hex": "3536373839",
+        "seed": 2615402659,
+        "prior": {
+          "log": "radio-crc-local-prior-incremental.log",
+          "log_sha256": "fa22b7631adba071779e351b2f61d22ad5cbe9e2614a45e951d9ff869ec24cfb",
+          "return": 3421780262
+        },
+        "candidate": {
+          "log": "radio-crc-local-candidate-incremental.log",
+          "log_sha256": "b417761db6005842570cbd4c629e7ee171c6103c0c87727dc1dac5bdcf133502",
+          "return": 3421780262
+        },
+        "return_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "radio-crc-local-pure-code-boot-4s.log",
+      "log_sha256": "f5b6bf7d7b2fdccd537fb93e9bd6f95f0c9da6259440dd88afa2407e1d0bbda6",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "0defcffd4a5a86030658947023295207d75ae8ac4380d940f920924605d8794b",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 46,
+    "changed_range": [
+      "0x9b4f8",
+      "0x9b528"
+    ],
+    "table_byte_identical_to_stock": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips; build/g2-gpio-pinconfig-probe/g2-test-radio-crc-local.log",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payloads compiled; zero failures, zero duplicate strong symbols, no manifest drift; build/sources-radio-crc-local-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The 48-byte compiled function occupies part of the 52-byte stock span; four trailing bytes retain baseline ownership.",
+    "The C table is byte identical to authenticated stock; it adds source ownership without changing ROM bytes.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
