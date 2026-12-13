@@ -305,6 +305,16 @@ GPIO_IRQ_CLEAR_PROVIDER_SIZE = 46
 GPIO_IRQ_STATUS_ADDRESS = 0x481574
 GPIO_IRQ_STATUS_PROVIDER_SIZE = 76
 GPIO_IRQ_STATUS_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_irq_status.c")
+GPIO_ALL_STATUS_ADDRESS = 0x4812F6
+GPIO_ALL_STATUS_PROVIDER_SIZE = 70
+GPIO_ALL_STATUS_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_status.c")
+GPIO_ALL_CLEAR_ADDRESS = 0x481468
+GPIO_ALL_CLEAR_PROVIDER_SIZE = 108
+GPIO_ALL_CLEAR_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_clear.c")
+GPIO_REGISTER_ADDRESS = 0x48162C
+GPIO_REGISTER_PROVIDER_SIZE = 122
+GPIO_STATE_READ_ADDRESS = 0x480F8A
+GPIO_STATE_READ_PROVIDER_SIZE = 68
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -365,7 +375,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_irq59: bool = False,
           with_gpio_service: bool = False,
           with_gpio_irq_clear: bool = False,
-          with_gpio_irq_status: bool = False) -> None:
+          with_gpio_irq_status: bool = False,
+          with_gpio_interrupt_suite: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -458,6 +469,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO IRQ clear overlay requires the preceding service overlay")
     if with_gpio_irq_status and not with_gpio_irq_clear:
         raise ValueError("GPIO IRQ status overlay requires the preceding clear overlay")
+    if with_gpio_interrupt_suite and not with_gpio_irq_status:
+        raise ValueError("GPIO interrupt suite requires the preceding IRQ status overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2379,6 +2392,63 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                        "source_region_sha256": digest(status_provider),
                                        "compile_command": status_command,
                                        "link_command": status_link}
+        gpio_interrupt_suite_receipts = []
+        if with_gpio_interrupt_suite:
+            suite = (
+                ("gpio-all-status", GPIO_ALL_STATUS_SOURCE, "am_hal_gpio_interrupt_status_get_4812f6",
+                 GPIO_ALL_STATUS_ADDRESS, GPIO_ALL_STATUS_PROVIDER_SIZE, {}),
+                ("gpio-all-clear", GPIO_ALL_CLEAR_SOURCE, "am_hal_gpio_interrupt_clear_481468",
+                 GPIO_ALL_CLEAR_ADDRESS, GPIO_ALL_CLEAR_PROVIDER_SIZE, {}),
+                ("gpio-register", GPIO_SERVICE_SOURCE, "am_hal_gpio_interrupt_register",
+                 GPIO_REGISTER_ADDRESS, GPIO_REGISTER_PROVIDER_SIZE, GPIO_SERVICE_BINDINGS),
+                ("gpio-state-read", GPIO_SERVICE_SOURCE, "am_hal_gpio_state_read",
+                 GPIO_STATE_READ_ADDRESS, GPIO_STATE_READ_PROVIDER_SIZE, {}),
+            )
+            for label, source, symbol, address, size, bindings in suite:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"{label} is not stock-backed in baseline")
+                if source == GPIO_SERVICE_SOURCE:
+                    obj, command = service_obj, service_command
+                else:
+                    obj = stage / f"{label}-pure-os.o"
+                    command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                               "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                               "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-Os", "-ffunction-sections", "-fdata-sections",
+                               "-mpure-code", "-falign-functions=2",
+                               f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                               "-c", str(ROOT / source), "-o", str(obj)]
+                    with (stage / f"{label}-compile.log").open("w") as log:
+                        subprocess.run(command, cwd=ROOT, check=True,
+                                       stdout=log, stderr=subprocess.STDOUT)
+                matches = [item for item in functions(obj) if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"{label} is not a bounded {size}-byte function")
+                if matches[0]["content_ranges"] != [{"start": 0, "end": size, "kind": "code"}]:
+                    raise ValueError(f"{label} content layout changed")
+                actual = {item["symbol"] for item in matches[0]["relocation_records"]}
+                expected = {"gpio_ppfnHandlers", "gpio_pppvIrqArgs"} if label == "gpio-register" else set()
+                if actual != expected:
+                    raise ValueError(f"{label} stock binding set changed")
+                body, link_command = link_function(
+                    obj, matches[0], address, bindings, stage / f"{label}-linked")
+                if len(body) != size:
+                    raise ValueError(f"{label} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"{label}-provider.bin").write_bytes(body)
+                gpio_interrupt_suite_receipts.append({
+                    "name": label, "source": str(source),
+                    "source_sha256": digest((ROOT / source).read_bytes()),
+                    "address": hex(address), "bytes": size,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2468,6 +2538,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_service_provider": gpio_service_receipt,
             "gpio_irq_clear_provider": gpio_irq_clear_receipt,
             "gpio_irq_status_provider": gpio_irq_status_receipt,
+            "gpio_interrupt_suite_providers": gpio_interrupt_suite_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2576,6 +2647,8 @@ if __name__ == "__main__":
                         help="also replace the 46-byte GPIO IRQ clear function")
     parser.add_argument("--with-gpio-irq-status", action="store_true",
                         help="also replace the 76-byte GPIO IRQ status function")
+    parser.add_argument("--with-gpio-interrupt-suite", action="store_true",
+                        help="also replace four GPIO status, clear, registration, and read functions")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2595,4 +2668,4 @@ if __name__ == "__main__":
           args.with_nvic_helpers, args.with_gpio_table,
           args.with_gpio_bank_isrs, args.with_gpio_irq59,
           args.with_gpio_service, args.with_gpio_irq_clear,
-          args.with_gpio_irq_status)
+          args.with_gpio_irq_status, args.with_gpio_interrupt_suite)

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main GPIO interrupt management and state read C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "name": "gpio-all-status",
+      "source": "g2/src/apollo-main/hal/a-46-hal-gpio/gpio_status.c",
+      "source_sha256": "3feaf334c83816d3923419527f441379b255b4a55805ffb41f7334ff460915a3",
+      "address": "0x4812f6",
+      "source_code_bytes": 70,
+      "source_region_sha256": "7ffe640c6cca308c6501d36ede757d7ffdb38f86f9527638d187767779bd1846",
+      "stock_span_bytes": 370,
+      "remaining_stock_bytes_in_span": 300,
+      "bindings": {}
+    },
+    {
+      "name": "gpio-all-clear",
+      "source": "g2/src/apollo-main/hal/a-46-hal-gpio/gpio_clear.c",
+      "source_sha256": "dc24e27064f72bb409077e434686fdd10fce9f58e2f58bce8b8e967233ae5669",
+      "address": "0x481468",
+      "source_code_bytes": 108,
+      "source_region_sha256": "c6cbf948d0e7c1326c373b2a0f3f7a18e94ff31eb288d5827534c1a0f3dd1e88",
+      "stock_span_bytes": 268,
+      "remaining_stock_bytes_in_span": 160,
+      "bindings": {}
+    },
+    {
+      "name": "gpio-register",
+      "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_gpio.c",
+      "source_sha256": "93aa1e6eb28fabea5f0a41c0288451fb381b64070f59638b3d250da6a7430ccf",
+      "address": "0x48162c",
+      "source_code_bytes": 122,
+      "source_region_sha256": "17612a05205b752a3f631405d55081781631d65882a2ac65161d0cd136b55cad",
+      "stock_span_bytes": 154,
+      "remaining_stock_bytes_in_span": 32,
+      "bindings": {
+        ".bss.gpio_ppfnHandlers": "0x20068228",
+        ".bss.gpio_pppvIrqArgs": "0x20068928"
+      }
+    },
+    {
+      "name": "gpio-state-read",
+      "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_gpio.c",
+      "source_sha256": "93aa1e6eb28fabea5f0a41c0288451fb381b64070f59638b3d250da6a7430ccf",
+      "address": "0x480f8a",
+      "source_code_bytes": 68,
+      "source_region_sha256": "8c9abd86b858a8a5397bab47e3430f4890ae80d5a94009f221dcff8981726367",
+      "stock_span_bytes": 76,
+      "remaining_stock_bytes_in_span": 8,
+      "bindings": {}
+    }
+  ],
+  "candidate_payload_sha256": "6a3cd1f0b2fd27a48221c058d776545f4cb4766b9d80a5f71a23b46f5fb62df1",
+  "candidate_bundle_sha256": "0b824d782766891d46492371c8d6a21674350130bc69dcc913cbfa873e82d11e",
+  "candidate_report_sha256": "4af21a39cc12e401a08225a0a35c117800336428bffbaeefc7df0a8cd3afb437",
+  "ownership": {
+    "apollo_main_source_built_bytes": 4242,
+    "apollo_main_binary_pull_through_bytes": 2865284
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "single_provider_direct_cases": [
+      {
+        "provider": "gpio-all-status",
+        "case": "ch0_all",
+        "stock_event": "('GPIO_ALL_RETURN', 0, 5, 0, 0, 5, 0, 0, 5)",
+        "stock_log_sha256": "c8e3dee97349b4d7be292389759805b5e083cff7777892d485610c581ef46a0b",
+        "candidate_event": "('GPIO_ALL_RETURN', 0, 5, 0, 0, 5, 0, 0, 5)",
+        "candidate_log_sha256": "393d15702198681ac98064d335ad9fd8625fa49af1b279a15154ea8321db3537"
+      },
+      {
+        "provider": "gpio-all-status",
+        "case": "ch0_enabled",
+        "stock_event": "('GPIO_ALL_RETURN', 0, 4, 0, 0, 4, 0, 0, 4)",
+        "stock_log_sha256": "b87f09009a44567027398c60d893bcbf7df54315193c16cdd0eef9f5bd832eeb",
+        "candidate_event": "('GPIO_ALL_RETURN', 0, 4, 0, 0, 4, 0, 0, 4)",
+        "candidate_log_sha256": "2dffa882beec5e22fb3ab00db14a38231b6c91a0d52166827eeac249d3380f90"
+      },
+      {
+        "provider": "gpio-all-status",
+        "case": "ch1_all",
+        "stock_event": "('GPIO_ALL_RETURN', 0, 5, 0, 0, 5, 0, 0, 5)",
+        "stock_log_sha256": "9643fae15a292c8e9806df14719b97a29ee2f0da4b0eccb209205bc7c650547e",
+        "candidate_event": "('GPIO_ALL_RETURN', 0, 5, 0, 0, 5, 0, 0, 5)",
+        "candidate_log_sha256": "d90ab10675d9b6321a6689d30a525489d1a94ff195e095de33496a6f039f97b1"
+      },
+      {
+        "provider": "gpio-all-status",
+        "case": "ch1_enabled",
+        "stock_event": "('GPIO_ALL_RETURN', 0, 4, 0, 0, 4, 0, 0, 4)",
+        "stock_log_sha256": "d1acc4c877008237aff7509f7e7c69ca0bcaf7a848259e29fdd58dd36a5bea72",
+        "candidate_event": "('GPIO_ALL_RETURN', 0, 4, 0, 0, 4, 0, 0, 4)",
+        "candidate_log_sha256": "3c7c622adf79f7d63dc07ad301f7b6857f2d50f3518f5de24965141094225e5d"
+      },
+      {
+        "provider": "gpio-all-status",
+        "case": "invalid",
+        "stock_event": "('GPIO_ALL_RETURN', 6, 2779096485L, 2779096485L, 2779096485L, 2779096485L, 2779096485L, 2779096485L, 2779096485L)",
+        "stock_log_sha256": "e83a9a4e24003f8955eec17f85aa5d33a9778a490fd58fd53cc285b6887c728a",
+        "candidate_event": "('GPIO_ALL_RETURN', 6, 2779096485L, 2779096485L, 2779096485L, 2779096485L, 2779096485L, 2779096485L, 2779096485L)",
+        "candidate_log_sha256": "c5910ddc23997f5bacdbdbb0f68d67ac31ac06c4472b6df591215f80519cc1c9"
+      },
+      {
+        "provider": "gpio-all-clear",
+        "case": "null",
+        "stock_event": "('GPIO_ALL_CLEAR_RETURN', 6, 5, 5, 5, 5)",
+        "stock_log_sha256": "a01f0bda8aa938b2683a24ee69974fb0f9a9c0ea1276734fafb887fa2f71b384",
+        "candidate_event": "('GPIO_ALL_CLEAR_RETURN', 6, 5, 5, 5, 5)",
+        "candidate_log_sha256": "da706539e3dc21b2e307b67c53172bf377e70f96e38faf048ce8119014033827"
+      },
+      {
+        "provider": "gpio-all-clear",
+        "case": "ch0",
+        "stock_event": "('GPIO_ALL_CLEAR_RETURN', 0, 1, 1, 5, 5)",
+        "stock_log_sha256": "ae5ea724a5a56b98c2d9e977a20407f9ee0119882241a210d26fc353c5ab6512",
+        "candidate_event": "('GPIO_ALL_CLEAR_RETURN', 0, 1, 1, 5, 5)",
+        "candidate_log_sha256": "23f30f647bf9125873beff4b02f0718690a38ca27a55be72411154d96eddb4c1"
+      },
+      {
+        "provider": "gpio-all-clear",
+        "case": "ch1",
+        "stock_event": "('GPIO_ALL_CLEAR_RETURN', 0, 5, 5, 1, 1)",
+        "stock_log_sha256": "69ef65091088dd661cd0a5dab0521ed1e76fb21a1dca64ab330aaa56e5958729",
+        "candidate_event": "('GPIO_ALL_CLEAR_RETURN', 0, 5, 5, 1, 1)",
+        "candidate_log_sha256": "d23c456f3bd98f2bae29c243985ff7314eb8fdef53ca44fe08d2298d45414283"
+      },
+      {
+        "provider": "gpio-all-clear",
+        "case": "both",
+        "stock_event": "('GPIO_ALL_CLEAR_RETURN', 0, 1, 1, 1, 1)",
+        "stock_log_sha256": "99790e5d4f2946cf129ee1dd92e8052ea9cdee2bc8bb3f1f71094a0fd6c56e9d",
+        "candidate_event": "('GPIO_ALL_CLEAR_RETURN', 0, 1, 1, 1, 1)",
+        "candidate_log_sha256": "5c5153bb47ab3de7d9d69ec3bb855e4372d2c33ed49c34524854844ca3c6446d"
+      },
+      {
+        "provider": "gpio-all-clear",
+        "case": "invalid",
+        "stock_event": "('GPIO_ALL_CLEAR_RETURN', 0, 5, 5, 5, 5)",
+        "stock_log_sha256": "ddfd0ff37933087a2b2339f2ca93c9bf1d656955f0b4b202fee1a86c92409f2f",
+        "candidate_event": "('GPIO_ALL_CLEAR_RETURN', 0, 5, 5, 5, 5)",
+        "candidate_log_sha256": "c1495544906a23497069388b3ab7875a77e76fcfd9f58ba7d4108aed8d3ccac9"
+      },
+      {
+        "provider": "gpio-register",
+        "case": "ch0pin5",
+        "stock_event": "('GPIO_REGISTER_RETURN', 0, 42330, 0, 4660, 0)",
+        "stock_log_sha256": "98f6bc8021ead2153ac1cd5ee5a339163529d294d273469782d36ce045c01da6",
+        "candidate_event": "('GPIO_REGISTER_RETURN', 0, 42330, 0, 4660, 0)",
+        "candidate_log_sha256": "449f5f0c38af20a6a7597afdf794cb5a95ce662ba514b1a0628684deb9457ded"
+      },
+      {
+        "provider": "gpio-register",
+        "case": "ch1pin64",
+        "stock_event": "('GPIO_REGISTER_RETURN', 0, 0, 42330, 0, 4660)",
+        "stock_log_sha256": "2d5f902971fedb6633f77d45a995aa91fd11b892194316fe537e101dab808cf7",
+        "candidate_event": "('GPIO_REGISTER_RETURN', 0, 0, 42330, 0, 4660)",
+        "candidate_log_sha256": "b2a3a19637f010daa5cf604a78eff2e8a81e1b8096e9c9edf1108b299a4676d3"
+      },
+      {
+        "provider": "gpio-register",
+        "case": "bothpin31",
+        "stock_event": "('GPIO_REGISTER_RETURN', 0, 42330, 42330, 4660, 4660)",
+        "stock_log_sha256": "e124fc864f3b887d24bff13486719d71166787a86bbbbf28752acff9854d1e4a",
+        "candidate_event": "('GPIO_REGISTER_RETURN', 0, 42330, 42330, 4660, 4660)",
+        "candidate_log_sha256": "60bff69a7da99788092145a85270abecc3e2d067410a9b473a855064883f2004"
+      },
+      {
+        "provider": "gpio-register",
+        "case": "invalid",
+        "stock_event": "('GPIO_REGISTER_RETURN', 6, 0, 0, 0, 0)",
+        "stock_log_sha256": "062e085af9d298a8808c5be82a67a45b7153af0039ab788dcc7976d79ef1a684",
+        "candidate_event": "('GPIO_REGISTER_RETURN', 6, 0, 0, 0, 0)",
+        "candidate_log_sha256": "402fd02edf2ed0369f534eec52e377b66b0f4f3fb291373f0a5eba36d3ef8c5f"
+      },
+      {
+        "provider": "gpio-state-read",
+        "case": "input_zero",
+        "stock_event": "('GPIO_STATE_READ_RETURN', 0, 0)",
+        "stock_log_sha256": "1080fba791c397d9483a520a4e7ef74bb0db31ed78465f10ab501c3f9f41871d",
+        "candidate_event": "('GPIO_STATE_READ_RETURN', 0, 0)",
+        "candidate_log_sha256": "a59e870ba972f48eb36570ee833dee7b5e1c4b7cf5397bf337d59a072ff38ae2"
+      },
+      {
+        "provider": "gpio-state-read",
+        "case": "output_zero",
+        "stock_event": "('GPIO_STATE_READ_RETURN', 0, 0)",
+        "stock_log_sha256": "975ffcff45fa462b28086cb4f5b91756e11add90d3fae504e4da5ac1ebbb514c",
+        "candidate_event": "('GPIO_STATE_READ_RETURN', 0, 0)",
+        "candidate_log_sha256": "822d4747b4f1988fe7c1bbeeddd6deac6beae5e2e3edda5dcfd00c1df2a6af4c"
+      },
+      {
+        "provider": "gpio-state-read",
+        "case": "output_one",
+        "stock_event": "('GPIO_STATE_READ_RETURN', 0, 1)",
+        "stock_log_sha256": "41cf9180263afa148bb77d2fd7eb5f40b57c17ef1b6f94f88a7139685f246eed",
+        "candidate_event": "('GPIO_STATE_READ_RETURN', 0, 1)",
+        "candidate_log_sha256": "e2061ea3d8c09ee6b0b5f18c7fc2fc6a98854e19bfa323f7d1be59dc3cc69f35"
+      },
+      {
+        "provider": "gpio-state-read",
+        "case": "enable_zero",
+        "stock_event": "('GPIO_STATE_READ_RETURN', 0, 0)",
+        "stock_log_sha256": "f36cb67a8ad1085c698efe12d61beaf62449afb2947f611eb8cb697ddf7a65db",
+        "candidate_event": "('GPIO_STATE_READ_RETURN', 0, 0)",
+        "candidate_log_sha256": "31aef8bc684841c5da1e1c61f87de0828ca842370a8a6ec1eb727423a54ac10c"
+      },
+      {
+        "provider": "gpio-state-read",
+        "case": "enable_one",
+        "stock_event": "('GPIO_STATE_READ_RETURN', 0, 1)",
+        "stock_log_sha256": "89ee81c0513f0e4454322bd17458b1adf6e27d3bb4685b6077f13857e897f113",
+        "candidate_event": "('GPIO_STATE_READ_RETURN', 0, 1)",
+        "candidate_log_sha256": "0721e23a92cb3acd39813245d85755fc9978f5cb28fb3a34f95b847bfaa087d7"
+      },
+      {
+        "provider": "gpio-state-read",
+        "case": "invalid",
+        "stock_event": "('GPIO_STATE_READ_RETURN', 6, 2779096485L)",
+        "stock_log_sha256": "fb561b7bbf0efaa8b237f94f3d3f6b99dd6946662dc016f803795353cff519f3",
+        "candidate_event": "('GPIO_STATE_READ_RETURN', 6, 2779096485L)",
+        "candidate_log_sha256": "710d16351e365fe45800c28e7ab31a4567079ee6b947aea59dd045adbf0639b7"
+      }
+    ],
+    "combined_image_direct_cases": [
+      {
+        "case": "ch1_enabled",
+        "event": "('GPIO_ALL_RETURN', 0, 4, 0, 0, 4, 0, 0, 4)",
+        "log_sha256": "4b24793523cadcf5b01817fbb7e5db4a6015004f865bd61127250e74d3f1a419"
+      },
+      {
+        "case": "both",
+        "event": "('GPIO_ALL_CLEAR_RETURN', 0, 1, 1, 1, 1)",
+        "log_sha256": "8dd8a3692a79a3a1a111cc66db93813bb7f0a97285f96a902aacf17b505560c3"
+      },
+      {
+        "case": "bothpin31",
+        "event": "('GPIO_REGISTER_RETURN', 0, 42330, 42330, 4660, 4660)",
+        "log_sha256": "af3d720aaeffafc8ce62bbe0fb55f3ce50751d7ee3e041560281819a5c205b5c"
+      },
+      {
+        "case": "output_one",
+        "event": "('GPIO_STATE_READ_RETURN', 0, 1)",
+        "log_sha256": "0bbb83e9c68f2b49de79f1d5cf05624158176eadb21271def5f12f3d4fe4103f"
+      }
+    ],
+    "preflight_mainapp_exact_full_builder": true,
+    "candidate_boot_log_sha256": "d915140f82ec17de508d4cf2a61b01fecdd6ce2d2aa998f265de29c02a008e89",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "validation": {
+    "sources_check": "pass",
+    "sources_build": "pass for current full G2 and R1 manifests; no added failures or duplicate strong symbols",
+    "apollo_source_build": "2741/2741 compiled; zero failed units and duplicate strong symbols",
+    "core_test": "pass",
+    "cumulative_overlay_build": "pass",
+    "prior_gpio_irq_status_overlay_regression": "exact recorded bundle SHA256",
+    "diff_check": "pass"
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The trailing stock bytes within all four function spans remain binary pull-through and were not reached from the C entries in tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return."
+  ]
+}
