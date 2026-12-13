@@ -20,6 +20,10 @@
 #define GPIO_INT_CTRL_INDV_ENABLE 1u
 #define GPIO_READ_INPUT 0u
 #define GPIO_MASK_WORDS 7u /* am_hal_gpio_mask_t, 0x1c bytes */
+/* Immutable stock ROM table at 0x78d6cc: {56, 57, 58, 59}. */
+#define GPIO0_001F_IRQ 56u
+#define GPIO0_203F_IRQ 57u
+#define GPIO0_405F_IRQ 58u
 
 /* am_hal_gpio_pincfg_t words (ROM consts of am_hal_gpio.c). */
 extern const uint32_t g2_gpio_pincfg_output;   /* ROM 0x78f0f8 = 0x183 */
@@ -127,11 +131,11 @@ void am_gpio0_001f_isr_53a5e0(void)
     uint32_t status;
 
     (void)am_hal_gpio_interrupt_irq_status_get_481574(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[0], false, &status);
+        GPIO0_001F_IRQ, false, &status);
     (void)am_hal_gpio_interrupt_irq_clear_4815f2(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[0], status);
+        GPIO0_001F_IRQ, status);
     (void)am_hal_gpio_interrupt_service_4816c6(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[0], status);
+        GPIO0_001F_IRQ, status);
 }
 
 /* 0x53a606: GPIO0_203F (IRQ 57), vector slot 0x438124: read, clear, service. */
@@ -140,11 +144,11 @@ void am_gpio0_203f_isr_53a606(void)
     uint32_t status;
 
     (void)am_hal_gpio_interrupt_irq_status_get_481574(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[1], false, &status);
+        GPIO0_203F_IRQ, false, &status);
     (void)am_hal_gpio_interrupt_irq_clear_4815f2(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[1], status);
+        GPIO0_203F_IRQ, status);
     (void)am_hal_gpio_interrupt_service_4816c6(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[1], status);
+        GPIO0_203F_IRQ, status);
 }
 
 /* 0x53a62c: GPIO0_405F (IRQ 58), vector slot 0x438128: read, clear, service. */
@@ -153,9 +157,9 @@ void am_gpio0_405f_isr_53a62c(void)
     uint32_t status;
 
     (void)am_hal_gpio_interrupt_irq_status_get_481574(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[2], false, &status);
+        GPIO0_405F_IRQ, false, &status);
     (void)am_hal_gpio_interrupt_irq_clear_4815f2(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[2], status);
+        GPIO0_405F_IRQ, status);
     (void)am_hal_gpio_interrupt_service_4816c6(
-        (uint32_t)(int32_t)g2_gpio_bank_irq_78d6cc[2], status);
+        GPIO0_405F_IRQ, status);
 }

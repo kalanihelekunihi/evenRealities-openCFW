@@ -283,6 +283,13 @@ GPIO_TABLE_BINDINGS = {"am_hal_gpio_pinconfig_480f0c": 0x480F0C,
                        "g2_gpio_bank_irq_78d6cc": 0x78D6CC,
                        "g2_gpio_pincfg_input": 0x78F0FC,
                        "g2_gpio_pincfg_output": 0x78F0F8}
+GPIO_BANK_ISRS = (("am_gpio0_001f_isr_53a5e0", 0x53A5E0),
+                  ("am_gpio0_203f_isr_53a606", 0x53A606),
+                  ("am_gpio0_405f_isr_53a62c", 0x53A62C))
+GPIO_BANK_ISR_PROVIDER_SIZE = 32
+GPIO_BANK_ISR_BINDINGS = {"am_hal_gpio_interrupt_irq_status_get_481574": 0x481574,
+                          "am_hal_gpio_interrupt_irq_clear_4815f2": 0x4815F2,
+                          "am_hal_gpio_interrupt_service_4816c6": 0x4816C6}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -338,7 +345,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_codec_gpio_selector: bool = False,
           with_gpio_input: bool = False,
           with_nvic_helpers: bool = False,
-          with_gpio_table: bool = False) -> None:
+          with_gpio_table: bool = False,
+          with_gpio_bank_isrs: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -421,6 +429,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("NVIC helper overlay requires the preceding GPIO input overlay")
     if with_gpio_table and not with_nvic_helpers:
         raise ValueError("GPIO table overlay requires the preceding NVIC helper overlay")
+    if with_gpio_bank_isrs and not with_gpio_table:
+        raise ValueError("GPIO bank ISR overlay requires the preceding table overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2135,6 +2145,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                   "bindings": {name: hex(value) for name, value in GPIO_TABLE_BINDINGS.items()},
                                   "compile_command": table_command,
                                   "link_command": table_link}
+        gpio_bank_isr_receipts = []
+        if with_gpio_bank_isrs:
+            isr_obj = stage / "gpio-bank-isrs-os.o"
+            isr_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                           "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                           "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                           "-Os", "-ffunction-sections", "-fdata-sections",
+                           f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                           "-c", str(ROOT / GPIO_INPUT_SOURCE), "-o", str(isr_obj)]
+            with (stage / "gpio-bank-isrs-compile.log").open("w") as log:
+                subprocess.run(isr_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            isr_functions = functions(isr_obj)
+            for symbol, address in GPIO_BANK_ISRS:
+                isr_offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                isr_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= isr_offset and
+                                  isr_offset + GPIO_BANK_ISR_PROVIDER_SIZE <= region["end"]), None)
+                if isr_owner is None or isr_owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"GPIO bank ISR {symbol} is not stock-backed in baseline")
+                matches = [item for item in isr_functions if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != GPIO_BANK_ISR_PROVIDER_SIZE:
+                    raise ValueError(f"GPIO bank ISR {symbol} is not bounded to 32 bytes")
+                if matches[0]["content_ranges"] != [{"start": 0, "end": 32, "kind": "code"}]:
+                    raise ValueError(f"GPIO bank ISR {symbol} content layout changed")
+                if {item["symbol"] for item in matches[0]["relocation_records"]} != set(GPIO_BANK_ISR_BINDINGS):
+                    raise ValueError(f"GPIO bank ISR {symbol} stock binding set changed")
+                body, link_command = link_function(isr_obj, matches[0], address,
+                                                   GPIO_BANK_ISR_BINDINGS,
+                                                   stage / f"{symbol}-linked")
+                if len(body) != GPIO_BANK_ISR_PROVIDER_SIZE:
+                    raise ValueError(f"GPIO bank ISR {symbol} linked body changed size")
+                image[isr_offset:isr_offset + GPIO_BANK_ISR_PROVIDER_SIZE] = body
+                providers.append((isr_offset, GPIO_BANK_ISR_PROVIDER_SIZE))
+                (stage / f"{symbol}-provider.bin").write_bytes(body)
+                gpio_bank_isr_receipts.append({"source": str(GPIO_INPUT_SOURCE),
+                                               "source_sha256": digest((ROOT / GPIO_INPUT_SOURCE).read_bytes()),
+                                               "symbol": symbol, "address": hex(address),
+                                               "bytes": GPIO_BANK_ISR_PROVIDER_SIZE,
+                                               "stock_sha256": digest(stock[isr_offset:isr_offset + GPIO_BANK_ISR_PROVIDER_SIZE]),
+                                               "source_region_sha256": digest(body),
+                                               "bindings": {name: hex(value) for name, value in GPIO_BANK_ISR_BINDINGS.items()},
+                                               "compile_command": isr_command,
+                                               "link_command": link_command})
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2219,6 +2273,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_input_provider": gpio_input_receipt,
             "nvic_helper_providers": nvic_helper_receipts,
             "gpio_table_provider": gpio_table_receipt,
+            "gpio_bank_isr_providers": gpio_bank_isr_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2317,6 +2372,8 @@ if __name__ == "__main__":
                         help="also replace the GPIO NVIC enable and priority helper functions")
     parser.add_argument("--with-gpio-table", action="store_true",
                         help="also replace the 256-byte board GPIO table initializer")
+    parser.add_argument("--with-gpio-bank-isrs", action="store_true",
+                        help="also replace the three GPIO bank ISR functions")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2333,4 +2390,5 @@ if __name__ == "__main__":
           args.with_pdm_clock_enable, args.with_i2s_clock_enable,
           args.with_pdm_clock_disable, args.with_codec_pin_write,
           args.with_codec_gpio_selector, args.with_gpio_input,
-          args.with_nvic_helpers, args.with_gpio_table)
+          args.with_nvic_helpers, args.with_gpio_table,
+          args.with_gpio_bank_isrs)

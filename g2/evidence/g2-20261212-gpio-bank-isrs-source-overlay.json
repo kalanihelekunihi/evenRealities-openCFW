@@ -1,0 +1,143 @@
+{
+  "candidate_bundle_sha256": "3b0348e8293ad8386f5991ba06df1033076a42d96ba35bd6a269e4641f6bf361",
+  "candidate_payload_sha256": "cf1df4644a8f7ca6d7a294f7172ed47958c0904c82937d3d8819b00a8b325ac8",
+  "candidate_report_sha256": "596da76598764b8c984d12aa56491cd91c69051f93c384ab5f3e322e61067463",
+  "content_layout": {
+    "remaining_stock_bytes_in_spans": 18,
+    "source_code_bytes": 96,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The last 6 bytes of each stock ISR span remain binary pull-through and are not reached from the C entry in tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return after injecting status mask 5."
+  ],
+  "milestone": "2.2.6.10 Apollo main GPIO bank ISR C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2865922,
+    "apollo_main_source_built_bytes": 3604
+  },
+  "providers": [
+    {
+      "address": "0x53a5e0",
+      "bytes": 32,
+      "source_region_sha256": "247917b48b856402d13777df40e9fc1fec8e9a85a782a8db79953bb769d27bb8",
+      "stock_sha256": "f05e868773bee88057312ea995bc0b4e9848505dbd193bde1b04ccf0c5d424eb",
+      "symbol": "am_gpio0_001f_isr_53a5e0"
+    },
+    {
+      "address": "0x53a606",
+      "bytes": 32,
+      "source_region_sha256": "adaf763fc22e607aaa1792bd8f3a144fdb25d8521b77bd6c6f8d4bb00cc55a83",
+      "stock_sha256": "091ffffdedf9a455a84c7758a6cba7d580fb04e1edfe73607ffa35772bda73be",
+      "symbol": "am_gpio0_203f_isr_53a606"
+    },
+    {
+      "address": "0x53a62c",
+      "bytes": 32,
+      "source_region_sha256": "2f14a7100053478b78a7f8b85b55aea1143a8b64b413b1acc2ce04eca58549d9",
+      "stock_sha256": "dfde71a8567776cfec3f15b3b334bf1596ad70e4660f89271e80f70a1af6debe",
+      "symbol": "am_gpio0_405f_isr_53a62c"
+    }
+  ],
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "75efb5f0b92c06c9575de778c19c7a187bcbe9da990b63e55688cc5d7b594be4",
+    "direct_cases": [
+      {
+        "bank": 0,
+        "candidate_events": [
+          "('GPIO_ISR_STATUS', 56, 0)",
+          "('GPIO_ISR_CLEAR', 56, 5)",
+          "('GPIO_ISR_SERVICE', 56, 5)",
+          "GPIO_ISR_RETURN"
+        ],
+        "candidate_log_sha256": "9706accd4f59981257824cf793d674f8543271ba3ca48e20516742bb6d35ac66",
+        "stock_events": [
+          "('GPIO_ISR_STATUS', 56, 0)",
+          "('GPIO_ISR_CLEAR', 56, 5)",
+          "('GPIO_ISR_SERVICE', 56, 5)",
+          "GPIO_ISR_RETURN"
+        ],
+        "stock_log_sha256": "46cd98df8095997ea2031ce3124e8b6e55ebdb909019bd090392421336deacb6"
+      },
+      {
+        "bank": 1,
+        "candidate_events": [
+          "('GPIO_ISR_STATUS', 57, 0)",
+          "('GPIO_ISR_CLEAR', 57, 5)",
+          "('GPIO_ISR_SERVICE', 57, 5)",
+          "GPIO_ISR_RETURN"
+        ],
+        "candidate_log_sha256": "f307cc54f3ffc585771c65eab8e6eddcd1b8cd33098b32a05a37de4baa1b99f6",
+        "stock_events": [
+          "('GPIO_ISR_STATUS', 57, 0)",
+          "('GPIO_ISR_CLEAR', 57, 5)",
+          "('GPIO_ISR_SERVICE', 57, 5)",
+          "GPIO_ISR_RETURN"
+        ],
+        "stock_log_sha256": "b5ba1a44ef081d80102c2860449c97ab84fb10e963bb1af41f4678f32473dd0f"
+      },
+      {
+        "bank": 2,
+        "candidate_events": [
+          "('GPIO_ISR_STATUS', 58, 0)",
+          "('GPIO_ISR_CLEAR', 58, 5)",
+          "('GPIO_ISR_SERVICE', 58, 5)",
+          "GPIO_ISR_RETURN"
+        ],
+        "candidate_log_sha256": "ddf0406de42b59c421109fd9db52b7f4f3755f62414efa85039e331f48edb0b2",
+        "stock_events": [
+          "('GPIO_ISR_STATUS', 58, 0)",
+          "('GPIO_ISR_CLEAR', 58, 5)",
+          "('GPIO_ISR_SERVICE', 58, 5)",
+          "GPIO_ISR_RETURN"
+        ],
+        "stock_log_sha256": "a5cc6741b96a33f03b4a14c8eff74bfb09f7be007372e3d4dc1e96ebccf4b2e7"
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/a-46-hal-gpio/hal_gpio.c",
+  "source_provider_bytes": 96,
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_spans_bytes": 114,
+  "stock_rom_irq_table": {
+    "address": "0x78d6cc",
+    "values": [
+      56,
+      57,
+      58,
+      59
+    ]
+  },
+  "validation": {
+    "core_test": "pass with repository Python 3.13 environment",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_gpio_table_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_build": "pass: all G2 units compiled, zero failures and zero duplicate strong symbols",
+    "sources_build_report_sha256": "4e7ad089d22ec405d7536e0f0b0a431084f523ec876beffd63f7767cfd4a1022",
+    "sources_check": "pass"
+  }
+}
