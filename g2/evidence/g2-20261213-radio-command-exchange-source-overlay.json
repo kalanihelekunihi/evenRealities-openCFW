@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio command exchange C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_exchange_52e612",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_exchange.c",
+    "source_sha256": "a3175449b7064f667462d1eb25d948f2863de13673cbe40150dbaeee2decb1c6",
+    "address": "0x52e612",
+    "bytes": 114,
+    "stock_span_bytes": 144,
+    "source_region_sha256": "f0753dc9c37b382abf6e4f129bf42f6455dd1f4fa6046023c4580f3eefddec98",
+    "stock_sha256": "31c6bc833d036a1ec4e141b39ab5ca566da31a1f4bad2c53bd05bb69980d2692",
+    "stock_bindings": {
+      "audio_ble_radio_exchange_begin_52e0d2": "0x52e0d2",
+      "audio_ble_hci_boot_delay_491102": "0x491102",
+      "audio_ble_radio_exchange_receive_52e1ea": "0x52e1ea"
+    }
+  },
+  "candidate_payload_sha256": "d18bdef603d25331a9bc831415936420ca776e1f5917864aa644732493bc7ddb",
+  "candidate_bundle_sha256": "9b575541fb8ce453ab0d007f3f138e33f6b74c5dc1552d2d7f088069bb6835f6",
+  "ownership": {
+    "apollo_main_source_built_bytes": 11194,
+    "apollo_main_binary_pull_through_bytes": 2858332
+  },
+  "simulator": {
+    "direct_invalid_command": {
+      "stock": {
+        "log": "radio-exchange-prior-invalid.log",
+        "log_sha256": "d60154326793c8a820bc4ecf7bac0c913b728e0c4abfd31c6e04063e34c35290",
+        "first_return": "('RADIO_EXCHANGE_RETURN', 12, 537387264)"
+      },
+      "candidate": {
+        "log": "radio-exchange-candidate-invalid.log",
+        "log_sha256": "b72606263de86278579f75041829fe8a69d022726162e22212ea5fde9125ca93",
+        "first_return": "('RADIO_EXCHANGE_RETURN', 12, 537387264)"
+      },
+      "first_return_match": true
+    },
+    "four_second_boot": {
+      "log": "radio-exchange-pure-code-boot-4s.log",
+      "log_sha256": "717554fb6d086c3ba6fc88e867303005d316aab838c7f7cb0815c5ce54d7b620",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "fa73962fbfa228a8eaf7666438c22f9b547bd17f4d7493df402627d0d068d24c",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_receive_bundle_sha256": "d460da7d1c43eb0622a4ce8e8133d0ee734fe79b51145f47469808c775e50d20",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 106,
+    "changed_range": [
+      "0xf6616",
+      "0xf6684"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "reused pass: g2 4905 units, r1 1449 units; C source tree unchanged",
+    "g2_core_test": "reused exit 0 from radio exchange receive milestone; C source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-radio-exchange-receive-20261213/report.json; C source tree unchanged, all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The 114-byte compiled function occupies part of the 144-byte stock span; 30 trailing bytes retain baseline ownership.",
+    "Direct comparison covers the invalid-command return; ordinary four-second boot covers the integrated command path.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
