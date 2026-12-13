@@ -358,6 +358,12 @@ IOM_SERVICE_BINDINGS = {
     "audio_ble_vendor_option_before_store_55c13a": 0x55C13A,
     "audio_ble_vendor_option_after_load_55c168": 0x55C168,
 }
+IOM_DISABLE_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_open_stop.c")
+IOM_DISABLE_ADDRESS = 0x55C430
+IOM_DISABLE_PROVIDER_SIZE = 96
+IOM_DISABLE_STOCK_SPAN = 104
+IOM_DISABLE_SYMBOL = "audio_ble_hci_radio_stack_stop_55c430"
+IOM_DISABLE_BINDINGS = {"audio_ble_vendor_stack_stop_hal_55c11a": 0x55C11A}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -426,7 +432,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_iom_irq_helpers: bool = False,
           with_iom_cq_helpers: bool = False,
           with_iom_program_dma: bool = False,
-          with_iom_interrupt_service: bool = False) -> None:
+          with_iom_interrupt_service: bool = False,
+          with_iom_disable: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -535,6 +542,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("IOM DMA programming requires the preceding command queue overlay")
     if with_iom_interrupt_service and not with_iom_program_dma:
         raise ValueError("IOM interrupt service requires the preceding DMA programming overlay")
+    if with_iom_disable and not with_iom_interrupt_service:
+        raise ValueError("IOM disable requires the preceding interrupt service overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2841,6 +2850,54 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in IOM_SERVICE_BINDINGS.items()},
                 "compile_command": service_command, "link_command": link_command,
             }
+        iom_disable_receipt = None
+        if with_iom_disable:
+            address = IOM_DISABLE_ADDRESS
+            size = IOM_DISABLE_PROVIDER_SIZE
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("IOM disable is not stock-backed")
+            disable_obj = stage / "iom-disable-o2.o"
+            disable_command = ["clang", "--target=arm-none-eabi", "-mcpu=cortex-m55+nomve",
+                               "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                               "-ffp-contract=off", "-std=c11", "-O2", "-ffreestanding",
+                               "-fwrapv", "-fno-builtin", "-ffunction-sections", "-fdata-sections",
+                               "-fshort-enums", "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / IOM_DISABLE_SOURCE), "-o", str(disable_obj)]
+            with (stage / "iom-disable-compile.log").open("w") as log:
+                subprocess.run(disable_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(disable_obj)
+                       if item["symbol"] == IOM_DISABLE_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != size:
+                raise ValueError("IOM disable function is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": size, "kind": "code"}]:
+                raise ValueError("IOM disable layout changed")
+            relocations = matches[0]["relocation_records"]
+            if len(relocations) != 1 or relocations[0]["symbol"] not in IOM_DISABLE_BINDINGS:
+                raise ValueError("IOM disable stock bindings changed")
+            body, link_command = link_function(
+                disable_obj, matches[0], address, IOM_DISABLE_BINDINGS,
+                stage / "iom-disable-linked")
+            if len(body) != size:
+                raise ValueError("IOM disable linked body changed size")
+            image[offset:offset + size] = body
+            providers.append((offset, size))
+            (stage / "iom-disable-provider.bin").write_bytes(body)
+            iom_disable_receipt = {
+                "symbol": IOM_DISABLE_SYMBOL, "source": str(IOM_DISABLE_SOURCE),
+                "source_sha256": digest((ROOT / IOM_DISABLE_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": size,
+                "stock_span_bytes": IOM_DISABLE_STOCK_SPAN,
+                "stock_sha256": digest(stock[offset:offset + size]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in IOM_DISABLE_BINDINGS.items()},
+                "compile_command": disable_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2938,6 +2995,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "iom_cq_helper_providers": iom_cq_receipts,
             "iom_program_dma_provider": iom_program_dma_receipt,
             "iom_interrupt_service_provider": iom_service_receipt,
+            "iom_disable_provider": iom_disable_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -3062,6 +3120,8 @@ if __name__ == "__main__":
                         help="also replace the 84-byte IOM DMA programming function")
     parser.add_argument("--with-iom-interrupt-service", action="store_true",
                         help="also replace the 544-byte IOM interrupt service function")
+    parser.add_argument("--with-iom-disable", action="store_true",
+                        help="also replace the 96-byte IOM disable function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3085,4 +3145,4 @@ if __name__ == "__main__":
           args.with_gpio_state_write, args.with_gpio_pinconfig,
           args.with_gpio_interrupt_control, args.with_iom_irq_helpers,
           args.with_iom_cq_helpers, args.with_iom_program_dma,
-          args.with_iom_interrupt_service)
+          args.with_iom_interrupt_service, args.with_iom_disable)

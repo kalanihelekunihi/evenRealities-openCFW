@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM disable C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "name": "audio_ble_hci_radio_stack_stop_55c430",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_open_stop.c",
+    "source_sha256": "2f04ac33623460bb1dde664e87aae3b88a83d8705b9c3b33a1ba73b8e9f06dd6",
+    "address": "0x55c430",
+    "source_region_bytes": 96,
+    "source_region_sha256": "33c38484f28235b4f0ee150123c85ad4134524a62d494d683c3943ef71b81eb9",
+    "stock_span_bytes": 104,
+    "remaining_stock_bytes_in_span": 8,
+    "stock_bindings": {
+      "audio_ble_vendor_stack_stop_hal_55c11a": "0x55c11a"
+    }
+  },
+  "candidate_payload_sha256": "079477f68d2488d024ba00eaae94a4aa7b6389a8da6dc163caf15a079dea285a",
+  "candidate_bundle_sha256": "cc9aff1fd89e8c52675feb6cf8e8968daf49718cf2cb6a64a3e2d96ab58f857e",
+  "candidate_report_sha256": "965f57603297c2e68dd07b4c5a20735935fcc0652d0da687757e0acec4c3a873",
+  "ownership": {
+    "apollo_main_source_built_bytes": 5666,
+    "apollo_main_binary_pull_through_bytes": 2863860
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "null",
+        "stock_first_return": "('IOM_DISABLE_RETURN', 2, 0, 0, 32)",
+        "candidate_first_return": "('IOM_DISABLE_RETURN', 2, 0, 0, 32)",
+        "stock_log_sha256": "29054627ad1f86e5eed4fd8d9356353e688dc69e623cf010f22374c324273aa9",
+        "candidate_log_sha256": "00b1350ca01a4c02ac708f3e63458c6acec630cd83eeda4fa2c86db4f77e70e1"
+      },
+      {
+        "case": "bad_magic",
+        "stock_first_return": "('IOM_DISABLE_RETURN', 2, 0, 0, 32)",
+        "candidate_first_return": "('IOM_DISABLE_RETURN', 2, 0, 0, 32)",
+        "stock_log_sha256": "e6d9c7a7d4ff9843979176bdfbc1bde6e8519507eb7187ca13ecd4618b813e07",
+        "candidate_log_sha256": "d35dcff713ed823e3da69c0b6bd010cc703cd9ff908eebc5528a289e782d7379"
+      },
+      {
+        "case": "not_enabled",
+        "stock_first_return": "('IOM_DISABLE_RETURN', 0, 17970262, 0, 32)",
+        "candidate_first_return": "('IOM_DISABLE_RETURN', 0, 17970262, 0, 32)",
+        "stock_log_sha256": "641ca7c281a61411f7a7a36f0e30a14eb974d2656b0362c07e07daad2f75d4a5",
+        "candidate_log_sha256": "545914aa65008c144f96095df6073e81061f51c11b5763126b342fa50ee31371"
+      },
+      {
+        "case": "busy",
+        "stock_first_return": "('IOM_DISABLE_RETURN', 3, 51524694, 1, 32)",
+        "candidate_first_return": "('IOM_DISABLE_RETURN', 3, 51524694, 1, 32)",
+        "stock_log_sha256": "2bf1d733f370492939a076d19b8a72d49830b8620b15a0b30c5e194cfa2c5fd5",
+        "candidate_log_sha256": "30ef2df3e942396cc01028a20da9af2bd86d7f9cb7cb1177ea5985cfa21e9260"
+      },
+      {
+        "case": "enabled",
+        "stock_first_return": "('IOM_DISABLE_RETURN', 0, 17970262, 0, 32)",
+        "candidate_first_return": "('IOM_DISABLE_RETURN', 0, 17970262, 0, 32)",
+        "stock_log_sha256": "5d8aa635445deb5bcb829e8c20d4a53dcf18476ab27f6a55243e9cbf325ed791",
+        "candidate_log_sha256": "1839cb7e7daa8c29c7b8160e0a27451f0e30d04200146b1ada1b792aca58d2c2"
+      }
+    ],
+    "first_return_parity": true,
+    "boot_log_sha256": "833897ea9a450de25c7513a1109f05b1d2ec0f6ca2dad5e20d67418677615d09",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ],
+  "regression": {
+    "prior_iom_service_bundle_sha256": "699e23817ef70573bf49f46d7df0259dd505e65e9791e66985c9304eb5b346df",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 95,
+    "all_changes_within_iom_disable_provider": true
+  }
+}
