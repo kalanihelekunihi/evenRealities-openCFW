@@ -315,6 +315,9 @@ GPIO_REGISTER_ADDRESS = 0x48162C
 GPIO_REGISTER_PROVIDER_SIZE = 122
 GPIO_STATE_READ_ADDRESS = 0x480F8A
 GPIO_STATE_READ_PROVIDER_SIZE = 68
+GPIO_STATE_WRITE_ADDRESS = 0x480FD6
+GPIO_STATE_WRITE_PROVIDER_SIZE = 102
+GPIO_STATE_WRITE_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_state_write.c")
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -376,7 +379,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_service: bool = False,
           with_gpio_irq_clear: bool = False,
           with_gpio_irq_status: bool = False,
-          with_gpio_interrupt_suite: bool = False) -> None:
+          with_gpio_interrupt_suite: bool = False,
+          with_gpio_state_write: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -471,6 +475,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO IRQ status overlay requires the preceding clear overlay")
     if with_gpio_interrupt_suite and not with_gpio_irq_status:
         raise ValueError("GPIO interrupt suite requires the preceding IRQ status overlay")
+    if with_gpio_state_write and not with_gpio_interrupt_suite:
+        raise ValueError("GPIO state write requires the preceding interrupt suite overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2449,6 +2455,48 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "bindings": {key: hex(value) for key, value in bindings.items()},
                     "compile_command": command, "link_command": link_command,
                 })
+        gpio_state_write_receipt = None
+        if with_gpio_state_write:
+            write_offset = WRAPPER_SIZE + GPIO_STATE_WRITE_ADDRESS - LOAD_ADDRESS
+            write_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= write_offset and
+                                write_offset + GPIO_STATE_WRITE_PROVIDER_SIZE <= region["end"]), None)
+            if write_owner is None or write_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO state write is not stock-backed in baseline")
+            write_obj = stage / "gpio-state-write-pure-os.o"
+            write_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                             "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                             "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                             "-Os", "-ffunction-sections", "-fdata-sections",
+                             "-mpure-code", "-falign-functions=2",
+                             "-c", str(ROOT / GPIO_STATE_WRITE_SOURCE), "-o", str(write_obj)]
+            with (stage / "gpio-state-write-compile.log").open("w") as log:
+                subprocess.run(write_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(write_obj)
+                       if item["symbol"] == "am_hal_gpio_state_write_480fd6"]
+            if len(matches) != 1 or matches[0]["size"] != GPIO_STATE_WRITE_PROVIDER_SIZE:
+                raise ValueError("GPIO state write is not a bounded 102-byte function")
+            if matches[0]["content_ranges"] != [{"start": 0, "end": 102, "kind": "code"}]:
+                raise ValueError("GPIO state write content layout changed")
+            if matches[0]["relocation_records"]:
+                raise ValueError("GPIO state write has unexpected stock bindings")
+            write_provider, write_link = link_function(
+                write_obj, matches[0], GPIO_STATE_WRITE_ADDRESS, {},
+                stage / "gpio-state-write-linked")
+            if len(write_provider) != GPIO_STATE_WRITE_PROVIDER_SIZE:
+                raise ValueError("GPIO state write linked body changed size")
+            image[write_offset:write_offset + GPIO_STATE_WRITE_PROVIDER_SIZE] = write_provider
+            providers.append((write_offset, GPIO_STATE_WRITE_PROVIDER_SIZE))
+            (stage / "gpio-state-write-provider.bin").write_bytes(write_provider)
+            gpio_state_write_receipt = {
+                "source": str(GPIO_STATE_WRITE_SOURCE),
+                "source_sha256": digest((ROOT / GPIO_STATE_WRITE_SOURCE).read_bytes()),
+                "address": hex(GPIO_STATE_WRITE_ADDRESS), "bytes": GPIO_STATE_WRITE_PROVIDER_SIZE,
+                "stock_sha256": digest(stock[write_offset:write_offset + GPIO_STATE_WRITE_PROVIDER_SIZE]),
+                "source_region_sha256": digest(write_provider),
+                "compile_command": write_command, "link_command": write_link,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2539,6 +2587,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_irq_clear_provider": gpio_irq_clear_receipt,
             "gpio_irq_status_provider": gpio_irq_status_receipt,
             "gpio_interrupt_suite_providers": gpio_interrupt_suite_receipts,
+            "gpio_state_write_provider": gpio_state_write_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2649,6 +2698,8 @@ if __name__ == "__main__":
                         help="also replace the 76-byte GPIO IRQ status function")
     parser.add_argument("--with-gpio-interrupt-suite", action="store_true",
                         help="also replace four GPIO status, clear, registration, and read functions")
+    parser.add_argument("--with-gpio-state-write", action="store_true",
+                        help="also replace the 102-byte GPIO state write function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2668,4 +2719,5 @@ if __name__ == "__main__":
           args.with_nvic_helpers, args.with_gpio_table,
           args.with_gpio_bank_isrs, args.with_gpio_irq59,
           args.with_gpio_service, args.with_gpio_irq_clear,
-          args.with_gpio_irq_status, args.with_gpio_interrupt_suite)
+          args.with_gpio_irq_status, args.with_gpio_interrupt_suite,
+          args.with_gpio_state_write)
