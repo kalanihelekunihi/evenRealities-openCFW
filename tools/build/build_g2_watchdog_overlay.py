@@ -712,6 +712,20 @@ RADIO_UPDATE_CURRENT_BINDINGS = {
     "audio_ble_radio_crc_mismatch_log_7263fc": 0x7263FC,
     "audio_ble_hci_boot_log_4733ee": 0x4733EE,
 }
+RADIO_UPDATE_CHECK_SOURCE = RADIO_UPDATE_CURRENT_SOURCE
+RADIO_UPDATE_CHECK_SYMBOL = "audio_ble_radio_update_check_52ec84"
+RADIO_UPDATE_CHECK_ADDRESS = 0x52EC84
+RADIO_UPDATE_CHECK_SIZE = 162
+RADIO_UPDATE_CHECK_SPAN = 172
+RADIO_UPDATE_CHECK_BINDINGS = {
+    "audio_ble_radio_image_rows_52e788": 0x52E788,
+    "audio_ble_radio_crc_remote_52e6ac": 0x52E6AC,
+    "audio_ble_radio_crc_local_4d34f8": 0x4D34F8,
+    "audio_ble_hci_boot_log_4733ee": 0x4733EE,
+    "audio_ble_radio_crc_check_begin_log_774b1c": 0x774B1C,
+    "audio_ble_radio_crc_check_fail_log_768b1c": 0x768B1C,
+    "audio_ble_radio_crc_check_mismatch_log_708924": 0x708924,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -813,7 +827,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_crc_remote: bool = False,
           with_radio_update_write: bool = False,
           with_radio_write_command: bool = False,
-          with_radio_update_current: bool = False) -> None:
+          with_radio_update_current: bool = False,
+          with_radio_update_check: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -988,6 +1003,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio write command requires the preceding data-write overlay")
     if with_radio_update_current and not with_radio_write_command:
         raise ValueError("Radio current CRC requires the preceding write-command overlay")
+    if with_radio_update_check and not with_radio_update_current:
+        raise ValueError("Radio check CRC requires the preceding current CRC overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4937,6 +4954,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_UPDATE_CURRENT_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_update_check_receipt = None
+        if with_radio_update_check:
+            offset = WRAPPER_SIZE + RADIO_UPDATE_CHECK_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_UPDATE_CHECK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio check CRC is not stock-backed")
+            obj = stage / "radio-update-check.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_UPDATE_CHECK_SOURCE), "-o", str(obj)]
+            with (stage / "radio-update-check-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_UPDATE_CHECK_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_UPDATE_CHECK_SIZE:
+                raise ValueError("Radio check CRC is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_UPDATE_CHECK_SIZE, "kind": "code"}]:
+                raise ValueError("Radio check CRC layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_UPDATE_CHECK_BINDINGS):
+                raise ValueError("Radio check CRC bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_UPDATE_CHECK_ADDRESS,
+                RADIO_UPDATE_CHECK_BINDINGS, stage / "radio-update-check-linked")
+            if len(body) != RADIO_UPDATE_CHECK_SIZE:
+                raise ValueError("Radio check CRC linked body changed size")
+            image[offset:offset + RADIO_UPDATE_CHECK_SIZE] = body
+            providers.append((offset, RADIO_UPDATE_CHECK_SIZE))
+            (stage / "radio-update-check-provider.bin").write_bytes(body)
+            radio_update_check_receipt = {
+                "symbol": RADIO_UPDATE_CHECK_SYMBOL,
+                "source": str(RADIO_UPDATE_CHECK_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_UPDATE_CHECK_SOURCE).read_bytes()),
+                "address": hex(RADIO_UPDATE_CHECK_ADDRESS),
+                "bytes": RADIO_UPDATE_CHECK_SIZE,
+                "stock_span_bytes": RADIO_UPDATE_CHECK_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_UPDATE_CHECK_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_UPDATE_CHECK_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -5067,6 +5134,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_update_write_provider": radio_update_write_receipt,
             "radio_write_command_provider": radio_write_command_receipt,
             "radio_update_current_provider": radio_update_current_receipt,
+            "radio_update_check_provider": radio_update_check_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -5257,6 +5325,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 vendor register write command")
     parser.add_argument("--with-radio-update-current", action="store_true",
                         help="also replace EM9305 current-image CRC verification")
+    parser.add_argument("--with-radio-update-check", action="store_true",
+                        help="also replace EM9305 update CRC check")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -5296,4 +5366,5 @@ if __name__ == "__main__":
           args.with_radio_command_exchange, args.with_radio_reconfigure_cells,
           args.with_radio_erase_info, args.with_radio_erase_nvm,
           args.with_radio_crc_remote, args.with_radio_update_write,
-          args.with_radio_write_command, args.with_radio_update_current)
+          args.with_radio_write_command, args.with_radio_update_current,
+          args.with_radio_update_check)

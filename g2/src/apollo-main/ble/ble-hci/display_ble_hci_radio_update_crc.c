@@ -7,7 +7,7 @@ extern uint32_t audio_ble_radio_crc_local_4d34f8(const void *,uint32_t,const uin
 extern void audio_ble_hci_boot_log_4733ee(const char *,...);
 const char audio_ble_radio_crc_mismatch_log_7263fc[]="crc mismatch, actual_crc:0x%x,  expected_crc:0x%x\r\n";
 const char audio_ble_radio_crc_remote_fail_log_751614[]="send crc32 calc failed, status:%d\r\n";
-const char audio_ble_radio_crc_check_begin_log_774b1e[]="\r\nChecking data...\r\n";
+const char audio_ble_radio_crc_check_begin_log_774b1c[]="\r\nChecking data...\r\n";
 const char audio_ble_radio_crc_check_fail_log_768b1c[]="Failed to calculate CRC32\n";
 const char audio_ble_radio_crc_check_mismatch_log_708924[]=
     "Invalid CRC32 from 0x%08x to 0x%08x (0x%08x instead of 0x%08x)\n";
@@ -35,7 +35,7 @@ uint32_t audio_ble_radio_update_current_52e7c0(void *context) {
 int32_t audio_ble_radio_update_check_52ec84(void *context) {
     uint32_t count=0u,rows=0u;
     (void)audio_ble_radio_image_rows_52e788(&count,&rows,0u,0u);
-    audio_ble_hci_boot_log_4733ee(audio_ble_radio_crc_check_begin_log_774b1e);
+    audio_ble_hci_boot_log_4733ee(audio_ble_radio_crc_check_begin_log_774b1c);
     for(uint8_t i=0u;i<count;i++) {
         const uint32_t *row=*(const uint32_t *const *)(uintptr_t)(rows+4u*i);
         uint32_t actual=0u,start=row[2],length=row[1];
