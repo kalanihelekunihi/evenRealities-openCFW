@@ -384,6 +384,14 @@ IOM_TRANSFER_HELPERS = (
     ("audio_ble_vendor_transfer_guard_55c1e0", 0x55C1E0, 124, 166, "gcc-os"),
     ("audio_ble_vendor_transfer_encode_55bce8", 0x55BCE8, 64, 70, "clang-o2"),
 )
+IOM_CONTROL_HELPERS = (
+    ("audio_ble_vendor_stack_start_guard_55bd2e",
+     Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_start_children.c"),
+     0x55BD2E, 46, 66, "gcc-os"),
+    ("audio_ble_vendor_finish_55bd70",
+     Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_wait_finish.c"),
+     0x55BD70, 58, 60, "clang-o2"),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -455,7 +463,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_iom_interrupt_service: bool = False,
           with_iom_disable: bool = False,
           with_iom_lifecycle: bool = False,
-          with_iom_transfer_helpers: bool = False) -> None:
+          with_iom_transfer_helpers: bool = False,
+          with_iom_control_helpers: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -570,6 +579,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("IOM lifecycle requires the preceding disable overlay")
     if with_iom_transfer_helpers and not with_iom_lifecycle:
         raise ValueError("IOM transfer helpers require the preceding lifecycle overlay")
+    if with_iom_control_helpers and not with_iom_transfer_helpers:
+        raise ValueError("IOM control helpers require the preceding transfer overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3028,6 +3039,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "source_region_sha256": digest(body),
                     "compile_command": compile_command, "link_command": link_command,
                 })
+        iom_control_receipts = []
+        if with_iom_control_helpers:
+            for symbol, source, address, size, span, profile in IOM_CONTROL_HELPERS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"IOM control function {symbol} is not stock-backed")
+                obj = stage / f"iom-control-{symbol}.o"
+                if profile == "gcc-os":
+                    command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                               "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11", "-Os",
+                               "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mpure-code", "-falign-functions=2"]
+                else:
+                    command = ["clang", "--target=arm-none-eabi", "-mcpu=cortex-m55+nomve",
+                               "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                               "-ffp-contract=off", "-std=c11", "-O2", "-ffreestanding",
+                               "-fwrapv", "-fno-builtin", "-ffunction-sections",
+                               "-fdata-sections", "-fshort-enums"]
+                compile_command = [*command, "-I", str(ROOT / "g2/src/apollo-main/include"),
+                                   "-c", str(ROOT / source), "-o", str(obj)]
+                with (stage / f"iom-control-{symbol}-compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                matches = [item for item in functions(obj) if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"IOM control function {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": size, "kind": "code"}]:
+                    raise ValueError(f"IOM control function {symbol} layout changed")
+                if matches[0]["relocation_records"]:
+                    raise ValueError(f"IOM control function {symbol} has unexpected bindings")
+                body, link_command = link_function(
+                    obj, matches[0], address, {}, stage / f"iom-control-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"IOM control function {symbol} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"iom-control-{symbol}-provider.bin").write_bytes(body)
+                iom_control_receipts.append({
+                    "symbol": symbol, "source": str(source),
+                    "source_sha256": digest((ROOT / source).read_bytes()),
+                    "address": hex(address), "bytes": size, "stock_span_bytes": span,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3128,6 +3189,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "iom_disable_provider": iom_disable_receipt,
             "iom_lifecycle_providers": iom_lifecycle_receipts,
             "iom_transfer_providers": iom_transfer_receipts,
+            "iom_control_providers": iom_control_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -3258,6 +3320,8 @@ if __name__ == "__main__":
                         help="also replace IOM initialize, enable, and uninitialize")
     parser.add_argument("--with-iom-transfer-helpers", action="store_true",
                         help="also replace IOM transfer validator and command encoder")
+    parser.add_argument("--with-iom-control-helpers", action="store_true",
+                        help="also replace IOM submodule enable and interrupt error helpers")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3282,4 +3346,5 @@ if __name__ == "__main__":
           args.with_gpio_interrupt_control, args.with_iom_irq_helpers,
           args.with_iom_cq_helpers, args.with_iom_program_dma,
           args.with_iom_interrupt_service, args.with_iom_disable,
-          args.with_iom_lifecycle, args.with_iom_transfer_helpers)
+          args.with_iom_lifecycle, args.with_iom_transfer_helpers,
+          args.with_iom_control_helpers)

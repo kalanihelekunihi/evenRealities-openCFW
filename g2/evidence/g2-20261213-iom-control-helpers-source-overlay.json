@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM submodule enable and interrupt error C overlays",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "name": "audio_ble_vendor_stack_start_guard_55bd2e",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_start_children.c",
+      "source_sha256": "c2e6f905391b34c3eac59ada071d93ecc596ac1b523fe4289d53f1cd0032826f",
+      "address": "0x55bd2e",
+      "source_region_bytes": 46,
+      "source_region_sha256": "b2b6a532b9989c3332235aaf9b4b21f136f7373ca2d48528f7f84fde3a8fce2b",
+      "stock_span_bytes": 66,
+      "remaining_stock_bytes_in_span": 20,
+      "stock_bindings": {}
+    },
+    {
+      "name": "audio_ble_vendor_finish_55bd70",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_wait_finish.c",
+      "source_sha256": "fce3e7823e98cbd8218945709d75bdd0d17496e121bd3f76e86289eda9e19dc4",
+      "address": "0x55bd70",
+      "source_region_bytes": 58,
+      "source_region_sha256": "60cb6d0eb55cab5d8dd493205ebcf8e9103e9647281bd42adaf2829d2ff50f96",
+      "stock_span_bytes": 60,
+      "remaining_stock_bytes_in_span": 2,
+      "stock_bindings": {}
+    }
+  ],
+  "candidate_payload_sha256": "04aea2faf75d5b9987fea8d7e8d66a127a5a027661e50499662fa3b9a1492262",
+  "candidate_bundle_sha256": "9f2e36c7ebee1fcfa916f0bc97d39c1373dec02629b90d08dcf95096895f7add",
+  "candidate_report_sha256": "907ee82ce87a0112d3954fe735fe349e77854a749eff535dd0230ca9a131b0b1",
+  "ownership": {
+    "apollo_main_source_built_bytes": 6322,
+    "apollo_main_binary_pull_through_bytes": 2863204
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "function": "iom-enable-submodule",
+        "case": "mode0",
+        "stock_first_return": "('IOM_SUBMODULE_RETURN', 1, 33)",
+        "candidate_first_return": "('IOM_SUBMODULE_RETURN', 1, 33)",
+        "stock_log_sha256": "9c8bddc088254f339126f040f3aebeb9ef21b9abcb74d58ef199d4b97a05eb24",
+        "candidate_log_sha256": "a39fa20d9ee7ae51cac560b98e96d4359ba2b90e35a4f860944d8648c5369949"
+      },
+      {
+        "function": "iom-enable-submodule",
+        "case": "mode1",
+        "stock_first_return": "('IOM_SUBMODULE_RETURN', 1, 48)",
+        "candidate_first_return": "('IOM_SUBMODULE_RETURN', 1, 48)",
+        "stock_log_sha256": "021819d6b07478d6714ae0a48ffd2582e8604013588dd834cf2718ef98073543",
+        "candidate_log_sha256": "ab56f185e961a3be89001de65ed56b69d28095dea433d56b013295a0805c0a3b"
+      },
+      {
+        "function": "iom-enable-submodule",
+        "case": "mode2",
+        "stock_first_return": "('IOM_SUBMODULE_RETURN', 0, 32)",
+        "candidate_first_return": "('IOM_SUBMODULE_RETURN', 0, 32)",
+        "stock_log_sha256": "63fa838e01473828678c3388d72df4a0e7da18026bfaa1fb1b1baeb1139775e5",
+        "candidate_log_sha256": "273224a0c746fe9f936eb6ba7877046b7f65106d9aae2a6b933a2a5e477afb26"
+      },
+      {
+        "function": "iom-int-error",
+        "case": "command_error",
+        "stock_first_return": "('IOM_ERROR_RETURN', 134217729)",
+        "candidate_first_return": "('IOM_ERROR_RETURN', 134217729)",
+        "stock_log_sha256": "13ab000d875b6475ead0ea90a848ed70201be80b21802f5b107c831cc0f31d04",
+        "candidate_log_sha256": "f62bb5d9fcf5b31f348471821be6e864c84cf4125c9663846e0f021e77c212c3"
+      },
+      {
+        "function": "iom-int-error",
+        "case": "complete",
+        "stock_first_return": "('IOM_ERROR_RETURN', 1)",
+        "candidate_first_return": "('IOM_ERROR_RETURN', 1)",
+        "stock_log_sha256": "49a3375dacd16941f3da972d97b83d00e6bd1a47e01c4698d0b972c307fd5865",
+        "candidate_log_sha256": "fbca072cc5dbdf94bbdfac186f4fa3bddef06f9bec72269bf9d65d329e6f797a"
+      },
+      {
+        "function": "iom-int-error",
+        "case": "dma_error",
+        "stock_first_return": "('IOM_ERROR_RETURN', 134217728)",
+        "candidate_first_return": "('IOM_ERROR_RETURN', 134217728)",
+        "stock_log_sha256": "9fd7336f37e6900b0e6b4c0e9a74dc8e331a32ecb03b937060ed46a6f96f98ec",
+        "candidate_log_sha256": "c886f1cb66914ca3dbeee3d11143a54573f52683231cf716d0ab4f04ac3ba21c"
+      },
+      {
+        "function": "iom-int-error",
+        "case": "mixed",
+        "stock_first_return": "('IOM_ERROR_RETURN', 134217728)",
+        "candidate_first_return": "('IOM_ERROR_RETURN', 134217728)",
+        "stock_log_sha256": "f1c271141c0c85b186e905f1072d61b87bae320d1e37827a37f32fb16107b3aa",
+        "candidate_log_sha256": "7856502a3bccdb934f4685c7e0ad002567a3d200aef1a95d658377b201a96f45"
+      },
+      {
+        "function": "iom-int-error",
+        "case": "none",
+        "stock_first_return": "('IOM_ERROR_RETURN', 0)",
+        "candidate_first_return": "('IOM_ERROR_RETURN', 0)",
+        "stock_log_sha256": "88f89fa3d5a7fc0061349b46b0bbf7c7a7da0a11772015550a2167667500493e",
+        "candidate_log_sha256": "0e1b903a9fa477131e3e8e82647a24bb60988b591f1c60dac3f8e0c8e5ff3ed0"
+      },
+      {
+        "function": "iom-int-error",
+        "case": "other_error",
+        "stock_first_return": "('IOM_ERROR_RETURN', 134217730)",
+        "candidate_first_return": "('IOM_ERROR_RETURN', 134217730)",
+        "stock_log_sha256": "110dc3429784e08e181052044ac9bd55407236eaff00874d306d1b6563205121",
+        "candidate_log_sha256": "be8a648edfe133d0a55fab4c207b2cf7a5368f1440f9ccd3b1a79e8dcecc8a71"
+      }
+    ],
+    "boot_log_sha256": "5ecc899ae82578f7b297968d6559e4f851d61b4378152f2965cd2575dffa48d7",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ],
+  "regression": {
+    "prior_iom_transfer_bundle_sha256": "57a02556685b55839464aefbcb0d57b0250820ffb96124a0ce39154c32de4933",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 102,
+    "all_changes_within_two_iom_control_providers": true
+  }
+}
