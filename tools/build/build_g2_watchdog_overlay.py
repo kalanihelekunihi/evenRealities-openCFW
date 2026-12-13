@@ -268,6 +268,21 @@ GPIO_INPUT_PROVIDER_SIZE = 44
 GPIO_INPUT_BINDINGS = {"audio_uart_pin_read": 0x480F8A}
 NVIC_HELPERS = (("nvic_enable_irq_53a414", 0x53A414, 28),
                 ("nvic_set_priority_53a430", 0x53A430, 36))
+GPIO_TABLE_ADDRESS = 0x53A454
+GPIO_TABLE_PROVIDER_SIZE = 256
+GPIO_TABLE_BINDINGS = {"am_hal_gpio_pinconfig_480f0c": 0x480F0C,
+                       "g2_gpio_hal_write": 0x480FD6,
+                       "audio_uart_lv_memzero_48949c": 0x48949C,
+                       "am_hal_gpio_interrupt_status_get_4812f6": 0x4812F6,
+                       "am_hal_gpio_interrupt_clear_481468": 0x481468,
+                       "audio_ble_hci_radio_register_48162c": 0x48162C,
+                       "audio_ble_hci_radio_pin_mask_4810b0": 0x4810B0,
+                       "nvic_set_priority_53a430": 0x53A430,
+                       "nvic_enable_irq_53a414": 0x53A414,
+                       "g2_gpio_pincfg_disabled": 0x78F100,
+                       "g2_gpio_bank_irq_78d6cc": 0x78D6CC,
+                       "g2_gpio_pincfg_input": 0x78F0FC,
+                       "g2_gpio_pincfg_output": 0x78F0F8}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -322,7 +337,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_codec_pin_write: bool = False,
           with_codec_gpio_selector: bool = False,
           with_gpio_input: bool = False,
-          with_nvic_helpers: bool = False) -> None:
+          with_nvic_helpers: bool = False,
+          with_gpio_table: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -403,6 +419,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO input overlay requires the preceding selector overlay")
     if with_nvic_helpers and not with_gpio_input:
         raise ValueError("NVIC helper overlay requires the preceding GPIO input overlay")
+    if with_gpio_table and not with_nvic_helpers:
+        raise ValueError("GPIO table overlay requires the preceding NVIC helper overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2073,6 +2091,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                              "content_ranges": expected_ranges,
                                              "compile_command": nvic_command,
                                              "link_command": link_command})
+        gpio_table_receipt = None
+        if with_gpio_table:
+            table_offset = WRAPPER_SIZE + GPIO_TABLE_ADDRESS - LOAD_ADDRESS
+            table_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= table_offset and
+                                table_offset + GPIO_TABLE_PROVIDER_SIZE <= region["end"]), None)
+            if table_owner is None or table_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO table initializer is not stock-backed in baseline")
+            table_obj = stage / "gpio-table-os.o"
+            table_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                             "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                             "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                             "-Os", "-ffunction-sections", "-fdata-sections",
+                             f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                             "-c", str(ROOT / GPIO_INPUT_SOURCE), "-o", str(table_obj)]
+            with (stage / "gpio-table-compile.log").open("w") as log:
+                subprocess.run(table_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            table_matches = [item for item in functions(table_obj)
+                             if item["symbol"] == "board_gpio_table_init_53a454"]
+            if len(table_matches) != 1 or table_matches[0]["size"] != GPIO_TABLE_PROVIDER_SIZE:
+                raise ValueError("GPIO table initializer is not a bounded 256-byte function")
+            if table_matches[0]["content_ranges"] != [
+                {"start": 0, "end": 240, "kind": "code"},
+                {"start": 240, "end": 256, "kind": "data"}]:
+                raise ValueError("GPIO table initializer content layout changed")
+            if {item["symbol"] for item in table_matches[0]["relocation_records"]} != set(GPIO_TABLE_BINDINGS):
+                raise ValueError("GPIO table initializer stock binding set changed")
+            table_provider, table_link = link_function(
+                table_obj, table_matches[0], GPIO_TABLE_ADDRESS,
+                GPIO_TABLE_BINDINGS, stage / "gpio-table-linked")
+            if len(table_provider) != GPIO_TABLE_PROVIDER_SIZE:
+                raise ValueError("GPIO table initializer linked body changed size")
+            image[table_offset:table_offset + GPIO_TABLE_PROVIDER_SIZE] = table_provider
+            providers.append((table_offset, GPIO_TABLE_PROVIDER_SIZE))
+            (stage / "gpio-table-provider.bin").write_bytes(table_provider)
+            gpio_table_receipt = {"source": str(GPIO_INPUT_SOURCE),
+                                  "source_sha256": digest((ROOT / GPIO_INPUT_SOURCE).read_bytes()),
+                                  "address": hex(GPIO_TABLE_ADDRESS), "bytes": GPIO_TABLE_PROVIDER_SIZE,
+                                  "stock_sha256": digest(stock[table_offset:table_offset + GPIO_TABLE_PROVIDER_SIZE]),
+                                  "source_region_sha256": digest(table_provider),
+                                  "bindings": {name: hex(value) for name, value in GPIO_TABLE_BINDINGS.items()},
+                                  "compile_command": table_command,
+                                  "link_command": table_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2156,6 +2218,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "codec_gpio_selector_provider": codec_gpio_selector_receipt,
             "gpio_input_provider": gpio_input_receipt,
             "nvic_helper_providers": nvic_helper_receipts,
+            "gpio_table_provider": gpio_table_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2252,6 +2315,8 @@ if __name__ == "__main__":
                         help="also replace the 44-byte GPIO input getter function")
     parser.add_argument("--with-nvic-helpers", action="store_true",
                         help="also replace the GPIO NVIC enable and priority helper functions")
+    parser.add_argument("--with-gpio-table", action="store_true",
+                        help="also replace the 256-byte board GPIO table initializer")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2268,4 +2333,4 @@ if __name__ == "__main__":
           args.with_pdm_clock_enable, args.with_i2s_clock_enable,
           args.with_pdm_clock_disable, args.with_codec_pin_write,
           args.with_codec_gpio_selector, args.with_gpio_input,
-          args.with_nvic_helpers)
+          args.with_nvic_helpers, args.with_gpio_table)

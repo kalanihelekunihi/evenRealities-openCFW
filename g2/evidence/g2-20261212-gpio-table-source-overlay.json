@@ -1,0 +1,208 @@
+{
+  "bindings": {
+    "am_hal_gpio_interrupt_clear_481468": "0x481468",
+    "am_hal_gpio_interrupt_status_get_4812f6": "0x4812f6",
+    "am_hal_gpio_pinconfig_480f0c": "0x480f0c",
+    "audio_ble_hci_radio_pin_mask_4810b0": "0x4810b0",
+    "audio_ble_hci_radio_register_48162c": "0x48162c",
+    "audio_uart_lv_memzero_48949c": "0x48949c",
+    "g2_gpio_bank_irq_78d6cc": "0x78d6cc",
+    "g2_gpio_hal_write": "0x480fd6",
+    "g2_gpio_pincfg_disabled": "0x78f100",
+    "g2_gpio_pincfg_input": "0x78f0fc",
+    "g2_gpio_pincfg_output": "0x78f0f8",
+    "nvic_enable_irq_53a414": "0x53a414",
+    "nvic_set_priority_53a430": "0x53a430"
+  },
+  "candidate_bundle_sha256": "1f778918b49110812ce96e810f1ccddd552e9fdd85061d438bf31b9e391013a1",
+  "candidate_payload_sha256": "5107b1805e520c4963278e1ae98ee62463f8245780d488986d23429f7fe45c5b",
+  "candidate_report_sha256": "44804b44c036e37d83a42b9657cec98a9614fbb086b219aa0008bc92ebe8e769",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 60,
+    "source_code_bytes": 240,
+    "source_constant_data_bytes": 16
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 60 bytes of the stock function span remain binary pull-through and are not reached from the C entry in tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return for each case."
+  ],
+  "milestone": "2.2.6.10 Apollo main board GPIO table initializer C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866018,
+    "apollo_main_source_built_bytes": 3508
+  },
+  "provider_address": "0x53a454",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "5f30cc60006b56cb8bda24b66ce8056b2bbe1d3965d8ca3d4473a448f5b1fdd7",
+    "direct_cases": [
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_RETURN', 4294967295L)"
+        ],
+        "candidate_log_sha256": "c38009b5dee8741a52e03b0f3b605ed76c1d7557e673afb93cdcc57c923e02d4",
+        "case": "null",
+        "stock_events": [
+          "('GPIO_TABLE_RETURN', 4294967295L)"
+        ],
+        "stock_log_sha256": "95ed2ea5695ce6a45d7336a7c6731caa000cb3f97b43fc6861844703ca5e74e1"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_RETURN', 4294967295L)"
+        ],
+        "candidate_log_sha256": "43f1a0ec02082192d29f13d8210b0dcbc2fbe445bf2f40bc6e9cc608dc9487d6",
+        "case": "zero_rows",
+        "stock_events": [
+          "('GPIO_TABLE_RETURN', 4294967295L)"
+        ],
+        "stock_log_sha256": "579f123f0c336b32b3e1c1487f3e0aef0c74a848974516372cbd85355c910b6d"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_CONFIG', 50, 387)",
+          "('GPIO_TABLE_WRITE', 50, 1)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "b02ee2761286e5d763357b871995e54a748f0466646796593249ae4ae8c076f7",
+        "case": "output_high",
+        "stock_events": [
+          "('GPIO_TABLE_CONFIG', 50, 387)",
+          "('GPIO_TABLE_WRITE', 50, 1)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "faaccd5aa631b78082a53a9df5dfe01986493a11f3a1b5463ff12908cd530076"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_CONFIG', 50, 387)",
+          "('GPIO_TABLE_WRITE', 50, 0)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "eb2164be83a776cf1855cf23016c3404dee1952181cde40f6744daf85e706f40",
+        "case": "output_low",
+        "stock_events": [
+          "('GPIO_TABLE_CONFIG', 50, 387)",
+          "('GPIO_TABLE_WRITE', 50, 0)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "38971de6014da28e174bc7a2f65cc02486629a35c6fd8dca33993883e22f0cbd"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_CONFIG', 50, 19)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "181d18ee2939d7c0cb3554e1b4a1136c5b376090236f3828ffd45b54ef373b8b",
+        "case": "input_plain",
+        "stock_events": [
+          "('GPIO_TABLE_CONFIG', 50, 19)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "8ccaa7219172584336ff6efda708af8f421e6c2e036496527444f7762b19bdaf"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_CONFIG', 50, 3)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "03012e376a63bf12164451fe31121709edfbebeae50c9ce38f010edcca1c75d6",
+        "case": "disabled",
+        "stock_events": [
+          "('GPIO_TABLE_CONFIG', 50, 3)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "0fae95ed05b0611f7ba447c02895098275eb6071d3ba349429ed7dae11f4304e"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "87088ce171849db736c594322fafc87e9d3d0090b43860a90459019af80b1cea",
+        "case": "unknown",
+        "stock_events": [
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "f6586effb5c0108a59734b66fa98bd0f774d6b318f560128eb2ba037c3282eac"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_CONFIG', 50, 387)",
+          "('GPIO_TABLE_WRITE', 50, 1)",
+          "('GPIO_TABLE_CONFIG', 51, 147)",
+          "('GPIO_TABLE_CONFIG', 52, 3)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "fdd946dba734d840338cc78cd7762fc75cb06a617f988ca5d18e6fc050b572ad",
+        "case": "mixed_rows",
+        "stock_events": [
+          "('GPIO_TABLE_CONFIG', 50, 387)",
+          "('GPIO_TABLE_WRITE', 50, 1)",
+          "('GPIO_TABLE_CONFIG', 51, 147)",
+          "('GPIO_TABLE_CONFIG', 52, 3)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "38d3fb4c3d9cdd2d91483a24d68ecb641df95d397c48779a431d1998f3c16643"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_TABLE_CONFIG', 50, 83)",
+          "('GPIO_TABLE_STATUS', 0, 1)",
+          "('GPIO_TABLE_CLEAR', 0, 0)",
+          "('GPIO_TABLE_REGISTER', 0, 50)",
+          "('GPIO_TABLE_ENABLE', 0, 1)",
+          "('GPIO_TABLE_PRIORITY', 57, 4)",
+          "('GPIO_TABLE_NVIC', 57, 64)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "c6fc20c3577682f6fdea4f9c8a3550ae5fde12225f1c7fbde72be290d9b2f30a",
+        "case": "input_irq",
+        "stock_events": [
+          "('GPIO_TABLE_CONFIG', 50, 83)",
+          "('GPIO_TABLE_STATUS', 0, 1)",
+          "('GPIO_TABLE_CLEAR', 0, 0)",
+          "('GPIO_TABLE_REGISTER', 0, 50)",
+          "('GPIO_TABLE_ENABLE', 0, 1)",
+          "('GPIO_TABLE_PRIORITY', 57, 4)",
+          "('GPIO_TABLE_NVIC', 57, 64)",
+          "('GPIO_TABLE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "9ba3f4bbe5c4e35ade75f88c56e8e914f1982b6828ed135362b2c8668a261b0d"
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/a-46-hal-gpio/hal_gpio.c",
+  "source_provider_bytes": 256,
+  "source_region_sha256": "7784c3b1fff8082cc0873c073fcc7ae9773e65bbd4b28beb780c068e79505364",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 316,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_nvic_helper_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
