@@ -5,7 +5,7 @@
 extern void audio_ble_stack_copy16_542a44(void *,const void *);
 extern void audio_ble_stack_state1_5364a4(uint8_t *);
 
-extern uint8_t audio_ble_stack_shift1_53655c(uint8_t *bytes,uint32_t bits); /* opencfw U5: now provided by the Cordio unit */
+extern uint8_t audio_ble_stack_shift1_53655c(uint8_t *bytes,uint32_t bits); /* secCmacKeyShift 0x53655c */
 
 void audio_ble_stack_state0_5365a6_body(uint8_t *message)
 {

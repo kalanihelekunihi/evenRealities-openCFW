@@ -14209,6 +14209,14 @@
    "origin": "g2/components/audio/uart_thread_source_candidate/display_ble_stack_state2_536608.c"
   },
   {
+   "source": "g2/src/apollo-main/ble/ble-stack/display_ble_stack_shift1_53655c.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "third-party/upstream/cordio/ble-host/sources/sec/common/sec_cmac_hci.c secCmacKeyShift"
+  },
+  {
    "source": "g2/src/apollo-main/ble/ble-status/display_ble_status_callbacks.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

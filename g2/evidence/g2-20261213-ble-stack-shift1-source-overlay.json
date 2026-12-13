@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main BLE CMAC key-shift C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_stack_shift1_53655c",
+    "source": "g2/src/apollo-main/ble/ble-stack/display_ble_stack_shift1_53655c.c",
+    "source_sha256": "1dd74b5254c1ba111399d925262a4929ce2116536ae015998a8999c1324a3200",
+    "address": "0x53655c",
+    "bytes": 46,
+    "stock_span_bytes": 46,
+    "stock_sha256": "1f855ae752730782d815434869f347d55c423506cf0f3f984f7c1f3c3ada6260",
+    "source_region_sha256": "c883a02ba1f41a6e1857f5bc034546671cb3de96cf38c4eac04f9ff1ad5e1410",
+    "stock_bindings": {},
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-stack/display_ble_stack_shift1_53655c.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-62w3po4a/ble-stack-shift1.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-62w3po4a/ble-stack-shift1-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-62w3po4a/ble-stack-shift1-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-62w3po4a/ble-stack-shift1.o"
+    ]
+  },
+  "source_origin": "third-party/upstream/cordio/ble-host/sources/sec/common/sec_cmac_hci.c secCmacKeyShift",
+  "candidate_payload_sha256": "8dba2ba00f965881b7e7ecdb80cc51e194c1459f690934deb9671c78f688f8f5",
+  "candidate_bundle_sha256": "83a428d1e62eceda5b85dbb53cb18c11a836ea0dbb23a562c4f52cd98e5bb9fb",
+  "ownership": {
+    "apollo_main_source_built_bytes": 15312,
+    "apollo_main_binary_pull_through_bytes": 2854214
+  },
+  "simulator": {
+    "direct_seeded_buffer": {
+      "bits1": {
+        "prior": {
+          "log": "ble-stack-shift1-on-state0-prior-bits1.log",
+          "log_sha256": "0f53e7dd3ede29c595cb524376e1585b1dbbd36d754d8da36121adaf572f151b",
+          "first_return": "('SHIFT_RETURN', 1, [0, 2, 36, 70, 104, 138, 172, 206, 241, 19, 53, 87, 121, 155, 189, 222])"
+        },
+        "candidate": {
+          "log": "ble-stack-shift1-on-state0-candidate-bits1.log",
+          "log_sha256": "04be890bb928c21b6ab039b5f4669942880f0d13a4f3f4f63d73a315ea35974b",
+          "first_return": "('SHIFT_RETURN', 1, [0, 2, 36, 70, 104, 138, 172, 206, 241, 19, 53, 87, 121, 155, 189, 222])"
+        },
+        "first_return_match": true
+      },
+      "bits3": {
+        "prior": {
+          "log": "ble-stack-shift1-on-state0-prior-bits3.log",
+          "log_sha256": "a1119f541b706cba0e2a966014edd4d8b9ae06d0cfeac573a8ff1cf724d32130",
+          "first_return": "('SHIFT_RETURN', 4, [0, 8, 145, 25, 162, 42, 179, 59, 196, 76, 213, 93, 230, 110, 247, 120])"
+        },
+        "candidate": {
+          "log": "ble-stack-shift1-on-state0-candidate-bits3.log",
+          "log_sha256": "06b8fc8eacbb2cddcdd5ad4a44b65668fcce12c7c06494406c4ee271e6a382a2",
+          "first_return": "('SHIFT_RETURN', 4, [0, 8, 145, 25, 162, 42, 179, 59, 196, 76, 213, 93, 230, 110, 247, 120])"
+        },
+        "first_return_match": true
+      },
+      "bits7": {
+        "prior": {
+          "log": "ble-stack-shift1-on-state0-prior-bits7.log",
+          "log_sha256": "1cc2f70475a56151b7db39223fd6058a9742be334094ad07956c1bb24623aad1",
+          "first_return": "('SHIFT_RETURN', 64, [0, 137, 17, 154, 34, 171, 51, 188, 68, 205, 85, 222, 102, 239, 119, 128])"
+        },
+        "candidate": {
+          "log": "ble-stack-shift1-on-state0-candidate-bits7.log",
+          "log_sha256": "301ac888624ba5da1a4105fd0657bd10eece9edeb4bfbb913de9669a91d58740",
+          "first_return": "('SHIFT_RETURN', 64, [0, 137, 17, 154, 34, 171, 51, 188, 68, 205, 85, 222, 102, 239, 119, 128])"
+        },
+        "first_return_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "ble-stack-shift1-on-state0-boot-4s.log",
+      "log_sha256": "4bb1fd451aa90533beaf3d4a210555cfa1b99f8f5ca9cb0c43f022b47590e3ca",
+      "shift_entered_twice": true,
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "2926b10d2d758489e54af193b28b09a92b76821ac6af8f9c62c9af4513d9b8d7",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 42,
+    "changed_range": [
+      "0xfe55c",
+      "0xfe589"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4906 units, r1 1449 units",
+    "g2_core_test": "pass: expected skips 4+1+1",
+    "full_g2_r1_sources": "pass: build/sources-ble-stack-shift1-20261213/report.json; 7 G2 and 3 R1 payloads, no known failures or duplicate strong symbols, no manifest drift"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 46 of the 74 stock function bytes; the remaining 28 bytes retain stock ownership.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
