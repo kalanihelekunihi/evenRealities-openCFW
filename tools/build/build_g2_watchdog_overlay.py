@@ -302,6 +302,9 @@ GPIO_SERVICE_BINDINGS = {".bss.gpio_ppfnHandlers": 0x20068228,
                          ".bss.gpio_pppvIrqArgs": 0x20068928}
 GPIO_IRQ_CLEAR_ADDRESS = 0x4815F2
 GPIO_IRQ_CLEAR_PROVIDER_SIZE = 46
+GPIO_IRQ_STATUS_ADDRESS = 0x481574
+GPIO_IRQ_STATUS_PROVIDER_SIZE = 76
+GPIO_IRQ_STATUS_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_irq_status.c")
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -361,7 +364,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_bank_isrs: bool = False,
           with_gpio_irq59: bool = False,
           with_gpio_service: bool = False,
-          with_gpio_irq_clear: bool = False) -> None:
+          with_gpio_irq_clear: bool = False,
+          with_gpio_irq_status: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -452,6 +456,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO interrupt service overlay requires the preceding IRQ59 overlay")
     if with_gpio_irq_clear and not with_gpio_service:
         raise ValueError("GPIO IRQ clear overlay requires the preceding service overlay")
+    if with_gpio_irq_status and not with_gpio_irq_clear:
+        raise ValueError("GPIO IRQ status overlay requires the preceding clear overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2330,6 +2336,49 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                       "source_region_sha256": digest(clear_provider),
                                       "compile_command": service_command,
                                       "link_command": clear_link}
+        gpio_irq_status_receipt = None
+        if with_gpio_irq_status:
+            status_offset = WRAPPER_SIZE + GPIO_IRQ_STATUS_ADDRESS - LOAD_ADDRESS
+            status_owner = next((region for region in main_accounting["regions"]
+                                 if region["start"] <= status_offset and
+                                 status_offset + GPIO_IRQ_STATUS_PROVIDER_SIZE <= region["end"]), None)
+            if status_owner is None or status_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO IRQ status is not stock-backed in baseline")
+            status_obj = stage / "gpio-irq-status-pure-os.o"
+            status_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                              "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                              "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                              "-Os", "-ffunction-sections", "-fdata-sections",
+                              "-mpure-code", "-falign-functions=2",
+                              f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                              "-c", str(ROOT / GPIO_IRQ_STATUS_SOURCE), "-o", str(status_obj)]
+            with (stage / "gpio-irq-status-compile.log").open("w") as log:
+                subprocess.run(status_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(status_obj)
+                       if item["symbol"] == "am_hal_gpio_interrupt_irq_status_get_481574"]
+            if len(matches) != 1 or matches[0]["size"] != GPIO_IRQ_STATUS_PROVIDER_SIZE:
+                raise ValueError("GPIO IRQ status is not a bounded 76-byte function")
+            if matches[0]["content_ranges"] != [{"start": 0, "end": 76, "kind": "code"}]:
+                raise ValueError("GPIO IRQ status content layout changed")
+            if matches[0]["relocation_records"]:
+                raise ValueError("GPIO IRQ status has unexpected stock bindings")
+            status_provider, status_link = link_function(
+                status_obj, matches[0], GPIO_IRQ_STATUS_ADDRESS, {},
+                stage / "gpio-irq-status-linked")
+            if len(status_provider) != GPIO_IRQ_STATUS_PROVIDER_SIZE:
+                raise ValueError("GPIO IRQ status linked body changed size")
+            image[status_offset:status_offset + GPIO_IRQ_STATUS_PROVIDER_SIZE] = status_provider
+            providers.append((status_offset, GPIO_IRQ_STATUS_PROVIDER_SIZE))
+            (stage / "gpio-irq-status-provider.bin").write_bytes(status_provider)
+            gpio_irq_status_receipt = {"source": str(GPIO_IRQ_STATUS_SOURCE),
+                                       "source_sha256": digest((ROOT / GPIO_IRQ_STATUS_SOURCE).read_bytes()),
+                                       "address": hex(GPIO_IRQ_STATUS_ADDRESS),
+                                       "bytes": GPIO_IRQ_STATUS_PROVIDER_SIZE,
+                                       "stock_sha256": digest(stock[status_offset:status_offset + GPIO_IRQ_STATUS_PROVIDER_SIZE]),
+                                       "source_region_sha256": digest(status_provider),
+                                       "compile_command": status_command,
+                                       "link_command": status_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2418,6 +2467,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_irq59_provider": gpio_irq59_receipt,
             "gpio_service_provider": gpio_service_receipt,
             "gpio_irq_clear_provider": gpio_irq_clear_receipt,
+            "gpio_irq_status_provider": gpio_irq_status_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2524,6 +2574,8 @@ if __name__ == "__main__":
                         help="also replace the 104-byte GPIO interrupt service function")
     parser.add_argument("--with-gpio-irq-clear", action="store_true",
                         help="also replace the 46-byte GPIO IRQ clear function")
+    parser.add_argument("--with-gpio-irq-status", action="store_true",
+                        help="also replace the 76-byte GPIO IRQ status function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2542,4 +2594,5 @@ if __name__ == "__main__":
           args.with_codec_gpio_selector, args.with_gpio_input,
           args.with_nvic_helpers, args.with_gpio_table,
           args.with_gpio_bank_isrs, args.with_gpio_irq59,
-          args.with_gpio_service, args.with_gpio_irq_clear)
+          args.with_gpio_service, args.with_gpio_irq_clear,
+          args.with_gpio_irq_status)
