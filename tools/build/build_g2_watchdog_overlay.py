@@ -928,6 +928,17 @@ BLE_SUBSYSTEM_INIT_BINDINGS = {
     "audio_ble_subsystem_child_534866": 0x534866,
     "audio_ble_subsystem_child_532e52": 0x532E52,
 }
+BLE_PRIVACY_START_SOURCE = Path("g2/src/apollo-main/ble/ble-privacy/display_ble_privacy_start.c")
+BLE_PRIVACY_START_SYMBOL = "audio_ble_other_handler_start"
+BLE_PRIVACY_START_ADDRESS = 0x47A85C
+BLE_PRIVACY_START_SIZE = 50
+BLE_PRIVACY_START_BINDINGS = {
+    "audio_ble_privacy_cache_maintenance": 0x475014,
+    "audio_ble_privacy_rows": 0x20067A30,
+    "audio_ble_privacy_load_rows": 0x4795DC,
+    "audio_ble_subsystem_child_479418": 0x479418,
+    "audio_ble_privacy_dump_row": 0x4789B0,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1054,7 +1065,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_subsystem_primary: bool = False,
           with_ble_subsystem_rows: bool = False,
           with_ble_subsystem_link: bool = False,
-          with_ble_subsystem_init: bool = False) -> None:
+          with_ble_subsystem_init: bool = False,
+          with_ble_privacy_start: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1279,6 +1291,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE subsystem link requires the preceding rows overlay")
     if with_ble_subsystem_init and not with_ble_subsystem_link:
         raise ValueError("BLE subsystem init requires the preceding link overlay")
+    if with_ble_privacy_start and not with_ble_subsystem_init:
+        raise ValueError("BLE privacy start requires the preceding subsystem overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -6498,6 +6512,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in BLE_SUBSYSTEM_INIT_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ble_privacy_start_receipt = None
+        if with_ble_privacy_start:
+            offset = WRAPPER_SIZE + BLE_PRIVACY_START_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_PRIVACY_START_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE privacy start is not stock-backed")
+            obj = stage / "ble-privacy-start.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / BLE_PRIVACY_START_SOURCE), "-o", str(obj)]
+            with (stage / "ble-privacy-start-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == BLE_PRIVACY_START_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != BLE_PRIVACY_START_SIZE:
+                raise ValueError("BLE privacy start is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": BLE_PRIVACY_START_SIZE, "kind": "code"}]:
+                raise ValueError("BLE privacy start layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(BLE_PRIVACY_START_BINDINGS):
+                raise ValueError("BLE privacy start bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], BLE_PRIVACY_START_ADDRESS,
+                BLE_PRIVACY_START_BINDINGS, stage / "ble-privacy-start-linked")
+            if len(body) != BLE_PRIVACY_START_SIZE:
+                raise ValueError("BLE privacy start body changed size")
+            image[offset:offset + BLE_PRIVACY_START_SIZE] = body
+            providers.append((offset, BLE_PRIVACY_START_SIZE))
+            (stage / "ble-privacy-start-provider.bin").write_bytes(body)
+            ble_privacy_start_receipt = {
+                "symbol": BLE_PRIVACY_START_SYMBOL,
+                "source": str(BLE_PRIVACY_START_SOURCE),
+                "source_sha256": digest((ROOT / BLE_PRIVACY_START_SOURCE).read_bytes()),
+                "address": hex(BLE_PRIVACY_START_ADDRESS),
+                "bytes": BLE_PRIVACY_START_SIZE,
+                "stock_span_bytes": BLE_PRIVACY_START_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_PRIVACY_START_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in BLE_PRIVACY_START_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -6653,6 +6717,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_subsystem_rows_provider": ble_subsystem_rows_receipt,
             "ble_subsystem_link_provider": ble_subsystem_link_receipt,
             "ble_subsystem_init_provider": ble_subsystem_init_receipt,
+            "ble_privacy_start_provider": ble_privacy_start_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -6893,6 +6958,8 @@ if __name__ == "__main__":
                         help="also replace BLE subsystem link initializer")
     parser.add_argument("--with-ble-subsystem-init", action="store_true",
                         help="also replace BLE subsystem coordinator")
+    parser.add_argument("--with-ble-privacy-start", action="store_true",
+                        help="also replace BLE privacy startup")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -6945,4 +7012,4 @@ if __name__ == "__main__":
           args.with_radio_identifier, args.with_radio_identifier_details,
           args.with_radio_state_prepare, args.with_ble_subsystem_primary,
           args.with_ble_subsystem_rows, args.with_ble_subsystem_link,
-          args.with_ble_subsystem_init)
+          args.with_ble_subsystem_init, args.with_ble_privacy_start)

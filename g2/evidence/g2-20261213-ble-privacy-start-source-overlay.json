@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main BLE privacy startup C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_other_handler_start",
+    "source": "g2/src/apollo-main/ble/ble-privacy/display_ble_privacy_start.c",
+    "source_sha256": "3ed23e1436c741b961a4fa92150c8a8b6cba16fc785307ee74cfffb8349f7844",
+    "address": "0x47a85c",
+    "bytes": 50,
+    "stock_span_bytes": 50,
+    "stock_sha256": "5d10ebe82c981960d3d5896ff5dac3b41a5b3f4d4e62a3105c3e5627cf46c5b7",
+    "source_region_sha256": "d5d4141370b0fae9d662ff1b483c1acda1fb4536d668a6c0c0421c41c3354995",
+    "stock_bindings": {
+      "audio_ble_privacy_cache_maintenance": "0x475014",
+      "audio_ble_privacy_rows": "0x20067a30",
+      "audio_ble_privacy_load_rows": "0x4795dc",
+      "audio_ble_subsystem_child_479418": "0x479418",
+      "audio_ble_privacy_dump_row": "0x4789b0"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-privacy/display_ble_privacy_start.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-wzn4kcpq/ble-privacy-start.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-wzn4kcpq/ble-privacy-start-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-wzn4kcpq/ble-privacy-start-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-wzn4kcpq/ble-privacy-start.o",
+      "--defsym=audio_ble_privacy_cache_maintenance=0x475014",
+      "--defsym=audio_ble_privacy_dump_row=0x4789b0",
+      "--defsym=audio_ble_privacy_load_rows=0x4795dc",
+      "--defsym=audio_ble_privacy_rows=0x20067a30",
+      "--defsym=audio_ble_subsystem_child_479418=0x479418"
+    ]
+  },
+  "candidate_payload_sha256": "a14fd47c4414d005a93aeb11ceabcbb185db352ef7aa00bc7786b1b452e898df",
+  "candidate_bundle_sha256": "cb3ab5b2bc4183c8a346a655ac82faae23e34e8467193eaeeeaa2541c8b03a84",
+  "ownership": {
+    "apollo_main_source_built_bytes": 15084,
+    "apollo_main_binary_pull_through_bytes": 2854442
+  },
+  "simulator": {
+    "four_second_boot": {
+      "prior": {
+        "log": "ble-privacy-start-on-init-prior-boot-4s.log",
+        "log_sha256": "a50605e90bca80fd5cd99a1f09ebdbf71cc6c88b8bcb221d698188583870fa71",
+        "call_sequence": [
+          "PRIVACY_CACHE",
+          "PRIVACY_START",
+          "PRIVACY_CACHE",
+          "PRIVACY_LOAD",
+          "PRIVACY_CACHE",
+          "PRIVACY_LIST",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "BLE_INIT_ENTER",
+          "BLE_CSF_INIT",
+          "BLE_LINK_INIT",
+          "PRIVACY_LIST",
+          "BLE_SERVER_INIT",
+          "BLE_ROWS_INIT"
+        ],
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      },
+      "candidate": {
+        "log": "ble-privacy-start-on-init-candidate-boot-4s.log",
+        "log_sha256": "57eeff8b554c5c843771da537e1da1433e43b61ec2f33e5b23f446ac8a152449",
+        "call_sequence": [
+          "PRIVACY_CACHE",
+          "PRIVACY_START",
+          "PRIVACY_CACHE",
+          "PRIVACY_LOAD",
+          "PRIVACY_CACHE",
+          "PRIVACY_LIST",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "PRIVACY_DUMP",
+          "BLE_INIT_ENTER",
+          "BLE_CSF_INIT",
+          "BLE_LINK_INIT",
+          "PRIVACY_LIST",
+          "BLE_SERVER_INIT",
+          "BLE_ROWS_INIT"
+        ],
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      }
+    },
+    "exact_call_order_hci_and_frames_match_prior": true,
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "8e84f94b5f8f5724a1672428e819c71b10b0fcd9657c1761b7441b73027b61e2",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 47,
+    "changed_range": [
+      "0x4285c",
+      "0x4288d"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from radio state prepare milestone: build/sources-radio-state-prepare-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 50 of the 54 stock function bytes; the remaining 4 bytes retain stock ownership.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
