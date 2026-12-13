@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio switch C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_switch_52eece",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c",
+    "source_sha256": "e33ba598e290522e9665e40929e6178a3c3679b48c6ed31099131a433ac19ce0",
+    "address": "0x52eece",
+    "bytes": 12,
+    "stock_span_bytes": 28,
+    "source_region_sha256": "2fb84dd84758a2b6dc00221079bb64a79be4ae7c4238fa1ec69db565082c5efc",
+    "stock_bindings": {
+      "g2_gpio_hal_write": "0x480fd6"
+    },
+    "remaining_stock_bytes_in_span": 16,
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 12,
+        "kind": "code"
+      }
+    ]
+  },
+  "candidate_payload_sha256": "0e194173d9df3dd85132f7c7f6abb5ffc679038823de009d8e259a05d829965c",
+  "candidate_bundle_sha256": "d78299e6a759a2fa8381392e030de7fb3bd4bcc43c0f325e3f5cae2cebe3f9c3",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9562,
+    "apollo_main_binary_pull_through_bytes": 2859964
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "mode": 0,
+        "first_trace": [
+          "('RADIO_SWITCH_WRITE', 136, 0)",
+          "('RADIO_SWITCH_RETURN', 0)"
+        ],
+        "stock_log_sha256": "2c78d1c438bd3dcada91033189dbd0e94f7297ba4f6b0573aeaab3f0b06b0bd5",
+        "candidate_log_sha256": "81c87ab0498f77a440b53e16ddf5ccc6f79b6a2bc193dc1fb491a46ebe2bc860"
+      },
+      {
+        "mode": 1,
+        "first_trace": [
+          "('RADIO_SWITCH_WRITE', 136, 1)",
+          "('RADIO_SWITCH_RETURN', 0)"
+        ],
+        "stock_log_sha256": "93e3fd38aecb1967f37bcd0454dcd5b9ab715ab81b74e19936f7064bb8ce7511",
+        "candidate_log_sha256": "6da4cf5afccad4c46866cb3a375ad9be8375e8d2b252a02591ba468e8e5cebd2"
+      }
+    ],
+    "boot_log_sha256": "842283367bb887670b60577f6f93ee46930098738a8271f6a5073fbf44362b1a",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "hci_sequence_matches_prior": true,
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "display_frames_match_prior": true,
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_independent_scratch_provider": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from IOM transfer loop milestone; source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-iom-transfer-loops-20261213/report.json; source tree unchanged, all seven G2 and three R1 payload reports green"
+  },
+  "regression": {
+    "prior_radio_alt_mode_bundle_sha256": "a92d47e936175343fd715f911f789c295e344113071793ec9bf72865cd1cae06",
+    "prior_image_exact_outside_one_function_span": true,
+    "changed_mainapp_bytes": 12,
+    "all_changes_within_radio_switch_function": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "Direct tests cover both GPIO output modes; the ordinary boot regression does not prove every mode transition.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

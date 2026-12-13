@@ -504,6 +504,11 @@ RADIO_ALT_MODE_BINDINGS = {
     "g2_codec_pin_function": 0x480F0D,
     "g2_gpio_hal_write": 0x480FD6,
 }
+RADIO_SWITCH_SYMBOL = "audio_ble_hci_radio_switch_52eece"
+RADIO_SWITCH_ADDRESS = 0x52EECE
+RADIO_SWITCH_SIZE = 12
+RADIO_SWITCH_SPAN = 28
+RADIO_SWITCH_BINDINGS = {"g2_gpio_hal_write": 0x480FD6}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -586,7 +591,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_context_init: bool = False,
           with_radio_acquire: bool = False,
           with_radio_reset: bool = False,
-          with_radio_alt_mode: bool = False) -> None:
+          with_radio_alt_mode: bool = False,
+          with_radio_switch: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -723,6 +729,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio reset requires the preceding acquire overlay")
     if with_radio_alt_mode and not with_radio_reset:
         raise ValueError("Radio alternate pin mode requires the preceding reset overlay")
+    if with_radio_switch and not with_radio_alt_mode:
+        raise ValueError("Radio switch requires the preceding alternate pin overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3706,6 +3714,53 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_ALT_MODE_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_switch_receipt = None
+        if with_radio_switch:
+            offset = WRAPPER_SIZE + RADIO_SWITCH_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_SWITCH_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio switch is not stock-backed")
+            obj = stage / "radio-switch.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_RESET_SOURCE), "-o", str(obj)]
+            with (stage / "radio-switch-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_SWITCH_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_SWITCH_SIZE:
+                raise ValueError("Radio switch is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_SWITCH_SIZE, "kind": "code"}]:
+                raise ValueError("Radio switch layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_SWITCH_BINDINGS):
+                raise ValueError("Radio switch bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_SWITCH_ADDRESS, RADIO_SWITCH_BINDINGS,
+                stage / "radio-switch-linked")
+            if len(body) != RADIO_SWITCH_SIZE:
+                raise ValueError("Radio switch linked body changed size")
+            image[offset:offset + RADIO_SWITCH_SIZE] = body
+            providers.append((offset, RADIO_SWITCH_SIZE))
+            (stage / "radio-switch-provider.bin").write_bytes(body)
+            radio_switch_receipt = {
+                "symbol": RADIO_SWITCH_SYMBOL, "source": str(RADIO_RESET_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_RESET_SOURCE).read_bytes()),
+                "address": hex(RADIO_SWITCH_ADDRESS), "bytes": RADIO_SWITCH_SIZE,
+                "stock_span_bytes": RADIO_SWITCH_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_SWITCH_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_SWITCH_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3817,6 +3872,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_acquire_provider": radio_acquire_receipt,
             "radio_reset_provider": radio_reset_receipt,
             "radio_alt_mode_provider": radio_alt_mode_receipt,
+            "radio_switch_provider": radio_switch_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -3969,6 +4025,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio resource reset")
     parser.add_argument("--with-radio-alt-mode", action="store_true",
                         help="also replace EM9305 serial mode pin reconfiguration")
+    parser.add_argument("--with-radio-switch", action="store_true",
+                        help="also replace EM9305 radio enable pin switch")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3999,4 +4057,4 @@ if __name__ == "__main__":
           args.with_iom_radio_config, args.with_iom_transfer_loops,
           args.with_radio_platform_pins, args.with_radio_context_init,
           args.with_radio_acquire, args.with_radio_reset,
-          args.with_radio_alt_mode)
+          args.with_radio_alt_mode, args.with_radio_switch)
