@@ -1,0 +1,79 @@
+{
+  "bindings": {
+    "audio_clock_set": "0x4c37fe",
+    "audio_clock_user": "0x4c37a8",
+    "stock_save_irq": "0x473940"
+  },
+  "candidate_bundle_sha256": "5234098240bd927ce15062eda372a85ec6866b4c39c3c06ed9710b2796d1742f",
+  "candidate_payload_sha256": "1986767301f15432f9a953943312d1ba53add330800ab3a1482e1726c37ccf88",
+  "candidate_report_sha256": "b9395c424d5e71f11a71502c45b889db8faa27af635a7b80c6055ac5466d8347",
+  "compile_mode": "GNU Arm 15.3 -O2 -falign-functions=2 for halfword stock address",
+  "limits": [
+    "G1 remains not run.",
+    "The final 12 bytes of the stock function span remain binary pull-through; they are not reached from the C entry in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main XTAL LS release consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2867298,
+    "apollo_main_source_built_bytes": 2228
+  },
+  "provider_address": "0x4c3ca2",
+  "remaining_stock_bytes_in_span": 12,
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "6648d306209c7fd90243a48759157171de3ffe737558fea06173278498a35e98",
+    "candidate_cases_log_sha256": "a4a307f3843331426fb4017904f366c5a6804319314c78514d784ae73ba77967",
+    "direct_cases": [
+      {
+        "candidate_bitmap": 0,
+        "candidate_return": 0,
+        "case": "no_holder_user_0",
+        "stock_bitmap": 0,
+        "stock_return": 0
+      },
+      {
+        "candidate_bitmap": 0,
+        "candidate_return": 0,
+        "case": "last_holder_user_0",
+        "stock_bitmap": 0,
+        "stock_return": 0
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_cases_log_sha256": "0ed1dfa301ab1bbd65f8624c9c67439c54f7082b5968aebdd0150f072bdc2876",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clock/clock/clock-public-dispatch/dispatch.c",
+  "source_provider_bytes": 38,
+  "source_region_sha256": "9e27ec94bf98dd6e16a6a8f7fb937a66adc955999cb90a3a6201ec4809b522eb",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 50,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_xtal_ls_request_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}

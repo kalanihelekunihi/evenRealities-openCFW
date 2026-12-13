@@ -168,6 +168,10 @@ XTAL_LS_REQUEST_ADDRESS = 0x4C3C60
 XTAL_LS_REQUEST_PROVIDER_SIZE = 56
 XTAL_LS_REQUEST_BINDINGS = {**LFRC_REQUEST_BINDINGS,
                             "g2_stock_ram_200001c8": 0x200001C8}
+XTAL_LS_RELEASE_SOURCE = LFRC_RELEASE_SOURCE
+XTAL_LS_RELEASE_ADDRESS = 0x4C3CA2
+XTAL_LS_RELEASE_PROVIDER_SIZE = 38
+XTAL_LS_RELEASE_BINDINGS = LFRC_RELEASE_BINDINGS
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -208,7 +212,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_clock_config: bool = False,
           with_lfrc_request: bool = False,
           with_lfrc_release: bool = False,
-          with_xtal_ls_request: bool = False) -> None:
+          with_xtal_ls_request: bool = False,
+          with_xtal_ls_release: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -261,6 +266,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("LFRC release overlay requires the preceding LFRC request overlay")
     if with_xtal_ls_request and not with_lfrc_release:
         raise ValueError("XTAL LS request overlay requires the preceding LFRC release overlay")
+    if with_xtal_ls_release and not with_xtal_ls_request:
+        raise ValueError("XTAL LS release overlay requires the preceding XTAL LS request overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1334,6 +1341,38 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                        "source_region_sha256": digest(xtal_ls_provider),
                                        "bindings": {name: hex(value) for name, value in XTAL_LS_REQUEST_BINDINGS.items()},
                                        "link_command": xtal_ls_link}
+        xtal_ls_release_receipt = None
+        if with_xtal_ls_release:
+            xtal_ls_release_offset = WRAPPER_SIZE + XTAL_LS_RELEASE_ADDRESS - LOAD_ADDRESS
+            xtal_ls_release_owner = next((region for region in main_accounting["regions"]
+                                          if region["start"] <= xtal_ls_release_offset and
+                                          xtal_ls_release_offset + XTAL_LS_RELEASE_PROVIDER_SIZE <= region["end"]), None)
+            if xtal_ls_release_owner is None or xtal_ls_release_owner["owner"] != "binary-pull-through":
+                raise ValueError("XTAL LS release region is not stock-backed in baseline")
+            xtal_ls_release_matches = [item for item in functions(lfrc_release_obj)
+                                       if item["symbol"] == "audio_xtal_ls_release"]
+            if len(xtal_ls_release_matches) != 1 or xtal_ls_release_matches[0]["size"] != XTAL_LS_RELEASE_PROVIDER_SIZE:
+                raise ValueError("XTAL LS release is not a bounded 38-byte function")
+            if any(item["kind"] != "code" for item in xtal_ls_release_matches[0]["content_ranges"]):
+                raise ValueError("XTAL LS release contains embedded data")
+            if {item["symbol"] for item in xtal_ls_release_matches[0]["relocation_records"]} != set(XTAL_LS_RELEASE_BINDINGS):
+                raise ValueError("XTAL LS release stock binding set changed")
+            xtal_ls_release_provider, xtal_ls_release_link = link_function(
+                lfrc_release_obj, xtal_ls_release_matches[0], XTAL_LS_RELEASE_ADDRESS,
+                XTAL_LS_RELEASE_BINDINGS, stage / "xtal-ls-release-linked")
+            if len(xtal_ls_release_provider) != XTAL_LS_RELEASE_PROVIDER_SIZE:
+                raise ValueError("XTAL LS release linked body changed size")
+            image[xtal_ls_release_offset:xtal_ls_release_offset + XTAL_LS_RELEASE_PROVIDER_SIZE] = xtal_ls_release_provider
+            providers.append((xtal_ls_release_offset, XTAL_LS_RELEASE_PROVIDER_SIZE))
+            (stage / "xtal-ls-release-provider.bin").write_bytes(xtal_ls_release_provider)
+            xtal_ls_release_receipt = {"source": str(XTAL_LS_RELEASE_SOURCE),
+                                       "source_sha256": digest((ROOT / XTAL_LS_RELEASE_SOURCE).read_bytes()),
+                                       "address": hex(XTAL_LS_RELEASE_ADDRESS), "bytes": XTAL_LS_RELEASE_PROVIDER_SIZE,
+                                       "stock_sha256": digest(stock[xtal_ls_release_offset:xtal_ls_release_offset + XTAL_LS_RELEASE_PROVIDER_SIZE]),
+                                       "source_region_sha256": digest(xtal_ls_release_provider),
+                                       "bindings": {name: hex(value) for name, value in XTAL_LS_RELEASE_BINDINGS.items()},
+                                       "compile_command": lfrc_release_command,
+                                       "link_command": xtal_ls_release_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1403,6 +1442,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "lfrc_request_provider": lfrc_request_receipt,
             "lfrc_release_provider": lfrc_release_receipt,
             "xtal_ls_request_provider": xtal_ls_request_receipt,
+            "xtal_ls_release_provider": xtal_ls_release_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1471,6 +1511,8 @@ if __name__ == "__main__":
                         help="also replace the 38-byte LFRC release function")
     parser.add_argument("--with-xtal-ls-request", action="store_true",
                         help="also replace the 56-byte XTAL LS request function")
+    parser.add_argument("--with-xtal-ls-release", action="store_true",
+                        help="also replace the 38-byte XTAL LS release function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1481,4 +1523,4 @@ if __name__ == "__main__":
           args.with_xtal_request, args.with_clock_counter_wait, args.with_hfadj_disable,
           args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
           args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release,
-          args.with_xtal_ls_request)
+          args.with_xtal_ls_request, args.with_xtal_ls_release)
