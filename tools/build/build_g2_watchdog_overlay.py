@@ -460,6 +460,31 @@ RADIO_CONTEXT_BINDINGS = {
     "audio_ble_hci_radio_stack_stop_55c430": 0x55C430,
     "audio_ble_radio_stack_option_55c7e8": 0x55C7E8,
 }
+RADIO_ACQUIRE_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_acquire.c")
+RADIO_ACQUIRE_SYMBOL = "audio_ble_hci_radio_acquire_52dd94"
+RADIO_ACQUIRE_ADDRESS = 0x52DD94
+RADIO_ACQUIRE_SIZE = 268
+RADIO_ACQUIRE_SPAN = 338
+RADIO_ACQUIRE_BINDINGS = {
+    "audio_ble_radio_power_config_4c2b68": 0x4C2B68,
+    "audio_ble_radio_platform_init_52dc40": 0x52DC40,
+    "audio_ble_radio_stack_open_55c2bc": 0x55C2BC,
+    "audio_ble_radio_stack_option_55c7e8": 0x55C7E8,
+    "audio_ble_radio_stack_config_55ca94": 0x55CA94,
+    "audio_ble_radio_stack_start_55c32e": 0x55C32E,
+    "audio_ble_radio_context_init_52e0a2": 0x52E0A2,
+    "audio_ble_radio_context_check_52e4b4": 0x52E4B4,
+    "audio_ble_hci_boot_log_4733ee": 0x4733EE,
+    "am_devices_em9305_crystal_trim_set": 0x52F0F8,
+    "audio_ble_radio_read_revision_52eeea": 0x52EEEA,
+    "audio_ble_radio_dispatch_set_52edd8": 0x52EDD8,
+    "audio_ble_hci_radio_resource_state_20073dc4": 0x20073DC4,
+    "audio_ble_hci_radio_resource_config_200001b4": 0x200001B4,
+    "audio_ble_hci_radio_resource_log_768a90": 0x768A90,
+    "audio_ble_hci_radio_resource_log5_77d90c": 0x77D90C,
+    "audio_ble_hci_radio_revision_word_20074224": 0x20074224,
+    "audio_ble_hci_radio_resource_revision_log_768aac": 0x768AAC,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -539,7 +564,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_iom_radio_config: bool = False,
           with_iom_transfer_loops: bool = False,
           with_radio_platform_pins: bool = False,
-          with_radio_context_init: bool = False) -> None:
+          with_radio_context_init: bool = False,
+          with_radio_acquire: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -670,6 +696,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio platform pins require the preceding IOM transfer loops")
     if with_radio_context_init and not with_radio_platform_pins:
         raise ValueError("Radio context init requires the preceding platform pin overlay")
+    if with_radio_acquire and not with_radio_context_init:
+        raise ValueError("Radio acquire requires the preceding context init overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3510,6 +3538,54 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_CONTEXT_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_acquire_receipt = None
+        if with_radio_acquire:
+            offset = WRAPPER_SIZE + RADIO_ACQUIRE_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_ACQUIRE_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio acquire is not stock-backed")
+            obj = stage / "radio-acquire.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_ACQUIRE_SOURCE), "-o", str(obj)]
+            with (stage / "radio-acquire-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_ACQUIRE_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_ACQUIRE_SIZE:
+                raise ValueError("Radio acquire is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": 244, "kind": "code"},
+                    {"start": 244, "end": 268, "kind": "data"}]:
+                raise ValueError("Radio acquire layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_ACQUIRE_BINDINGS):
+                raise ValueError("Radio acquire bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_ACQUIRE_ADDRESS, RADIO_ACQUIRE_BINDINGS,
+                stage / "radio-acquire-linked")
+            if len(body) != RADIO_ACQUIRE_SIZE:
+                raise ValueError("Radio acquire linked body changed size")
+            image[offset:offset + RADIO_ACQUIRE_SIZE] = body
+            providers.append((offset, RADIO_ACQUIRE_SIZE))
+            (stage / "radio-acquire-provider.bin").write_bytes(body)
+            radio_acquire_receipt = {
+                "symbol": RADIO_ACQUIRE_SYMBOL, "source": str(RADIO_ACQUIRE_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_ACQUIRE_SOURCE).read_bytes()),
+                "address": hex(RADIO_ACQUIRE_ADDRESS), "bytes": RADIO_ACQUIRE_SIZE,
+                "stock_span_bytes": RADIO_ACQUIRE_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_ACQUIRE_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_ACQUIRE_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3618,6 +3694,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "iom_transfer_loop_providers": iom_transfer_loop_receipts,
             "radio_platform_pins_provider": radio_platform_receipt,
             "radio_context_init_provider": radio_context_receipt,
+            "radio_acquire_provider": radio_acquire_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -3764,6 +3841,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio platform pin setup")
     parser.add_argument("--with-radio-context-init", action="store_true",
                         help="also replace EM9305 radio context initialization")
+    parser.add_argument("--with-radio-acquire", action="store_true",
+                        help="also replace EM9305 radio resource acquisition")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3792,4 +3871,5 @@ if __name__ == "__main__":
           args.with_iom_control_helpers, args.with_iom_cq_reset,
           args.with_iom_divider, args.with_iom_recover,
           args.with_iom_radio_config, args.with_iom_transfer_loops,
-          args.with_radio_platform_pins, args.with_radio_context_init)
+          args.with_radio_platform_pins, args.with_radio_context_init,
+          args.with_radio_acquire)
