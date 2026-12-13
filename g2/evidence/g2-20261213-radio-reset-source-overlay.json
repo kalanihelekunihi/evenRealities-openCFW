@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio reset C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_reset_52df12",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c",
+    "source_sha256": "e33ba598e290522e9665e40929e6178a3c3679b48c6ed31099131a433ac19ce0",
+    "address": "0x52df12",
+    "bytes": 58,
+    "stock_span_bytes": 62,
+    "source_region_sha256": "684c1857443de600d5d80f8d9f41fa9f1cf8cf01133485a56e91fb0886a6e24f",
+    "stock_bindings": {
+      "audio_ble_hci_radio_mask_4c2e30": "0x4c2e30",
+      "audio_ble_hci_radio_stack_stop_55c430": "0x55c430",
+      "audio_ble_radio_stack_option_55c7e8": "0x55c7e8",
+      "audio_ble_hci_radio_stack_reset_55c286": "0x55c286"
+    },
+    "remaining_stock_bytes_in_span": 4,
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 58,
+        "kind": "code"
+      }
+    ]
+  },
+  "candidate_payload_sha256": "0cd7563e9ffe82035f9c1b53843dd0c5021b23d6b09a5e335b823397829aac77",
+  "candidate_bundle_sha256": "4c6f5925fce33335eae58280e9541f2006dc2cbf5231fea86693776ae59a39bc",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9498,
+    "apollo_main_binary_pull_through_bytes": 2860028
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "bad_selector",
+        "first_trace": [
+          "('RADIO_RESET_RETURN', 1, 1, 1)"
+        ],
+        "stock_log_sha256": "5be315a2dbce512ced1452bbe18bd958b51963c9eb6f7b6c09c3b3dfc43c76d4",
+        "candidate_log_sha256": "9555a414f36c26dc913c055d9016010ef5903c464d80f0910c235d0f3b221b5a"
+      },
+      {
+        "case": "inactive",
+        "first_trace": [
+          "('RADIO_RESET_MASK', 0, 0)",
+          "('RADIO_RESET_STOP', 0)",
+          "('RADIO_RESET_STACK', 0)",
+          "('RADIO_RESET_RETURN', 0, 0, 0)"
+        ],
+        "stock_log_sha256": "fd7a80f52ea91c1fb0e8f1dba52b831629c49a242870eab5c80a844f162afb5f",
+        "candidate_log_sha256": "1989a185a35d9cc349a025a3f12b64fe1cfb0c1337d5e38125f206e91c9cd6dc"
+      },
+      {
+        "case": "active",
+        "first_trace": [
+          "('RADIO_RESET_MASK', 0, 0)",
+          "('RADIO_RESET_STOP', 0)",
+          "('RADIO_RESET_OPTION', 0, 2, 1)",
+          "('RADIO_RESET_STACK', 0)",
+          "('RADIO_RESET_RETURN', 0, 0, 0)"
+        ],
+        "stock_log_sha256": "ed5d841a4e1cd2c1c6be434f76ed61406b64133f33f47b18f6699c15d689cf64",
+        "candidate_log_sha256": "82c6f9b72199cb6954026733a712c0dcaedff58f9522491102ca887b2bf116a0"
+      }
+    ],
+    "boot_log_sha256": "64d5400a77126841a128bf82afd4b5b54d6ff6aa0a7c7a47f3aba05236b28827",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "hci_sequence_matches_prior": true,
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "display_frames_match_prior": true,
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_independent_scratch_provider": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from IOM transfer loop milestone; source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-iom-transfer-loops-20261213/report.json; source tree unchanged, all seven G2 and three R1 payload reports green"
+  },
+  "regression": {
+    "prior_radio_acquire_bundle_sha256": "9da6f3e7fdd8ba49e1e11e7627459bc2084bdfe527a678e7d1044c2d69944799",
+    "prior_image_exact_outside_one_function_span": true,
+    "changed_mainapp_bytes": 45,
+    "all_changes_within_radio_reset_function": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "Direct active-state calls use a null IOM stack and verify call arguments and state cleanup, not a live controller shutdown.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
