@@ -833,6 +833,11 @@ RADIO_UPDATE_ATTEMPT_BINDINGS = {
     "audio_ble_radio_attempt_check_failed": 0x75D5F0,
     "audio_ble_radio_attempt_up_to_date": 0x774B4C,
 }
+RADIO_HEADER_COPY_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_header_copy.c")
+RADIO_HEADER_COPY_SYMBOL = "audio_ble_radio_header_copy_52f86a"
+RADIO_HEADER_COPY_ADDRESS = 0x52F86A
+RADIO_HEADER_COPY_SIZE = 18
+RADIO_HEADER_COPY_BINDINGS = {"__aeabi_memcpy": 0x439BE4}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -945,7 +950,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_recover_set: bool = False,
           with_radio_recover_commit: bool = False,
           with_radio_nvm_commit: bool = False,
-          with_radio_update_attempt: bool = False) -> None:
+          with_radio_update_attempt: bool = False,
+          with_radio_header_copy: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1142,6 +1148,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio NVM commit requires the preceding recovery commit overlay")
     if with_radio_update_attempt and not with_radio_nvm_commit:
         raise ValueError("Radio update attempt requires the preceding NVM commit overlay")
+    if with_radio_header_copy and not with_radio_update_attempt:
+        raise ValueError("Radio header copy requires the preceding update attempt overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -5659,6 +5667,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_UPDATE_ATTEMPT_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_header_copy_receipt = None
+        if with_radio_header_copy:
+            offset = WRAPPER_SIZE + RADIO_HEADER_COPY_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_HEADER_COPY_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio header copy command is not stock-backed")
+            obj = stage / "radio-header-copy.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_HEADER_COPY_SOURCE), "-o", str(obj)]
+            with (stage / "radio-header-copy-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_HEADER_COPY_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_HEADER_COPY_SIZE:
+                raise ValueError("Radio header copy command is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_HEADER_COPY_SIZE, "kind": "code"}]:
+                raise ValueError("Radio header copy command layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_HEADER_COPY_BINDINGS):
+                raise ValueError("Radio header copy bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_HEADER_COPY_ADDRESS,
+                RADIO_HEADER_COPY_BINDINGS, stage / "radio-header-copy-linked")
+            if len(body) != RADIO_HEADER_COPY_SIZE:
+                raise ValueError("Radio header copy body changed size")
+            image[offset:offset + RADIO_HEADER_COPY_SIZE] = body
+            providers.append((offset, RADIO_HEADER_COPY_SIZE))
+            (stage / "radio-header-copy-provider.bin").write_bytes(body)
+            radio_header_copy_receipt = {
+                "symbol": RADIO_HEADER_COPY_SYMBOL,
+                "source": str(RADIO_HEADER_COPY_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_HEADER_COPY_SOURCE).read_bytes()),
+                "address": hex(RADIO_HEADER_COPY_ADDRESS),
+                "bytes": RADIO_HEADER_COPY_SIZE,
+                "stock_span_bytes": RADIO_HEADER_COPY_SIZE,
+                "stock_sha256": digest(stock[offset:offset + RADIO_HEADER_COPY_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_HEADER_COPY_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -5800,6 +5858,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_recover_commit_provider": radio_recover_commit_receipt,
             "radio_nvm_commit_provider": radio_nvm_commit_receipt,
             "radio_update_attempt_provider": radio_update_attempt_receipt,
+            "radio_header_copy_provider": radio_header_copy_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -6012,6 +6071,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 NVM info page commit")
     parser.add_argument("--with-radio-update-attempt", action="store_true",
                         help="also replace EM9305 firmware update attempt")
+    parser.add_argument("--with-radio-header-copy", action="store_true",
+                        help="also replace EM9305 image header copy")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -6057,4 +6118,4 @@ if __name__ == "__main__":
           args.with_radio_read_revision, args.with_radio_recover_special,
           args.with_radio_recover_read, args.with_radio_recover_set,
           args.with_radio_recover_commit, args.with_radio_nvm_commit,
-          args.with_radio_update_attempt)
+          args.with_radio_update_attempt, args.with_radio_header_copy)
