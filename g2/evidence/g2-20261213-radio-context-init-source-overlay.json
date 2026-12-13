@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio context init C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_context_init_52e0a2",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context.c",
+    "source_sha256": "73e70e713becc145e0e81ff4778e5e1e44fd70b94ad8c0e2d0e7e1adf025a634",
+    "address": "0x52e0a2",
+    "bytes": 44,
+    "stock_span_bytes": 48,
+    "source_region_sha256": "fa46998a8fc044e00057e442ef6a2e30c5f525ce8d37cb4099d37cad3a096e33",
+    "stock_bindings": {
+      "audio_ble_hci_radio_stack_stop_55c430": "0x55c430",
+      "audio_ble_radio_stack_option_55c7e8": "0x55c7e8"
+    },
+    "remaining_stock_bytes_in_span": 4,
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 44,
+        "kind": "code"
+      }
+    ]
+  },
+  "candidate_payload_sha256": "d6908da20cd51effbcc284ecf10c30f61b7af52baec99446e8aee3900cbf2bf4",
+  "candidate_bundle_sha256": "8589eb8992bd3a836f0d7dccbf6eb73e91c0c096ba43dbc6c125a5e3a402e20c",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9172,
+    "apollo_main_binary_pull_through_bytes": 2860354
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "inactive",
+        "first_trace": [
+          "('RADIO_CONTEXT_RETURN', 12, 0)"
+        ],
+        "stock_log_sha256": "404c50caa354604d7265e0b36730865ff27a52d89b09d4d32d465170078bf149",
+        "candidate_log_sha256": "31b9e6d0785ea2c8d3e50f2558890cdf41411467a089ecb9e80ba3456ac2a7b5"
+      },
+      {
+        "case": "idle",
+        "first_trace": [
+          "('RADIO_CONTEXT_RETURN', 0, 0)"
+        ],
+        "stock_log_sha256": "362d9d65213f8a9b0fd4da5ec48197ba8bf77ac89e8000241e516f38c0576541",
+        "candidate_log_sha256": "77aed0db34fbffd564e132f126d518cae7b26afdcd7bdce0df67ad758054a696"
+      },
+      {
+        "case": "stop",
+        "first_trace": [
+          "('RADIO_CONTEXT_STOP', 0)",
+          "('RADIO_CONTEXT_OPTION', 0, 2, 1)",
+          "('RADIO_CONTEXT_RETURN', 0, 0)"
+        ],
+        "stock_log_sha256": "e175c2769e59d7072a53cf5d3768c88eea2dc1f915da79ca220823620651635e",
+        "candidate_log_sha256": "d163e55b99712254b43c202e23260312669572f829a888b8af705b6b0e54fcb1"
+      }
+    ],
+    "boot_log_sha256": "9424972b7ced92ceeff5c8b37da1e625f8d7219f87c3a4e2e5986e837afd3eec",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "hci_sequence_matches_prior": true,
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "display_frames_match_prior": true,
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_independent_scratch_provider": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from IOM transfer loop milestone; source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-iom-transfer-loops-20261213/report.json; source tree unchanged, all seven G2 and three R1 payload reports green"
+  },
+  "regression": {
+    "prior_radio_platform_pins_bundle_sha256": "cc36357810735c7f7cbb7bc29ffed3aa4455479841dad2bba191cc39becd60c1",
+    "prior_image_exact_outside_one_function_span": true,
+    "changed_mainapp_bytes": 40,
+    "all_changes_within_radio_context_init_function": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "The direct stop test uses a null IOM stack; it verifies call arguments and state changes, not an active controller shutdown.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
