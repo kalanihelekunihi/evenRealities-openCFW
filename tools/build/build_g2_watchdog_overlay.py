@@ -223,6 +223,11 @@ SYSPLL_RELEASE_BINDINGS = {"audio_clock_user": 0x4C37A8,
                            "stock_pll_deinit": 0x539944,
                            "audio_xtal_release": 0x4C3E9A,
                            "stock_ext_release": 0x4C3D28}
+AUDIO_CLOCK_STOP_SOURCE = Path("g2/src/apollo-main/hal/clock/audio-clock-stop/stop.c")
+AUDIO_CLOCK_STOP_ADDRESS = 0x4C3138
+AUDIO_CLOCK_STOP_PROVIDER_SIZE = 104
+AUDIO_CLOCK_STOP_BINDINGS = {"g2_audio_clock_pin_config": 0x78EE48,
+                             "g2_codec_pin_function": 0x480F0C}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -269,7 +274,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ext_release: bool = False,
           with_hfrc_release: bool = False,
           with_hfrc2_release: bool = False,
-          with_syspll_release: bool = False) -> None:
+          with_syspll_release: bool = False,
+          with_audio_clock_stop: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -334,6 +340,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HFRC2 release overlay requires the preceding HFRC release overlay")
     if with_syspll_release and not with_hfrc2_release:
         raise ValueError("SYSPLL release overlay requires the preceding HFRC2 release overlay")
+    if with_audio_clock_stop and not with_syspll_release:
+        raise ValueError("audio clock stop overlay requires the preceding SYSPLL release overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1646,6 +1654,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                       "bindings": {name: hex(value) for name, value in SYSPLL_RELEASE_BINDINGS.items()},
                                       "compile_command": syspll_release_command,
                                       "link_command": syspll_release_link}
+        audio_clock_stop_receipt = None
+        if with_audio_clock_stop:
+            audio_clock_stop_offset = WRAPPER_SIZE + AUDIO_CLOCK_STOP_ADDRESS - LOAD_ADDRESS
+            audio_clock_stop_owner = next((region for region in main_accounting["regions"]
+                                           if region["start"] <= audio_clock_stop_offset and
+                                           audio_clock_stop_offset + AUDIO_CLOCK_STOP_PROVIDER_SIZE <= region["end"]), None)
+            if audio_clock_stop_owner is None or audio_clock_stop_owner["owner"] != "binary-pull-through":
+                raise ValueError("audio clock stop region is not stock-backed in baseline")
+            audio_clock_stop_obj = stage / "audio-clock-stop-pure-os.o"
+            audio_clock_stop_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                        "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                        "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                        "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                        "-fwrapv", "-fno-builtin", "-Os", "-ffunction-sections",
+                                        "-fdata-sections", "-fshort-enums", "-mpure-code",
+                                        "-falign-functions=2", f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                                        "-c", str(ROOT / AUDIO_CLOCK_STOP_SOURCE), "-o", str(audio_clock_stop_obj)]
+            with (stage / "audio-clock-stop-compile.log").open("w") as log:
+                subprocess.run(audio_clock_stop_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            audio_clock_stop_matches = [item for item in functions(audio_clock_stop_obj)
+                                        if item["symbol"] == "audio_clock_stop"]
+            if len(audio_clock_stop_matches) != 1 or audio_clock_stop_matches[0]["size"] != AUDIO_CLOCK_STOP_PROVIDER_SIZE:
+                raise ValueError("audio clock stop is not a bounded 104-byte function")
+            if any(item["kind"] != "code" for item in audio_clock_stop_matches[0]["content_ranges"]):
+                raise ValueError("audio clock stop contains embedded data")
+            if {item["symbol"] for item in audio_clock_stop_matches[0]["relocation_records"]} != set(AUDIO_CLOCK_STOP_BINDINGS):
+                raise ValueError("audio clock stop stock binding set changed")
+            audio_clock_stop_provider, audio_clock_stop_link = link_function(
+                audio_clock_stop_obj, audio_clock_stop_matches[0], AUDIO_CLOCK_STOP_ADDRESS,
+                AUDIO_CLOCK_STOP_BINDINGS, stage / "audio-clock-stop-linked")
+            if len(audio_clock_stop_provider) != AUDIO_CLOCK_STOP_PROVIDER_SIZE:
+                raise ValueError("audio clock stop linked body changed size")
+            image[audio_clock_stop_offset:audio_clock_stop_offset + AUDIO_CLOCK_STOP_PROVIDER_SIZE] = audio_clock_stop_provider
+            providers.append((audio_clock_stop_offset, AUDIO_CLOCK_STOP_PROVIDER_SIZE))
+            (stage / "audio-clock-stop-provider.bin").write_bytes(audio_clock_stop_provider)
+            audio_clock_stop_receipt = {"source": str(AUDIO_CLOCK_STOP_SOURCE),
+                                        "source_sha256": digest((ROOT / AUDIO_CLOCK_STOP_SOURCE).read_bytes()),
+                                        "address": hex(AUDIO_CLOCK_STOP_ADDRESS), "bytes": AUDIO_CLOCK_STOP_PROVIDER_SIZE,
+                                        "stock_sha256": digest(stock[audio_clock_stop_offset:audio_clock_stop_offset + AUDIO_CLOCK_STOP_PROVIDER_SIZE]),
+                                        "source_region_sha256": digest(audio_clock_stop_provider),
+                                        "bindings": {name: hex(value) for name, value in AUDIO_CLOCK_STOP_BINDINGS.items()},
+                                        "compile_command": audio_clock_stop_command,
+                                        "link_command": audio_clock_stop_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1721,6 +1773,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hfrc_release_provider": hfrc_release_receipt,
             "hfrc2_release_provider": hfrc2_release_receipt,
             "syspll_release_provider": syspll_release_receipt,
+            "audio_clock_stop_provider": audio_clock_stop_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1801,6 +1854,8 @@ if __name__ == "__main__":
                         help="also replace the 100-byte HFRC2 release function")
     parser.add_argument("--with-syspll-release", action="store_true",
                         help="also replace the 106-byte SYSPLL release function")
+    parser.add_argument("--with-audio-clock-stop", action="store_true",
+                        help="also replace the 104-byte audio clock stop function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1813,4 +1868,4 @@ if __name__ == "__main__":
           args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release,
           args.with_xtal_ls_request, args.with_xtal_ls_release, args.with_ext_request,
           args.with_ext_release, args.with_hfrc_release, args.with_hfrc2_release,
-          args.with_syspll_release)
+          args.with_syspll_release, args.with_audio_clock_stop)

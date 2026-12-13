@@ -1,0 +1,213 @@
+{
+  "bindings": {
+    "g2_audio_clock_pin_config": "0x78ee48",
+    "g2_codec_pin_function": "0x480f0c"
+  },
+  "candidate_bundle_sha256": "6ab3a9dcc148552e6a489523fc4331d8f5ead1a8c3391e1aa96cff4286de7bf8",
+  "candidate_payload_sha256": "157ddd4864e8f1c21316c1729bcf4a2289ea768e563be6baefc5f8078bb8e646",
+  "candidate_report_sha256": "ff00bb0b3cda5b5e8e4147e3ca5cc7a9a77b15183ec99c5473424e04253f1826",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 54,
+    "source_code_bytes": 104,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 54 bytes of the stock function span remain binary pull-through; they are not reached from the C entry in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct pin-call comparisons stop at the first function return for each case; additional single-step hooks after return are probe artifacts."
+  ],
+  "milestone": "2.2.6.10 Apollo main audio clock pin stop consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866804,
+    "apollo_main_source_built_bytes": 2722
+  },
+  "provider_address": "0x4c3138",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "d07830bdce450c03f9499a0144ee6fbf23a5ba4eba03736795f342c3fe1eec50",
+    "candidate_cases_log_sha256": "b6f1b1462f207b2ae70f6166dea32bbdb8b2316b71cdb1317ec5172db0876f22",
+    "direct_cases": [
+      {
+        "candidate_pins": [
+          [
+            32,
+            3
+          ],
+          [
+            100,
+            3
+          ],
+          [
+            102,
+            3
+          ],
+          [
+            101,
+            3
+          ]
+        ],
+        "case": "group_0_mode_0",
+        "stock_pins": [
+          [
+            32,
+            3
+          ],
+          [
+            100,
+            3
+          ],
+          [
+            102,
+            3
+          ],
+          [
+            101,
+            3
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [
+          [
+            32,
+            3
+          ],
+          [
+            100,
+            3
+          ],
+          [
+            102,
+            3
+          ]
+        ],
+        "case": "group_0_mode_1",
+        "stock_pins": [
+          [
+            32,
+            3
+          ],
+          [
+            100,
+            3
+          ],
+          [
+            102,
+            3
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [
+          [
+            35,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            36,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "case": "group_1_mode_0",
+        "stock_pins": [
+          [
+            35,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            36,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [
+          [
+            35,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "case": "group_1_mode_1",
+        "stock_pins": [
+          [
+            35,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            36,
+            3
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [],
+        "case": "unsupported_group_2",
+        "stock_pins": []
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_cases_log_sha256": "ffc34276f2904d3f492ef5d7b0a1cbc68d092aeca50042360833180dadb51bc7",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clock/audio-clock-stop/stop.c",
+  "source_provider_bytes": 104,
+  "source_region_sha256": "18f971aff8cb3e8dfb85bf766394da6820385c25b24c55cc78b1c775f8b5f854",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 158,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_syspll_release_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
