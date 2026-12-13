@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio exchange begin C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_exchange_begin_52e0d2",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_exchange_begin.c",
+    "source_sha256": "66c98cdffaec23dff7f6d860717540b613bb914c72419e63e09af1b1f81e1a64",
+    "address": "0x52e0d2",
+    "bytes": 232,
+    "stock_span_bytes": 280,
+    "source_region_sha256": "c85bccbca3cd183b7b6881d6398298a948d92321784361341556527b6f2c70f9",
+    "stock_sha256": "53266751af0070570a4ffe08f2af9b5611d99ddc8f4c2eac1d77604f84471233",
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 224,
+        "kind": "code"
+      },
+      {
+        "start": 224,
+        "end": 232,
+        "kind": "data"
+      }
+    ],
+    "stock_bindings": {
+      "audio_ble_radio_begin_select_52e072": "0x52e072",
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee",
+      "audio_ble_radio_tx_space_52df50": "0x52df50",
+      "__aeabi_memcpy": "0x439be4",
+      "audio_ble_radio_io_mode_52dd1c": "0x52dd1c",
+      "audio_ble_radio_serial_put_52dc98": "0x52dc98",
+      "audio_ble_vendor_send_55cf40": "0x55cf40",
+      "audio_ble_radio_tx_release_52e058": "0x52e058",
+      "audio_ble_radio_context_init_52e0a2": "0x52e0a2",
+      "audio_ble_radio_send_log_71b740": "0x71b740",
+      "audio_ble_radio_send_oversize_log_730e54": "0x730e54"
+    },
+    "remaining_stock_bytes_in_span": 48
+  },
+  "candidate_payload_sha256": "426fec727b152f31b87a51bca4ca43be4ceb9371919ca844b51958931d6d411f",
+  "candidate_bundle_sha256": "525edb0e797cd73184c7a8e44bae1bcd2d0bac3d942ee8f27d0b707997ad54fe",
+  "ownership": {
+    "apollo_main_source_built_bytes": 10150,
+    "apollo_main_binary_pull_through_bytes": 2859376
+  },
+  "simulator": {
+    "direct_cases": [
+      {
+        "case": "invalid",
+        "stock": {
+          "log": "exchange-begin-prior-invalid.log",
+          "log_sha256": "2ee2d3d84ee3a78614705b8bbe7ebadb5b6bb60beb6b5c21493322d4c006f418",
+          "through_return": [
+            "('RADIO_BEGIN_RETURN', 12, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "exchange-begin-candidate-invalid-tracked.log",
+          "log_sha256": "be84db6413116bb146f146685ba59523a8227534a4e83350f3ba48273df15304",
+          "through_return": [
+            "('RADIO_BEGIN_RETURN', 12, 0)"
+          ]
+        },
+        "through_return_match": true
+      },
+      {
+        "case": "busy",
+        "stock": {
+          "log": "exchange-begin-prior-busy.log",
+          "log_sha256": "23e433517086c7852bc17f07aa61b00d04f93801e6a4181c65c07e6aff72610e",
+          "through_return": [
+            "('RADIO_BEGIN_RETURN', 2, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "exchange-begin-candidate-busy-tracked.log",
+          "log_sha256": "ad1257203ac89714f93a613413c15444f942069d78ebdb8a7ec900d010b44734",
+          "through_return": [
+            "('RADIO_BEGIN_RETURN', 2, 0)"
+          ]
+        },
+        "through_return_match": true
+      },
+      {
+        "case": "oversize",
+        "stock": {
+          "log": "exchange-begin-prior-oversize.log",
+          "log_sha256": "ef1c0038c3874a6b4e4afd270e85922b9f2c04bdd6aef9866f8d23a13ddb0d3d",
+          "through_return": [
+            "RADIO_TX_LOG",
+            "('RADIO_BEGIN_RETURN', 9, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "exchange-begin-candidate-oversize-tracked.log",
+          "log_sha256": "b1d7bb9a45314d25f4b63650faa62ccc62909f259ddab92a21c685e5f1f740ef",
+          "through_return": [
+            "RADIO_TX_LOG",
+            "('RADIO_BEGIN_RETURN', 9, 0)"
+          ]
+        },
+        "through_return_match": true
+      },
+      {
+        "case": "empty",
+        "stock": {
+          "log": "exchange-begin-prior-empty.log",
+          "log_sha256": "538ea4dbdca3bf4b2f85fcc468e875b8d8f7d94589ddd1d90277ad4bb026fd14",
+          "through_return": [
+            "('RADIO_BEGIN_RETURN', 0, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "exchange-begin-candidate-empty-tracked.log",
+          "log_sha256": "2f25ada38df3fbe5c902d317311e58372eaf2ac628476f6b44df89f12374f66a",
+          "through_return": [
+            "('RADIO_BEGIN_RETURN', 0, 0)"
+          ]
+        },
+        "through_return_match": true
+      }
+    ],
+    "four_second_boot": {
+      "log": "exchange-begin-tracked-boot-4s.log",
+      "log_sha256": "0c775fb6f5a0a95153e9bc4d226a7b74d52750838fc9af1f98817d01ac6223c4",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "watchdog_reload": 0,
+      "fatal_error": false
+    },
+    "tracked_raw_image_loaded": true,
+    "tracked_provider_identical_to_scratch": true
+  },
+  "regression": {
+    "prior_tx_space_bundle_sha256": "ff189233a41c17f80ea3a9c936ab5d6669e659019071d1ed8362ded3337691a1",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 222,
+    "changed_range": [
+      "0xf60d6",
+      "0xf61b9"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: build/sources-radio-exchange-begin-20261213/report.json; all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The direct one-byte request with a null controller stack reaches the same stock and C call prefix but does not return; it is excluded from completed direct cases.",
+    "A first scratch raw image had a locally recalculated four-byte header field; the exact tracked builder raw image was then used for the recorded boot and direct cases.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

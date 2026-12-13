@@ -40,7 +40,8 @@ int32_t audio_ble_radio_exchange_begin_52e0d2(void *context,const void *command,
                 __builtin_memcpy(payload,(const uint8_t *)command+sent,count);
                 sent+=count;
                 if(audio_ble_radio_io_mode_52dd1c()==0) {
-                    __builtin_memset(descriptor,0,sizeof(descriptor));
+                    volatile uint32_t *clear=(volatile uint32_t *)(void *)descriptor;
+                    for(uint32_t i=0;i<sizeof(descriptor)/sizeof(uint32_t);i++)clear[i]=0u;
                     /* native descriptor: count+0x10, type+0x14,
                      * payload+0x18, scratch+0x1c, zeroed flags. */
                     __builtin_memcpy(descriptor+0x10u,&count,4u);
