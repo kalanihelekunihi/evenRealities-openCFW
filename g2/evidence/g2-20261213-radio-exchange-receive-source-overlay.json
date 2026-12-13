@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio exchange receive C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_exchange_receive_52e1ea",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_exchange_receive.c",
+    "source_sha256": "f920a1c9411462fa80dec5242ea076a300188c2652dc4a6f5cdcedeac2fb7463",
+    "address": "0x52e1ea",
+    "bytes": 592,
+    "stock_span_bytes": 688,
+    "source_region_sha256": "e55b9c03112e857f9a41e83a060ad437305cc7a6325dca0734267972d02e72af",
+    "stock_sha256": "a7467021b1d6b01e00cf77efe0ad51ca6972f29618aef365837489412214fb62",
+    "stock_bindings": {
+      "audio_ble_hci_radio_dispatch_cell_20074f4f": "0x20074f4f",
+      "audio_ble_radio_busy_log_768ae4": "0x768ae4",
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee",
+      "audio_ble_radio_begin_select_52e072": "0x52e072",
+      "audio_ble_radio_io_mode_52dd1c": "0x52dd1c",
+      "g2_gpio_hal_write": "0x480fd6",
+      "audio_ble_radio_serial_put_52dc98": "0x52dc98",
+      "audio_ble_radio_serial_get_52dcde": "0x52dcde",
+      "audio_ble_vendor_send_55cf40": "0x55cf40",
+      "audio_ble_vendor_receive_55cc1c": "0x55cc1c",
+      "audio_ble_radio_header_log_6f7d84": "0x6f7d84",
+      "audio_ble_radio_length_log_71b778": "0x71b778",
+      "audio_ble_radio_bulk_log_71b7b0": "0x71b7b0",
+      "audio_ble_radio_context_init_52e0a2": "0x52e0a2"
+    }
+  },
+  "candidate_payload_sha256": "4c00e3f1bf5a4f60427f013b14b8fc9b7c53ba6486cd3ef09aed5453edceeef6",
+  "candidate_bundle_sha256": "d460da7d1c43eb0622a4ce8e8133d0ee734fe79b51145f47469808c775e50d20",
+  "ownership": {
+    "apollo_main_source_built_bytes": 11080,
+    "apollo_main_binary_pull_through_bytes": 2858446
+  },
+  "simulator": {
+    "direct_cases": {
+      "not-ready": {
+        "prior": {
+          "log": "exchange-receive-pure-code-prior-not-ready.log",
+          "log_sha256": "a39c3d2df8b441ab10a26d89bb56d582adf9197d5e9ade2818125a95f75c846d",
+          "first_return": "('RADIO_RECEIVE_RETURN', 7, 0)",
+          "trace_through_first_return": [
+            "('RADIO_RECEIVE_RETURN', 7, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "exchange-receive-pure-code-candidate-not-ready.log",
+          "log_sha256": "437048c5d94adfa712c0d02511f79b5adcd53f6e33707376cc2450c8f2a75b82",
+          "first_return": "('RADIO_RECEIVE_RETURN', 7, 0)",
+          "trace_through_first_return": [
+            "('RADIO_RECEIVE_RETURN', 7, 0)"
+          ]
+        },
+        "first_return_match": true
+      },
+      "busy": {
+        "prior": {
+          "log": "exchange-receive-pure-code-prior-busy.log",
+          "log_sha256": "622baef82968078f218719d8c11fe56c580c548cef974662486c7dba8d5aba90",
+          "first_return": "('RADIO_RECEIVE_RETURN', 3, 1)",
+          "trace_through_first_return": [
+            "('RADIO_RECEIVE_RETURN', 3, 1)"
+          ]
+        },
+        "candidate": {
+          "log": "exchange-receive-pure-code-candidate-busy.log",
+          "log_sha256": "2b9ea8ebdd859841fef6f404f8a557cf3363df2cb0a4c9ecf5926dd2152acfe9",
+          "first_return": "('RADIO_RECEIVE_RETURN', 3, 1)",
+          "trace_through_first_return": [
+            "('RADIO_RECEIVE_RETURN', 3, 1)"
+          ]
+        },
+        "first_return_match": true
+      },
+      "invalid": {
+        "prior": {
+          "log": "exchange-receive-pure-code-prior-invalid.log",
+          "log_sha256": "120c150634ec4d90df61cade63e27abf484fb6e77192be9a47111db020e66502",
+          "first_return": "('RADIO_RECEIVE_RETURN', 12, 0)",
+          "trace_through_first_return": [
+            "('RADIO_RECEIVE_RETURN', 12, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "exchange-receive-pure-code-candidate-invalid.log",
+          "log_sha256": "6e8d343d385dffff17642a77b9c44f8e393dda552ef3970ab5976ec21488430c",
+          "first_return": "('RADIO_RECEIVE_RETURN', 12, 0)",
+          "trace_through_first_return": [
+            "('RADIO_RECEIVE_RETURN', 12, 0)"
+          ]
+        },
+        "first_return_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "exchange-receive-pure-code-boot-4s.log",
+      "log_sha256": "2e9d270fa63cfb9cab0276842725671495d566d16c99bf0df2b78cfe0df55f7d",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "fa73962fbfa228a8eaf7666438c22f9b547bd17f4d7493df402627d0d068d24c",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_pin_reset_bundle_sha256": "b535153a8c23782baaf12febf58a7a7286d8b8642fa5376b99430f291beaa585",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 572,
+    "changed_range": [
+      "0xf61ec",
+      "0xf643a"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payloads compiled; zero failures, zero duplicate strong symbols, no manifest drift; build/sources-radio-exchange-receive-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The 592-byte compiled function occupies part of the 688-byte stock span; 96 trailing bytes retain baseline ownership.",
+    "The direct cases cover ready-pin and invalid-context error paths; ordinary four-second boot verifies the integrated path.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

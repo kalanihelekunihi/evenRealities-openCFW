@@ -39,7 +39,8 @@ int32_t audio_ble_radio_exchange_receive_52e1ea(void *context,void *output,
             uint8_t descriptor[0x30];
             for(uint32_t attempt=0;attempt<10u;attempt++) {
                 (void)g2_gpio_hal_write(0x95u,0u);
-                __builtin_memset(descriptor,0,sizeof(descriptor));
+                volatile uint32_t *clear=(volatile uint32_t *)(void *)descriptor;
+                for(uint32_t i=0;i<sizeof(descriptor)/sizeof(uint32_t);i++)clear[i]=0u;
                 put(descriptor+0x10u,2u);
                 descriptor[0x14u]=2u;
                 put(descriptor+0x18u,(uint32_t)(uintptr_t)request);
@@ -69,7 +70,8 @@ int32_t audio_ble_radio_exchange_receive_52e1ea(void *context,void *output,
                     result=9;
                     break;
                 }
-                __builtin_memset(descriptor,0,sizeof(descriptor));
+                volatile uint32_t *clear=(volatile uint32_t *)(void *)descriptor;
+                for(uint32_t i=0;i<sizeof(descriptor)/sizeof(uint32_t);i++)clear[i]=0u;
                 put(descriptor+4u,0u);
                 put(descriptor+0x10u,amount);
                 descriptor[0x14u]=1u;
