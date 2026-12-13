@@ -266,6 +266,8 @@ GPIO_INPUT_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/hal_gpio.c")
 GPIO_INPUT_ADDRESS = 0x53A590
 GPIO_INPUT_PROVIDER_SIZE = 44
 GPIO_INPUT_BINDINGS = {"audio_uart_pin_read": 0x480F8A}
+NVIC_HELPERS = (("nvic_enable_irq_53a414", 0x53A414, 28),
+                ("nvic_set_priority_53a430", 0x53A430, 36))
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -319,7 +321,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_pdm_clock_disable: bool = False,
           with_codec_pin_write: bool = False,
           with_codec_gpio_selector: bool = False,
-          with_gpio_input: bool = False) -> None:
+          with_gpio_input: bool = False,
+          with_nvic_helpers: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -398,6 +401,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("codec GPIO selector overlay requires the preceding pin write overlay")
     if with_gpio_input and not with_codec_gpio_selector:
         raise ValueError("GPIO input overlay requires the preceding selector overlay")
+    if with_nvic_helpers and not with_gpio_input:
+        raise ValueError("NVIC helper overlay requires the preceding GPIO input overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2022,6 +2027,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                   "bindings": {name: hex(value) for name, value in GPIO_INPUT_BINDINGS.items()},
                                   "compile_command": gpio_input_command,
                                   "link_command": gpio_input_link}
+        nvic_helper_receipts = []
+        if with_nvic_helpers:
+            nvic_obj = stage / "nvic-helpers-o2.o"
+            nvic_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                            "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                            "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                            "-O2", "-ffunction-sections", "-fdata-sections",
+                            f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                            "-c", str(ROOT / GPIO_INPUT_SOURCE), "-o", str(nvic_obj)]
+            with (stage / "nvic-helpers-compile.log").open("w") as log:
+                subprocess.run(nvic_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            nvic_functions = functions(nvic_obj)
+            for symbol, address, size in NVIC_HELPERS:
+                nvic_offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                nvic_owner = next((region for region in main_accounting["regions"]
+                                   if region["start"] <= nvic_offset and
+                                   nvic_offset + size <= region["end"]), None)
+                if nvic_owner is None or nvic_owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"NVIC helper {symbol} is not stock-backed in baseline")
+                matches = [item for item in nvic_functions if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"NVIC helper {symbol} is not bounded to {size} bytes")
+                expected_ranges = ([{"start": 0, "end": 28, "kind": "code"}]
+                                   if symbol == "nvic_enable_irq_53a414" else
+                                   [{"start": 0, "end": 32, "kind": "code"},
+                                    {"start": 32, "end": 36, "kind": "data"}])
+                if matches[0]["content_ranges"] != expected_ranges:
+                    raise ValueError(f"NVIC helper {symbol} content layout changed")
+                if matches[0]["relocation_records"]:
+                    raise ValueError(f"NVIC helper {symbol} has unexpected stock bindings")
+                body, link_command = link_function(nvic_obj, matches[0], address, {},
+                                                   stage / f"{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"NVIC helper {symbol} linked body changed size")
+                image[nvic_offset:nvic_offset + size] = body
+                providers.append((nvic_offset, size))
+                (stage / f"{symbol}-provider.bin").write_bytes(body)
+                nvic_helper_receipts.append({"source": str(GPIO_INPUT_SOURCE),
+                                             "source_sha256": digest((ROOT / GPIO_INPUT_SOURCE).read_bytes()),
+                                             "symbol": symbol, "address": hex(address), "bytes": size,
+                                             "stock_sha256": digest(stock[nvic_offset:nvic_offset + size]),
+                                             "source_region_sha256": digest(body),
+                                             "content_ranges": expected_ranges,
+                                             "compile_command": nvic_command,
+                                             "link_command": link_command})
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2104,6 +2155,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "codec_pin_write_provider": codec_pin_write_receipt,
             "codec_gpio_selector_provider": codec_gpio_selector_receipt,
             "gpio_input_provider": gpio_input_receipt,
+            "nvic_helper_providers": nvic_helper_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2198,6 +2250,8 @@ if __name__ == "__main__":
                         help="also replace the 150-byte codec GPIO selector function")
     parser.add_argument("--with-gpio-input", action="store_true",
                         help="also replace the 44-byte GPIO input getter function")
+    parser.add_argument("--with-nvic-helpers", action="store_true",
+                        help="also replace the GPIO NVIC enable and priority helper functions")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2213,4 +2267,5 @@ if __name__ == "__main__":
           args.with_syspll_release, args.with_audio_clock_stop,
           args.with_pdm_clock_enable, args.with_i2s_clock_enable,
           args.with_pdm_clock_disable, args.with_codec_pin_write,
-          args.with_codec_gpio_selector, args.with_gpio_input)
+          args.with_codec_gpio_selector, args.with_gpio_input,
+          args.with_nvic_helpers)

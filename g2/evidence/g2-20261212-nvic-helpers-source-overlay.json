@@ -1,0 +1,114 @@
+{
+  "candidate_bundle_sha256": "86cc96588808451353c09cdf73c09cc6883fca0561783eee9df69bee65a0f05a",
+  "candidate_payload_sha256": "f102e20bfb12d540b4bc28de510e9cbf6ec046f48d6006c76e0fc839d1b9be5c",
+  "candidate_report_sha256": "04854af4921b8b66031d65f450e5dd712f8f716954a680b6cc6dbc6bd3f24082",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons observe the specified NVIC register after 25 single steps."
+  ],
+  "milestone": "2.2.6.10 Apollo main GPIO NVIC helper C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866274,
+    "apollo_main_source_built_bytes": 3252
+  },
+  "providers": [
+    {
+      "address": "0x53a414",
+      "bytes": 28,
+      "content_ranges": [
+        {
+          "end": 28,
+          "kind": "code",
+          "start": 0
+        }
+      ],
+      "source_region_sha256": "a5576aea1d88e2d65e1cee16aaa00175c57f7017b5630586e6da6d0ef3d38fcc",
+      "stock_sha256": "a391cb9097862e2ee781626e038ab51cfca02fdb47a5b9a634eab832895a4b66",
+      "symbol": "nvic_enable_irq_53a414"
+    },
+    {
+      "address": "0x53a430",
+      "bytes": 36,
+      "content_ranges": [
+        {
+          "end": 32,
+          "kind": "code",
+          "start": 0
+        },
+        {
+          "end": 36,
+          "kind": "data",
+          "start": 32
+        }
+      ],
+      "source_region_sha256": "913b3036692c995feda500852730f448f9f01f70fbbf6d7f822b920be82ad37b",
+      "stock_sha256": "b5601db3cc7ebf54a4270bc3b51c0a8ae916c6e237ce23da40390e3602d56792",
+      "symbol": "nvic_set_priority_53a430"
+    }
+  ],
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "55ca825a6488faad74fdc0bc98d6c9b5566dea873b62f6b6c6275a6c4fb79353",
+    "direct_cases": [
+      {
+        "candidate_log_sha256": "dec40660cb2ad8588e047b73b40a55b4aedfe8377dccb15e5ac830508420f0f1",
+        "candidate_observed_register": "0x01000000",
+        "case": "enable56",
+        "stock_log_sha256": "11f9b782f27009cfd3578401405683fa4a59ddfd7c0553114b66933fec13a20e",
+        "stock_observed_register": "0x01000000"
+      },
+      {
+        "candidate_log_sha256": "ed116dad6047cbb9d5096361787cbf3f4e6c9f9c3f8a953908aa995d0e463269",
+        "candidate_observed_register": "0x00000000",
+        "case": "enable_neg1",
+        "stock_log_sha256": "d5fb553d8519b9f359093360fc501a2b8b4156eb1669c3547061552dcd35527e",
+        "stock_observed_register": "0x00000000"
+      },
+      {
+        "candidate_log_sha256": "b2eea3bda4b807ce4c9f554e763eb4127f3ad6110d7c0c0000f699085fd7e0b2",
+        "candidate_observed_register": "0x40",
+        "case": "priority56",
+        "stock_log_sha256": "654c2c0062b7c321cbfaedb25ebafb6852dc105da8ec954b6f48e3e83bef4dd2",
+        "stock_observed_register": "0x40"
+      },
+      {
+        "candidate_log_sha256": "60ba0aafdc2dbe00489a4a42e6de5fcc164750b0507aaf8bc05bedddd2ecd825",
+        "candidate_observed_register": "0x40",
+        "case": "priority_neg1",
+        "stock_log_sha256": "617ab34cced112d40140fb256f032fddf2d153749ebac8a4278d0b8408196a18",
+        "stock_observed_register": "0x40"
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/a-46-hal-gpio/hal_gpio.c",
+  "source_provider_bytes": 64,
+  "status": "simulator_verified_hybrid_candidate",
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_gpio_input_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
