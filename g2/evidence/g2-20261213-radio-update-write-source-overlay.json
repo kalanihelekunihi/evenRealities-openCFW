@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 update data-write loop C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_update_write_52ebca",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_update_write.c",
+    "source_sha256": "f457964f9e35034f4db6f9d84014e9504d42321f7c197e6749a0da1fe9214910",
+    "address": "0x52ebca",
+    "bytes": 152,
+    "stock_span_bytes": 180,
+    "source_region_sha256": "f1b0dfec3281b00bc608387d9b001b0722fe782ed77d86faaa30c8e0426b5719",
+    "stock_sha256": "d2185deb18dd6eedc148727d667204c496bdc22eb2b436ac2b4fc01eb37930b5",
+    "stock_bindings": {
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee",
+      "audio_ble_radio_write_command_52eaf8": "0x52eaf8",
+      "audio_ble_radio_write_error_log_77d934": "0x77d934",
+      "audio_ble_radio_writing_log_77d920": "0x77d920",
+      "audio_ble_radio_progress_52eba8": "0x52eba8",
+      "audio_ble_radio_image_rows_52e788": "0x52e788"
+    }
+  },
+  "candidate_payload_sha256": "25ff3b1e9723aa1bcbc0bd0861592bb8a9e5a741707543b5c4084d5593f46021",
+  "candidate_bundle_sha256": "d45fa9f8d5e403f326251c205d1308918e5720e419992c1df552c8e11519a3f4",
+  "ownership": {
+    "apollo_main_source_built_bytes": 11720,
+    "apollo_main_binary_pull_through_bytes": 2857806
+  },
+  "simulator": {
+    "direct_with_common_row_and_write_stubs": {
+      "empty": {
+        "prior": {
+          "log": "radio-update-write-prior-empty.log",
+          "log_sha256": "16e90e1cbe3263feac2957a283ac474088c01ba8763f593d02e752d0f18c16b0",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-write-candidate-empty.log",
+          "log_sha256": "efa3f85d94240bfa9425be0798b3f402aa8fb3eb844ef1d59153a623fd13b06f",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "stub-0": {
+        "prior": {
+          "log": "radio-update-write-prior-stub-0.log",
+          "log_sha256": "60583fe6298ca0eec1c6b8f39a106cf471f5c8d246d1bf344266f334c3deaa91",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_COMMAND', 270544960, 537388544, 248)",
+            "('RADIO_WRITE_COMMAND', 270545208, 537388792, 52)",
+            "('RADIO_WRITE_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-write-candidate-stub-0.log",
+          "log_sha256": "6dc93a64e6c429e0d66907d4eb5bf058b870d994bb048e1335990b77202ce7c0",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_COMMAND', 270544960, 537388544, 248)",
+            "('RADIO_WRITE_COMMAND', 270545208, 537388792, 52)",
+            "('RADIO_WRITE_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "stub-7": {
+        "prior": {
+          "log": "radio-update-write-prior-stub-7.log",
+          "log_sha256": "8387cbe75e01ae9ea6879c9b7a8cf4f3334398bc0f66b2c872ba424656ccd47d",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_COMMAND', 270544960, 537388544, 248)",
+            "('RADIO_WRITE_LOG', 7854388)",
+            "('RADIO_WRITE_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-write-candidate-stub-7.log",
+          "log_sha256": "f414b96770e43b271d6b9ca396793d28ecebc0b07376db484cd9ed723965ad8c",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_COMMAND', 270544960, 537388544, 248)",
+            "('RADIO_WRITE_LOG', 7854388)",
+            "('RADIO_WRITE_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "progress": {
+        "prior": {
+          "log": "radio-update-write-prior-progress.log",
+          "log_sha256": "1607bcb8de66e3ab7ddff9cf1d603718c737ce7717b3eeee9704e2901a130d79",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_COMMAND', 270544960, 537388544, 248)",
+            "('RADIO_WRITE_PROGRESS', 248, 300)",
+            "('RADIO_WRITE_COMMAND', 270545208, 537388792, 52)",
+            "('RADIO_WRITE_PROGRESS', 300, 300)",
+            "('RADIO_WRITE_LOG', 7883712)",
+            "('RADIO_WRITE_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-write-candidate-progress.log",
+          "log_sha256": "ea9b95d4aa95ef2ab65e905fa33a6d280d9383dec0eaa3846d04bf42ef772864",
+          "trace_through_return": [
+            "('RADIO_WRITE_LOG', 7854368)",
+            "('RADIO_WRITE_COMMAND', 270544960, 537388544, 248)",
+            "('RADIO_WRITE_PROGRESS', 248, 300)",
+            "('RADIO_WRITE_COMMAND', 270545208, 537388792, 52)",
+            "('RADIO_WRITE_PROGRESS', 300, 300)",
+            "('RADIO_WRITE_LOG', 7883712)",
+            "('RADIO_WRITE_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "radio-update-write-named-strings-boot-4s.log",
+      "log_sha256": "7fc142673f59c3378ef1f3869a14d296f061348ee1fc8dd9e5d9e413aead5c88",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "fa73962fbfa228a8eaf7666438c22f9b547bd17f4d7493df402627d0d068d24c",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_crc_remote_bundle_sha256": "cb59fa33b0d3c1642afec6fc9050e2c351a565b42336691f66cd7379983b662b",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 141,
+    "changed_range": [
+      "0xf6bcc",
+      "0xf6c62"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payloads compiled; zero failures, zero duplicate strong symbols, no manifest drift; build/sources-radio-update-write-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The 152-byte compiled function occupies part of the 180-byte stock span; 28 trailing bytes retain baseline ownership.",
+    "The C-defined start and error log strings bind to stock ROM data addresses in this hybrid build.",
+    "The focused direct cases use the same simulator-only row and write stubs in both images; ordinary boot uses the real dependencies.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

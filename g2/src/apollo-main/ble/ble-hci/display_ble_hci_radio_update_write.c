@@ -5,13 +5,13 @@ extern uint32_t audio_ble_radio_image_rows_52e788(uint32_t *,uint32_t *,uint32_t
 extern int32_t audio_ble_radio_write_command_52eaf8(void *,uint32_t,const void *,uint32_t);
 extern void audio_ble_radio_progress_52eba8(uint32_t,uint32_t);
 extern void audio_ble_hci_boot_log_4733ee(const char *,...);
-static const char writing[]="Writing data...\r\n"; /* stock 0x77d920 */
-static const char write_error[]="Write data error.\n"; /* stock 0x77d934 */
+const char audio_ble_radio_writing_log_77d920[]="Writing data...\r\n"; /* stock 0x77d920 */
+const char audio_ble_radio_write_error_log_77d934[]="Write data error.\n"; /* stock 0x77d934 */
 int32_t audio_ble_radio_update_write_52ebca(void *context,uint32_t total_size) {
     uint32_t count=0u,rows=0u,written=0u;
     int32_t result=0;
     (void)audio_ble_radio_image_rows_52e788(&count,&rows,0u,0u);
-    audio_ble_hci_boot_log_4733ee(writing);
+    audio_ble_hci_boot_log_4733ee(audio_ble_radio_writing_log_77d920);
     for(uint8_t i=0u;i<count;i++) {
         const uint32_t *row=*(const uint32_t *const *)(uintptr_t)(rows+4u*i);
         uintptr_t data=(uintptr_t)row[0];
@@ -21,7 +21,7 @@ int32_t audio_ble_radio_update_write_52ebca(void *context,uint32_t total_size) {
             result=audio_ble_radio_write_command_52eaf8(context,destination,
                                                            (const void *)data,chunk);
             if(result!=0) {
-                audio_ble_hci_boot_log_4733ee(write_error);
+                audio_ble_hci_boot_log_4733ee(audio_ble_radio_write_error_log_77d934);
                 return result;
             }
             destination+=chunk;data+=chunk;remaining-=chunk;written+=chunk;
