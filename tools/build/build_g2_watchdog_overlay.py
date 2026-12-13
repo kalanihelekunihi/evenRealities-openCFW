@@ -646,6 +646,12 @@ RADIO_RECONFIGURE_CELLS = (
     ("audio_ble_radio_tune_52e5f2", 0x52E5F2, 24, 32,
      {"g2_stock_ram_20074228": 0x20074228}),
 )
+RADIO_ERASE_INFO_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_erase_info.c")
+RADIO_ERASE_INFO_SYMBOL = "audio_ble_radio_erase_info_52e948"
+RADIO_ERASE_INFO_ADDRESS = 0x52E948
+RADIO_ERASE_INFO_SIZE = 98
+RADIO_ERASE_INFO_SPAN = 108
+RADIO_ERASE_INFO_BINDINGS = {"audio_ble_radio_exchange_52e612": 0x52E612}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -741,7 +747,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_pin_reset: bool = False,
           with_radio_exchange_receive: bool = False,
           with_radio_command_exchange: bool = False,
-          with_radio_reconfigure_cells: bool = False) -> None:
+          with_radio_reconfigure_cells: bool = False,
+          with_radio_erase_info: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -904,6 +911,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio command exchange requires the preceding receive overlay")
     if with_radio_reconfigure_cells and not with_radio_command_exchange:
         raise ValueError("Radio reconfiguration cells require the preceding command overlay")
+    if with_radio_erase_info and not with_radio_reconfigure_cells:
+        raise ValueError("Radio info erase requires the preceding configuration cells overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4553,6 +4562,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                        for key, value in bindings.items()},
                     "compile_command": compile_command, "link_command": link_command,
                 })
+        radio_erase_info_receipt = None
+        if with_radio_erase_info:
+            offset = WRAPPER_SIZE + RADIO_ERASE_INFO_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_ERASE_INFO_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio info erase is not stock-backed")
+            obj = stage / "radio-erase-info.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_ERASE_INFO_SOURCE), "-o", str(obj)]
+            with (stage / "radio-erase-info-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_ERASE_INFO_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_ERASE_INFO_SIZE:
+                raise ValueError("Radio info erase is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_ERASE_INFO_SIZE, "kind": "code"}]:
+                raise ValueError("Radio info erase layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_ERASE_INFO_BINDINGS):
+                raise ValueError("Radio info erase bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_ERASE_INFO_ADDRESS,
+                RADIO_ERASE_INFO_BINDINGS, stage / "radio-erase-info-linked")
+            if len(body) != RADIO_ERASE_INFO_SIZE:
+                raise ValueError("Radio info erase linked body changed size")
+            image[offset:offset + RADIO_ERASE_INFO_SIZE] = body
+            providers.append((offset, RADIO_ERASE_INFO_SIZE))
+            (stage / "radio-erase-info-provider.bin").write_bytes(body)
+            radio_erase_info_receipt = {
+                "symbol": RADIO_ERASE_INFO_SYMBOL,
+                "source": str(RADIO_ERASE_INFO_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_ERASE_INFO_SOURCE).read_bytes()),
+                "address": hex(RADIO_ERASE_INFO_ADDRESS),
+                "bytes": RADIO_ERASE_INFO_SIZE,
+                "stock_span_bytes": RADIO_ERASE_INFO_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_ERASE_INFO_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_ERASE_INFO_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -4677,6 +4736,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_exchange_receive_provider": radio_exchange_receive_receipt,
             "radio_command_exchange_provider": radio_command_exchange_receipt,
             "radio_reconfigure_cells_providers": radio_reconfigure_cells_receipts,
+            "radio_erase_info_provider": radio_erase_info_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4855,6 +4915,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio command exchange")
     parser.add_argument("--with-radio-reconfigure-cells", action="store_true",
                         help="also replace EM9305 radio configuration RAM cells")
+    parser.add_argument("--with-radio-erase-info", action="store_true",
+                        help="also replace EM9305 radio info-page erase command")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4891,4 +4953,5 @@ if __name__ == "__main__":
           args.with_radio_context_check, args.with_radio_context_setup,
           args.with_radio_reset_wait, args.with_radio_recover_pulse,
           args.with_radio_pin_reset, args.with_radio_exchange_receive,
-          args.with_radio_command_exchange, args.with_radio_reconfigure_cells)
+          args.with_radio_command_exchange, args.with_radio_reconfigure_cells,
+          args.with_radio_erase_info)

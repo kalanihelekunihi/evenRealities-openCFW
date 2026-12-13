@@ -6,8 +6,11 @@ int32_t audio_ble_radio_erase_info_52e948(void *context,uint32_t page,
                                            uint32_t count) {
     uint8_t packet[0x100u];
     uint8_t response[0x10u];
-    __builtin_memset(packet,0,sizeof(packet));
-    __builtin_memset(response,0,sizeof(response));
+    /* Keep both stack buffers zeroed without an out-of-span memclr call. */
+    volatile uint32_t *clear_packet=(volatile uint32_t *)(void *)packet;
+    for(uint32_t i=0;i<sizeof(packet)/sizeof(uint32_t);i++)clear_packet[i]=0u;
+    volatile uint32_t *clear_response=(volatile uint32_t *)(void *)response;
+    for(uint32_t i=0;i<sizeof(response)/sizeof(uint32_t);i++)clear_response[i]=0u;
     packet[0]=1u;packet[1]=7u;packet[2]=0xfdu;packet[3]=2u;
     packet[4]=(uint8_t)page;packet[5]=(uint8_t)count;
     uint32_t received=0u;
