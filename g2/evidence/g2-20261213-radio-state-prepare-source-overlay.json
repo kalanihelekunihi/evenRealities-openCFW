@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio watchdog preparation C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_state_prepare_5118e0",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_mode.c",
+    "source_sha256": "ff91d0b4c06566d928238ec87cd9193b920f329d29474cfa1e1ff5675342dcc7",
+    "address": "0x5118e0",
+    "bytes": 4,
+    "stock_span_bytes": 4,
+    "stock_sha256": "444217aa12e3bee92179d812b5459d1b701083ffd1385f97c36d4a173877b404",
+    "source_region_sha256": "76e5fb949393b5036c8ec09720efaae3be55fa1b95b3597537d4951391f0281f",
+    "stock_bindings": {
+      "audio_ble_npmx_kick_watchdog_5118e8": "0x5118e8"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_mode.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-t29n7ct6/radio-state-prepare.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-t29n7ct6/radio-state-prepare-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-t29n7ct6/radio-state-prepare-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-t29n7ct6/radio-state-prepare.o",
+      "--defsym=audio_ble_npmx_kick_watchdog_5118e8=0x5118e8"
+    ]
+  },
+  "candidate_payload_sha256": "9573b470a43bd13a68afe75488d5914dc2e1d670307c8d312f565e4494383c15",
+  "candidate_bundle_sha256": "fadca9b4c5fc35058d9657b4b1a8ebbb5690835bc10972bad290d33d5f6d4ee5",
+  "ownership": {
+    "apollo_main_source_built_bytes": 14860,
+    "apollo_main_binary_pull_through_bytes": 2854666
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-state-prepare-boot-4s.log",
+      "log_sha256": "e5cc8ec96493fc4e32a37d13af2b8c986d53516493008ddd0c392c2dd6354afd",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "direct_watchdog_call": {
+      "prior": {
+        "log": "radio-state-prepare-prior.log",
+        "log_sha256": "d51ee471fd66e0411b61c586153d4edf740ddab81c36cb25699edb901a99baa6",
+        "trace_through_first_return": [
+          "('PREPARE_KICK', 305419896)",
+          "('PREPARE_RETURN', 0)"
+        ]
+      },
+      "candidate": {
+        "log": "radio-state-prepare-candidate.log",
+        "log_sha256": "6600e0dffa133a3736b716080f9934b2d663a4140868f4c13a389808efbe7fb4",
+        "trace_through_first_return": [
+          "('PREPARE_KICK', 305419896)",
+          "('PREPARE_RETURN', 0)"
+        ]
+      },
+      "trace_match": true
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "92f4c2cb64eaac6cb35f1294437a3b00b372c7863f622bd392f704eba5047bfa",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 4,
+    "changed_range": [
+      "0xd98e0",
+      "0xd98e3"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "pass: build/sources-radio-state-prepare-20261213/report.json, 7 G2 and 3 R1 payloads, no known failures or duplicate strong symbols, manifests stable"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 4 of the 8 stock function bytes; the remaining 4 bytes retain stock ownership.",
+    "The watchdog kick dependency remains stock-backed; direct calls use an identical simulator-only child stub.",
+    "The wrapper is void at its callers; its C tail call preserves the observed child call and return trace.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
