@@ -1,0 +1,102 @@
+{
+  "bindings": {
+    "g2_codec_pin_function": "0x480f0c",
+    "g2_pdm_clock_pin_50": "0x2007421c",
+    "g2_pdm_clock_pin_51": "0x20074220"
+  },
+  "candidate_bundle_sha256": "f6c3ef124190aca63691ad53a1f995cf530e6a2de5eb2bfba24b07e2645b4819",
+  "candidate_payload_sha256": "8fef0aa66c153571fcb373635f6ef2c94ef8584baa222bde075b9510f48fb2f1",
+  "candidate_report_sha256": "d3e6389cab3c6041f2a173aee929f63f7c79cc103ce51677fde6b62d095876ea",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 2,
+    "source_code_bytes": 28,
+    "source_constant_data_bytes": 8
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 2 bytes of the stock function span remain binary pull-through; they are not reached from the C entry in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct pin-call comparisons stop at the first function return for each case; additional single-step hooks after return are probe artifacts."
+  ],
+  "milestone": "2.2.6.10 Apollo main PDM clock enable consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866768,
+    "apollo_main_source_built_bytes": 2758
+  },
+  "provider_address": "0x4c31d8",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "e739f46c6522967b818c82843ce2d0d81f247602316d54d10b9389b66a01e00f",
+    "candidate_cases_log_sha256": "bf1ba3cacb79c63461ad183dc0fdb84df77c7f8d4e68d82fe215760f5e7b3a05",
+    "direct_cases": [
+      {
+        "candidate_pins": [
+          [
+            50,
+            309
+          ],
+          [
+            51,
+            582
+          ]
+        ],
+        "case": "group_0",
+        "stock_pins": [
+          [
+            50,
+            309
+          ],
+          [
+            51,
+            582
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [],
+        "case": "group_1",
+        "stock_pins": []
+      },
+      {
+        "candidate_pins": [],
+        "case": "group_4",
+        "stock_pins": []
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_cases_log_sha256": "c06177193e5ba50485eded4f4a34044dc37976851960c17951cf593629df8d3d",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/drivers/codec-host/codec-pdm/codec-pdm-clock/clock.c",
+  "source_provider_bytes": 36,
+  "source_region_sha256": "fd8beb49a80351ede58ce088618ec545c414bb331720a1edeab26dc30730c61d",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 38,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_audio_clock_stop_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
