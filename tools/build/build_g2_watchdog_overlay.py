@@ -972,6 +972,16 @@ BLE_CALC128_FUNCTIONS = (
     ("Calc128Cpy64", 0x542A52, 10, {"memcpy": 0x439BE4}),
     ("Calc128Xor", 0x542A60, 26, {}),
 )
+BLE_WSF_MSG_SOURCE = Path("third-party/upstream/cordio/wsf/sources/targets/baremetal/wsf_msg.c")
+BLE_WSF_MSG_GENERATED = "cordio/wsf/sources/port/freertos/wsf_msg.c"
+BLE_WSF_MSG_SYMBOL = "WsfMsgSend"
+BLE_WSF_MSG_ADDRESS = 0x4BF9BA
+BLE_WSF_MSG_SIZE = 28
+BLE_WSF_MSG_BINDINGS = {
+    "WsfTaskMsgQueue": 0x52B97C,
+    "WsfMsgEnq": 0x4BF9DE,
+    "WsfTaskSetReady": 0x52B95E,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1104,7 +1114,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_stack_state2: bool = False,
           with_ble_stack_state0: bool = False,
           with_ble_stack_shift1: bool = False,
-          with_ble_calc128_trio: bool = False) -> None:
+          with_ble_calc128_trio: bool = False,
+          with_ble_wsf_msg_send: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1341,6 +1352,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE stack key shift requires the preceding state-zero overlay")
     if with_ble_calc128_trio and not with_ble_stack_shift1:
         raise ValueError("BLE Calc128 helpers require the preceding key shift overlay")
+    if with_ble_wsf_msg_send and not with_ble_calc128_trio:
+        raise ValueError("BLE WSF message send requires the preceding Calc128 overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -6855,6 +6868,71 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": compile_command,
                     "link_command": link_command,
                 })
+        ble_wsf_msg_receipt = None
+        if with_ble_wsf_msg_send:
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            generated = [item for item in manifest["generated"]
+                         if item["output"] == BLE_WSF_MSG_GENERATED]
+            if len(generated) != 1 or generated[0]["from"] != str(BLE_WSF_MSG_SOURCE):
+                raise ValueError("BLE WSF message source recipe changed")
+            source_text = (ROOT / BLE_WSF_MSG_SOURCE).read_text()
+            for old, new in generated[0]["replace"]:
+                if source_text.count(old) != 1:
+                    raise ValueError("BLE WSF message source replacement changed")
+                source_text = source_text.replace(old, new, 1)
+            source = stage / "ble-wsf-msg.c"
+            source.write_text(source_text)
+            unit = [item for item in manifest["units"]
+                    if item["source"] == "{gen}/" + BLE_WSF_MSG_GENERATED]
+            if len(unit) != 1 or unit[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("BLE WSF message source unit changed")
+            profile = [flag.replace("{root}", str(ROOT))
+                       for flag in manifest["profiles"][unit[0]["profile"]]]
+            obj = stage / "ble-wsf-msg.o"
+            compile_command = ["clang", *profile, *unit[0]["flags"], "-Oz",
+                               "-mpure-code", "-fno-optimize-sibling-calls",
+                               "-c", str(source), "-o", str(obj)]
+            with (stage / "ble-wsf-msg-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == BLE_WSF_MSG_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != BLE_WSF_MSG_SIZE:
+                raise ValueError("BLE WSF message send is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": BLE_WSF_MSG_SIZE, "kind": "code"}]:
+                raise ValueError("BLE WSF message send layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(BLE_WSF_MSG_BINDINGS):
+                raise ValueError("BLE WSF message send bindings changed")
+            offset = WRAPPER_SIZE + BLE_WSF_MSG_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_MSG_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF message send is not stock-backed")
+            body, link_command = link_function(
+                obj, matches[0], BLE_WSF_MSG_ADDRESS, BLE_WSF_MSG_BINDINGS,
+                stage / "ble-wsf-msg-linked")
+            if len(body) != BLE_WSF_MSG_SIZE:
+                raise ValueError("BLE WSF message send body changed size")
+            image[offset:offset + BLE_WSF_MSG_SIZE] = body
+            providers.append((offset, BLE_WSF_MSG_SIZE))
+            (stage / "ble-wsf-msg-provider.bin").write_bytes(body)
+            ble_wsf_msg_receipt = {
+                "symbol": BLE_WSF_MSG_SYMBOL,
+                "source": str(BLE_WSF_MSG_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_MSG_SOURCE).read_bytes()),
+                "generated_sha256": digest(source_text.encode()),
+                "address": hex(BLE_WSF_MSG_ADDRESS),
+                "bytes": BLE_WSF_MSG_SIZE,
+                "stock_span_bytes": BLE_WSF_MSG_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_MSG_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in BLE_WSF_MSG_BINDINGS.items()},
+                "compile_command": compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7016,6 +7094,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_stack_state0_provider": ble_stack_state0_receipt,
             "ble_stack_shift1_provider": ble_stack_shift1_receipt,
             "ble_calc128_providers": ble_calc128_receipts,
+            "ble_wsf_msg_send_provider": ble_wsf_msg_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -7268,6 +7347,8 @@ if __name__ == "__main__":
                         help="also replace BLE stack CMAC key shift")
     parser.add_argument("--with-ble-calc128-trio", action="store_true",
                         help="also replace three BLE Calc128 helpers")
+    parser.add_argument("--with-ble-wsf-msg-send", action="store_true",
+                        help="also replace BLE WSF message send")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -7323,4 +7404,4 @@ if __name__ == "__main__":
           args.with_ble_subsystem_init, args.with_ble_privacy_start,
           args.with_ble_hci_core_init, args.with_ble_stack_state2,
           args.with_ble_stack_state0, args.with_ble_stack_shift1,
-          args.with_ble_calc128_trio)
+          args.with_ble_calc128_trio, args.with_ble_wsf_msg_send)
