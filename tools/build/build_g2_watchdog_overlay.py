@@ -427,6 +427,22 @@ IOM_RADIO_CONFIG_FUNCTIONS = (
       "audio_ble_vendor_irq_on_47f7ae": 0x47F7AE,
       "audio_ble_vendor_irq_enable_4c4530": 0x4C4530}),
 )
+IOM_TRANSFER_LOOP_FUNCTIONS = (
+    ("audio_ble_vendor_receive_55cc1c",
+     Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_receive.c"),
+     0x55CC1C, 632, 786, 620),
+    ("audio_ble_vendor_send_55cf40",
+     Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_send.c"),
+     0x55CF40, 600, 774, 588),
+)
+IOM_TRANSFER_LOOP_BINDINGS = {
+    "audio_ble_vendor_transfer_guard_55c1e0": 0x55C1E0,
+    "audio_ble_vendor_wait_480826": 0x480826,
+    "audio_ble_vendor_transfer_encode_55bce8": 0x55BCE8,
+    "audio_ble_vendor_yield_4807a0": 0x4807A0,
+    "audio_ble_vendor_finish_55bd70": 0x55BD70,
+    "audio_ble_vendor_recover_55bdac": 0x55BDAC,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -503,7 +519,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_iom_cq_reset: bool = False,
           with_iom_divider: bool = False,
           with_iom_recover: bool = False,
-          with_iom_radio_config: bool = False) -> None:
+          with_iom_radio_config: bool = False,
+          with_iom_transfer_loops: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -628,6 +645,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("IOM recovery requires the preceding divider overlay")
     if with_iom_radio_config and not with_iom_recover:
         raise ValueError("IOM radio configuration requires the preceding recovery overlay")
+    if with_iom_transfer_loops and not with_iom_radio_config:
+        raise ValueError("IOM transfer loops require the preceding radio configuration overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3326,6 +3345,53 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                     "compile_command": compile_command, "link_command": link_command,
                 })
+        iom_transfer_loop_receipts = []
+        if with_iom_transfer_loops:
+            for symbol, source, address, size, span, code_end in IOM_TRANSFER_LOOP_FUNCTIONS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"IOM transfer loop {symbol} is not stock-backed")
+                obj = stage / f"iom-transfer-loop-{symbol}.o"
+                compile_command = ["clang", "--target=arm-none-eabi",
+                                   "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                                   "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                                   "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                                   "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                                   "-I", str(ROOT / "g2/src/apollo-main/include"),
+                                   "-c", str(ROOT / source), "-o", str(obj)]
+                with (stage / f"iom-transfer-loop-{symbol}-compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                matches = [item for item in functions(obj) if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"IOM transfer loop {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": code_end, "kind": "code"},
+                        {"start": code_end, "end": size, "kind": "data"}]:
+                    raise ValueError(f"IOM transfer loop {symbol} layout changed")
+                if set(matches[0]["relocation_symbols"]) != set(IOM_TRANSFER_LOOP_BINDINGS):
+                    raise ValueError(f"IOM transfer loop {symbol} bindings changed")
+                body, link_command = link_function(
+                    obj, matches[0], address, IOM_TRANSFER_LOOP_BINDINGS,
+                    stage / f"iom-transfer-loop-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"IOM transfer loop {symbol} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"iom-transfer-loop-{symbol}-provider.bin").write_bytes(body)
+                iom_transfer_loop_receipts.append({
+                    "symbol": symbol, "source": str(source),
+                    "source_sha256": digest((ROOT / source).read_bytes()),
+                    "address": hex(address), "bytes": size, "stock_span_bytes": span,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {key: hex(value)
+                                       for key, value in IOM_TRANSFER_LOOP_BINDINGS.items()},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3431,6 +3497,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "iom_divider_providers": iom_divider_receipts,
             "iom_recover_provider": iom_recover_receipt,
             "iom_radio_config_providers": iom_radio_config_receipts,
+            "iom_transfer_loop_providers": iom_transfer_loop_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -3571,6 +3638,8 @@ if __name__ == "__main__":
                         help="also replace IOM transfer error recovery")
     parser.add_argument("--with-iom-radio-config", action="store_true",
                         help="also replace IOM radio configuration and power control")
+    parser.add_argument("--with-iom-transfer-loops", action="store_true",
+                        help="also replace IOM receive and send loops")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3598,4 +3667,4 @@ if __name__ == "__main__":
           args.with_iom_lifecycle, args.with_iom_transfer_helpers,
           args.with_iom_control_helpers, args.with_iom_cq_reset,
           args.with_iom_divider, args.with_iom_recover,
-          args.with_iom_radio_config)
+          args.with_iom_radio_config, args.with_iom_transfer_loops)

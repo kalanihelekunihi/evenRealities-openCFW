@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM receive and send C overlays",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "symbol": "audio_ble_vendor_receive_55cc1c",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_receive.c",
+      "source_sha256": "48c30ed12843f5ff0f719e61f1fb477029bb965c60c3de6807ee7081ce882f3b",
+      "address": "0x55cc1c",
+      "bytes": 632,
+      "stock_span_bytes": 786,
+      "source_region_sha256": "a3c85378de129bd1ee6b038668007ad6689299be2afad55f072bbfa7c540ccd4",
+      "stock_bindings": {
+        "audio_ble_vendor_transfer_guard_55c1e0": "0x55c1e0",
+        "audio_ble_vendor_wait_480826": "0x480826",
+        "audio_ble_vendor_transfer_encode_55bce8": "0x55bce8",
+        "audio_ble_vendor_yield_4807a0": "0x4807a0",
+        "audio_ble_vendor_finish_55bd70": "0x55bd70",
+        "audio_ble_vendor_recover_55bdac": "0x55bdac"
+      },
+      "remaining_stock_bytes_in_span": 154,
+      "compiled_layout": [
+        {
+          "start": 0,
+          "end": 620,
+          "kind": "code"
+        },
+        {
+          "start": 620,
+          "end": 632,
+          "kind": "data"
+        }
+      ]
+    },
+    {
+      "symbol": "audio_ble_vendor_send_55cf40",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_send.c",
+      "source_sha256": "2f9051f140503170c784ba6d3c68a182e83ae70377800e6da7859f4a8f2f689b",
+      "address": "0x55cf40",
+      "bytes": 600,
+      "stock_span_bytes": 774,
+      "source_region_sha256": "dec777375674e96429e766137edd5bd56338b963a8c13e9f809d2858b37a6edd",
+      "stock_bindings": {
+        "audio_ble_vendor_transfer_guard_55c1e0": "0x55c1e0",
+        "audio_ble_vendor_wait_480826": "0x480826",
+        "audio_ble_vendor_transfer_encode_55bce8": "0x55bce8",
+        "audio_ble_vendor_yield_4807a0": "0x4807a0",
+        "audio_ble_vendor_finish_55bd70": "0x55bd70",
+        "audio_ble_vendor_recover_55bdac": "0x55bdac"
+      },
+      "remaining_stock_bytes_in_span": 174,
+      "compiled_layout": [
+        {
+          "start": 0,
+          "end": 588,
+          "kind": "code"
+        },
+        {
+          "start": 588,
+          "end": 600,
+          "kind": "data"
+        }
+      ]
+    }
+  ],
+  "candidate_payload_sha256": "246b9f229c7a7d70a7457054e6080835a25a905f96564699529ac27613a369be",
+  "candidate_bundle_sha256": "3d70f486774ddbd87f7e39afcbde9e775d8380b7f3b93db87dd590c37bbc8e42",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9040,
+    "apollo_main_binary_pull_through_bytes": 2860486
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "function": "receive",
+        "case": "null_row",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 2, 0, 0)",
+        "stock_log_sha256": "304b627cba5e0c8c3e27525ca83d026399afe3afd654eda769fe537c47130468",
+        "candidate_log_sha256": "56e982d0cf196deb0fbc1a740d7a5ef7fa400346a4b65de0375875c6791c7343"
+      },
+      {
+        "function": "receive",
+        "case": "bad_magic",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 2, 0, 0)",
+        "stock_log_sha256": "a5828eb1e5d077a33a9a0d0522681d9aab4a83c02d25a8b7ea23d5294d5a341c",
+        "candidate_log_sha256": "e19ffdc4d596f190455188218e74c877f74f7bd6fd1439752a1d9807a2fe7969"
+      },
+      {
+        "function": "receive",
+        "case": "null_desc",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 6, 0, 0)",
+        "stock_log_sha256": "6a560ea1851650726e853228cfa505b5000d592a14be29e16e6312b16e697a8a",
+        "candidate_log_sha256": "662dea546cc4ddba2ba3ee243bd54585a0d8467969d12e2fde1f870f5fe13a21"
+      },
+      {
+        "function": "receive",
+        "case": "invalid_type",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 7, 2, 0)",
+        "stock_log_sha256": "f450dd3add10a526a37e36e8296dd04cd34c152a7e389a923db2124dda53912f",
+        "candidate_log_sha256": "1763257235706cce1b4676645a16089b237a4cb116bb5ee7a4ffa3ccf8e0df5f"
+      },
+      {
+        "function": "receive",
+        "case": "bad_size",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 6, 0, 0)",
+        "stock_log_sha256": "3debd437d09de7e337b82f08e6184eddcfc412ca63a4d7cbbc5763ffc6fa4830",
+        "candidate_log_sha256": "00d0da85273d3f06d3972d8926748f4fac94ff45838a53d03e6bf5e04a08e408"
+      },
+      {
+        "function": "receive",
+        "case": "busy",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 7, 0, 0)",
+        "stock_log_sha256": "8b6e3db4b5208cbf7f5e292c078b31bd718b93c4d09b0ca3a7415f989039f363",
+        "candidate_log_sha256": "3730d98caf05ce301ea32a55f54bb31949c61bac6e8617264598672d203bb539"
+      },
+      {
+        "function": "receive",
+        "case": "zero_length",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 0, 0, 0)",
+        "stock_log_sha256": "4199af7e3a645470f34e6c0cbb508773ef11fe1c23e54d4d04d1dfaf8ba9975d",
+        "candidate_log_sha256": "b62fb5d8df928dcd3d1e244328818ae5dd20b9381273a89f9aa1a0d74c6ce771"
+      },
+      {
+        "function": "send",
+        "case": "null_row",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 2, 0, 0)",
+        "stock_log_sha256": "d1f7253d3379e3c116beebad8ec3993bd0459265b52ccb7d27285649664526d2",
+        "candidate_log_sha256": "998d80546691ea82061ec3fb17a6aa2756a48940e75df80c31bb77fd37288f01"
+      },
+      {
+        "function": "send",
+        "case": "bad_magic",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 2, 0, 0)",
+        "stock_log_sha256": "a57347b2ac1c030325b7e02d9a1c3145f8c7e3ac2667147e8e3c5ccd5c5cdc07",
+        "candidate_log_sha256": "0d5c7166c13c9b1bd10fa81eb584c1b81a04935c90c14d0499b541b9f33436ec"
+      },
+      {
+        "function": "send",
+        "case": "null_desc",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 6, 0, 0)",
+        "stock_log_sha256": "b53c6d1785ec3c36b22a07d233d24e2879ec7575f7c3c7d18fcdfdffa18f1522",
+        "candidate_log_sha256": "7eac4526d4c546a6d782fbe901d36f527384873623234cac7c0f624d0cf17f63"
+      },
+      {
+        "function": "send",
+        "case": "invalid_type",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 7, 0, 0)",
+        "stock_log_sha256": "c7d137294add47dc21b42ba5f18fb2f564c433528bb44c2aa9cfede26b20a537",
+        "candidate_log_sha256": "0156c55403b59ec4247c8e19742deba76493e14173ab95852af01fc84493a288"
+      },
+      {
+        "function": "send",
+        "case": "bad_size",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 6, 2, 0)",
+        "stock_log_sha256": "23eeb302407977c20310b4a9cfc9d7fdeadda84ee4a4040dc2fd4fd3c5435871",
+        "candidate_log_sha256": "fa4892419965d51f1313fbe8353bc30b8681e81b9e648049bc78491eaea0a1ca"
+      },
+      {
+        "function": "send",
+        "case": "busy",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 7, 2, 0)",
+        "stock_log_sha256": "55dd1e8263dd4d3ff35416df473163f7f3c67476d86353930502176226e397ac",
+        "candidate_log_sha256": "4340e40aa64cff8fb764e4532d96b743de316e18ad15ed8742148f332e021328"
+      },
+      {
+        "function": "send",
+        "case": "zero_length",
+        "first_return": "('IOM_TRANSFER_LOOP_RETURN', 0, 2, 0)",
+        "stock_log_sha256": "ba33eee998d855a97f15bba46c4044fcad01a83b6d6b39b78d3d5a9e9c4e9baa",
+        "candidate_log_sha256": "ebc03d85e9301dccb91532d3cf19043b20c69f5c6b934259cc77e1b22518845b"
+      }
+    ],
+    "enabled_receive": {
+      "function": "receive",
+      "case": "four_byte-enabled",
+      "first_return": "('IOM_TRANSFER_LOOP_RETURN', 134217728, 0, 0)",
+      "stock_log_sha256": "000ceca3ab82099382f6d0fbf9f28de27b02e12318037066a526b73aa2b5d499",
+      "candidate_log_sha256": "d48b1c6e5f1d584f7c3ec161dc7bb5bb27ca5f07033ce964c31c15e6838fe96a",
+      "boundary": "I2C controller error; no successful peripheral data exchange"
+    },
+    "send_nonzero_unverified": [
+      {
+        "function": "send",
+        "case": "four_byte",
+        "stock_return_observed": false,
+        "candidate_return_observed": false,
+        "stock_log_sha256": "720d5ac32b6eca86fb9b6513cf2f85f0b073a9ae654c7402edf61a7c8c43cf63",
+        "candidate_log_sha256": "cb1bca491fea597128f373f29d16073d38c341a06530084b3e7b1763814eb97f"
+      },
+      {
+        "function": "send",
+        "case": "four_byte-enabled",
+        "stock_return_observed": false,
+        "candidate_return_observed": false,
+        "stock_log_sha256": "52d38cc2f0d99255c98be042a79e161e5c83edaa548d1a4b1f29102df503b4f1",
+        "candidate_log_sha256": "88ace024d7f24fc5168ff0e28c88c493d24edba19fca631b8b63cd53afee3d6e"
+      }
+    ],
+    "boot_log_sha256": "3ac855cd4bedc2d8c88c8a8de5210cec6d5ef7cb5bd572b475ae0395c32092b6",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true,
+    "enabled_send": {
+      "function": "send",
+      "case": "four_byte_iom6_clocked",
+      "stock_first_return": "('IOM_TRANSFER_LOOP_RETURN', 0, 2, 0)",
+      "candidate_first_return": "('IOM_TRANSFER_LOOP_RETURN', 0, 2, 0)",
+      "stock_spi_bytes_while_controller_in_reset": 8,
+      "candidate_spi_bytes_while_controller_in_reset": 8,
+      "stock_log_sha256": "5699077324ccb1c42dd8d6f62ea15f9477412d8387271f688c6e00a6ea4d467b",
+      "candidate_log_sha256": "be537212e92bad1300a0d55351ba368791d32ef30a0f7e6c9861dd1db4959466",
+      "boundary": "The simulator clocked bytes on IOM6 but the EM9305 model was in reset; no successful controller exchange is claimed."
+    }
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  },
+  "regression": {
+    "prior_iom_radio_config_bundle_sha256": "4f973365ee0ac0b8475b291ba560a52a6e913a3be7bcc19644252a6956629ca5",
+    "prior_image_exact_outside_two_function_spans": true,
+    "changed_mainapp_bytes": 1186,
+    "all_changes_within_two_iom_transfer_loop_providers": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "The IOM0 nonzero SPI probes did not return for stock or candidate; an IOM6 clocked transfer matched first return and byte count while its EM9305 model was in reset.",
+    "Enabled I2C receive matched the stock controller error but no successful peripheral exchange was observed.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
