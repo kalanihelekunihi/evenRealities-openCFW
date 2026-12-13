@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main pin configuration C and GPIO state write byte dispatch correction",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "name": "gpio_state_write",
+      "source": "g2/src/apollo-main/hal/a-46-hal-gpio/gpio_state_write.c",
+      "source_sha256": "e7ba2bd355ea4ed25c3986102485fa1d04769566134023091003c630f5e8881e",
+      "address": "0x480fd6",
+      "source_code_bytes": 108,
+      "source_region_sha256": "155b97c877b19fdda75d5fad752cca9576c558d3fbbe2be074d21fcf15d09c93",
+      "stock_span_bytes": 218,
+      "remaining_stock_bytes_in_span": 110,
+      "bindings": {}
+    },
+    {
+      "name": "gpio_pinconfig",
+      "source": "g2/src/apollo-main/hal/a-46-hal-gpio/gpio_pinconfig.c",
+      "source_sha256": "9b4e0c604d2495d19df2169ac370f2bc18d907ccc3500eb4004f3386427c7fbe",
+      "address": "0x480f0c",
+      "source_code_bytes": 116,
+      "source_region_sha256": "1efac00f468d3b7ed58c4b87e1508979258cefe14cff610b3c6495d7adace0ee",
+      "stock_span_bytes": 126,
+      "remaining_stock_bytes_in_span": 10,
+      "bindings": {
+        "g_gpio_ds_ext": "0x768ba8",
+        "g_gpio_ds_capable": "0x768bc4"
+      }
+    }
+  ],
+  "candidate_payload_sha256": "e1fc554783c0aae18027102b24fe76e39cc3fb266761a16a435b1beae03b576a",
+  "candidate_bundle_sha256": "eda4dcc94abef3293accf38c1bf2659f4badfbbcf70114fe2bb3777530968ba5",
+  "candidate_report_sha256": "b8777fa6e72522374c3fc0b0f946a8c286e3d650eeb70de5fe6c97de10ff01d1",
+  "ownership": {
+    "apollo_main_source_built_bytes": 4466,
+    "apollo_main_binary_pull_through_bytes": 2865060
+  },
+  "regression": {
+    "prior_state_write_bundle_sha256": "98e54b707c6cb60c517b8cc379a11b69a5acfd08ba7e5dd74e6b8232390894ef",
+    "corrected_state_write_bundle_sha256": "9081bb4a7eb1a4dac9edd89d03f94d2881c3d0ff4c8866a80cc1a7274fed85eb",
+    "changed_mainapp_bytes_from_prior": 85,
+    "all_changes_within_state_write_provider": true,
+    "pinconfig_changed_mainapp_bytes": 116,
+    "all_additional_changes_within_pinconfig_provider": true
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "pinconfig_direct_cases": [
+      {
+        "case": "valid_normal",
+        "stock_event": "('GPIO_PINCONFIG_RETURN', 0, 291, 0)",
+        "stock_log_sha256": "fff79b7f9f4b9abfa9c0309d6406437aa8595012101960abc80da52453965600",
+        "candidate_event": "('GPIO_PINCONFIG_RETURN', 0, 291, 0)",
+        "candidate_log_sha256": "2f0d7fd2ae3268a9ead6f921f7932c9cd1f39008117b0d27e8896d0e9fbd47bd"
+      },
+      {
+        "case": "valid_ext",
+        "stock_event": "('GPIO_PINCONFIG_RETURN', 0, 49152, 0)",
+        "stock_log_sha256": "25ae1d97664fbaeb0ff3e55dae6792a7261c67818f7e8bef5f4e194cb017ca35",
+        "candidate_event": "('GPIO_PINCONFIG_RETURN', 0, 49152, 0)",
+        "candidate_log_sha256": "9652128221ed3d039a9b665731a872c6157fb66c3a524bed7156390990432bef"
+      },
+      {
+        "case": "invalid_pin",
+        "stock_event": "('GPIO_PINCONFIG_RETURN', 5, 0, 0)",
+        "stock_log_sha256": "8ad412364d43b29912432ccb679d1d0f45df0f7408f6ead1facf36285ad57224",
+        "candidate_event": "('GPIO_PINCONFIG_RETURN', 5, 0, 0)",
+        "candidate_log_sha256": "05b3b408fbd0a0b4e6dc2ca90e4553067f51bd4c559e5b10fca37d4f00516d01"
+      },
+      {
+        "case": "bad_drive",
+        "stock_event": "('GPIO_PINCONFIG_RETURN', 7, 3, 0)",
+        "stock_log_sha256": "317c5340a9415acb9eed7241131444cbbeb715e375fd3c373216e4bc0df381df",
+        "candidate_event": "('GPIO_PINCONFIG_RETURN', 7, 3, 0)",
+        "candidate_log_sha256": "01ae3dfc4dabfdc4f90fe7d567f3e00e5f6072e6d97d72cf29067aabb6bc46fa"
+      },
+      {
+        "case": "bad_ext_pull",
+        "stock_event": "('GPIO_PINCONFIG_RETURN', 7, 3, 0)",
+        "stock_log_sha256": "9c65f7718dc24ea7aa56f95acfee6e606266d5a91e53350aeb9ac704781d585f",
+        "candidate_event": "('GPIO_PINCONFIG_RETURN', 7, 3, 0)",
+        "candidate_log_sha256": "0f7fb1e4c0b868ff888a71ada7a51869a66f50a0d5b9c97b304b9b713063b0ea"
+      },
+      {
+        "case": "hole106",
+        "stock_event": "('GPIO_PINCONFIG_RETURN', 0, 3072, 0)",
+        "stock_log_sha256": "0b62c1f5d09e177ca25cc96fdca7dcca56c91ca2c918d5f790fad5da04bb42ba",
+        "candidate_event": "('GPIO_PINCONFIG_RETURN', 0, 3072, 0)",
+        "candidate_log_sha256": "e5d82dcbbef83b751f91dc86579ca094bcba2ba5ccbf949824c9b3a4400d4e18"
+      },
+      {
+        "case": "unmasked",
+        "stock_event": "('GPIO_PINCONFIG_RETURN', 0, 291, 0, 0)",
+        "stock_log_sha256": "ec56719edfc4f36bbdaaee667db68ce7d5c28e2ea927c90b1c782d191d89f973",
+        "candidate_event": "('GPIO_PINCONFIG_RETURN', 0, 291, 0, 0)",
+        "candidate_log_sha256": "75d68def64d57f42984da9e55cf4793be81aa41c85d13d8e56148e9397a5511e"
+      }
+    ],
+    "state_write_high_byte_direct_cases": [
+      {
+        "case": "byte_clear",
+        "stock_event": "('GPIO_STATE_WRITE_RETURN', 0, 0, 0)",
+        "stock_log_sha256": "905e950ce25b5be8acf9a22847f78f17af02b7b1ea68d64fef9348442fabc0ba",
+        "candidate_event": "('GPIO_STATE_WRITE_RETURN', 0, 0, 0)",
+        "candidate_log_sha256": "1eda09168e5a198e15d18801d97d981ba942d80eada14a2500714cc3685991c9"
+      },
+      {
+        "case": "byte_set",
+        "stock_event": "('GPIO_STATE_WRITE_RETURN', 0, 32, 0)",
+        "stock_log_sha256": "42fba5ff8d0a5bd327ae2710f0948ffe1497b974f8d2b90f1c23f6498266125c",
+        "candidate_event": "('GPIO_STATE_WRITE_RETURN', 0, 32, 0)",
+        "candidate_log_sha256": "a0dfacf9d2d5f4d0abec4f8f7591e022e35008e8ad27b712ee56f35a437de691"
+      },
+      {
+        "case": "byte_toggle",
+        "stock_event": "('GPIO_STATE_WRITE_RETURN', 0, 32, 0)",
+        "stock_log_sha256": "87b3864c675e26226496af2558ec3b6355971bb8dd5b42414da7ae6ea4c2a61c",
+        "candidate_event": "('GPIO_STATE_WRITE_RETURN', 0, 32, 0)",
+        "candidate_log_sha256": "2436a654d81bbc3916ec8bea96de09efa9f58ee45629b74f33e3c67aa1972a7d"
+      }
+    ],
+    "direct_case_observation": "first function return; hook continues firing during step drain",
+    "preflight_mainapp_exact_full_builder": true,
+    "candidate_boot_log_sha256": "282e4ce7bb09d3d039586cd1d8d7519f5ace955557ed13bcd05025c3a5be6c08",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "validation": {
+    "sources_check": "pass",
+    "sources_build": "pass for current full G2 and R1 manifests; zero failed units and duplicate strong symbols",
+    "apollo_source_build": "2743/2743 compiled; zero failed units and duplicate strong symbols",
+    "core_test": "pass",
+    "cumulative_overlay_build": "pass",
+    "scoped_prior_bundle_regression": "pass",
+    "diff_check": "pass"
+  },
+  "limits": [
+    "G1 remains not run.",
+    "Trailing bytes in both function spans remain binary pull-through and were not reached from the C entries in tested cases.",
+    "The two GPIO capability bitmaps are bound to immutable stock data and remain stock-backed.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return."
+  ]
+}

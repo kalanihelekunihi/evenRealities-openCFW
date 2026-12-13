@@ -7,7 +7,8 @@ uint32_t am_hal_gpio_state_write_480fd6(uint32_t pin, uint32_t mode)
     uint32_t bank = (pin >> 5) & 7u;
     uint32_t bit = 1u << (pin & 31u);
     uintptr_t base = 0x40010420u + 4u * bank;
-    switch (mode) {
+    /* The stock dispatcher applies UXTB to the operation argument. */
+    switch ((uint8_t)mode) {
     case 0u:
         *(volatile uint32_t *)(base + 0x38u) = bit;
         break;

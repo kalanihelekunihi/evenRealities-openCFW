@@ -316,8 +316,12 @@ GPIO_REGISTER_PROVIDER_SIZE = 122
 GPIO_STATE_READ_ADDRESS = 0x480F8A
 GPIO_STATE_READ_PROVIDER_SIZE = 68
 GPIO_STATE_WRITE_ADDRESS = 0x480FD6
-GPIO_STATE_WRITE_PROVIDER_SIZE = 102
+GPIO_STATE_WRITE_PROVIDER_SIZE = 108
 GPIO_STATE_WRITE_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_state_write.c")
+GPIO_PINCONFIG_ADDRESS = 0x480F0C
+GPIO_PINCONFIG_PROVIDER_SIZE = 116
+GPIO_PINCONFIG_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_pinconfig.c")
+GPIO_PINCONFIG_BINDINGS = {"g_gpio_ds_ext": 0x768BA8, "g_gpio_ds_capable": 0x768BC4}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -380,7 +384,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_irq_clear: bool = False,
           with_gpio_irq_status: bool = False,
           with_gpio_interrupt_suite: bool = False,
-          with_gpio_state_write: bool = False) -> None:
+          with_gpio_state_write: bool = False,
+          with_gpio_pinconfig: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -477,6 +482,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO interrupt suite requires the preceding IRQ status overlay")
     if with_gpio_state_write and not with_gpio_interrupt_suite:
         raise ValueError("GPIO state write requires the preceding interrupt suite overlay")
+    if with_gpio_pinconfig and not with_gpio_state_write:
+        raise ValueError("GPIO pin configuration requires the preceding state write overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2476,8 +2483,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             matches = [item for item in functions(write_obj)
                        if item["symbol"] == "am_hal_gpio_state_write_480fd6"]
             if len(matches) != 1 or matches[0]["size"] != GPIO_STATE_WRITE_PROVIDER_SIZE:
-                raise ValueError("GPIO state write is not a bounded 102-byte function")
-            if matches[0]["content_ranges"] != [{"start": 0, "end": 102, "kind": "code"}]:
+                raise ValueError("GPIO state write is not a bounded 108-byte function")
+            if matches[0]["content_ranges"] != [{"start": 0, "end": 108, "kind": "code"}]:
                 raise ValueError("GPIO state write content layout changed")
             if matches[0]["relocation_records"]:
                 raise ValueError("GPIO state write has unexpected stock bindings")
@@ -2496,6 +2503,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_sha256": digest(stock[write_offset:write_offset + GPIO_STATE_WRITE_PROVIDER_SIZE]),
                 "source_region_sha256": digest(write_provider),
                 "compile_command": write_command, "link_command": write_link,
+            }
+        gpio_pinconfig_receipt = None
+        if with_gpio_pinconfig:
+            config_offset = WRAPPER_SIZE + GPIO_PINCONFIG_ADDRESS - LOAD_ADDRESS
+            config_owner = next((region for region in main_accounting["regions"]
+                                 if region["start"] <= config_offset and
+                                 config_offset + GPIO_PINCONFIG_PROVIDER_SIZE <= region["end"]), None)
+            if config_owner is None or config_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO pin configuration is not stock-backed in baseline")
+            config_obj = stage / "gpio-pinconfig-pure-os.o"
+            config_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                              "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                              "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                              "-Os", "-ffunction-sections", "-fdata-sections",
+                              "-mpure-code", "-falign-functions=2",
+                              "-c", str(ROOT / GPIO_PINCONFIG_SOURCE), "-o", str(config_obj)]
+            with (stage / "gpio-pinconfig-compile.log").open("w") as log:
+                subprocess.run(config_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(config_obj)
+                       if item["symbol"] == "am_hal_gpio_pinconfig_480f0c"]
+            if len(matches) != 1 or matches[0]["size"] != GPIO_PINCONFIG_PROVIDER_SIZE:
+                raise ValueError("GPIO pin configuration is not a bounded 116-byte function")
+            if matches[0]["content_ranges"] != [{"start": 0, "end": 116, "kind": "code"}]:
+                raise ValueError("GPIO pin configuration content layout changed")
+            relocations = {(item["symbol"], item["type"])
+                           for item in matches[0]["relocation_records"]}
+            if relocations != {(name, kind)
+                               for name in GPIO_PINCONFIG_BINDINGS for kind in (47, 48)}:
+                raise ValueError("GPIO pin configuration has unexpected stock bindings")
+            config_provider, config_link = link_function(
+                config_obj, matches[0], GPIO_PINCONFIG_ADDRESS,
+                GPIO_PINCONFIG_BINDINGS, stage / "gpio-pinconfig-linked")
+            if len(config_provider) != GPIO_PINCONFIG_PROVIDER_SIZE:
+                raise ValueError("GPIO pin configuration linked body changed size")
+            image[config_offset:config_offset + GPIO_PINCONFIG_PROVIDER_SIZE] = config_provider
+            providers.append((config_offset, GPIO_PINCONFIG_PROVIDER_SIZE))
+            (stage / "gpio-pinconfig-provider.bin").write_bytes(config_provider)
+            gpio_pinconfig_receipt = {
+                "source": str(GPIO_PINCONFIG_SOURCE),
+                "source_sha256": digest((ROOT / GPIO_PINCONFIG_SOURCE).read_bytes()),
+                "address": hex(GPIO_PINCONFIG_ADDRESS), "bytes": GPIO_PINCONFIG_PROVIDER_SIZE,
+                "stock_sha256": digest(stock[config_offset:config_offset + GPIO_PINCONFIG_PROVIDER_SIZE]),
+                "source_region_sha256": digest(config_provider),
+                "bindings": {name: hex(address) for name, address in GPIO_PINCONFIG_BINDINGS.items()},
+                "compile_command": config_command, "link_command": config_link,
             }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
@@ -2588,6 +2641,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_irq_status_provider": gpio_irq_status_receipt,
             "gpio_interrupt_suite_providers": gpio_interrupt_suite_receipts,
             "gpio_state_write_provider": gpio_state_write_receipt,
+            "gpio_pinconfig_provider": gpio_pinconfig_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2699,7 +2753,9 @@ if __name__ == "__main__":
     parser.add_argument("--with-gpio-interrupt-suite", action="store_true",
                         help="also replace four GPIO status, clear, registration, and read functions")
     parser.add_argument("--with-gpio-state-write", action="store_true",
-                        help="also replace the 102-byte GPIO state write function")
+                        help="also replace the 108-byte GPIO state write function")
+    parser.add_argument("--with-gpio-pinconfig", action="store_true",
+                        help="also replace the 116-byte GPIO pin configuration function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2720,4 +2776,4 @@ if __name__ == "__main__":
           args.with_gpio_bank_isrs, args.with_gpio_irq59,
           args.with_gpio_service, args.with_gpio_irq_clear,
           args.with_gpio_irq_status, args.with_gpio_interrupt_suite,
-          args.with_gpio_state_write)
+          args.with_gpio_state_write, args.with_gpio_pinconfig)
