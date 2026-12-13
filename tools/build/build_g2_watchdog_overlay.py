@@ -576,6 +576,12 @@ RADIO_CONTEXT_CHECK_BINDINGS = {
     "audio_ble_radio_exchange_receive_52e1ea": 0x52E1EA,
     "g2_gpio_hal_write": 0x480FD6,
 }
+RADIO_CONTEXT_SETUP_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context_children.c")
+RADIO_CONTEXT_SETUP_SYMBOL = "audio_ble_radio_context_setup_52e49a"
+RADIO_CONTEXT_SETUP_ADDRESS = 0x52E49A
+RADIO_CONTEXT_SETUP_SIZE = 16
+RADIO_CONTEXT_SETUP_SPAN = 26
+RADIO_CONTEXT_SETUP_BINDINGS = {"g2_codec_pin_function": 0x480F0D}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -664,7 +670,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_bus_select: bool = False,
           with_radio_tx_space: bool = False,
           with_radio_exchange_begin: bool = False,
-          with_radio_context_check: bool = False) -> None:
+          with_radio_context_check: bool = False,
+          with_radio_context_setup: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -813,6 +820,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio exchange begin requires the preceding transmit-space overlay")
     if with_radio_context_check and not with_radio_exchange_begin:
         raise ValueError("Radio context check requires the preceding exchange overlay")
+    if with_radio_context_setup and not with_radio_context_check:
+        raise ValueError("Radio context setup requires the preceding check overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4103,6 +4112,66 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_CONTEXT_CHECK_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_context_setup_receipt = None
+        if with_radio_context_setup:
+            offset = WRAPPER_SIZE + RADIO_CONTEXT_SETUP_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_CONTEXT_SETUP_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio context setup is not stock-backed")
+            obj = stage / "radio-context-setup.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_CONTEXT_SETUP_SOURCE), "-o", str(obj)]
+            with (stage / "radio-context-setup-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_CONTEXT_SETUP_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_CONTEXT_SETUP_SIZE:
+                raise ValueError("Radio context setup is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_CONTEXT_SETUP_SIZE, "kind": "code"}]:
+                raise ValueError("Radio context setup layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_CONTEXT_SETUP_BINDINGS):
+                raise ValueError("Radio context setup bindings changed")
+            aligned_obj = stage / "radio-context-setup-aligned.o"
+            align_command = ["arm-none-eabi-objcopy", "--set-section-alignment",
+                             ".text." + RADIO_CONTEXT_SETUP_SYMBOL + "=2",
+                             str(obj), str(aligned_obj)]
+            subprocess.run(align_command, cwd=ROOT, check=True)
+            aligned = [item for item in functions(aligned_obj)
+                       if item["symbol"] == RADIO_CONTEXT_SETUP_SYMBOL]
+            if len(aligned) != 1 or aligned[0]["size"] != RADIO_CONTEXT_SETUP_SIZE:
+                raise ValueError("Radio context setup alignment changed")
+            body, link_command = link_function(
+                aligned_obj, aligned[0], RADIO_CONTEXT_SETUP_ADDRESS,
+                RADIO_CONTEXT_SETUP_BINDINGS, stage / "radio-context-setup-linked")
+            if len(body) != RADIO_CONTEXT_SETUP_SIZE:
+                raise ValueError("Radio context setup linked body changed size")
+            image[offset:offset + RADIO_CONTEXT_SETUP_SIZE] = body
+            providers.append((offset, RADIO_CONTEXT_SETUP_SIZE))
+            (stage / "radio-context-setup-provider.bin").write_bytes(body)
+            radio_context_setup_receipt = {
+                "symbol": RADIO_CONTEXT_SETUP_SYMBOL,
+                "source": str(RADIO_CONTEXT_SETUP_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_CONTEXT_SETUP_SOURCE).read_bytes()),
+                "address": hex(RADIO_CONTEXT_SETUP_ADDRESS),
+                "bytes": RADIO_CONTEXT_SETUP_SIZE,
+                "stock_span_bytes": RADIO_CONTEXT_SETUP_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_CONTEXT_SETUP_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_CONTEXT_SETUP_BINDINGS.items()},
+                "compile_command": compile_command,
+                "alignment_command": align_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -4220,6 +4289,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_tx_space_provider": radio_tx_space_receipt,
             "radio_exchange_begin_provider": radio_exchange_begin_receipt,
             "radio_context_check_provider": radio_context_check_receipt,
+            "radio_context_setup_provider": radio_context_setup_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4384,6 +4454,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio request send")
     parser.add_argument("--with-radio-context-check", action="store_true",
                         help="also replace EM9305 radio context check")
+    parser.add_argument("--with-radio-context-setup", action="store_true",
+                        help="also replace EM9305 radio context setup")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4417,4 +4489,4 @@ if __name__ == "__main__":
           args.with_radio_alt_mode, args.with_radio_switch,
           args.with_radio_serial_bytes, args.with_radio_bus_select,
           args.with_radio_tx_space, args.with_radio_exchange_begin,
-          args.with_radio_context_check)
+          args.with_radio_context_check, args.with_radio_context_setup)

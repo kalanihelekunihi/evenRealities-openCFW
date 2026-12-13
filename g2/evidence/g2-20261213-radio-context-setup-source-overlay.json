@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio context setup C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_context_setup_52e49a",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context_children.c",
+    "source_sha256": "f512d66b11c742d8c1d853fe0b9d900e46d906ca74b9d99eccd6ea194b210958",
+    "address": "0x52e49a",
+    "bytes": 16,
+    "stock_span_bytes": 26,
+    "source_region_sha256": "3ce5a9bc08d97050832b38ce2fd9bd607ee9343943c17e8407f086993699b1dc",
+    "stock_sha256": "f0052e252e450c67324db4858e8d86ea9a6a3e44591e55f056b8309c4406dfec",
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 16,
+        "kind": "code"
+      }
+    ],
+    "stock_bindings": {
+      "g2_codec_pin_function": "0x480f0d"
+    },
+    "remaining_stock_bytes_in_span": 10
+  },
+  "candidate_payload_sha256": "8c7f5f4850c2fc3ddb16a539b9ab291bea0dc87a0850f512976582ffe1bdf387",
+  "candidate_bundle_sha256": "efaf75eec8f138d4cca25ebc022449c9046424fe02383236b2d5afa2ef7c3a5a",
+  "ownership": {
+    "apollo_main_source_built_bytes": 10382,
+    "apollo_main_binary_pull_through_bytes": 2859144
+  },
+  "simulator": {
+    "direct_cases": [
+      {
+        "enabled": 0,
+        "stock": {
+          "log": "context-setup-prior-0.log",
+          "log_sha256": "dfd463fab4d42977e0ab76515db1d22ff8e40f34e7bc1f3bf8ad7bc006522dde",
+          "through_return": [
+            "('RADIO_SETUP_PIN', 117, 147)",
+            "('RADIO_SETUP_RETURN', 0, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "context-setup-candidate-0.log",
+          "log_sha256": "bc11dd57b86577043d2a8068629dc45f561627a82a7ebc338f6c86d837b9d9a9",
+          "through_return": [
+            "('RADIO_SETUP_PIN', 117, 147)",
+            "('RADIO_SETUP_RETURN', 0, 0)"
+          ]
+        },
+        "through_return_match": true
+      },
+      {
+        "enabled": 1,
+        "stock": {
+          "log": "context-setup-prior-1.log",
+          "log_sha256": "a8ab56fb64780eaba35d60976e911972fbeac27b3fa0dd1869ca9c8d41d7de35",
+          "through_return": [
+            "('RADIO_SETUP_PIN', 117, 8339)",
+            "('RADIO_SETUP_RETURN', 0, 0)"
+          ]
+        },
+        "candidate": {
+          "log": "context-setup-candidate-1.log",
+          "log_sha256": "d6982270579eb3221c3c482d6d0505127ce7e0c74141350f29624f8e0b892858",
+          "through_return": [
+            "('RADIO_SETUP_PIN', 117, 8339)",
+            "('RADIO_SETUP_RETURN', 0, 0)"
+          ]
+        },
+        "through_return_match": true
+      }
+    ],
+    "four_second_boot": {
+      "log": "context-setup-boot-4s.log",
+      "log_sha256": "00001a24c9a074a4266a4f706f8a67f9f715ebb289de8018554f6d75a06e19fe",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "watchdog_reload": 0,
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_context_check_bundle_sha256": "a2792f351b60e1e0c2ba8fcfd54b21d34b8dd46e76ad7232e9b3a8c15f6bd110",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 16,
+    "changed_range": [
+      "0xf649a",
+      "0xf64a9"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from radio exchange begin milestone; C source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-radio-exchange-begin-20261213/report.json; C source tree unchanged, all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The two direct cases verify pin 117 mode calls; ordinary boot checks the active radio path and visible outputs.",
+    "The adjacent radio exchange receive remains stock-backed after a scratch literal alignment mismatch.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
