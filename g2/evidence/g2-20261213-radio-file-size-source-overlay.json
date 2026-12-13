@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 image file size C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_file_size_52f3f8",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_file_helpers.c",
+    "source_sha256": "d3afb4036e2c2a8c7a59999e896233c89f8c0a8de96bf6b43fe3d5b3ed7f9671",
+    "address": "0x52f3f8",
+    "bytes": 56,
+    "stock_span_bytes": 56,
+    "stock_sha256": "5eb2167f7761260d9da691053c587d49e2e3e762fa38cdae114eb27978d0dcbd",
+    "source_region_sha256": "6a68b21ac2f3f070fc292a5ba7f1f86a9c89f320bdcf353cb728973f20b3d96e",
+    "stock_bindings": {
+      "audio_file_tell": "0x474870",
+      "audio_file_seek": "0x474814"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_file_helpers.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-562oy170/radio-file-size.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-562oy170/radio-file-size-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-562oy170/radio-file-size-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-562oy170/radio-file-size.o",
+      "--defsym=audio_file_seek=0x474814",
+      "--defsym=audio_file_tell=0x474870"
+    ]
+  },
+  "candidate_payload_sha256": "42e6bef93620e91cdc5ce7db09c17178c5afc03dc110d3378e59aa54482b4c90",
+  "candidate_bundle_sha256": "df76f56f2ce55883e0b6ad08950193f390f714587ca748af229cb3c32039ae09",
+  "ownership": {
+    "apollo_main_source_built_bytes": 14220,
+    "apollo_main_binary_pull_through_bytes": 2855306
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-file-size-on-header-boot-4s.log",
+      "log_sha256": "0b5f2f091904ddf2731100cbdb5bd37c2c7a4f4dfafb63ebe509383fe51bae7e",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "fixture_script": "radio-file-size-on-header-display.resc"
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "direct_with_common_file_stubs": {
+      "null": {
+        "prior": {
+          "log": "radio-file-size-prior-null.log",
+          "log_sha256": "e0a1ced34e3b138fab1c047b42ab8a8cbf58b57fb4e7b2c832a8de85fbd071aa",
+          "trace_through_first_return": [
+            "('FILE_SIZE_RETURN', 4294967295L)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-file-size-candidate-null.log",
+          "log_sha256": "4d43fd05f361fdc5606ea0b4417b5f8fd07581787b01579d7a022816ef3cb4f5",
+          "trace_through_first_return": [
+            "('FILE_SIZE_RETURN', 4294967295L)"
+          ]
+        },
+        "trace_match": true
+      },
+      "tell-error": {
+        "prior": {
+          "log": "radio-file-size-prior-tell-error.log",
+          "log_sha256": "1d042ea89ac4509537cc778343c0be70efbc6ff933adaa062dd75b66a8bf1c90",
+          "trace_through_first_return": [
+            "('FILE_TELL', 537387008)",
+            "('FILE_SIZE_RETURN', 4294967295L)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-file-size-candidate-tell-error.log",
+          "log_sha256": "a50d2b1bf102d505bbbc958859cc71ac830201243918a2d274def1d483d3d4cd",
+          "trace_through_first_return": [
+            "('FILE_TELL', 537387008)",
+            "('FILE_SIZE_RETURN', 4294967295L)"
+          ]
+        },
+        "trace_match": true
+      },
+      "seek-error": {
+        "prior": {
+          "log": "radio-file-size-prior-seek-error.log",
+          "log_sha256": "a7b22e42a6bfa6919df954b757c0c57d7203c82dc496b04fd1047bee4255ae4d",
+          "trace_through_first_return": [
+            "('FILE_TELL', 537387008)",
+            "('FILE_SEEK', 537387008, 0, 2)",
+            "('FILE_SIZE_RETURN', 4294967295L)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-file-size-candidate-seek-error.log",
+          "log_sha256": "0313fe9f2db4eaf1c7ebab90b47720f5a49be2a0984b546b598434c9a2c26bc1",
+          "trace_through_first_return": [
+            "('FILE_TELL', 537387008)",
+            "('FILE_SEEK', 537387008, 0, 2)",
+            "('FILE_SIZE_RETURN', 4294967295L)"
+          ]
+        },
+        "trace_match": true
+      },
+      "success": {
+        "prior": {
+          "log": "radio-file-size-prior-success.log",
+          "log_sha256": "d26104dd87ec000728447f5b68ef998ed1341a412446993594d1958a2e6b4666",
+          "trace_through_first_return": [
+            "('FILE_TELL', 537387008)",
+            "('FILE_SEEK', 537387008, 0, 2)",
+            "('FILE_TELL', 537387008)",
+            "('FILE_SEEK', 537387008, 52, 0)",
+            "('FILE_SIZE_RETURN', 52)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-file-size-candidate-success.log",
+          "log_sha256": "4ac04ffb25e82128f1e49853c17e6c3a8dc6c423cd3f483eb5bc9f2dab13862d",
+          "trace_through_first_return": [
+            "('FILE_TELL', 537387008)",
+            "('FILE_SEEK', 537387008, 0, 2)",
+            "('FILE_TELL', 537387008)",
+            "('FILE_SEEK', 537387008, 52, 0)",
+            "('FILE_SIZE_RETURN', 52)"
+          ]
+        },
+        "trace_match": true
+      }
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "4565ccf4556853d01bbfaa29a2316642563595a44ae42d28617c4cc8ac2f2efc",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 54,
+    "changed_range": [
+      "0xf73fa",
+      "0xf742f"
+    ],
+    "tracked_mainapp_exact_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from update attempt milestone: build/sources-radio-update-attempt-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 56 of the 74 stock function bytes; the remaining 18 bytes retain stock ownership.",
+    "File tell and seek entry points remain stock-backed.",
+    "Direct cases use identical simulator-only file stubs in both images; ordinary boot uses the real dependencies.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
