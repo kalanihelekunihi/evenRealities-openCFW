@@ -341,6 +341,10 @@ IOM_CQ_HELPERS = (
     ("audio_ble_vendor_option_after_load_55c168", IOM_CQ_OPTION_SOURCE,
      0x55C168, 8, 12, "audio_ble_vendor_dma_resume_538e8c", 0x538E8C),
 )
+IOM_PROGRAM_DMA_ADDRESS = 0x55C174
+IOM_PROGRAM_DMA_PROVIDER_SIZE = 84
+IOM_PROGRAM_DMA_STOCK_SPAN = 108
+IOM_PROGRAM_DMA_SYMBOL = "am_hal_iom_program_dma_55c174"
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -407,7 +411,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_pinconfig: bool = False,
           with_gpio_interrupt_control: bool = False,
           with_iom_irq_helpers: bool = False,
-          with_iom_cq_helpers: bool = False) -> None:
+          with_iom_cq_helpers: bool = False,
+          with_iom_program_dma: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -512,6 +517,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("IOM IRQ helpers require the preceding GPIO interrupt control overlay")
     if with_iom_cq_helpers and not with_iom_irq_helpers:
         raise ValueError("IOM command queue helpers require the preceding IRQ helpers overlay")
+    if with_iom_program_dma and not with_iom_cq_helpers:
+        raise ValueError("IOM DMA programming requires the preceding command queue overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2723,6 +2730,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "stock_binding": {callee: hex(callee_address)},
                     "compile_command": compile_command, "link_command": link_command,
                 })
+        iom_program_dma_receipt = None
+        if with_iom_program_dma:
+            address = IOM_PROGRAM_DMA_ADDRESS
+            size = IOM_PROGRAM_DMA_PROVIDER_SIZE
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("IOM DMA programming is not stock-backed")
+            dma_obj = stage / "iom-program-dma-o2.o"
+            dma_command = ["clang", "--target=arm-none-eabi", "-mcpu=cortex-m55+nomve",
+                           "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                           "-ffp-contract=off", "-std=c11", "-Oz", "-ffreestanding",
+                           "-fwrapv", "-fno-builtin", "-ffunction-sections", "-fdata-sections",
+                           "-fshort-enums", "-I", str(ROOT / "g2/src/apollo-main/include"),
+                           "-c", str(ROOT / IOM_IRQ_SOURCE), "-o", str(dma_obj)]
+            with (stage / "iom-program-dma-compile.log").open("w") as log:
+                subprocess.run(dma_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(dma_obj)
+                       if item["symbol"] == IOM_PROGRAM_DMA_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != size:
+                raise ValueError("IOM DMA programming function is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": 80, "kind": "code"},
+                    {"start": 80, "end": size, "kind": "data"}]:
+                raise ValueError("IOM DMA programming layout changed")
+            if matches[0]["relocation_records"]:
+                raise ValueError("IOM DMA programming has unexpected stock bindings")
+            body, link_command = link_function(
+                dma_obj, matches[0], address, {}, stage / "iom-program-dma-linked")
+            if len(body) != size:
+                raise ValueError("IOM DMA programming linked body changed size")
+            image[offset:offset + size] = body
+            providers.append((offset, size))
+            (stage / "iom-program-dma-provider.bin").write_bytes(body)
+            iom_program_dma_receipt = {
+                "symbol": IOM_PROGRAM_DMA_SYMBOL, "source": str(IOM_IRQ_SOURCE),
+                "source_sha256": digest((ROOT / IOM_IRQ_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": size,
+                "stock_span_bytes": IOM_PROGRAM_DMA_STOCK_SPAN,
+                "stock_sha256": digest(stock[offset:offset + size]),
+                "source_region_sha256": digest(body),
+                "compile_command": dma_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2818,6 +2871,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_interrupt_control_provider": gpio_interrupt_control_receipt,
             "iom_irq_helper_providers": iom_irq_receipts,
             "iom_cq_helper_providers": iom_cq_receipts,
+            "iom_program_dma_provider": iom_program_dma_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2938,6 +2992,8 @@ if __name__ == "__main__":
                         help="also replace three IOM interrupt helper functions")
     parser.add_argument("--with-iom-cq-helpers", action="store_true",
                         help="also replace three IOM command queue helper functions")
+    parser.add_argument("--with-iom-program-dma", action="store_true",
+                        help="also replace the 84-byte IOM DMA programming function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2960,4 +3016,4 @@ if __name__ == "__main__":
           args.with_gpio_irq_status, args.with_gpio_interrupt_suite,
           args.with_gpio_state_write, args.with_gpio_pinconfig,
           args.with_gpio_interrupt_control, args.with_iom_irq_helpers,
-          args.with_iom_cq_helpers)
+          args.with_iom_cq_helpers, args.with_iom_program_dma)

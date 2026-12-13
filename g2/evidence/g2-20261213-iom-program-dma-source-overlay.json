@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM high-priority DMA programming C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "name": "am_hal_iom_program_dma_55c174",
+    "source": "g2/src/apollo-main/hal/iom/am_hal_iom_interrupt.c",
+    "source_sha256": "e8a6c67e26f12481a161fa6698c4cc45fcfe37fb24a62023d6a31fc62c7aa256",
+    "address": "0x55c174",
+    "source_region_bytes": 84,
+    "source_region_sha256": "c44ec6df881f662f1221d46e3609447bb424d22400e36ea8941b48cd07579daf",
+    "stock_span_bytes": 108,
+    "remaining_stock_bytes_in_span": 24,
+    "bindings": {}
+  },
+  "candidate_payload_sha256": "3f7623cc9d0441a3df011f0dba12d545c6f2ffd7760dde17c0f778ececefba67",
+  "candidate_bundle_sha256": "5fbf8260c6a14c60a5e8e0fe3b82a26f2a9cf5a1900be232af9d906126af5a11",
+  "candidate_report_sha256": "efcf73f724cdfd03d8ad765d3a3481d8df0457345a05e85c56e7d1aa8f4f7dad",
+  "ownership": {
+    "apollo_main_source_built_bytes": 5026,
+    "apollo_main_binary_pull_through_bytes": 2864500
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "next_entry",
+        "stock_first_return": "('IOM_DMA_RETURN', 21845, 4369, 34, 819, 537346048, 0, 21845)",
+        "candidate_first_return": "('IOM_DMA_RETURN', 0, 4369, 34, 819, 537346048, 0, 21845)",
+        "observable_registers_match": true,
+        "stock_log_sha256": "6118b8aa49d9da3e9ea8ff3accc7e757f41b3738547de31f4f4836c65c105b22",
+        "candidate_log_sha256": "b4e4fc05485f5945ed961a1fc463ef3b8782d93f0548c90265df1097ed5ca1d0"
+      },
+      {
+        "case": "ring_wrap",
+        "stock_first_return": "('IOM_DMA_RETURN', 21845, 4369, 34, 819, 537346048, 0, 21845)",
+        "candidate_first_return": "('IOM_DMA_RETURN', 0, 4369, 34, 819, 537346048, 0, 21845)",
+        "observable_registers_match": true,
+        "stock_log_sha256": "45eace5068a7d0e52ea1ba29231c57c1dc4f97690b14d864766dc32f9ac7ce4a",
+        "candidate_log_sha256": "0ecbdb478c2b8704dbd6dafeeccd6cbf343e9fea0e23c0a723b2a8a27d76c021"
+      }
+    ],
+    "void_return_register_note": "r0 is unspecified for this void function; register and MMIO state are compared.",
+    "boot_log_sha256": "1e7651e56163eb34ef449a984002ae656cb3250a83a4b55e37cb4fa368196c64",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "focused_apollo_main": "2744/2744 compiled, 0 known failures, 0 duplicate strong symbols",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ],
+  "regression": {
+    "prior_iom_cq_bundle_sha256": "a0b6ab4dd675bdb9674917309be427b52759f74b9b3c52c3de8e2fda6d707634",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 74,
+    "all_changes_within_iom_program_dma_provider": true
+  }
+}
