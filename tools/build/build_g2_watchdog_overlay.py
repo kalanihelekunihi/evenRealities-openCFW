@@ -325,6 +325,12 @@ GPIO_PINCONFIG_BINDINGS = {"g_gpio_ds_ext": 0x768BA8, "g_gpio_ds_capable": 0x768
 GPIO_INTERRUPT_CONTROL_ADDRESS = 0x4810B0
 GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE = 212
 GPIO_INTERRUPT_CONTROL_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_interrupt_control.c")
+IOM_IRQ_SOURCE = Path("g2/src/apollo-main/hal/iom/am_hal_iom_interrupt.c")
+IOM_IRQ_HELPERS = (
+    ("am_hal_iom_interrupt_enable_55c498", 0x55C498, 52, 56, 44),
+    ("am_hal_iom_interrupt_status_get_55c4d0", 0x55C4D0, 64, 68, 56),
+    ("am_hal_iom_interrupt_clear_55c518", 0x55C518, 44, 46, 36),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -389,7 +395,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_interrupt_suite: bool = False,
           with_gpio_state_write: bool = False,
           with_gpio_pinconfig: bool = False,
-          with_gpio_interrupt_control: bool = False) -> None:
+          with_gpio_interrupt_control: bool = False,
+          with_iom_irq_helpers: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -490,6 +497,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO pin configuration requires the preceding state write overlay")
     if with_gpio_interrupt_control and not with_gpio_pinconfig:
         raise ValueError("GPIO interrupt control requires the preceding pin configuration overlay")
+    if with_iom_irq_helpers and not with_gpio_interrupt_control:
+        raise ValueError("IOM IRQ helpers require the preceding GPIO interrupt control overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2599,6 +2608,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "source_region_sha256": digest(control_provider),
                 "compile_command": control_command, "link_command": control_link,
             }
+        iom_irq_receipts = []
+        if with_iom_irq_helpers:
+            iom_obj = stage / "iom-irq-helpers-oz.o"
+            iom_command = ["clang", "--target=arm-none-eabi", "-mcpu=cortex-m55+nomve",
+                           "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                           "-ffp-contract=off", "-std=c11", "-Oz", "-ffreestanding",
+                           "-fwrapv", "-fno-builtin", "-ffunction-sections", "-fdata-sections",
+                           "-fshort-enums", "-I", str(ROOT / "g2/src/apollo-main/include"),
+                           "-c", str(ROOT / IOM_IRQ_SOURCE), "-o", str(iom_obj)]
+            with (stage / "iom-irq-helpers-compile.log").open("w") as log:
+                subprocess.run(iom_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            iom_functions = functions(iom_obj)
+            for symbol, address, size, span, code_size in IOM_IRQ_HELPERS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"IOM IRQ helper {symbol} is not stock-backed in baseline")
+                matches = [item for item in iom_functions if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"IOM IRQ helper {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": code_size, "kind": "code"},
+                        {"start": code_size, "end": size, "kind": "data"}]:
+                    raise ValueError(f"IOM IRQ helper {symbol} content layout changed")
+                if matches[0]["relocation_records"]:
+                    raise ValueError(f"IOM IRQ helper {symbol} has unexpected stock bindings")
+                body, link_command = link_function(
+                    iom_obj, matches[0], address, {}, stage / f"iom-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"IOM IRQ helper {symbol} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"iom-{symbol}-provider.bin").write_bytes(body)
+                iom_irq_receipts.append({
+                    "symbol": symbol, "source": str(IOM_IRQ_SOURCE),
+                    "source_sha256": digest((ROOT / IOM_IRQ_SOURCE).read_bytes()),
+                    "address": hex(address), "bytes": size, "stock_span_bytes": span,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "compile_command": iom_command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2692,6 +2745,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_state_write_provider": gpio_state_write_receipt,
             "gpio_pinconfig_provider": gpio_pinconfig_receipt,
             "gpio_interrupt_control_provider": gpio_interrupt_control_receipt,
+            "iom_irq_helper_providers": iom_irq_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2808,6 +2862,8 @@ if __name__ == "__main__":
                         help="also replace the 116-byte GPIO pin configuration function")
     parser.add_argument("--with-gpio-interrupt-control", action="store_true",
                         help="also replace the 212-byte GPIO interrupt control function")
+    parser.add_argument("--with-iom-irq-helpers", action="store_true",
+                        help="also replace three IOM interrupt helper functions")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2829,4 +2885,4 @@ if __name__ == "__main__":
           args.with_gpio_service, args.with_gpio_irq_clear,
           args.with_gpio_irq_status, args.with_gpio_interrupt_suite,
           args.with_gpio_state_write, args.with_gpio_pinconfig,
-          args.with_gpio_interrupt_control)
+          args.with_gpio_interrupt_control, args.with_iom_irq_helpers)

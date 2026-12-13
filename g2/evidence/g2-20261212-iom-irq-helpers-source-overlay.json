@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM interrupt enable, status, and clear C overlays",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "name": "am_hal_iom_interrupt_enable_55c498",
+      "source": "g2/src/apollo-main/hal/iom/am_hal_iom_interrupt.c",
+      "source_sha256": "e8a6c67e26f12481a161fa6698c4cc45fcfe37fb24a62023d6a31fc62c7aa256",
+      "address": "0x55c498",
+      "source_region_bytes": 52,
+      "source_region_sha256": "c63c9d9cc40f7398c18c7bcb1e78ebe750ebb7957c7c517179d1935c7397e223",
+      "stock_span_bytes": 56,
+      "remaining_stock_bytes_in_span": 4,
+      "bindings": {}
+    },
+    {
+      "name": "am_hal_iom_interrupt_status_get_55c4d0",
+      "source": "g2/src/apollo-main/hal/iom/am_hal_iom_interrupt.c",
+      "source_sha256": "e8a6c67e26f12481a161fa6698c4cc45fcfe37fb24a62023d6a31fc62c7aa256",
+      "address": "0x55c4d0",
+      "source_region_bytes": 64,
+      "source_region_sha256": "136db84f868e8c11c7f0349974e24330330b246aea284fb5c164717534e0cf54",
+      "stock_span_bytes": 68,
+      "remaining_stock_bytes_in_span": 4,
+      "bindings": {}
+    },
+    {
+      "name": "am_hal_iom_interrupt_clear_55c518",
+      "source": "g2/src/apollo-main/hal/iom/am_hal_iom_interrupt.c",
+      "source_sha256": "e8a6c67e26f12481a161fa6698c4cc45fcfe37fb24a62023d6a31fc62c7aa256",
+      "address": "0x55c518",
+      "source_region_bytes": 44,
+      "source_region_sha256": "9867d59e6e9ae4d67f48f02567da6c37b883e1397bc2439d6be17297095b9e93",
+      "stock_span_bytes": 46,
+      "remaining_stock_bytes_in_span": 2,
+      "bindings": {}
+    }
+  ],
+  "candidate_payload_sha256": "df91c49a667ff93f8126ef0c39ffc91860d1da4f7739795c17e5df0d911961c4",
+  "candidate_bundle_sha256": "bb705bf21fc75151fa54ddae9adae1df8827440f98cfa018f67d34c9281bd110",
+  "candidate_report_sha256": "8248101f29eb93db5d04e181a3c7e48ae8ae97f181c2db79d81191cab8e07c7e",
+  "ownership": {
+    "apollo_main_source_built_bytes": 4838,
+    "apollo_main_binary_pull_through_bytes": 2864688
+  },
+  "regression": {
+    "prior_gpio_interrupt_control_bundle_sha256": "dcc04da179cc1c5294768bd13747510ac8285f3fa692c408aba3c5e9a776f2a4",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 142,
+    "all_changes_within_three_iom_providers": true
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "enable_valid",
+        "stock_event": "('IOM_IRQ_RETURN', 0, 4, 0, 2779096485L)",
+        "stock_log_sha256": "34a76684b605a6d114ca9868f3b216222d3a9cadbd1d50272a99a299ad3b64ff",
+        "candidate_event": "('IOM_IRQ_RETURN', 0, 4, 0, 2779096485L)",
+        "candidate_log_sha256": "9b5c793cfaeef9517e2f68e5b26094417662ff73060621646711d7045c88dc5e"
+      },
+      {
+        "case": "enable_threshold",
+        "stock_event": "('IOM_IRQ_RETURN', 6, 0, 0, 2779096485L)",
+        "stock_log_sha256": "06981cf0ff2881bc8806b10b1c8af3c330ee3d117c8e8e0ca290a43a708eabda",
+        "candidate_event": "('IOM_IRQ_RETURN', 6, 0, 0, 2779096485L)",
+        "candidate_log_sha256": "4e510fb47200e8a425ad07733616ce25a1dd6dbd446db22904467e0744a940b4"
+      },
+      {
+        "case": "enable_null",
+        "stock_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "stock_log_sha256": "da557d496383848a8f89fae535ec747c7d859f56991fe1b463f7cfc12b376659",
+        "candidate_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "candidate_log_sha256": "db56fd78ca9e82918f708aaa04af00a2c30a62332bf4b13aa27c006c70c52c74"
+      },
+      {
+        "case": "enable_bad_magic",
+        "stock_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "stock_log_sha256": "db9c287f210c60173976167181d832ce53bd6fa794a57c43df3a14c1792b3689",
+        "candidate_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "candidate_log_sha256": "9117a3685bc228f8241b69b3d6e960ab496d7c64cfc593dfcb0567fad7feac78"
+      },
+      {
+        "case": "status_raw",
+        "stock_event": "('IOM_IRQ_RETURN', 0, 0, 0, 0)",
+        "stock_log_sha256": "b653dc04323002b145421fca2f0eb4518149498a84608fd389ec018b7befb36e",
+        "candidate_event": "('IOM_IRQ_RETURN', 0, 0, 0, 0)",
+        "candidate_log_sha256": "10b3ad98040d2b9c2c94eb2a86ca6f50d49e7f176ced726a13be48b7033eabc1"
+      },
+      {
+        "case": "status_enabled",
+        "stock_event": "('IOM_IRQ_RETURN', 0, 0, 0, 0)",
+        "stock_log_sha256": "9caa4285271d677e9d38bc460743384a1dd6e6dd69d01f898cb88105a32cd14f",
+        "candidate_event": "('IOM_IRQ_RETURN', 0, 0, 0, 0)",
+        "candidate_log_sha256": "0a767da81307ec9c0461c75fcf54c4b2e9d6bdcc4ef434f0c79bab31e2c1f38c"
+      },
+      {
+        "case": "status_null",
+        "stock_event": "('IOM_IRQ_RETURN', 6, 0, 0, 2779096485L)",
+        "stock_log_sha256": "45fc2392c1cab2b4bc0d990865fa423cac16cf6cf39c7b499510cd944ecc9cee",
+        "candidate_event": "('IOM_IRQ_RETURN', 6, 0, 0, 2779096485L)",
+        "candidate_log_sha256": "37795f64cf762d9d78e835b6561dc64305cb071de35cce94d8f8c600cf3051e8"
+      },
+      {
+        "case": "status_bad_magic",
+        "stock_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "stock_log_sha256": "8cc2fdbb22d3b3151cc3400f19eb0016a02f5394413655ccafac4bed708b1185",
+        "candidate_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "candidate_log_sha256": "bc72a30214a28beda4c8531f324694bc4ffdf22fc993cf9b23e782aadc018290"
+      },
+      {
+        "case": "clear_valid",
+        "stock_event": "('IOM_IRQ_RETURN', 0, 0, 0, 2779096485L)",
+        "stock_log_sha256": "097138c1655ec5673a4f4b008f513f864765772bed396cb630a609623e0f65aa",
+        "candidate_event": "('IOM_IRQ_RETURN', 0, 0, 0, 2779096485L)",
+        "candidate_log_sha256": "e9c82e05f605afb3b1095f0b9b52a520e83941fcae8274cf8a3c2ce3c2b35f72"
+      },
+      {
+        "case": "clear_null",
+        "stock_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "stock_log_sha256": "ee6b986eeddb7323e9927eae305e1a7dc3604196704414a3ab1ff6b1ecc25f68",
+        "candidate_event": "('IOM_IRQ_RETURN', 2, 0, 0, 2779096485L)",
+        "candidate_log_sha256": "69fcd52638d4e0433a9a065462628d88d621cecd29154209637848eb8af0f47f"
+      },
+      {
+        "case": "status_raw_nonzero",
+        "stock_event": "('IOM_IRQ_RETURN', 0, 0, 5, 5)",
+        "stock_log_sha256": "f85fd6ff1ee1b73921b9efa622403cb2a3948f93c4ba9265b771d868353245c4",
+        "candidate_event": "('IOM_IRQ_RETURN', 0, 0, 5, 5)",
+        "candidate_log_sha256": "c8d581113cac3e0bccb8b5d0244f2ca19afcad27e3d40f624805ed31ed7cfb4a"
+      },
+      {
+        "case": "status_enabled_nonzero",
+        "stock_event": "('IOM_IRQ_RETURN', 0, 4, 5, 4)",
+        "stock_log_sha256": "052a9d798d9c665ca504b06de1e182a922d31f21784a31ae23697386985d9724",
+        "candidate_event": "('IOM_IRQ_RETURN', 0, 4, 5, 4)",
+        "candidate_log_sha256": "81e2f8e40688490468f83db7879506bfc7b3ab18ddeb4d5d9271ec50e9b742d9"
+      },
+      {
+        "case": "clear_valid_nonzero",
+        "stock_event": "('IOM_IRQ_RETURN', 0, 0, 1, 2779096485L)",
+        "stock_log_sha256": "eccb81c11d1826ab88e5099f3b98237e896e005008e8f6e883740352b234c09e",
+        "candidate_event": "('IOM_IRQ_RETURN', 0, 0, 1, 2779096485L)",
+        "candidate_log_sha256": "aad209b4a606b5bfd6be67c765f199566c1c7620a3674d4e01c6b3597dd457bf"
+      }
+    ],
+    "direct_case_observation": "first function return; hook continues firing during step drain",
+    "preflight_mainapp_exact_full_builder": true,
+    "candidate_boot_log_sha256": "1b90a203856d93f17c623f7e26a684fa0c15571d7c1675d6258a7ce7b2bc683f",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "validation": {
+    "sources_check": "pass",
+    "sources_build": "pass for current full G2 and R1 manifests; zero failed units and duplicate strong symbols",
+    "apollo_source_build": "2744/2744 compiled; zero failed units and duplicate strong symbols",
+    "core_test": "pass",
+    "cumulative_overlay_build": "pass",
+    "prior_gpio_interrupt_control_overlay_regression": "exact recorded bundle SHA256",
+    "diff_check": "pass"
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The three source functions were already in the manifest; this milestone adds them to the bootable hybrid image.",
+    "Trailing stock bytes within the three function spans remain binary pull-through.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return."
+  ]
+}
