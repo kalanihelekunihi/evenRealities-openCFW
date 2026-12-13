@@ -159,6 +159,10 @@ LFRC_REQUEST_PROVIDER_SIZE = 44
 LFRC_REQUEST_BINDINGS = {"audio_clock_user": 0x4C37A8,
                          "stock_save_irq": 0x473940,
                          "audio_clock_set": 0x4C37FE}
+LFRC_RELEASE_SOURCE = LFRC_REQUEST_SOURCE
+LFRC_RELEASE_ADDRESS = 0x4C3C2E
+LFRC_RELEASE_PROVIDER_SIZE = 38
+LFRC_RELEASE_BINDINGS = LFRC_REQUEST_BINDINGS
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -197,7 +201,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hfadj_apply: bool = False,
           with_hf2adj_apply: bool = False,
           with_clock_config: bool = False,
-          with_lfrc_request: bool = False) -> None:
+          with_lfrc_request: bool = False,
+          with_lfrc_release: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -246,6 +251,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("clock configuration overlay requires the preceding HF2ADJ apply overlay")
     if with_lfrc_request and not with_clock_config:
         raise ValueError("LFRC request overlay requires the preceding clock configuration overlay")
+    if with_lfrc_release and not with_lfrc_request:
+        raise ValueError("LFRC release overlay requires the preceding LFRC request overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1242,6 +1249,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                     "bindings": {name: hex(value) for name, value in LFRC_REQUEST_BINDINGS.items()},
                                     "compile_command": lfrc_command,
                                     "link_command": lfrc_link}
+        lfrc_release_receipt = None
+        if with_lfrc_release:
+            lfrc_release_offset = WRAPPER_SIZE + LFRC_RELEASE_ADDRESS - LOAD_ADDRESS
+            lfrc_release_owner = next((region for region in main_accounting["regions"]
+                                       if region["start"] <= lfrc_release_offset and
+                                       lfrc_release_offset + LFRC_RELEASE_PROVIDER_SIZE <= region["end"]), None)
+            if lfrc_release_owner is None or lfrc_release_owner["owner"] != "binary-pull-through":
+                raise ValueError("LFRC release region is not stock-backed in baseline")
+            lfrc_release_obj = stage / "lfrc-release-align2.o"
+            lfrc_release_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                    "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                    "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                    "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                    "-fwrapv", "-fno-builtin", "-O2", "-ffunction-sections",
+                                    "-fdata-sections", "-fshort-enums", "-falign-functions=2",
+                                    f"-I{ROOT / 'g2/src/apollo-main/include'}", "-c",
+                                    str(ROOT / LFRC_RELEASE_SOURCE), "-o", str(lfrc_release_obj)]
+            with (stage / "lfrc-release-compile.log").open("w") as log:
+                subprocess.run(lfrc_release_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            lfrc_release_matches = [item for item in functions(lfrc_release_obj)
+                                    if item["symbol"] == "audio_lfrc_release"]
+            if len(lfrc_release_matches) != 1 or lfrc_release_matches[0]["size"] != LFRC_RELEASE_PROVIDER_SIZE:
+                raise ValueError("LFRC release is not a bounded 38-byte function")
+            if any(item["kind"] != "code" for item in lfrc_release_matches[0]["content_ranges"]):
+                raise ValueError("LFRC release contains embedded data")
+            if {item["symbol"] for item in lfrc_release_matches[0]["relocation_records"]} != set(LFRC_RELEASE_BINDINGS):
+                raise ValueError("LFRC release stock binding set changed")
+            lfrc_release_provider, lfrc_release_link = link_function(
+                lfrc_release_obj, lfrc_release_matches[0], LFRC_RELEASE_ADDRESS,
+                LFRC_RELEASE_BINDINGS, stage / "lfrc-release-linked")
+            if len(lfrc_release_provider) != LFRC_RELEASE_PROVIDER_SIZE:
+                raise ValueError("LFRC release linked body changed size")
+            image[lfrc_release_offset:lfrc_release_offset + LFRC_RELEASE_PROVIDER_SIZE] = lfrc_release_provider
+            providers.append((lfrc_release_offset, LFRC_RELEASE_PROVIDER_SIZE))
+            (stage / "lfrc-release-provider.bin").write_bytes(lfrc_release_provider)
+            lfrc_release_receipt = {"source": str(LFRC_RELEASE_SOURCE),
+                                    "source_sha256": digest((ROOT / LFRC_RELEASE_SOURCE).read_bytes()),
+                                    "address": hex(LFRC_RELEASE_ADDRESS), "bytes": LFRC_RELEASE_PROVIDER_SIZE,
+                                    "stock_sha256": digest(stock[lfrc_release_offset:lfrc_release_offset + LFRC_RELEASE_PROVIDER_SIZE]),
+                                    "source_region_sha256": digest(lfrc_release_provider),
+                                    "bindings": {name: hex(value) for name, value in LFRC_RELEASE_BINDINGS.items()},
+                                    "compile_command": lfrc_release_command,
+                                    "link_command": lfrc_release_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1309,6 +1360,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hf2adj_apply_provider": hf2adj_apply_receipt,
             "clock_config_provider": clock_config_receipt,
             "lfrc_request_provider": lfrc_request_receipt,
+            "lfrc_release_provider": lfrc_release_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1373,6 +1425,8 @@ if __name__ == "__main__":
                         help="also replace the 34-byte clock configuration dispatcher")
     parser.add_argument("--with-lfrc-request", action="store_true",
                         help="also replace the 44-byte LFRC request function")
+    parser.add_argument("--with-lfrc-release", action="store_true",
+                        help="also replace the 38-byte LFRC release function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1382,4 +1436,4 @@ if __name__ == "__main__":
           args.with_clock_count, args.with_xtal_status, args.with_xtal_release,
           args.with_xtal_request, args.with_clock_counter_wait, args.with_hfadj_disable,
           args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
-          args.with_clock_config, args.with_lfrc_request)
+          args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release)
