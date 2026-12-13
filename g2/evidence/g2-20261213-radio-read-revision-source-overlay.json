@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 firmware revision wrapper C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_read_revision_52eeea",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_read_revision.c",
+    "source_sha256": "2dd9975d2272467849607058ab7d201cf86f093c8e9390337ce4e74286e132f1",
+    "address": "0x52eeea",
+    "bytes": 16,
+    "stock_span_bytes": 16,
+    "stock_sha256": "dd080600e153854ef32bd2971017736d6716a10c6fbc01325ca56752f0ac37f4",
+    "source_region_sha256": "b1e44e0f1eaade31c41458df8229f5d05ad7527f1a5489f37d70832601da43dd",
+    "stock_bindings": {
+      "audio_ble_radio_read_command_52ea28": "0x52ea28"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_read_revision.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q49_5iuk/radio-read-revision.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q49_5iuk/radio-read-revision-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q49_5iuk/radio-read-revision-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q49_5iuk/radio-read-revision.o",
+      "--defsym=audio_ble_radio_read_command_52ea28=0x52ea28"
+    ]
+  },
+  "candidate_payload_sha256": "d287d2db148551862d13c3a281e112ce4a0e640192f4cf0be269d1b64bda6cd3",
+  "candidate_bundle_sha256": "cbf7432418ed5c8458ca9f0518ae7eaa6431989fb957cc28d16daf24b1bf148f",
+  "ownership": {
+    "apollo_main_source_built_bytes": 13552,
+    "apollo_main_binary_pull_through_bytes": 2855974
+  },
+  "simulator": {
+    "direct_with_common_read_stub": {
+      "success": {
+        "prior": {
+          "log": "radio-revision-prior-success.log",
+          "log_sha256": "0c2a1a5feca6825b26445a6449b8a47f249326d9030cfeabeaba33436b119de8",
+          "trace_through_return": [
+            "('RADIO_REVISION_READ', 4202496, 537388032, 4)",
+            "('RADIO_REVISION_RETURN', 0, 305419896)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-revision-candidate-success.log",
+          "log_sha256": "473f85863f1e9322f42d3382fcbaf48a32512daa7faee86592d95591c40a78b7",
+          "trace_through_return": [
+            "('RADIO_REVISION_READ', 4202496, 537388032, 4)",
+            "('RADIO_REVISION_RETURN', 0, 305419896)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "error": {
+        "prior": {
+          "log": "radio-revision-prior-error.log",
+          "log_sha256": "256acd94eda5732f08f2496b78f57ca8e116131fc55fb7afb5ad6d732cb5ba88",
+          "trace_through_return": [
+            "('RADIO_REVISION_READ', 4202496, 537388032, 4)",
+            "('RADIO_REVISION_RETURN', 7, 305419896)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-revision-candidate-error.log",
+          "log_sha256": "51c3b35825659ab0c83ed7c321fb653256b25f03380b7989c18104b16b623ed0",
+          "trace_through_return": [
+            "('RADIO_REVISION_READ', 4202496, 537388032, 4)",
+            "('RADIO_REVISION_RETURN', 7, 305419896)"
+          ]
+        },
+        "full_trace_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "radio-revision-pure-code-boot-4s.log",
+      "log_sha256": "9fe9330b6dd012ac1a4866f0adf41d9079fe02a45d6aa6dbf61b022dd02ed0bf",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "6650ab67a6426fbf894c532403e4e7202b9c812900196ec5529563ed369c95ff",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 15,
+    "changed_range": [
+      "0xf6eea",
+      "0xf6ef9"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips; build/g2-gpio-pinconfig-probe/g2-test-radio-read-command.log; C source unchanged",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payloads compiled; zero failures, zero duplicate strong symbols, no manifest drift; build/sources-radio-read-command-20261213/report.json; C source unchanged"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The compiled wrapper occupies its full 16-byte stock span.",
+    "The direct cases use the same simulator-only read stub in both images; ordinary boot uses the real read command.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
