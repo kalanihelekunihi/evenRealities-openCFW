@@ -188,6 +188,14 @@ EXT_RELEASE_BINDINGS = {"audio_clock_user": 0x4C37A8,
                         "audio_clock_set": 0x4C37FE,
                         "audio_clock_any": 0x4C377A,
                         "audio_gpio_pin_set": 0x480F0C}
+HFRC_RELEASE_SOURCE = Path("g2/src/apollo-main/hal/clock/hfrc-syspll/clocks.c")
+HFRC_RELEASE_ADDRESS = 0x4C4016
+HFRC_RELEASE_PROVIDER_SIZE = 56
+HFRC_RELEASE_BINDINGS = {"audio_clock_user": 0x4C37A8,
+                         "stock_save_irq": 0x473940,
+                         "audio_clock_set": 0x4C37FE,
+                         "audio_clock_any": 0x4C377A,
+                         "stock_hfrc_force": 0x4D391E}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -231,7 +239,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_xtal_ls_request: bool = False,
           with_xtal_ls_release: bool = False,
           with_ext_request: bool = False,
-          with_ext_release: bool = False) -> None:
+          with_ext_release: bool = False,
+          with_hfrc_release: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -290,6 +299,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("external clock request overlay requires the preceding XTAL LS release overlay")
     if with_ext_release and not with_ext_request:
         raise ValueError("external clock release overlay requires the preceding request overlay")
+    if with_hfrc_release and not with_ext_release:
+        raise ValueError("HFRC release overlay requires the preceding external clock release overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1470,6 +1481,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "source_region_sha256": digest(ext_release_provider),
                                    "bindings": {name: hex(value) for name, value in EXT_RELEASE_BINDINGS.items()},
                                    "link_command": ext_release_link}
+        hfrc_release_receipt = None
+        if with_hfrc_release:
+            hfrc_release_offset = WRAPPER_SIZE + HFRC_RELEASE_ADDRESS - LOAD_ADDRESS
+            hfrc_release_owner = next((region for region in main_accounting["regions"]
+                                       if region["start"] <= hfrc_release_offset and
+                                       hfrc_release_offset + HFRC_RELEASE_PROVIDER_SIZE <= region["end"]), None)
+            if hfrc_release_owner is None or hfrc_release_owner["owner"] != "binary-pull-through":
+                raise ValueError("HFRC release region is not stock-backed in baseline")
+            hfrc_release_obj = stage / "hfrc-release-pure.o"
+            hfrc_release_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                    "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                    "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                    "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                    "-fwrapv", "-fno-builtin", "-O2", "-ffunction-sections",
+                                    "-fdata-sections", "-fshort-enums", "-mpure-code",
+                                    "-falign-functions=2", f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                                    "-c", str(ROOT / HFRC_RELEASE_SOURCE), "-o", str(hfrc_release_obj)]
+            with (stage / "hfrc-release-compile.log").open("w") as log:
+                subprocess.run(hfrc_release_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            hfrc_release_matches = [item for item in functions(hfrc_release_obj)
+                                    if item["symbol"] == "audio_hfrc_release"]
+            if len(hfrc_release_matches) != 1 or hfrc_release_matches[0]["size"] != HFRC_RELEASE_PROVIDER_SIZE:
+                raise ValueError("HFRC release is not a bounded 56-byte function")
+            if any(item["kind"] != "code" for item in hfrc_release_matches[0]["content_ranges"]):
+                raise ValueError("HFRC release contains embedded data")
+            if {item["symbol"] for item in hfrc_release_matches[0]["relocation_records"]} != set(HFRC_RELEASE_BINDINGS):
+                raise ValueError("HFRC release stock binding set changed")
+            hfrc_release_provider, hfrc_release_link = link_function(
+                hfrc_release_obj, hfrc_release_matches[0], HFRC_RELEASE_ADDRESS,
+                HFRC_RELEASE_BINDINGS, stage / "hfrc-release-linked")
+            if len(hfrc_release_provider) != HFRC_RELEASE_PROVIDER_SIZE:
+                raise ValueError("HFRC release linked body changed size")
+            image[hfrc_release_offset:hfrc_release_offset + HFRC_RELEASE_PROVIDER_SIZE] = hfrc_release_provider
+            providers.append((hfrc_release_offset, HFRC_RELEASE_PROVIDER_SIZE))
+            (stage / "hfrc-release-provider.bin").write_bytes(hfrc_release_provider)
+            hfrc_release_receipt = {"source": str(HFRC_RELEASE_SOURCE),
+                                    "source_sha256": digest((ROOT / HFRC_RELEASE_SOURCE).read_bytes()),
+                                    "address": hex(HFRC_RELEASE_ADDRESS), "bytes": HFRC_RELEASE_PROVIDER_SIZE,
+                                    "stock_sha256": digest(stock[hfrc_release_offset:hfrc_release_offset + HFRC_RELEASE_PROVIDER_SIZE]),
+                                    "source_region_sha256": digest(hfrc_release_provider),
+                                    "bindings": {name: hex(value) for name, value in HFRC_RELEASE_BINDINGS.items()},
+                                    "compile_command": hfrc_release_command,
+                                    "link_command": hfrc_release_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1542,6 +1597,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "xtal_ls_release_provider": xtal_ls_release_receipt,
             "ext_request_provider": ext_request_receipt,
             "ext_release_provider": ext_release_receipt,
+            "hfrc_release_provider": hfrc_release_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1616,6 +1672,8 @@ if __name__ == "__main__":
                         help="also replace the 64-byte external clock request function")
     parser.add_argument("--with-ext-release", action="store_true",
                         help="also replace the 64-byte external clock release function")
+    parser.add_argument("--with-hfrc-release", action="store_true",
+                        help="also replace the 56-byte HFRC release function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1627,4 +1685,4 @@ if __name__ == "__main__":
           args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
           args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release,
           args.with_xtal_ls_request, args.with_xtal_ls_release, args.with_ext_request,
-          args.with_ext_release)
+          args.with_ext_release, args.with_hfrc_release)
