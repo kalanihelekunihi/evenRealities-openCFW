@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 serial byte read and write C overlays",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "symbol": "audio_ble_radio_serial_put_52dc98",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_serial_children.c",
+      "source_sha256": "56c9b4a2082803209df0b6e6b35c1dc9b5fa745ee29132d35e6e01c5d27a3972",
+      "address": "0x52dc98",
+      "bytes": 48,
+      "stock_span_bytes": 70,
+      "source_region_sha256": "878073c62eabefa35a2876bf0e854be5666891bc4a032afb1ca7c6693187eff8",
+      "remaining_stock_bytes_in_span": 22,
+      "compiled_layout": [
+        {
+          "start": 0,
+          "end": 44,
+          "kind": "code"
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "kind": "data"
+        }
+      ],
+      "alignment_command": null
+    },
+    {
+      "symbol": "audio_ble_radio_serial_get_52dcde",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_serial_children.c",
+      "source_sha256": "56c9b4a2082803209df0b6e6b35c1dc9b5fa745ee29132d35e6e01c5d27a3972",
+      "address": "0x52dcde",
+      "bytes": 42,
+      "stock_span_bytes": 62,
+      "source_region_sha256": "5f4fb5694a6966a843dfab9b3aac77b8c63afba93c5fd76d2bbecd4b34a0f4dc",
+      "remaining_stock_bytes_in_span": 20,
+      "compiled_layout": [
+        {
+          "start": 0,
+          "end": 42,
+          "kind": "code"
+        }
+      ],
+      "alignment_command": [
+        "arm-none-eabi-objcopy",
+        "--set-section-alignment",
+        ".text.audio_ble_radio_serial_get_52dcde=2",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-098t8i98/radio-serial-audio_ble_radio_serial_get_52dcde.o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-098t8i98/radio-serial-audio_ble_radio_serial_get_52dcde-align2.o"
+      ]
+    }
+  ],
+  "candidate_payload_sha256": "0c386ee58f015764bb75835119f5d926c18baa493b615c57656b4f26996bc617",
+  "candidate_bundle_sha256": "a6b7b5fada67b173162a0884552d2b08814b1c5b30cca8ffe043a5ad6158f8f8",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9652,
+    "apollo_main_binary_pull_through_bytes": 2859874
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "put_a5",
+        "gpio_access_count": 25,
+        "gpio_access_sequence_sha256": "1fd66166f70efb57dda2ccee363ede3f83ecfcfb68e7f1a8b3b80f0f66fef0da",
+        "first_return": "('RADIO_SERIAL_RETURN', 2147483648L)",
+        "stock_log_sha256": "6f2341d19fd5ec4163b41998fe8f2724d25a7c5f120135a9b2621e2366f05040",
+        "candidate_log_sha256": "7e483664db77e746b93c03bc0eb1f760604a69ab5800c9b81efd28f758590a46"
+      },
+      {
+        "case": "get_low",
+        "gpio_access_count": 24,
+        "gpio_access_sequence_sha256": "959f784745a9be849007c6104b7cdd69cfda9e497d469899375d916c05b6feff",
+        "first_return": "('RADIO_SERIAL_RETURN', 0)",
+        "stock_log_sha256": "cd831415a54d7edd715703d65bc7c692960cb46dc1bcd3c1f219ded8af8abaa5",
+        "candidate_log_sha256": "ce5dc9dd49e2e51b3d4f1f87f09b389480156290dc1095b20eecd991a3b1ad73"
+      },
+      {
+        "case": "get_high",
+        "gpio_access_count": 24,
+        "gpio_access_sequence_sha256": "959f784745a9be849007c6104b7cdd69cfda9e497d469899375d916c05b6feff",
+        "first_return": "('RADIO_SERIAL_RETURN', 255)",
+        "stock_log_sha256": "64e08dd8960bd5009669ef9e347405b068254e201cf9402586271e871f196284",
+        "candidate_log_sha256": "8ad2d955b4ddf9df595ef90047c108eec181e51c6ef1b0ea53c7e8dc56ea4435"
+      }
+    ],
+    "boot_log_sha256": "be4cf0b7b891cf555fb3e1c158322a05ff3e89a2f49227131746592e3fa388d0",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "hci_sequence_matches_prior": true,
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "display_frames_match_prior": true,
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_independent_scratch_providers": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from IOM transfer loop milestone; source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-iom-transfer-loops-20261213/report.json; source tree unchanged, all seven G2 and three R1 payload reports green"
+  },
+  "regression": {
+    "prior_radio_switch_bundle_sha256": "d78299e6a759a2fa8381392e030de7fb3bd4bcc43c0f325e3f5cae2cebe3f9c3",
+    "prior_image_exact_outside_two_function_spans": true,
+    "changed_mainapp_bytes": 89,
+    "all_changes_within_two_radio_serial_byte_functions": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "The serial read high case uses an unlocked, input-enabled synthetic GPIO pin 62; no physical peripheral was used.",
+    "G1 is not complete and no firmware tag is made."
+  ]
+}

@@ -509,6 +509,14 @@ RADIO_SWITCH_ADDRESS = 0x52EECE
 RADIO_SWITCH_SIZE = 12
 RADIO_SWITCH_SPAN = 28
 RADIO_SWITCH_BINDINGS = {"g2_gpio_hal_write": 0x480FD6}
+RADIO_SERIAL_BYTES_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_serial_children.c")
+RADIO_SERIAL_BYTE_FUNCTIONS = (
+    ("audio_ble_radio_serial_put_52dc98", 0x52DC98, 48, 70,
+     [{"start": 0, "end": 44, "kind": "code"},
+      {"start": 44, "end": 48, "kind": "data"}], "-Oz", False),
+    ("audio_ble_radio_serial_get_52dcde", 0x52DCDE, 42, 62,
+     [{"start": 0, "end": 42, "kind": "code"}], "-Os", True),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -592,7 +600,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_acquire: bool = False,
           with_radio_reset: bool = False,
           with_radio_alt_mode: bool = False,
-          with_radio_switch: bool = False) -> None:
+          with_radio_switch: bool = False,
+          with_radio_serial_bytes: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -731,6 +740,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio alternate pin mode requires the preceding reset overlay")
     if with_radio_switch and not with_radio_alt_mode:
         raise ValueError("Radio switch requires the preceding alternate pin overlay")
+    if with_radio_serial_bytes and not with_radio_switch:
+        raise ValueError("Radio serial bytes require the preceding switch overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3761,6 +3772,61 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_SWITCH_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_serial_byte_receipts = []
+        if with_radio_serial_bytes:
+            for symbol, address, size, span, layout, optimize, align_two in RADIO_SERIAL_BYTE_FUNCTIONS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"Radio serial byte function {symbol} is not stock-backed")
+                obj = stage / f"radio-serial-{symbol}.o"
+                compile_command = ["clang", "--target=arm-none-eabi",
+                                   "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                                   "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                                   optimize, "-ffreestanding", "-fwrapv", "-fno-builtin",
+                                   "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                                   "-I", str(ROOT / "g2/src/apollo-main/include"),
+                                   "-c", str(ROOT / RADIO_SERIAL_BYTES_SOURCE), "-o", str(obj)]
+                with (stage / f"radio-serial-{symbol}-compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                alignment_command = None
+                linked_obj = obj
+                if align_two:
+                    linked_obj = stage / f"radio-serial-{symbol}-align2.o"
+                    alignment_command = [
+                        "arm-none-eabi-objcopy", "--set-section-alignment",
+                        f".text.{symbol}=2", str(obj), str(linked_obj)]
+                    subprocess.run(alignment_command, cwd=ROOT, check=True,
+                                   capture_output=True, text=True)
+                matches = [item for item in functions(linked_obj)
+                           if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"Radio serial byte function {symbol} is not bounded")
+                if matches[0]["content_ranges"] != layout:
+                    raise ValueError(f"Radio serial byte function {symbol} layout changed")
+                if matches[0]["relocation_symbols"]:
+                    raise ValueError(f"Radio serial byte function {symbol} gained bindings")
+                body, link_command = link_function(
+                    linked_obj, matches[0], address, {},
+                    stage / f"radio-serial-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"Radio serial byte function {symbol} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"radio-serial-{symbol}-provider.bin").write_bytes(body)
+                radio_serial_byte_receipts.append({
+                    "symbol": symbol, "source": str(RADIO_SERIAL_BYTES_SOURCE),
+                    "source_sha256": digest((ROOT / RADIO_SERIAL_BYTES_SOURCE).read_bytes()),
+                    "address": hex(address), "bytes": size, "stock_span_bytes": span,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "compile_command": compile_command,
+                    "alignment_command": alignment_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3873,6 +3939,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_reset_provider": radio_reset_receipt,
             "radio_alt_mode_provider": radio_alt_mode_receipt,
             "radio_switch_provider": radio_switch_receipt,
+            "radio_serial_byte_providers": radio_serial_byte_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4027,6 +4094,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 serial mode pin reconfiguration")
     parser.add_argument("--with-radio-switch", action="store_true",
                         help="also replace EM9305 radio enable pin switch")
+    parser.add_argument("--with-radio-serial-bytes", action="store_true",
+                        help="also replace EM9305 bit-banged serial byte read and write")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4057,4 +4126,5 @@ if __name__ == "__main__":
           args.with_iom_radio_config, args.with_iom_transfer_loops,
           args.with_radio_platform_pins, args.with_radio_context_init,
           args.with_radio_acquire, args.with_radio_reset,
-          args.with_radio_alt_mode, args.with_radio_switch)
+          args.with_radio_alt_mode, args.with_radio_switch,
+          args.with_radio_serial_bytes)
