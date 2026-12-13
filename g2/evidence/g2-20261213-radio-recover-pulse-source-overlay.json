@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio recovery pulse C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_wait_pulse_52e854",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_recover_pulse.c",
+    "source_sha256": "bce3447baf53aa8cfc17a7eb340c9d6948f8c4cd2e9db540d083064ea8de8bfd",
+    "address": "0x52e854",
+    "bytes": 70,
+    "stock_span_bytes": 80,
+    "source_region_sha256": "a413944130096c6ebb0625b375a4db42038042bfa9850941a307b99201bb311c",
+    "stock_sha256": "01539d7e181ad140d9e57a5e9095bad46c8e709f0fb9e6630333e350b600ba30",
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 70,
+        "kind": "code"
+      }
+    ],
+    "stock_bindings": {
+      "audio_ble_hci_boot_delay_491102": "0x491102",
+      "g2_codec_pin_function": "0x480f0d",
+      "g2_gpio_hal_write": "0x480fd6"
+    },
+    "remaining_stock_bytes_in_span": 10
+  },
+  "candidate_payload_sha256": "5094165558ee8a717b0cfa1c7516f1df169ca474399675a13ebef6cfad80e057",
+  "candidate_bundle_sha256": "334cf4aaabbf324628917dff4bf62a3e2cb414d8c96233804aacba8822a7f71d",
+  "ownership": {
+    "apollo_main_source_built_bytes": 10462,
+    "apollo_main_binary_pull_through_bytes": 2859064
+  },
+  "simulator": {
+    "duration_zero": {
+      "stock": {
+        "log": "recover-pulse-prior-0.log",
+        "log_sha256": "0df8a49e3ba67070b4de1d60c955b949639e8dc5ac88b82d88f6bad71a8a6186",
+        "side_effects_before_return": [
+          "('RADIO_PULSE_PIN', 15, 387)",
+          "('RADIO_TX_GPIO', 15, 0)"
+        ],
+        "return_observation": "('RADIO_PULSE_RETURN', 0, 0)"
+      },
+      "candidate": {
+        "log": "recover-pulse-candidate-0.log",
+        "log_sha256": "53d78990294c09de0812847f82afcf38ad3f12b7b3a8f9910720591e5ff9c567",
+        "side_effects_before_return": [
+          "('RADIO_PULSE_PIN', 15, 387)",
+          "('RADIO_TX_GPIO', 15, 0)"
+        ],
+        "return_observation": "('RADIO_PULSE_RETURN', 0, 0)"
+      },
+      "full_trace_match": true
+    },
+    "duration_one_with_common_c_delay_stub": {
+      "stub_source_sha256": "102741805ff191176a21122308c7283e7c2d4957be76790a2144a430acf2f671",
+      "stock_log": "recover-pulse-prior-1-stub.log",
+      "stock_log_sha256": "6f2efeacb10cdb78cdb99564f722a39fd5f031dd146a77ead2ecf8631a6c7a5b",
+      "candidate_log": "recover-pulse-candidate-1-stub.log",
+      "candidate_log_sha256": "7a560f29464b6d81c0933c271d3f0604f948581b1b235069d2543efaaee23654",
+      "side_effects_match": true,
+      "side_effect_count": 122,
+      "gpio_write_calls": 61,
+      "delay_calls": 60,
+      "stock_return_observation": "('RADIO_PULSE_RETURN', 0, 0)",
+      "candidate_return_observation": "('RADIO_PULSE_RETURN', 16, 0)"
+    },
+    "four_second_boot": {
+      "log": "recover-pulse-boot-4s.log",
+      "log_sha256": "5c7e3bb6d7364c6b7a727c67bd3f61db86e0e9360fff68753d2f839ce777a83a",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "watchdog_reload": 0,
+      "fatal_error": false,
+      "function_entries": 0
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_reset_wait_bundle_sha256": "15b6c98d769401a840b1cc49136e77215ccdd8158b61597107ce86d0f42d820d",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 62,
+    "changed_range": [
+      "0xf6854",
+      "0xf6899"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from radio exchange begin milestone; C source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-radio-exchange-begin-20261213/report.json; C source tree unchanged, all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Duration-one loop comparison uses the same simulator-only C no-op delay dependency in both images; the real stock delay does not complete within the direct step budget.",
+    "The function is not entered in the first four seconds of ordinary boot; that boot is a regression check.",
+    "This function returns void. The observed final r0 differs (stock 0, C 16), and no caller reads it as a return value.",
+    "The radio exchange receive remains stock-backed after a scratch literal alignment mismatch.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
