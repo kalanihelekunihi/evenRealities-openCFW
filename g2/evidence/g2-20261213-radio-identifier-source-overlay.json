@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 identifier dispatcher C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_identifier_480d72",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_identifier.c",
+    "source_sha256": "3aa83407bf4a1f02f67205c0152c53170c021e3cdcbdab4558df299fe61adc1e",
+    "address": "0x480d72",
+    "bytes": 122,
+    "stock_span_bytes": 122,
+    "stock_sha256": "214cd2603211a0bef5390334fbb379b244fec37e17e47502c68c3b4988ac5ae1",
+    "source_region_sha256": "04823216f3b5f4e9371a45d7700fab67b2503efbe61dc95573c5605ee1db1193",
+    "stock_bindings": {
+      "audio_ble_hci_radio_identifier_details_480874": "0x480874",
+      "audio_ble_hci_radio_identifier_caps_480c7c": "0x480c7c"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_identifier.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-02wp89ar/radio-identifier.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-02wp89ar/radio-identifier-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-02wp89ar/radio-identifier-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-02wp89ar/radio-identifier.o",
+      "--defsym=audio_ble_hci_radio_identifier_caps_480c7c=0x480c7c",
+      "--defsym=audio_ble_hci_radio_identifier_details_480874=0x480874"
+    ]
+  },
+  "candidate_payload_sha256": "aface8858ad0339863d2a43e31473e789a51f306580a3e3063c824d1f86d85a2",
+  "candidate_bundle_sha256": "aad926744bc225b24946c4b2e239a60c969f6c97c545edfd6083d11bb7614e43",
+  "ownership": {
+    "apollo_main_source_built_bytes": 14600,
+    "apollo_main_binary_pull_through_bytes": 2854926
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-identifier-boot-4s.log",
+      "log_sha256": "bbe015fb505a4c81806d952c8e5d05931d8c02073c632973fc609494c95947b3",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "prior_scratch_image_exact_tracked": true,
+    "direct_identifier_cases": {
+      "null": {
+        "prior": {
+          "log": "radio-identifier-prior-null.log",
+          "log_sha256": "c1b2e898533866a1e08927e41ddf17ed385db14ff3ff740df711c176581e93a3",
+          "trace_through_first_return": [
+            "('IDENT_RETURN', 6, [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-candidate-null.log",
+          "log_sha256": "19beb473bd6994b6e027dee46670e0e90c2e07d542c232014f16e1b8e7661e6c",
+          "trace_through_first_return": [
+            "('IDENT_RETURN', 6, [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170])"
+          ]
+        },
+        "trace_match": true
+      },
+      "invalid": {
+        "prior": {
+          "log": "radio-identifier-prior-invalid.log",
+          "log_sha256": "78a6b2b790fcd89e5ed17fefadb0db967227119166cd5e6921d746dcbc488d80",
+          "trace_through_first_return": [
+            "('IDENT_RETURN', 6, [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-candidate-invalid.log",
+          "log_sha256": "6af3733de8ed96eb5076e8b40eb41787bfce7bda42f9c7ede632195187922509",
+          "trace_through_first_return": [
+            "('IDENT_RETURN', 6, [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170])"
+          ]
+        },
+        "trace_match": true
+      },
+      "mode-one": {
+        "prior": {
+          "log": "radio-identifier-prior-mode-one.log",
+          "log_sha256": "bd124e3d46a6ec5b39d5ddfd24345df259bf43ffe0b8df2d1eeb1ffbc6e7da38",
+          "trace_through_first_return": [
+            "('IDENT_DETAILS', 537387008)",
+            "('IDENT_RETURN', 0, [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-candidate-mode-one.log",
+          "log_sha256": "1dcc7ea8de96ce4d4e4dfa86ddefbd016e833049419ce4ce6588e2f2682e47b3",
+          "trace_through_first_return": [
+            "('IDENT_DETAILS', 537387008)",
+            "('IDENT_RETURN', 0, [170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170])"
+          ]
+        },
+        "trace_match": true
+      },
+      "features-zero": {
+        "prior": {
+          "log": "radio-identifier-prior-features-zero.log",
+          "log_sha256": "27a03e2a0744010f2e9d17eb3ee932a86314ed66740476aec8ca09d51d344775",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-candidate-features-zero.log",
+          "log_sha256": "6632cffd228b569c0b054b12e27bd2eb66f34ecd8901d59e63416c6e32b2aaef",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])"
+          ]
+        },
+        "trace_match": true
+      },
+      "features-two": {
+        "prior": {
+          "log": "radio-identifier-prior-features-two.log",
+          "log_sha256": "87a73dce01e5e2c7823f49c69e3b021ea0df89e691f2bd2e8bf3555ca5f92e05",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-candidate-features-two.log",
+          "log_sha256": "7c1a55eaf2f9bb7a25874235f6127856cfea389ea729badd98e18f19fc27ea76",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0])"
+          ]
+        },
+        "trace_match": true
+      },
+      "features-three": {
+        "prior": {
+          "log": "radio-identifier-prior-features-three.log",
+          "log_sha256": "4aa4522f9d9a879ec40e99acee71b8f426fcade2f977c2b88d6679a56371ac5e",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-candidate-features-three.log",
+          "log_sha256": "3b7258fd761fa82a85b69b2ef672554f22f8efac54ec19f522fc7f44d1dbb936",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0])"
+          ]
+        },
+        "trace_match": true
+      },
+      "features-mixed": {
+        "prior": {
+          "log": "radio-identifier-prior-features-mixed.log",
+          "log_sha256": "d400082fed76ba448857ec7b8d7b5ff67985387132c1363d2adc2cf691cf7985",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [0, 0, 1, 2, 1, 0, 1, 0, 1, 1, 2])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-candidate-features-mixed.log",
+          "log_sha256": "53bd34dc6a28efdeac7a2704f9a1941839b4684fa6b3a1a5235e237d74f96d06",
+          "trace_through_first_return": [
+            "('IDENT_CAPS', 537387008, 537387008)",
+            "('IDENT_RETURN', 0, [0, 0, 1, 2, 1, 0, 1, 0, 1, 1, 2])"
+          ]
+        },
+        "trace_match": true
+      }
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "e5673bb96662f4f4db2f7339c2fcc8bb1ed9472ff23ace4a51055ceecda2e147",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 118,
+    "changed_range": [
+      "0x48d72",
+      "0x48deb"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from file mode milestone: build/sources-radio-file-mode-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 122 of the 250 stock function bytes; the remaining 128 bytes retain stock ownership.",
+    "The identifier details dependency remains stock-backed; capability calls resolve to the previous C provider. Direct cases use identical simulator-only child stubs.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
