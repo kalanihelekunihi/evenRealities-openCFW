@@ -180,6 +180,14 @@ EXT_REQUEST_BINDINGS = {"g2_stock_ram_200001c8": 0x200001C8,
                         "stock_save_irq": 0x473940,
                         "audio_gpio_pin_set": 0x480F0C,
                         "audio_clock_set": 0x4C37FE}
+EXT_RELEASE_SOURCE = EXT_REQUEST_SOURCE
+EXT_RELEASE_ADDRESS = 0x4C3D28
+EXT_RELEASE_PROVIDER_SIZE = 64
+EXT_RELEASE_BINDINGS = {"audio_clock_user": 0x4C37A8,
+                        "stock_save_irq": 0x473940,
+                        "audio_clock_set": 0x4C37FE,
+                        "audio_clock_any": 0x4C377A,
+                        "audio_gpio_pin_set": 0x480F0C}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -222,7 +230,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_lfrc_release: bool = False,
           with_xtal_ls_request: bool = False,
           with_xtal_ls_release: bool = False,
-          with_ext_request: bool = False) -> None:
+          with_ext_request: bool = False,
+          with_ext_release: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -279,6 +288,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("XTAL LS release overlay requires the preceding XTAL LS request overlay")
     if with_ext_request and not with_xtal_ls_release:
         raise ValueError("external clock request overlay requires the preceding XTAL LS release overlay")
+    if with_ext_release and not with_ext_request:
+        raise ValueError("external clock release overlay requires the preceding request overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1428,6 +1439,37 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "source_region_sha256": digest(ext_provider),
                                    "bindings": {name: hex(value) for name, value in EXT_REQUEST_BINDINGS.items()},
                                    "compile_command": ext_command, "link_command": ext_link}
+        ext_release_receipt = None
+        if with_ext_release:
+            ext_release_offset = WRAPPER_SIZE + EXT_RELEASE_ADDRESS - LOAD_ADDRESS
+            ext_release_owner = next((region for region in main_accounting["regions"]
+                                      if region["start"] <= ext_release_offset and
+                                      ext_release_offset + EXT_RELEASE_PROVIDER_SIZE <= region["end"]), None)
+            if ext_release_owner is None or ext_release_owner["owner"] != "binary-pull-through":
+                raise ValueError("external clock release region is not stock-backed in baseline")
+            ext_release_matches = [item for item in functions(ext_obj)
+                                   if item["symbol"] == "audio_ext_release"]
+            if len(ext_release_matches) != 1 or ext_release_matches[0]["size"] != EXT_RELEASE_PROVIDER_SIZE:
+                raise ValueError("external clock release is not a bounded 64-byte function")
+            if any(item["kind"] != "code" for item in ext_release_matches[0]["content_ranges"]):
+                raise ValueError("external clock release contains embedded data")
+            if {item["symbol"] for item in ext_release_matches[0]["relocation_records"]} != set(EXT_RELEASE_BINDINGS):
+                raise ValueError("external clock release stock binding set changed")
+            ext_release_provider, ext_release_link = link_function(
+                ext_obj, ext_release_matches[0], EXT_RELEASE_ADDRESS,
+                EXT_RELEASE_BINDINGS, stage / "ext-release-linked")
+            if len(ext_release_provider) != EXT_RELEASE_PROVIDER_SIZE:
+                raise ValueError("external clock release linked body changed size")
+            image[ext_release_offset:ext_release_offset + EXT_RELEASE_PROVIDER_SIZE] = ext_release_provider
+            providers.append((ext_release_offset, EXT_RELEASE_PROVIDER_SIZE))
+            (stage / "ext-release-provider.bin").write_bytes(ext_release_provider)
+            ext_release_receipt = {"source": str(EXT_RELEASE_SOURCE),
+                                   "source_sha256": digest((ROOT / EXT_RELEASE_SOURCE).read_bytes()),
+                                   "address": hex(EXT_RELEASE_ADDRESS), "bytes": EXT_RELEASE_PROVIDER_SIZE,
+                                   "stock_sha256": digest(stock[ext_release_offset:ext_release_offset + EXT_RELEASE_PROVIDER_SIZE]),
+                                   "source_region_sha256": digest(ext_release_provider),
+                                   "bindings": {name: hex(value) for name, value in EXT_RELEASE_BINDINGS.items()},
+                                   "link_command": ext_release_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1499,6 +1541,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "xtal_ls_request_provider": xtal_ls_request_receipt,
             "xtal_ls_release_provider": xtal_ls_release_receipt,
             "ext_request_provider": ext_request_receipt,
+            "ext_release_provider": ext_release_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1571,6 +1614,8 @@ if __name__ == "__main__":
                         help="also replace the 38-byte XTAL LS release function")
     parser.add_argument("--with-ext-request", action="store_true",
                         help="also replace the 64-byte external clock request function")
+    parser.add_argument("--with-ext-release", action="store_true",
+                        help="also replace the 64-byte external clock release function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1581,4 +1626,5 @@ if __name__ == "__main__":
           args.with_xtal_request, args.with_clock_counter_wait, args.with_hfadj_disable,
           args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
           args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release,
-          args.with_xtal_ls_request, args.with_xtal_ls_release, args.with_ext_request)
+          args.with_xtal_ls_request, args.with_xtal_ls_release, args.with_ext_request,
+          args.with_ext_release)
