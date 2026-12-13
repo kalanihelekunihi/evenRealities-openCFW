@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM configuration and power control C overlays",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "name": "audio_ble_radio_stack_config_55ca94",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_config.c",
+      "source_sha256": "b8f429ee47144419a6882b005bbd93c6d6b8da40326db7b93f1e7786d5f371d3",
+      "address": "0x55ca94",
+      "source_region_bytes": 336,
+      "source_region_sha256": "0ca1b870e7a1dffe3194ca3ad9f946cfcfdf1b0d346c5e67a5b47c0178af7157",
+      "stock_span_bytes": 380,
+      "remaining_stock_bytes_in_span": 44,
+      "compiled_layout": [
+        {
+          "start": 0,
+          "end": 288,
+          "kind": "code"
+        },
+        {
+          "start": 288,
+          "end": 336,
+          "kind": "data"
+        }
+      ],
+      "stock_bindings": {
+        "audio_ble_vendor_clock_divider_55bf64": "0x55bf64"
+      }
+    },
+    {
+      "name": "audio_ble_radio_stack_option_55c7e8",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_option.c",
+      "source_sha256": "804e97a4416e14822734db153b54ac395bfbc3ff08acf59c6cc0190bbbef90ca",
+      "address": "0x55c7e8",
+      "source_region_bytes": 480,
+      "source_region_sha256": "00928561a2551fcf66626a5eda87416009769a55600ce3e42b45423664586b48",
+      "stock_span_bytes": 684,
+      "remaining_stock_bytes_in_span": 204,
+      "compiled_layout": [
+        {
+          "start": 0,
+          "end": 472,
+          "kind": "code"
+        },
+        {
+          "start": 472,
+          "end": 480,
+          "kind": "data"
+        }
+      ],
+      "stock_bindings": {
+        "audio_ble_vendor_irq_off_47f5b8": "0x47f5b8",
+        "audio_ble_vendor_option_before_store_55c13a": "0x55c13a",
+        "audio_ble_vendor_wait_480826": "0x480826",
+        "audio_ble_vendor_irq_disable_4c44bc": "0x4c44bc",
+        "audio_ble_vendor_option_after_load_55c168": "0x55c168",
+        "audio_ble_vendor_irq_on_47f7ae": "0x47f7ae",
+        "audio_ble_vendor_irq_enable_4c4530": "0x4c4530"
+      }
+    }
+  ],
+  "candidate_payload_sha256": "9a1462f8c0949ca26954a5eeb7b1f5fc44d66cf02a2d3caab9475fcf86c463a8",
+  "candidate_bundle_sha256": "4f973365ee0ac0b8475b291ba560a52a6e913a3be7bcc19644252a6956629ca5",
+  "candidate_report_sha256": "bdbbbfa66093406ee184ecb920ca303738fb3678335c6af936b93ece5118d14d",
+  "ownership": {
+    "apollo_main_source_built_bytes": 7808,
+    "apollo_main_binary_pull_through_bytes": 2861718
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "function": "config",
+        "case": "null_row",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 2, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 2, 0, 0, 0, 0)",
+        "stock_log_sha256": "34392d6ad808da96b6e7eff8f9342b1b00a7d24d33f76f1226c75f7433dba782",
+        "candidate_log_sha256": "83e8c4ddb1b5491e5b090b3857212a160a9f8ab9b7bb9e987f9dc5f88cfc018e"
+      },
+      {
+        "function": "config",
+        "case": "bad_magic",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 2, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 2, 0, 0, 0, 0)",
+        "stock_log_sha256": "eef585b2847b06cd228421d16ca682d91865ce4ccc422477edec183e71bde521",
+        "candidate_log_sha256": "e7000fe436fc8d6deb956d546df49f6cbde09d62dc4481dd970d5987ef9fb8ea"
+      },
+      {
+        "function": "config",
+        "case": "null_cfg",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "stock_log_sha256": "3f1f863c5b508891586ad0c323b7eac3bf76a917497050e526c83348d522bbbb",
+        "candidate_log_sha256": "98e364d3412a11e557ddbbe6da782fb32606c4cb7dfe438508eee4a14e8d08fe"
+      },
+      {
+        "function": "config",
+        "case": "bad_index",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "stock_log_sha256": "a049ad850a68afdb7e29d4f8db3722b678457c1c60d1492b4a91d11bdcfb76f0",
+        "candidate_log_sha256": "b41530ce3951c8b01c0be541b4d2bc9477993f289991175f775745e9e649e458"
+      },
+      {
+        "function": "config",
+        "case": "enabled",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 7, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 7, 0, 0, 0, 0)",
+        "stock_log_sha256": "72e3e10a7ab69e46b94eff2435e28147d1ca79299e4ec17d61a910f03d6c598e",
+        "candidate_log_sha256": "b2bf2c00489835f30dcabf7f4c2ff8a0717e15a862fd2009cad1a7a098bb0959"
+      },
+      {
+        "function": "config",
+        "case": "bad_mode",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 5, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 5, 0, 0, 0, 0)",
+        "stock_log_sha256": "bf760468d690eef8ef7d404f9f56c2f014b47e9b2d9cfebda4be15a476486a49",
+        "candidate_log_sha256": "0b4e8e413c81b47754b7895913a7ccbbb1e2e22df6d8843375d3aaa8a5e0b364"
+      },
+      {
+        "function": "config",
+        "case": "mode0_bad_speed",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "stock_log_sha256": "6f432203e4ca8ceb7195cce25edc06a84b033767893c17d6d6ff00b90dece004",
+        "candidate_log_sha256": "50007ce6eb54c85ef7fc0dc65a29ce7ce73d939719cfc245baa9519affb9c5d7"
+      },
+      {
+        "function": "config",
+        "case": "mode1_bad_speed",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 6, 0, 0, 0, 0)",
+        "stock_log_sha256": "4aa17842f6e7e52261dfd2a16b1cf5f4a58e60ec7f5f445461b71c00998bfd81",
+        "candidate_log_sha256": "33077448587ff9f35be55baa87fa9b41a2d3cda395a7f5a4256eae2bacc3a89e"
+      },
+      {
+        "function": "config",
+        "case": "mode1_100k",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 0, 10, 2000364289, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 0, 10, 2000364289, 0, 0)",
+        "stock_log_sha256": "ac7069bf021b1402782fdc0a13e703ee418e9bdfeca3cb46e16ca550c4d65ebe",
+        "candidate_log_sha256": "429fe5fcb488a0f532744dd87911606b8e5b098de33b04cf0e6989acbe579e70"
+      },
+      {
+        "function": "config",
+        "case": "mode0_1mhz",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 0, 1, 5633, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 0, 1, 5633, 0, 0)",
+        "stock_log_sha256": "2889dd2c5eec47fa8f06be3ac74d1dc537fecce2f94ca0d37d7e84daec40353c",
+        "candidate_log_sha256": "4d3383dc2059dad81175ccd248c22cf0a2add4b37298c7aae8252a644007da11"
+      },
+      {
+        "function": "config",
+        "case": "mode1_400k",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 0, 2, 487465729, 0, 0)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 0, 2, 487465729, 0, 0)",
+        "stock_log_sha256": "e1f4b20cd56070f17b5593c4fc2c347f048fd88e05d7d3beea891d97e38b7d86",
+        "candidate_log_sha256": "e46b34b28773e289516411868a30ff0d7d2513813f4cd00dd301087e73d7cff6"
+      },
+      {
+        "function": "config",
+        "case": "mode0_buffer",
+        "stock_first_return": "('IOM_CONFIG_RETURN', 0, 1, 5633, 512, 8)",
+        "candidate_first_return": "('IOM_CONFIG_RETURN', 0, 1, 5633, 512, 8)",
+        "stock_log_sha256": "be97f51631cca5a5c1064228f498b785377b77d83cc2247d088cbf7f1045d639",
+        "candidate_log_sha256": "4ef3328415f64aa18bdc0125edcfd19850152f7e64a16e28bcf2d5f24853580d"
+      },
+      {
+        "function": "option",
+        "case": "null",
+        "stock_first_return": "('IOM_OPTION_RETURN', 2, 0, 0, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 2, 0, 0, 0, 0, 32)",
+        "stock_log_sha256": "cb1e4048fd868924544eaa8586d32ffbcaaa617b0922ffc06da9b774ade6934e",
+        "candidate_log_sha256": "fdf649c47b247bb845116d53b0cea1669b58988ec63a7fa3cfe13f414d98f8b1"
+      },
+      {
+        "function": "option",
+        "case": "bad_magic",
+        "stock_first_return": "('IOM_OPTION_RETURN', 2, 0, 0, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 2, 0, 0, 0, 0, 32)",
+        "stock_log_sha256": "11f409aad47d9cf8e2da7bcf293c1debcaa8f377fc43931f518e68956f2d0b80",
+        "candidate_log_sha256": "b7066a3a13c8d95366a8401bccc7810d53cf48e66cbf38ec6345a05c660c67a7"
+      },
+      {
+        "function": "option",
+        "case": "invalid",
+        "stock_first_return": "('IOM_OPTION_RETURN', 6, 0, 0, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 6, 0, 0, 0, 0, 32)",
+        "stock_log_sha256": "e7adaac33caa44db445d6adc866e76af759a2db71c654a58b081727332b39295",
+        "candidate_log_sha256": "d35db3f60b30b66bd5116076f46dcea9f1c10b309e79948c9e76c38791241fa6"
+      },
+      {
+        "function": "option",
+        "case": "unavailable",
+        "stock_first_return": "('IOM_OPTION_RETURN', 7, 0, 0, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 7, 0, 0, 0, 0, 32)",
+        "stock_log_sha256": "f7acfd3e9bb913625c651c2c2d33d9d720d09c3abc3b0c7a3be210218922221c",
+        "candidate_log_sha256": "ba7b537d53c3f82edab6dbfac1f5afce35a2b1e1a3153242f15849f0ed511ca2"
+      },
+      {
+        "function": "option",
+        "case": "disable0",
+        "stock_first_return": "('IOM_OPTION_RETURN', 1, 0, 0, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 1, 0, 0, 0, 0, 32)",
+        "stock_log_sha256": "2f0a228d3bc6967f21d6b8c9d9185b346c45a1131b46c0ad79a813528af9cb6d",
+        "candidate_log_sha256": "c75cc1c75354e5f2fabe80b54f7568df102d740bf5e2796357f1083d5d4c9018"
+      },
+      {
+        "function": "option",
+        "case": "disable1",
+        "stock_first_return": "('IOM_OPTION_RETURN', 0, 0, 0, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 0, 0, 0, 0, 0, 32)",
+        "stock_log_sha256": "94fd38dfa37d3c01e3c76cb026d39732df0d43955620392ac5ca972694dc7682",
+        "candidate_log_sha256": "c7d49e03a7736740d047f5838f70b72e578a0634118d147064f67cc3cec60c62"
+      },
+      {
+        "function": "option",
+        "case": "enable0",
+        "stock_first_return": "('IOM_OPTION_RETURN', 1, 0, 0, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 1, 0, 0, 0, 0, 32)",
+        "stock_log_sha256": "762feba5b3656ece1496a89bb580c266b1e20d6122e54fdf5725b50a83b38466",
+        "candidate_log_sha256": "99df3225a035a7a46211a3839a594696840e52181467a48935f762c14cba63db"
+      },
+      {
+        "function": "option",
+        "case": "capture1",
+        "stock_first_return": "('IOM_OPTION_RETURN', 0, 0, 1, 0, 0, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 0, 0, 1, 0, 0, 32)",
+        "stock_log_sha256": "887c4b93aa30ca4fedb3c2fb674674773b41c1590f143a18cce7d82bea5e0873",
+        "candidate_log_sha256": "35e6d3289be0e64c1e14d09bca333ac3b6847a7e68b1e7f1fd41711db915088a"
+      },
+      {
+        "function": "option",
+        "case": "enable0-values",
+        "stock_first_return": "('IOM_OPTION_RETURN', 1, 0, 0, 5688, 2271544065L, 32)",
+        "candidate_first_return": "('IOM_OPTION_RETURN', 1, 0, 0, 5688, 2271544065L, 32)",
+        "stock_log_sha256": "43492450ef7a726d7a49328c8c0f09eeb210acd00d852b9a75291d1d749b2c75",
+        "candidate_log_sha256": "2fb0d6255c5f00b8942975a43a9f0195d75281bbd248575a2160117cd3e2b88a"
+      }
+    ],
+    "boot_log_sha256": "6e6fc86d9fe9f033adbcc44d69b73fa539dcb8475ab5bbb6fbe6c6714489a61c",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ],
+  "regression": {
+    "prior_iom_recover_bundle_sha256": "ff10831a21babc977e87d1ebc7ab4cba11a020b45b834f7a2543bac9e5f02903",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 787,
+    "all_changes_within_two_iom_radio_config_providers": true
+  }
+}

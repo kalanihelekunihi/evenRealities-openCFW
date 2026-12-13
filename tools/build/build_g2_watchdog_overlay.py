@@ -411,6 +411,22 @@ IOM_RECOVER_ADDRESS = 0x55BDAC
 IOM_RECOVER_SIZE = 252
 IOM_RECOVER_SPAN = 368
 IOM_RECOVER_BINDINGS = {"audio_ble_vendor_yield_4807a0": 0x4807A0}
+IOM_RADIO_CONFIG_FUNCTIONS = (
+    ("audio_ble_radio_stack_config_55ca94",
+     Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_config.c"),
+     0x55CA94, 336, 380, 288,
+     {"audio_ble_vendor_clock_divider_55bf64": 0x55BF64}),
+    ("audio_ble_radio_stack_option_55c7e8",
+     Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_option.c"),
+     0x55C7E8, 480, 684, 472,
+     {"audio_ble_vendor_irq_off_47f5b8": 0x47F5B8,
+      "audio_ble_vendor_option_before_store_55c13a": 0x55C13A,
+      "audio_ble_vendor_wait_480826": 0x480826,
+      "audio_ble_vendor_irq_disable_4c44bc": 0x4C44BC,
+      "audio_ble_vendor_option_after_load_55c168": 0x55C168,
+      "audio_ble_vendor_irq_on_47f7ae": 0x47F7AE,
+      "audio_ble_vendor_irq_enable_4c4530": 0x4C4530}),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -486,7 +502,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_iom_control_helpers: bool = False,
           with_iom_cq_reset: bool = False,
           with_iom_divider: bool = False,
-          with_iom_recover: bool = False) -> None:
+          with_iom_recover: bool = False,
+          with_iom_radio_config: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -609,6 +626,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("IOM divider requires the preceding command queue reset overlay")
     if with_iom_recover and not with_iom_divider:
         raise ValueError("IOM recovery requires the preceding divider overlay")
+    if with_iom_radio_config and not with_iom_recover:
+        raise ValueError("IOM radio configuration requires the preceding recovery overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3261,6 +3280,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in IOM_RECOVER_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        iom_radio_config_receipts = []
+        if with_iom_radio_config:
+            for symbol, source, address, size, span, code_end, bindings in IOM_RADIO_CONFIG_FUNCTIONS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"IOM radio config function {symbol} is not stock-backed")
+                obj = stage / f"iom-radio-config-{symbol}.o"
+                compile_command = ["clang", "--target=arm-none-eabi",
+                                   "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                                   "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                                   "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                                   "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                                   "-I", str(ROOT / "g2/src/apollo-main/include"),
+                                   "-c", str(ROOT / source), "-o", str(obj)]
+                with (stage / f"iom-radio-config-{symbol}-compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                matches = [item for item in functions(obj) if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"IOM radio config function {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": code_end, "kind": "code"},
+                        {"start": code_end, "end": size, "kind": "data"}]:
+                    raise ValueError(f"IOM radio config function {symbol} layout changed")
+                if set(matches[0]["relocation_symbols"]) != set(bindings):
+                    raise ValueError(f"IOM radio config function {symbol} bindings changed")
+                body, link_command = link_function(
+                    obj, matches[0], address, bindings,
+                    stage / f"iom-radio-config-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"IOM radio config function {symbol} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"iom-radio-config-{symbol}-provider.bin").write_bytes(body)
+                iom_radio_config_receipts.append({
+                    "symbol": symbol, "source": str(source),
+                    "source_sha256": digest((ROOT / source).read_bytes()),
+                    "address": hex(address), "bytes": size, "stock_span_bytes": span,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3365,6 +3430,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "iom_cq_reset_provider": iom_cq_reset_receipt,
             "iom_divider_providers": iom_divider_receipts,
             "iom_recover_provider": iom_recover_receipt,
+            "iom_radio_config_providers": iom_radio_config_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -3503,6 +3569,8 @@ if __name__ == "__main__":
                         help="also replace IOM divider arithmetic and control functions")
     parser.add_argument("--with-iom-recover", action="store_true",
                         help="also replace IOM transfer error recovery")
+    parser.add_argument("--with-iom-radio-config", action="store_true",
+                        help="also replace IOM radio configuration and power control")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3529,4 +3597,5 @@ if __name__ == "__main__":
           args.with_iom_interrupt_service, args.with_iom_disable,
           args.with_iom_lifecycle, args.with_iom_transfer_helpers,
           args.with_iom_control_helpers, args.with_iom_cq_reset,
-          args.with_iom_divider, args.with_iom_recover)
+          args.with_iom_divider, args.with_iom_recover,
+          args.with_iom_radio_config)
