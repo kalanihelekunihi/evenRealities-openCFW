@@ -209,6 +209,20 @@ HFRC2_RELEASE_BINDINGS = {"audio_clock_user": 0x4C37A8,
                           "audio_xtal_release": 0x4C3E9A,
                           "stock_ext_release": 0x4C3D28,
                           "stock_hfrc2_force": 0x4D3952}
+SYSPLL_RELEASE_SOURCE = HFRC_RELEASE_SOURCE
+SYSPLL_RELEASE_ADDRESS = 0x4C43EC
+SYSPLL_RELEASE_PROVIDER_SIZE = 106
+SYSPLL_RELEASE_BINDINGS = {"audio_clock_user": 0x4C37A8,
+                           "stock_save_irq": 0x473940,
+                           "audio_clock_set": 0x4C37FE,
+                           "audio_clock_any": 0x4C377A,
+                           "g2_stock_ram_20073f30": 0x20073F30,
+                           "g2_stock_ram_20074228": 0x20074228,
+                           "g2_stock_ram_20074f30": 0x20074F30,
+                           "stock_pll_disable": 0x539A10,
+                           "stock_pll_deinit": 0x539944,
+                           "audio_xtal_release": 0x4C3E9A,
+                           "stock_ext_release": 0x4C3D28}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -254,7 +268,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ext_request: bool = False,
           with_ext_release: bool = False,
           with_hfrc_release: bool = False,
-          with_hfrc2_release: bool = False) -> None:
+          with_hfrc2_release: bool = False,
+          with_syspll_release: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -317,6 +332,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HFRC release overlay requires the preceding external clock release overlay")
     if with_hfrc2_release and not with_hfrc_release:
         raise ValueError("HFRC2 release overlay requires the preceding HFRC release overlay")
+    if with_syspll_release and not with_hfrc2_release:
+        raise ValueError("SYSPLL release overlay requires the preceding HFRC2 release overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1585,6 +1602,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                      "bindings": {name: hex(value) for name, value in HFRC2_RELEASE_BINDINGS.items()},
                                      "compile_command": hfrc2_release_command,
                                      "link_command": hfrc2_release_link}
+        syspll_release_receipt = None
+        if with_syspll_release:
+            syspll_release_offset = WRAPPER_SIZE + SYSPLL_RELEASE_ADDRESS - LOAD_ADDRESS
+            syspll_release_owner = next((region for region in main_accounting["regions"]
+                                         if region["start"] <= syspll_release_offset and
+                                         syspll_release_offset + SYSPLL_RELEASE_PROVIDER_SIZE <= region["end"]), None)
+            if syspll_release_owner is None or syspll_release_owner["owner"] != "binary-pull-through":
+                raise ValueError("SYSPLL release region is not stock-backed in baseline")
+            syspll_release_obj = stage / "syspll-release-pure-os.o"
+            syspll_release_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                      "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                      "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                      "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                      "-fwrapv", "-fno-builtin", "-Os", "-ffunction-sections",
+                                      "-fdata-sections", "-fshort-enums", "-mpure-code",
+                                      "-falign-functions=2", f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                                      "-c", str(ROOT / SYSPLL_RELEASE_SOURCE), "-o", str(syspll_release_obj)]
+            with (stage / "syspll-release-compile.log").open("w") as log:
+                subprocess.run(syspll_release_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            syspll_release_matches = [item for item in functions(syspll_release_obj)
+                                      if item["symbol"] == "audio_syspll_release"]
+            if len(syspll_release_matches) != 1 or syspll_release_matches[0]["size"] != SYSPLL_RELEASE_PROVIDER_SIZE:
+                raise ValueError("SYSPLL release is not a bounded 106-byte function")
+            if any(item["kind"] != "code" for item in syspll_release_matches[0]["content_ranges"]):
+                raise ValueError("SYSPLL release contains embedded data")
+            if {item["symbol"] for item in syspll_release_matches[0]["relocation_records"]} != set(SYSPLL_RELEASE_BINDINGS):
+                raise ValueError("SYSPLL release stock binding set changed")
+            syspll_release_provider, syspll_release_link = link_function(
+                syspll_release_obj, syspll_release_matches[0], SYSPLL_RELEASE_ADDRESS,
+                SYSPLL_RELEASE_BINDINGS, stage / "syspll-release-linked")
+            if len(syspll_release_provider) != SYSPLL_RELEASE_PROVIDER_SIZE:
+                raise ValueError("SYSPLL release linked body changed size")
+            image[syspll_release_offset:syspll_release_offset + SYSPLL_RELEASE_PROVIDER_SIZE] = syspll_release_provider
+            providers.append((syspll_release_offset, SYSPLL_RELEASE_PROVIDER_SIZE))
+            (stage / "syspll-release-provider.bin").write_bytes(syspll_release_provider)
+            syspll_release_receipt = {"source": str(SYSPLL_RELEASE_SOURCE),
+                                      "source_sha256": digest((ROOT / SYSPLL_RELEASE_SOURCE).read_bytes()),
+                                      "address": hex(SYSPLL_RELEASE_ADDRESS), "bytes": SYSPLL_RELEASE_PROVIDER_SIZE,
+                                      "stock_sha256": digest(stock[syspll_release_offset:syspll_release_offset + SYSPLL_RELEASE_PROVIDER_SIZE]),
+                                      "source_region_sha256": digest(syspll_release_provider),
+                                      "bindings": {name: hex(value) for name, value in SYSPLL_RELEASE_BINDINGS.items()},
+                                      "compile_command": syspll_release_command,
+                                      "link_command": syspll_release_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1659,6 +1720,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ext_release_provider": ext_release_receipt,
             "hfrc_release_provider": hfrc_release_receipt,
             "hfrc2_release_provider": hfrc2_release_receipt,
+            "syspll_release_provider": syspll_release_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1737,6 +1799,8 @@ if __name__ == "__main__":
                         help="also replace the 56-byte HFRC release function")
     parser.add_argument("--with-hfrc2-release", action="store_true",
                         help="also replace the 100-byte HFRC2 release function")
+    parser.add_argument("--with-syspll-release", action="store_true",
+                        help="also replace the 106-byte SYSPLL release function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1748,4 +1812,5 @@ if __name__ == "__main__":
           args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
           args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release,
           args.with_xtal_ls_request, args.with_xtal_ls_release, args.with_ext_request,
-          args.with_ext_release, args.with_hfrc_release, args.with_hfrc2_release)
+          args.with_ext_release, args.with_hfrc_release, args.with_hfrc2_release,
+          args.with_syspll_release)

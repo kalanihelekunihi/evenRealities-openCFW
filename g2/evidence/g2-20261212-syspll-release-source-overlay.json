@@ -1,0 +1,132 @@
+{
+  "bindings": {
+    "audio_clock_any": "0x4c377a",
+    "audio_clock_set": "0x4c37fe",
+    "audio_clock_user": "0x4c37a8",
+    "audio_xtal_release": "0x4c3e9a",
+    "g2_stock_ram_20073f30": "0x20073f30",
+    "g2_stock_ram_20074228": "0x20074228",
+    "g2_stock_ram_20074f30": "0x20074f30",
+    "stock_ext_release": "0x4c3d28",
+    "stock_pll_deinit": "0x539944",
+    "stock_pll_disable": "0x539a10",
+    "stock_save_irq": "0x473940"
+  },
+  "candidate_bundle_sha256": "cb60604faef03b52cf4369f4c7e719a2a0f1bfcdb1f08cd75101232da50b19e9",
+  "candidate_payload_sha256": "7558f580925fe400e910c8635dbe4b88c67309581b6f65975aac47b8708bbda4",
+  "candidate_report_sha256": "6ead6b110e28b11882d4585f9ae8b7ebb53e185a9d223380c6a031fe8dabfdc4",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 22,
+    "source_code_bytes": 106,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 22 bytes of the stock function span remain binary pull-through; they are not reached from the C entry in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main SYSPLL release consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866908,
+    "apollo_main_source_built_bytes": 2618
+  },
+  "provider_address": "0x4c43ec",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "b5e90652dec7ab77348bfe4c1712fb8cc407b0bcb214a359c9f2fcd7bede2ae7",
+    "candidate_cases_log_sha256": "31abc2c806fc6848a2f7817f49d44f7c0a5de4ab90429a066b3df2792609780f",
+    "candidate_last_ext_log_sha256": "f699eb8cff1903769a3486261312dfd3a273e36c647c6b6a43faf19c2c1bfc5f",
+    "candidate_last_xtal_log_sha256": "cfc17e97aa6a7abbc739655eea124f36d2f10d5209ba2e0f4d251a16d3753f67",
+    "direct_cases": [
+      {
+        "candidate_bitmap": 0,
+        "candidate_return": 0,
+        "case": "no_holder",
+        "stock_bitmap": 0,
+        "stock_return": 0
+      },
+      {
+        "candidate_bitmap": 2,
+        "candidate_return": 0,
+        "case": "release_one_of_two_holders",
+        "stock_bitmap": 2,
+        "stock_return": 0
+      },
+      {
+        "candidate_bitmap": 0,
+        "candidate_call_sequence": [
+          "pll_disable(0)",
+          "pll_deinit(0)",
+          "xtal_release(53)"
+        ],
+        "candidate_pll_pointer": 0,
+        "candidate_return": 0,
+        "case": "release_last_holder_xtal",
+        "stock_bitmap": 0,
+        "stock_call_sequence": [
+          "pll_disable(0)",
+          "pll_deinit(0)",
+          "xtal_release(53)"
+        ],
+        "stock_pll_pointer": 0,
+        "stock_return": 0
+      },
+      {
+        "candidate_bitmap": 0,
+        "candidate_call_sequence": [
+          "pll_disable(0)",
+          "pll_deinit(0)",
+          "ext_release(53)"
+        ],
+        "candidate_pll_pointer": 0,
+        "candidate_return": 0,
+        "case": "release_last_holder_external",
+        "stock_bitmap": 0,
+        "stock_call_sequence": [
+          "pll_disable(0)",
+          "pll_deinit(0)",
+          "ext_release(53)"
+        ],
+        "stock_pll_pointer": 0,
+        "stock_return": 0
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_cases_log_sha256": "d5af948502867bf50c5c27016b2d2e7b25978454a6c8bb7597a65dd19d67149c",
+    "stock_last_ext_log_sha256": "86bd9405b5cd1142953561185dda625e52f9295542c90e06e91b166749d46678",
+    "stock_last_xtal_log_sha256": "aa5f2a364f129c706baefe9e3d5f5c77397ac76a6282a933053a88f697aa931b",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clock/hfrc-syspll/clocks.c",
+  "source_provider_bytes": 106,
+  "source_region_sha256": "c1558a69dffd0c48db4e6b2d9b809de0721baa6ffa7e8e8aeab7682f0f762892",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 128,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_hfrc2_release_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
