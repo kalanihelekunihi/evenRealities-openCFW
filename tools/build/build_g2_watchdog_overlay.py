@@ -290,6 +290,11 @@ GPIO_BANK_ISR_PROVIDER_SIZE = 32
 GPIO_BANK_ISR_BINDINGS = {"am_hal_gpio_interrupt_irq_status_get_481574": 0x481574,
                           "am_hal_gpio_interrupt_irq_clear_4815f2": 0x4815F2,
                           "am_hal_gpio_interrupt_service_4816c6": 0x4816C6}
+GPIO_IRQ59_SOURCE = Path("g2/src/apollo-main/runtime/g2c-gnu/g2c_vectors.c")
+GPIO_IRQ59_ADDRESS = 0x4B80BE
+GPIO_IRQ59_PROVIDER_SIZE = 44
+GPIO_IRQ59_BINDINGS = {"am_hal_gpio_interrupt_status_get_4812f6": 0x4812F6,
+                       **GPIO_BANK_ISR_BINDINGS}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -346,7 +351,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_input: bool = False,
           with_nvic_helpers: bool = False,
           with_gpio_table: bool = False,
-          with_gpio_bank_isrs: bool = False) -> None:
+          with_gpio_bank_isrs: bool = False,
+          with_gpio_irq59: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -431,6 +437,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO table overlay requires the preceding NVIC helper overlay")
     if with_gpio_bank_isrs and not with_gpio_table:
         raise ValueError("GPIO bank ISR overlay requires the preceding table overlay")
+    if with_gpio_irq59 and not with_gpio_bank_isrs:
+        raise ValueError("GPIO IRQ59 overlay requires the preceding bank ISR overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2189,6 +2197,48 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                                "bindings": {name: hex(value) for name, value in GPIO_BANK_ISR_BINDINGS.items()},
                                                "compile_command": isr_command,
                                                "link_command": link_command})
+        gpio_irq59_receipt = None
+        if with_gpio_irq59:
+            irq59_offset = WRAPPER_SIZE + GPIO_IRQ59_ADDRESS - LOAD_ADDRESS
+            irq59_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= irq59_offset and
+                                irq59_offset + GPIO_IRQ59_PROVIDER_SIZE <= region["end"]), None)
+            if irq59_owner is None or irq59_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO IRQ59 handler is not stock-backed in baseline")
+            irq59_obj = stage / "gpio-irq59-os.o"
+            irq59_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                             "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                             "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                             "-Os", "-ffunction-sections", "-fdata-sections",
+                             f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                             "-c", str(ROOT / GPIO_IRQ59_SOURCE), "-o", str(irq59_obj)]
+            with (stage / "gpio-irq59-compile.log").open("w") as log:
+                subprocess.run(irq59_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            irq59_matches = [item for item in functions(irq59_obj)
+                             if item["symbol"] == "am_gpio0_607f_isr_4b80be"]
+            if len(irq59_matches) != 1 or irq59_matches[0]["size"] != GPIO_IRQ59_PROVIDER_SIZE:
+                raise ValueError("GPIO IRQ59 handler is not a bounded 44-byte function")
+            if irq59_matches[0]["content_ranges"] != [{"start": 0, "end": 44, "kind": "code"}]:
+                raise ValueError("GPIO IRQ59 handler content layout changed")
+            if {item["symbol"] for item in irq59_matches[0]["relocation_records"]} != set(GPIO_IRQ59_BINDINGS):
+                raise ValueError("GPIO IRQ59 handler stock binding set changed")
+            irq59_provider, irq59_link = link_function(
+                irq59_obj, irq59_matches[0], GPIO_IRQ59_ADDRESS,
+                GPIO_IRQ59_BINDINGS, stage / "gpio-irq59-linked")
+            if len(irq59_provider) != GPIO_IRQ59_PROVIDER_SIZE:
+                raise ValueError("GPIO IRQ59 handler linked body changed size")
+            image[irq59_offset:irq59_offset + GPIO_IRQ59_PROVIDER_SIZE] = irq59_provider
+            providers.append((irq59_offset, GPIO_IRQ59_PROVIDER_SIZE))
+            (stage / "gpio-irq59-provider.bin").write_bytes(irq59_provider)
+            gpio_irq59_receipt = {"source": str(GPIO_IRQ59_SOURCE),
+                                   "source_sha256": digest((ROOT / GPIO_IRQ59_SOURCE).read_bytes()),
+                                   "address": hex(GPIO_IRQ59_ADDRESS), "bytes": GPIO_IRQ59_PROVIDER_SIZE,
+                                   "stock_sha256": digest(stock[irq59_offset:irq59_offset + GPIO_IRQ59_PROVIDER_SIZE]),
+                                   "source_region_sha256": digest(irq59_provider),
+                                   "bindings": {name: hex(value) for name, value in GPIO_IRQ59_BINDINGS.items()},
+                                   "compile_command": irq59_command,
+                                   "link_command": irq59_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2274,6 +2324,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "nvic_helper_providers": nvic_helper_receipts,
             "gpio_table_provider": gpio_table_receipt,
             "gpio_bank_isr_providers": gpio_bank_isr_receipts,
+            "gpio_irq59_provider": gpio_irq59_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2374,6 +2425,8 @@ if __name__ == "__main__":
                         help="also replace the 256-byte board GPIO table initializer")
     parser.add_argument("--with-gpio-bank-isrs", action="store_true",
                         help="also replace the three GPIO bank ISR functions")
+    parser.add_argument("--with-gpio-irq59", action="store_true",
+                        help="also replace the 44-byte GPIO IRQ59 handler")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2391,4 +2444,4 @@ if __name__ == "__main__":
           args.with_pdm_clock_disable, args.with_codec_pin_write,
           args.with_codec_gpio_selector, args.with_gpio_input,
           args.with_nvic_helpers, args.with_gpio_table,
-          args.with_gpio_bank_isrs)
+          args.with_gpio_bank_isrs, args.with_gpio_irq59)

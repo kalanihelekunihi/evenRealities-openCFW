@@ -1,0 +1,81 @@
+{
+  "bindings": {
+    "am_hal_gpio_interrupt_irq_clear_4815f2": "0x4815f2",
+    "am_hal_gpio_interrupt_irq_status_get_481574": "0x481574",
+    "am_hal_gpio_interrupt_service_4816c6": "0x4816c6",
+    "am_hal_gpio_interrupt_status_get_4812f6": "0x4812f6"
+  },
+  "candidate_bundle_sha256": "7671d83aa42aee2c0c3c1593402fdd8fb40840f8f87a5e215eb208176c96bc87",
+  "candidate_payload_sha256": "2b4d4fe98eb8c675514daeae98141b30770f897e7530a23091acc6afdb2e8c13",
+  "candidate_report_sha256": "c1a5d8298b0eb12c82e48cba6d90f7540a66e44980a4119e25886590f71403b7",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 0,
+    "source_code_bytes": 44,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparison stops at the first function return."
+  ],
+  "milestone": "2.2.6.10 Apollo main GPIO IRQ59 C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2865878,
+    "apollo_main_source_built_bytes": 3648
+  },
+  "provider_address": "0x4b80be",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "b4887461364412d58799577c110998c1a2fa3434d2da27c72936a26aa61d8e5b",
+    "candidate_direct_events": [
+      "('ISR59_CHANNEL', 0, 0)",
+      "('ISR59_STATUS', 59, 0)",
+      "('ISR59_CLEAR', 59, 5)",
+      "('ISR59_SERVICE', 59, 5)",
+      "ISR59_RETURN"
+    ],
+    "candidate_direct_log_sha256": "779ae39226d6f6289fd17303cf230aea931e27104dbfab871988b797969fd36a",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "preflight_mainapp_exact_full_builder": true,
+    "stock_direct_events": [
+      "('ISR59_CHANNEL', 0, 0)",
+      "('ISR59_STATUS', 59, 0)",
+      "('ISR59_CLEAR', 59, 5)",
+      "('ISR59_SERVICE', 59, 5)",
+      "ISR59_RETURN"
+    ],
+    "stock_direct_log_sha256": "565f304215dd670b497f87558bada20ac306d91366d57447d25deca7c62914e0",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/runtime/g2c-gnu/g2c_vectors.c",
+  "source_provider_bytes": 44,
+  "source_region_sha256": "98056f2063e90f061bc47151b45abb7a8a486d97fd1a3973cc06af8c0112e118",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 44,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_gpio_bank_isr_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_build": "pass from unchanged C sources in preceding milestone",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
