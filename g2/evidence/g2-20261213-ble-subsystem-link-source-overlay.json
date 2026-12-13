@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main BLE link initializer C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_subsystem_child_4b3c02",
+    "source": "g2/src/apollo-main/ble/ble-subsystem/display_ble_subsystem_children.c",
+    "source_sha256": "e5d9c47aa7d286cfc61d44721ab885badc69eb2448231a8c3562e88a8ff1464d",
+    "address": "0x4b3c02",
+    "bytes": 118,
+    "stock_span_bytes": 118,
+    "stock_sha256": "c0ecdde3f93f242392767ce2d049b5b758d36588e0197acf8d42d000c2d0f41d",
+    "source_region_sha256": "206b498a4d0389ff7634daba77e1220c3e9657b97f7eecf9aaaebab18bdede83",
+    "stock_bindings": {
+      "audio_ble_subsystem_link_state_200719c8": "0x200719c8",
+      "audio_ble_subsystem_child_479418": "0x479418",
+      "audio_ble_subsystem_primary_callback_slot": "0x200740fc",
+      "audio_ble_subsystem_primary_handler_4b3bec": "0x4b3bed"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-subsystem/display_ble_subsystem_children.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-s__pzsp9/ble-subsystem-link.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-s__pzsp9/ble-subsystem-link-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-s__pzsp9/ble-subsystem-link-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-s__pzsp9/ble-subsystem-link.o",
+      "--defsym=audio_ble_subsystem_child_479418=0x479418",
+      "--defsym=audio_ble_subsystem_link_state_200719c8=0x200719c8",
+      "--defsym=audio_ble_subsystem_primary_callback_slot=0x200740fc",
+      "--defsym=audio_ble_subsystem_primary_handler_4b3bec=0x4b3bed"
+    ]
+  },
+  "candidate_payload_sha256": "20d53b0755a1c213988b306c994b2d1c94cdd9097391210e052a6cfd87aad04c",
+  "candidate_bundle_sha256": "fea24f85b1d8dd32a35de6746bec3c35ac4dacff4495b3c335615a4550155c22",
+  "ownership": {
+    "apollo_main_source_built_bytes": 15014,
+    "apollo_main_binary_pull_through_bytes": 2854512
+  },
+  "simulator": {
+    "direct_seeded_state": {
+      "prior": {
+        "log": "ble-subsystem-link-on-rows-prior.log",
+        "log_sha256": "4b39f6b13fa994104d8f964ee7ff334c7c5a41d75a6dc489f26b7388926cf694",
+        "child_479418_calls": 1,
+        "first_return": "('LINK_INIT_RETURN', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], '0x4b3bedL')"
+      },
+      "candidate": {
+        "log": "ble-subsystem-link-on-rows-candidate.log",
+        "log_sha256": "07be6baf9f8f45fd2371bd66fb39ce6b815441e6223b0dff705ac79e62b91a8e",
+        "child_479418_calls": 1,
+        "first_return": "('LINK_INIT_RETURN', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], '0x4b3bedL')"
+      },
+      "first_return_match": true
+    },
+    "four_second_boot": {
+      "log": "ble-subsystem-link-on-rows-boot-4s.log",
+      "log_sha256": "8f37d002e01c72b45541af80ce28e6dab4dd80aefe451345059a05b08e53a2e9",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "79e55aea87b63970fd5493c57057a19290f7a5459be650ff3c8d5a52cfc0eee7",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 113,
+    "changed_range": [
+      "0x7bc04",
+      "0x7bc77"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from radio state prepare milestone: build/sources-radio-state-prepare-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 118 of the 136 stock function bytes; the remaining 18 bytes retain stock ownership.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

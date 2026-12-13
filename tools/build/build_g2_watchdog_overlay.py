@@ -908,6 +908,16 @@ BLE_SUBSYSTEM_ROWS_SYMBOL = "audio_ble_subsystem_child_532e52"
 BLE_SUBSYSTEM_ROWS_ADDRESS = 0x532E52
 BLE_SUBSYSTEM_ROWS_SIZE = 30
 BLE_SUBSYSTEM_ROWS_BINDINGS = {"audio_ble_subsystem_rows_200733fc": 0x200733FC}
+BLE_SUBSYSTEM_LINK_SOURCE = BLE_SUBSYSTEM_ROWS_SOURCE
+BLE_SUBSYSTEM_LINK_SYMBOL = "audio_ble_subsystem_child_4b3c02"
+BLE_SUBSYSTEM_LINK_ADDRESS = 0x4B3C02
+BLE_SUBSYSTEM_LINK_SIZE = 118
+BLE_SUBSYSTEM_LINK_BINDINGS = {
+    "audio_ble_subsystem_link_state_200719c8": 0x200719C8,
+    "audio_ble_subsystem_child_479418": 0x479418,
+    "audio_ble_subsystem_primary_callback_slot": 0x200740FC,
+    "audio_ble_subsystem_primary_handler_4b3bec": 0x4B3BED,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1032,7 +1042,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_identifier_details: bool = False,
           with_radio_state_prepare: bool = False,
           with_ble_subsystem_primary: bool = False,
-          with_ble_subsystem_rows: bool = False) -> None:
+          with_ble_subsystem_rows: bool = False,
+          with_ble_subsystem_link: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1253,6 +1264,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE subsystem callback requires the preceding radio state overlay")
     if with_ble_subsystem_rows and not with_ble_subsystem_primary:
         raise ValueError("BLE subsystem rows require the preceding callback overlay")
+    if with_ble_subsystem_link and not with_ble_subsystem_rows:
+        raise ValueError("BLE subsystem link requires the preceding rows overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -6371,6 +6384,57 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in BLE_SUBSYSTEM_ROWS_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ble_subsystem_link_receipt = None
+        if with_ble_subsystem_link:
+            offset = WRAPPER_SIZE + BLE_SUBSYSTEM_LINK_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_SUBSYSTEM_LINK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE subsystem link is not stock-backed")
+            obj = stage / "ble-subsystem-link.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-include", str(ROOT / "g2/src/apollo-main/include/g2_fw_version.h"),
+                               "-c", str(ROOT / BLE_SUBSYSTEM_LINK_SOURCE), "-o", str(obj)]
+            with (stage / "ble-subsystem-link-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == BLE_SUBSYSTEM_LINK_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != BLE_SUBSYSTEM_LINK_SIZE:
+                raise ValueError("BLE subsystem link is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": BLE_SUBSYSTEM_LINK_SIZE, "kind": "code"}]:
+                raise ValueError("BLE subsystem link layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(BLE_SUBSYSTEM_LINK_BINDINGS):
+                raise ValueError("BLE subsystem link bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], BLE_SUBSYSTEM_LINK_ADDRESS,
+                BLE_SUBSYSTEM_LINK_BINDINGS, stage / "ble-subsystem-link-linked")
+            if len(body) != BLE_SUBSYSTEM_LINK_SIZE:
+                raise ValueError("BLE subsystem link body changed size")
+            image[offset:offset + BLE_SUBSYSTEM_LINK_SIZE] = body
+            providers.append((offset, BLE_SUBSYSTEM_LINK_SIZE))
+            (stage / "ble-subsystem-link-provider.bin").write_bytes(body)
+            ble_subsystem_link_receipt = {
+                "symbol": BLE_SUBSYSTEM_LINK_SYMBOL,
+                "source": str(BLE_SUBSYSTEM_LINK_SOURCE),
+                "source_sha256": digest((ROOT / BLE_SUBSYSTEM_LINK_SOURCE).read_bytes()),
+                "address": hex(BLE_SUBSYSTEM_LINK_ADDRESS),
+                "bytes": BLE_SUBSYSTEM_LINK_SIZE,
+                "stock_span_bytes": BLE_SUBSYSTEM_LINK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_SUBSYSTEM_LINK_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in BLE_SUBSYSTEM_LINK_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -6524,6 +6588,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_state_prepare_provider": radio_state_prepare_receipt,
             "ble_subsystem_primary_provider": ble_subsystem_primary_receipt,
             "ble_subsystem_rows_provider": ble_subsystem_rows_receipt,
+            "ble_subsystem_link_provider": ble_subsystem_link_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -6760,6 +6825,8 @@ if __name__ == "__main__":
                         help="also replace BLE subsystem event callback")
     parser.add_argument("--with-ble-subsystem-rows", action="store_true",
                         help="also replace BLE subsystem row initializer")
+    parser.add_argument("--with-ble-subsystem-link", action="store_true",
+                        help="also replace BLE subsystem link initializer")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -6811,4 +6878,4 @@ if __name__ == "__main__":
           args.with_radio_mux_on, args.with_radio_identifier_caps,
           args.with_radio_identifier, args.with_radio_identifier_details,
           args.with_radio_state_prepare, args.with_ble_subsystem_primary,
-          args.with_ble_subsystem_rows)
+          args.with_ble_subsystem_rows, args.with_ble_subsystem_link)
