@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 firmware update attempt C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_attempt_52edf0",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_update_attempt.c",
+    "source_sha256": "c78daa00bd8e5607c91d15972e48dbf360f3f6b82f3e186e0961ee7a5df1bc0c",
+    "address": "0x52edf0",
+    "bytes": 218,
+    "stock_span_bytes": 218,
+    "stock_sha256": "930f0716732f7f2703d4fb3e54a445b014c33bcc56a74774c52ca7916a92df77",
+    "source_region_sha256": "cab9258dfa8ef7e1c8e5e3d99beedaf620b5afdf324035d16dc92ee3592c291e",
+    "stock_bindings": {
+      "audio_ble_radio_io_mode_52dd1c": "0x52dd1c",
+      "g2_stock_ram_20074228": "0x20074228",
+      "audio_ble_radio_alt_mode_52dd24": "0x52dd24",
+      "audio_ble_radio_recover_stop_52e8be": "0x52e8be",
+      "audio_ble_radio_update_current_52e7c0": "0x52e7c0",
+      "audio_ble_radio_update_prepare_52ed34": "0x52ed34",
+      "audio_ble_radio_update_erase_52e9b4": "0x52e9b4",
+      "audio_ble_radio_update_write_52ebca": "0x52ebca",
+      "audio_ble_radio_update_check_52ec84": "0x52ec84",
+      "g2_codec_pin_function": "0x480f0c",
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee",
+      "audio_ble_hci_radio_dispatch_cell_20074f51": "0x20074f51",
+      "audio_ble_radio_attempt_enter_failed": "0x75d5b0",
+      "audio_ble_radio_attempt_in_progress": "0x768b38",
+      "audio_ble_radio_attempt_erase_failed": "0x746e8c",
+      "audio_ble_radio_attempt_written": "0x73b92c",
+      "audio_ble_radio_attempt_check_success": "0x774b34",
+      "audio_ble_radio_attempt_write_failed": "0x75d5d0",
+      "audio_ble_radio_attempt_check_failed": "0x75d5f0",
+      "audio_ble_radio_attempt_up_to_date": "0x774b4c"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_update_attempt.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-x00l65k5/radio-update-attempt.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-x00l65k5/radio-update-attempt-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-x00l65k5/radio-update-attempt-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-x00l65k5/radio-update-attempt.o",
+      "--defsym=audio_ble_hci_boot_log_4733ee=0x4733ee",
+      "--defsym=audio_ble_hci_radio_dispatch_cell_20074f51=0x20074f51",
+      "--defsym=audio_ble_radio_alt_mode_52dd24=0x52dd24",
+      "--defsym=audio_ble_radio_attempt_check_failed=0x75d5f0",
+      "--defsym=audio_ble_radio_attempt_check_success=0x774b34",
+      "--defsym=audio_ble_radio_attempt_enter_failed=0x75d5b0",
+      "--defsym=audio_ble_radio_attempt_erase_failed=0x746e8c",
+      "--defsym=audio_ble_radio_attempt_in_progress=0x768b38",
+      "--defsym=audio_ble_radio_attempt_up_to_date=0x774b4c",
+      "--defsym=audio_ble_radio_attempt_write_failed=0x75d5d0",
+      "--defsym=audio_ble_radio_attempt_written=0x73b92c",
+      "--defsym=audio_ble_radio_io_mode_52dd1c=0x52dd1c",
+      "--defsym=audio_ble_radio_recover_stop_52e8be=0x52e8be",
+      "--defsym=audio_ble_radio_update_check_52ec84=0x52ec84",
+      "--defsym=audio_ble_radio_update_current_52e7c0=0x52e7c0",
+      "--defsym=audio_ble_radio_update_erase_52e9b4=0x52e9b4",
+      "--defsym=audio_ble_radio_update_prepare_52ed34=0x52ed34",
+      "--defsym=audio_ble_radio_update_write_52ebca=0x52ebca",
+      "--defsym=g2_codec_pin_function=0x480f0c",
+      "--defsym=g2_stock_ram_20074228=0x20074228"
+    ]
+  },
+  "candidate_payload_sha256": "bdc0509cf5a2ab1bf9b1920af382e3a8a6bcce928412e0ea28f652767210ea34",
+  "candidate_bundle_sha256": "9cbb54884c73d0938eb4f95af285d6d6175fad072f34d785fd1a2a3946ce00d1",
+  "ownership": {
+    "apollo_main_source_built_bytes": 14146,
+    "apollo_main_binary_pull_through_bytes": 2855380
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-update-attempt-on-nvm-boot-4s.log",
+      "log_sha256": "4270a51c439767a4bced9899dd1b3ae55a1fe1dd575581404540743ecd38406a",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "fixture_script": "radio-update-attempt-on-nvm-display.resc"
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "direct_with_common_child_stubs": {
+      "full-success": {
+        "prior": {
+          "log": "radio-update-attempt-prior-full-success.log",
+          "log_sha256": "91edb4ac8ab06accc5a7b2d3feb5b9897bbcb09ee89066ebdd655e70bc26473c",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 4660)",
+            "('ATTEMPT_CHECK', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 4660)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-full-success.log",
+          "log_sha256": "43acbb74db9ba1862d5b598cbf198dcbaa60483de7f36fc20f5655384c1c89fa",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 4660)",
+            "('ATTEMPT_CHECK', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 4660)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "enter-error": {
+        "prior": {
+          "log": "radio-update-attempt-prior-enter-error.log",
+          "log_sha256": "049529a6ed9ba9fe5c4d208dae27b35e228374b24d8abc8d1187eb27921a57f8",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7722416, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-enter-error.log",
+          "log_sha256": "6e3a0596c5f41e6fd349e8ebc746dba270df05a38dc74483fe03870ddcb95c73",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7722416, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "up-to-date": {
+        "prior": {
+          "log": "radio-update-attempt-prior-up-to-date.log",
+          "log_sha256": "8ae08fd309397c3cc481e24226cba738e8259d67cd0e05449c781b64c395014b",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7818060, 0)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-up-to-date.log",
+          "log_sha256": "82b0745b4d19ed473de89171037bf04f0600fc2b7cd21527c70eba00daa98379",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7818060, 0)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "erase-error": {
+        "prior": {
+          "log": "radio-update-attempt-prior-erase-error.log",
+          "log_sha256": "4d532517a0b14ceb0348405525e98d53bad6ae357b4dd9c0cecbf5ecfd776ec8",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7630476, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-erase-error.log",
+          "log_sha256": "7673a467afe37f0538355bc8ebce24eaf8ecf861d9330ebfa91407668e17838b",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7630476, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "write-error": {
+        "prior": {
+          "log": "radio-update-attempt-prior-write-error.log",
+          "log_sha256": "291249b46603bc626c9be557ea0a95fabaf2f271667af2552a94dc4aff168d5f",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7722448, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-write-error.log",
+          "log_sha256": "fd740bcdaedfa4e3bc599a8552f18ab3018c06435df9e785b744d320e5f2eda1",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7722448, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "check-error": {
+        "prior": {
+          "log": "radio-update-attempt-prior-check-error.log",
+          "log_sha256": "1c5fd541b1a6815ff3e31f53649d2b48614979826674c9389beb4407c8ca2b44",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 4660)",
+            "('ATTEMPT_CHECK', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7722480, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-check-error.log",
+          "log_sha256": "0062f1fc7621e2972b0031586dd6c7c312c30812ade97ab0bc9a2927092ac9ff",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 4660)",
+            "('ATTEMPT_CHECK', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7722480, 7)",
+            "('ATTEMPT_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "forced-success": {
+        "prior": {
+          "log": "radio-update-attempt-prior-forced-success.log",
+          "log_sha256": "17df08d15783a72612c4a76ec97876f59e8135b5f82142b529350bbd753aa919",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 1, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 1, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 1)",
+            "('ATTEMPT_ERASE', 537387008, 1, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 4660)",
+            "('ATTEMPT_CHECK', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 4660)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-forced-success.log",
+          "log_sha256": "f30f6b7c96f8bc9394c4be8df8ea114cb5e733628589b3b362a7afd0f78ce493",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 1, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 1, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 1)",
+            "('ATTEMPT_ERASE', 537387008, 1, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 4660)",
+            "('ATTEMPT_CHECK', 537387008, 4660, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 4660)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "alternate-prepare": {
+        "prior": {
+          "log": "radio-update-attempt-prior-alternate-prepare.log",
+          "log_sha256": "615a3363d7a683682d74d51c806e4fa8c9b3af1af2b033968924abcdf909cb01",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_PREPARE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 22136)",
+            "('ATTEMPT_CHECK', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 22136)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-alternate-prepare.log",
+          "log_sha256": "8d5d1b994425c53436d5c640ae5ac183439d0020e65356c711ac0d4108add767",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_PREPARE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 22136)",
+            "('ATTEMPT_CHECK', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 22136)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "prepare-error-ignored": {
+        "prior": {
+          "log": "radio-update-attempt-prior-prepare-error-ignored.log",
+          "log_sha256": "13fc8f15f9bdabf95229b13e696096999c60fe31f3239dcf167d8574f38d7719",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_PREPARE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 22136)",
+            "('ATTEMPT_CHECK', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 22136)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-update-attempt-candidate-prepare-error-ignored.log",
+          "log_sha256": "15b71cb4d20d2748cd58125d47bfff04a7a0a564367fbdc75ed5cdf60d410723",
+          "trace_through_return": [
+            "('ATTEMPT_IO', 0, 0, 0, 0)",
+            "('ATTEMPT_STOP', 537387008, 0, 0, 0)",
+            "('ATTEMPT_CURRENT', 537387008, 0, 0, 0)",
+            "('ATTEMPT_LOG', 7768888, 0)",
+            "('ATTEMPT_PREPARE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_ERASE', 537387008, 0, 0, 0)",
+            "('ATTEMPT_WRITE', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7584044, 22136)",
+            "('ATTEMPT_CHECK', 537387008, 22136, 0, 0)",
+            "('ATTEMPT_LOG', 7818036, 22136)",
+            "('ATTEMPT_PIN', 15, 147, 0, 0)",
+            "('ATTEMPT_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      }
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "aaaae38c29f2f7de67070320d53a8070c8b5607754f0984e39cf40cb87cef11b",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 208,
+    "changed_range": [
+      "0xf6df2",
+      "0xf6ec9"
+    ],
+    "tracked_mainapp_exact_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips; build/g2-gpio-pinconfig-probe/g2-test-radio-update-attempt.log",
+    "full_g2_r1_sources": "pass: 7 G2 and 3 R1 payloads; zero known failures or duplicate strong symbols; stable manifests; build/sources-radio-update-attempt-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 218 of the 222 stock function bytes; the remaining 4 bytes retain stock ownership.",
+    "Eight log strings remain weak C definitions; the bounded overlay binds their verified stock ROM addresses.",
+    "The direct cases use identical simulator-only child stubs in both images; ordinary boot uses the real dependencies.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

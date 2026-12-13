@@ -807,6 +807,32 @@ RADIO_NVM_COMMIT_BINDINGS = {
     "audio_ble_radio_nvm_erase_fail": 0x73B984,
     "audio_ble_radio_nvm_write_fail": 0x73B958,
 }
+RADIO_UPDATE_ATTEMPT_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_update_attempt.c")
+RADIO_UPDATE_ATTEMPT_SYMBOL = "audio_ble_radio_attempt_52edf0"
+RADIO_UPDATE_ATTEMPT_ADDRESS = 0x52EDF0
+RADIO_UPDATE_ATTEMPT_SIZE = 218
+RADIO_UPDATE_ATTEMPT_BINDINGS = {
+    "audio_ble_radio_io_mode_52dd1c": 0x52DD1C,
+    "g2_stock_ram_20074228": 0x20074228,
+    "audio_ble_radio_alt_mode_52dd24": 0x52DD24,
+    "audio_ble_radio_recover_stop_52e8be": 0x52E8BE,
+    "audio_ble_radio_update_current_52e7c0": 0x52E7C0,
+    "audio_ble_radio_update_prepare_52ed34": 0x52ED34,
+    "audio_ble_radio_update_erase_52e9b4": 0x52E9B4,
+    "audio_ble_radio_update_write_52ebca": 0x52EBCA,
+    "audio_ble_radio_update_check_52ec84": 0x52EC84,
+    "g2_codec_pin_function": 0x480F0C,
+    "audio_ble_hci_boot_log_4733ee": 0x4733EE,
+    "audio_ble_hci_radio_dispatch_cell_20074f51": 0x20074F51,
+    "audio_ble_radio_attempt_enter_failed": 0x75D5B0,
+    "audio_ble_radio_attempt_in_progress": 0x768B38,
+    "audio_ble_radio_attempt_erase_failed": 0x746E8C,
+    "audio_ble_radio_attempt_written": 0x73B92C,
+    "audio_ble_radio_attempt_check_success": 0x774B34,
+    "audio_ble_radio_attempt_write_failed": 0x75D5D0,
+    "audio_ble_radio_attempt_check_failed": 0x75D5F0,
+    "audio_ble_radio_attempt_up_to_date": 0x774B4C,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -918,7 +944,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_recover_read: bool = False,
           with_radio_recover_set: bool = False,
           with_radio_recover_commit: bool = False,
-          with_radio_nvm_commit: bool = False) -> None:
+          with_radio_nvm_commit: bool = False,
+          with_radio_update_attempt: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1113,6 +1140,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio recovery commit requires the preceding set command overlay")
     if with_radio_nvm_commit and not with_radio_recover_commit:
         raise ValueError("Radio NVM commit requires the preceding recovery commit overlay")
+    if with_radio_update_attempt and not with_radio_nvm_commit:
+        raise ValueError("Radio update attempt requires the preceding NVM commit overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -5580,6 +5609,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_NVM_COMMIT_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_update_attempt_receipt = None
+        if with_radio_update_attempt:
+            offset = WRAPPER_SIZE + RADIO_UPDATE_ATTEMPT_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_UPDATE_ATTEMPT_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio update attempt command is not stock-backed")
+            obj = stage / "radio-update-attempt.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_UPDATE_ATTEMPT_SOURCE), "-o", str(obj)]
+            with (stage / "radio-update-attempt-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_UPDATE_ATTEMPT_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_UPDATE_ATTEMPT_SIZE:
+                raise ValueError("Radio update attempt command is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_UPDATE_ATTEMPT_SIZE, "kind": "code"}]:
+                raise ValueError("Radio update attempt command layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_UPDATE_ATTEMPT_BINDINGS):
+                raise ValueError("Radio update attempt bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_UPDATE_ATTEMPT_ADDRESS,
+                RADIO_UPDATE_ATTEMPT_BINDINGS, stage / "radio-update-attempt-linked")
+            if len(body) != RADIO_UPDATE_ATTEMPT_SIZE:
+                raise ValueError("Radio update attempt body changed size")
+            image[offset:offset + RADIO_UPDATE_ATTEMPT_SIZE] = body
+            providers.append((offset, RADIO_UPDATE_ATTEMPT_SIZE))
+            (stage / "radio-update-attempt-provider.bin").write_bytes(body)
+            radio_update_attempt_receipt = {
+                "symbol": RADIO_UPDATE_ATTEMPT_SYMBOL,
+                "source": str(RADIO_UPDATE_ATTEMPT_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_UPDATE_ATTEMPT_SOURCE).read_bytes()),
+                "address": hex(RADIO_UPDATE_ATTEMPT_ADDRESS),
+                "bytes": RADIO_UPDATE_ATTEMPT_SIZE,
+                "stock_span_bytes": RADIO_UPDATE_ATTEMPT_SIZE,
+                "stock_sha256": digest(stock[offset:offset + RADIO_UPDATE_ATTEMPT_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_UPDATE_ATTEMPT_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -5720,6 +5799,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_recover_set_provider": radio_recover_set_receipt,
             "radio_recover_commit_provider": radio_recover_commit_receipt,
             "radio_nvm_commit_provider": radio_nvm_commit_receipt,
+            "radio_update_attempt_provider": radio_update_attempt_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -5930,6 +6010,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 recovery commit command")
     parser.add_argument("--with-radio-nvm-commit", action="store_true",
                         help="also replace EM9305 NVM info page commit")
+    parser.add_argument("--with-radio-update-attempt", action="store_true",
+                        help="also replace EM9305 firmware update attempt")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -5974,4 +6056,5 @@ if __name__ == "__main__":
           args.with_radio_pump_prepare, args.with_radio_read_command,
           args.with_radio_read_revision, args.with_radio_recover_special,
           args.with_radio_recover_read, args.with_radio_recover_set,
-          args.with_radio_recover_commit, args.with_radio_nvm_commit)
+          args.with_radio_recover_commit, args.with_radio_nvm_commit,
+          args.with_radio_update_attempt)
