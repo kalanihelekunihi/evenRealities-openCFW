@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 serial pin reconfiguration C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_alt_mode_52dd24",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_alt_mode.c",
+    "source_sha256": "7849997412bc1ce296d88db3538798d8ac367387fd18cb96412027d18040ac1c",
+    "address": "0x52dd24",
+    "bytes": 52,
+    "stock_span_bytes": 52,
+    "source_region_sha256": "b137512829c4509fbe13e4fd844e19e97d16d27b99eb4865de467dabcdac4350",
+    "stock_bindings": {
+      "g2_codec_pin_function": "0x480f0d",
+      "g2_gpio_hal_write": "0x480fd6"
+    },
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 48,
+        "kind": "code"
+      },
+      {
+        "start": 48,
+        "end": 52,
+        "kind": "data"
+      }
+    ],
+    "thumb_entry_binding": "g2_codec_pin_function"
+  },
+  "candidate_payload_sha256": "16cd2096d2e905eb9018cfba7f203d8a8ee274bccc5c04c8fb8d2b194f0a1160",
+  "candidate_bundle_sha256": "a92d47e936175343fd715f911f789c295e344113071793ec9bf72865cd1cae06",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9550,
+    "apollo_main_binary_pull_through_bytes": 2859976
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_call_trace": [
+      "('RADIO_ALT_PIN_FUNCTION', 61, 387)",
+      "('RADIO_ALT_PIN_FUNCTION', 62, 147)",
+      "('RADIO_ALT_PIN_FUNCTION', 63, 387)",
+      "('RADIO_ALT_PIN_WRITE', 61, 0)",
+      "('RADIO_ALT_PIN_WRITE', 63, 0)",
+      "('RADIO_ALT_RETURN', 0)"
+    ],
+    "direct_stock_log_sha256": "44217ab60e5c28c58181f6e806d9f68ce866c91226505d814c4add3282d043ba",
+    "direct_candidate_log_sha256": "a6fade3927767bda9b5c97b18b2d6b12abbd57587edbea15e15715bbf68fda10",
+    "boot_log_sha256": "65bad4cf15788e7a0a7a0d110df8aa81df8d42133a4c1cf3ccb52d638118c455",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "hci_sequence_matches_prior": true,
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "display_frames_match_prior": true,
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_independent_scratch_provider": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from IOM transfer loop milestone; source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-iom-transfer-loops-20261213/report.json; source tree unchanged, all seven G2 and three R1 payload reports green"
+  },
+  "regression": {
+    "prior_radio_reset_bundle_sha256": "4c6f5925fce33335eae58280e9541f2006dc2cbf5231fea86693776ae59a39bc",
+    "prior_image_exact_outside_one_function_span": true,
+    "changed_mainapp_bytes": 48,
+    "all_changes_within_radio_alt_mode_function": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "The direct serial mode call verifies pin arguments and return, while the ordinary boot regression does not exercise the update mode trigger.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
