@@ -982,6 +982,10 @@ BLE_WSF_MSG_BINDINGS = {
     "WsfMsgEnq": 0x4BF9DE,
     "WsfTaskSetReady": 0x52B95E,
 }
+BLE_WSF_MSG_ALLOC_FREE_FUNCTIONS = (
+    ("WsfMsgAlloc", 0x4BF99E, 18, {"WsfBufAlloc": 0x530446}),
+    ("WsfMsgFree", 0x4BF9B0, 10, {"WsfBufFree": 0x5304D4}),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1115,7 +1119,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_stack_state0: bool = False,
           with_ble_stack_shift1: bool = False,
           with_ble_calc128_trio: bool = False,
-          with_ble_wsf_msg_send: bool = False) -> None:
+          with_ble_wsf_msg_send: bool = False,
+          with_ble_wsf_msg_alloc_free: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1354,6 +1359,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE Calc128 helpers require the preceding key shift overlay")
     if with_ble_wsf_msg_send and not with_ble_calc128_trio:
         raise ValueError("BLE WSF message send requires the preceding Calc128 overlay")
+    if with_ble_wsf_msg_alloc_free and not with_ble_wsf_msg_send:
+        raise ValueError("BLE WSF message allocation requires the preceding send overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -6933,6 +6940,45 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_msg_alloc_free_receipts = []
+        if with_ble_wsf_msg_alloc_free:
+            compiled = functions(obj)
+            for symbol, address, size, bindings in BLE_WSF_MSG_ALLOC_FREE_FUNCTIONS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"BLE WSF {symbol} is not stock-backed")
+                matches = [item for item in compiled if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"BLE WSF {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": size, "kind": "code"}]:
+                    raise ValueError(f"BLE WSF {symbol} layout changed")
+                if set(matches[0]["relocation_symbols"]) != set(bindings):
+                    raise ValueError(f"BLE WSF {symbol} bindings changed")
+                body, link_command = link_function(
+                    obj, matches[0], address, bindings,
+                    stage / f"ble-wsf-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"BLE WSF {symbol} body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"ble-wsf-{symbol}-provider.bin").write_bytes(body)
+                ble_wsf_msg_alloc_free_receipts.append({
+                    "symbol": symbol, "source": str(BLE_WSF_MSG_SOURCE),
+                    "source_sha256": digest((ROOT / BLE_WSF_MSG_SOURCE).read_bytes()),
+                    "generated_sha256": digest(source_text.encode()),
+                    "address": hex(address), "bytes": size,
+                    "stock_span_bytes": size,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {key: hex(value)
+                                       for key, value in bindings.items()},
+                    "compile_command": compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7095,6 +7141,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_stack_shift1_provider": ble_stack_shift1_receipt,
             "ble_calc128_providers": ble_calc128_receipts,
             "ble_wsf_msg_send_provider": ble_wsf_msg_receipt,
+            "ble_wsf_msg_alloc_free_providers": ble_wsf_msg_alloc_free_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -7349,6 +7396,8 @@ if __name__ == "__main__":
                         help="also replace three BLE Calc128 helpers")
     parser.add_argument("--with-ble-wsf-msg-send", action="store_true",
                         help="also replace BLE WSF message send")
+    parser.add_argument("--with-ble-wsf-msg-alloc-free", action="store_true",
+                        help="also replace BLE WSF message allocation and free")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -7404,4 +7453,5 @@ if __name__ == "__main__":
           args.with_ble_subsystem_init, args.with_ble_privacy_start,
           args.with_ble_hci_core_init, args.with_ble_stack_state2,
           args.with_ble_stack_state0, args.with_ble_stack_shift1,
-          args.with_ble_calc128_trio, args.with_ble_wsf_msg_send)
+          args.with_ble_calc128_trio, args.with_ble_wsf_msg_send,
+          args.with_ble_wsf_msg_alloc_free)
