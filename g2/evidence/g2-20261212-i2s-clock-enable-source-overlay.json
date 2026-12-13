@@ -1,0 +1,215 @@
+{
+  "bindings": {
+    "g2_codec_clock_pin_0a": "0x20000114",
+    "g2_codec_clock_pin_0b": "0x2000011c",
+    "g2_codec_clock_pin_0c": "0x20000120",
+    "g2_codec_clock_pin_0d": "0x20000118",
+    "g2_codec_clock_pin_1a": "0x20000124",
+    "g2_codec_clock_pin_1b": "0x20000130",
+    "g2_codec_clock_pin_1c": "0x20000134",
+    "g2_codec_clock_pin_1d": "0x20000128",
+    "g2_codec_clock_pin_1e": "0x2000012c",
+    "g2_codec_pin_function": "0x480f0c"
+  },
+  "candidate_bundle_sha256": "bfb33965be59538d96a552fa2a9b0ebffe861cac9887d7d53e06eeb8a4c688c1",
+  "candidate_payload_sha256": "27f0f0e98acb1bc183317f273845067eff97f20dad3ada0afb839164f5886e03",
+  "candidate_report_sha256": "325e84b802ec1a4f830a568971fafa1ce3bc83018debfb8b0ef77390f0a669ad",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 14,
+    "source_code_bytes": 144,
+    "source_constant_data_bytes": 36
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 14 bytes of the stock function span remain binary pull-through; they are not reached from the C entry in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct pin-call comparisons stop at the first function return for each case; additional single-step hooks after return are probe artifacts."
+  ],
+  "milestone": "2.2.6.10 Apollo main I2S clock enable consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866588,
+    "apollo_main_source_built_bytes": 2938
+  },
+  "provider_address": "0x4c3074",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "33f89720e4567ca38c100e7353655c5fed26e12ca46fa8c745491d1137901cbd",
+    "candidate_cases_log_sha256": "6dea13ed986a768c37d01af19e99e706b0619ecd16e6c386af0c48fea097b98b",
+    "candidate_invalid_log_sha256": "408a05d0c94dcddedae7c7f10dfbb34541945ca7069ec46c425a2796984522c6",
+    "direct_cases": [
+      {
+        "candidate_pins": [
+          [
+            100,
+            284
+          ],
+          [
+            102,
+            288
+          ],
+          [
+            101,
+            280
+          ]
+        ],
+        "case": "group_0_mode_0",
+        "stock_pins": [
+          [
+            100,
+            284
+          ],
+          [
+            102,
+            288
+          ],
+          [
+            101,
+            280
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [
+          [
+            32,
+            276
+          ],
+          [
+            100,
+            284
+          ],
+          [
+            102,
+            288
+          ]
+        ],
+        "case": "group_0_mode_1",
+        "stock_pins": [
+          [
+            32,
+            276
+          ],
+          [
+            100,
+            284
+          ],
+          [
+            102,
+            288
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [
+          [
+            35,
+            296
+          ],
+          [
+            34,
+            304
+          ],
+          [
+            36,
+            308
+          ],
+          [
+            3,
+            300
+          ]
+        ],
+        "case": "group_1_mode_0",
+        "stock_pins": [
+          [
+            35,
+            296
+          ],
+          [
+            34,
+            304
+          ],
+          [
+            36,
+            308
+          ],
+          [
+            3,
+            300
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [
+          [
+            35,
+            292
+          ],
+          [
+            34,
+            304
+          ],
+          [
+            36,
+            308
+          ]
+        ],
+        "case": "group_1_mode_1",
+        "stock_pins": [
+          [
+            35,
+            292
+          ],
+          [
+            34,
+            304
+          ],
+          [
+            36,
+            308
+          ]
+        ]
+      },
+      {
+        "candidate_pins": [],
+        "case": "unsupported_group_2",
+        "stock_pins": []
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_cases_log_sha256": "84eed20a086f032255ef874b286cc756d7fb3c159037b27110da8a53616e37ff",
+    "stock_invalid_log_sha256": "3a200b0a3b5ad3338a4a87a1c66acead7c03fa3476c610850e3b2e46fb80dafd",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/drivers/codec-host/codec-i2s/codec-i2s-clock-enable/enable.c",
+  "source_provider_bytes": 180,
+  "source_region_sha256": "0cb1873ac83bf79469d4af86982b32c5239891514700abef4ce3dd454b82df61",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 194,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_pdm_clock_enable_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}

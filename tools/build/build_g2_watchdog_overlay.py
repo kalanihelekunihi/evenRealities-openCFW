@@ -234,6 +234,19 @@ PDM_CLOCK_ENABLE_PROVIDER_SIZE = 36
 PDM_CLOCK_ENABLE_BINDINGS = {"g2_pdm_clock_pin_50": 0x2007421C,
                              "g2_pdm_clock_pin_51": 0x20074220,
                              "g2_codec_pin_function": 0x480F0C}
+I2S_CLOCK_ENABLE_SOURCE = Path("g2/src/apollo-main/drivers/codec-host/codec-i2s/codec-i2s-clock-enable/enable.c")
+I2S_CLOCK_ENABLE_ADDRESS = 0x4C3074
+I2S_CLOCK_ENABLE_PROVIDER_SIZE = 180
+I2S_CLOCK_ENABLE_BINDINGS = {"g2_codec_clock_pin_0a": 0x20000114,
+                             "g2_codec_clock_pin_0b": 0x2000011C,
+                             "g2_codec_clock_pin_0c": 0x20000120,
+                             "g2_codec_clock_pin_0d": 0x20000118,
+                             "g2_codec_clock_pin_1a": 0x20000124,
+                             "g2_codec_clock_pin_1b": 0x20000130,
+                             "g2_codec_clock_pin_1c": 0x20000134,
+                             "g2_codec_clock_pin_1d": 0x20000128,
+                             "g2_codec_clock_pin_1e": 0x2000012C,
+                             "g2_codec_pin_function": 0x480F0C}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -282,7 +295,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hfrc2_release: bool = False,
           with_syspll_release: bool = False,
           with_audio_clock_stop: bool = False,
-          with_pdm_clock_enable: bool = False) -> None:
+          with_pdm_clock_enable: bool = False,
+          with_i2s_clock_enable: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -351,6 +365,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("audio clock stop overlay requires the preceding SYSPLL release overlay")
     if with_pdm_clock_enable and not with_audio_clock_stop:
         raise ValueError("PDM clock enable overlay requires the preceding audio clock stop overlay")
+    if with_i2s_clock_enable and not with_pdm_clock_enable:
+        raise ValueError("I2S clock enable overlay requires the preceding PDM clock enable overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1753,6 +1769,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                         "bindings": {name: hex(value) for name, value in PDM_CLOCK_ENABLE_BINDINGS.items()},
                                         "compile_command": pdm_clock_enable_command,
                                         "link_command": pdm_clock_enable_link}
+        i2s_clock_enable_receipt = None
+        if with_i2s_clock_enable:
+            i2s_clock_enable_offset = WRAPPER_SIZE + I2S_CLOCK_ENABLE_ADDRESS - LOAD_ADDRESS
+            i2s_clock_enable_owner = next((region for region in main_accounting["regions"]
+                                           if region["start"] <= i2s_clock_enable_offset and
+                                           i2s_clock_enable_offset + I2S_CLOCK_ENABLE_PROVIDER_SIZE <= region["end"]), None)
+            if i2s_clock_enable_owner is None or i2s_clock_enable_owner["owner"] != "binary-pull-through":
+                raise ValueError("I2S clock enable region is not stock-backed in baseline")
+            i2s_clock_enable_obj = stage / "i2s-clock-enable-os.o"
+            i2s_clock_enable_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                        "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                        "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                        "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                        "-fwrapv", "-fno-builtin", "-Os", "-ffunction-sections",
+                                        "-fdata-sections", "-falign-functions=2",
+                                        f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                                        "-c", str(ROOT / I2S_CLOCK_ENABLE_SOURCE), "-o", str(i2s_clock_enable_obj)]
+            with (stage / "i2s-clock-enable-compile.log").open("w") as log:
+                subprocess.run(i2s_clock_enable_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            i2s_clock_enable_matches = [item for item in functions(i2s_clock_enable_obj)
+                                        if item["symbol"] == "g2_codec_clock_enable"]
+            if len(i2s_clock_enable_matches) != 1 or i2s_clock_enable_matches[0]["size"] != I2S_CLOCK_ENABLE_PROVIDER_SIZE:
+                raise ValueError("I2S clock enable is not a bounded 180-byte function")
+            if i2s_clock_enable_matches[0]["content_ranges"] != [
+                {"start": 0, "end": 144, "kind": "code"},
+                {"start": 144, "end": 180, "kind": "data"}]:
+                raise ValueError("I2S clock enable code/data layout changed")
+            if {item["symbol"] for item in i2s_clock_enable_matches[0]["relocation_records"]} != set(I2S_CLOCK_ENABLE_BINDINGS):
+                raise ValueError("I2S clock enable stock binding set changed")
+            i2s_clock_enable_provider, i2s_clock_enable_link = link_function(
+                i2s_clock_enable_obj, i2s_clock_enable_matches[0], I2S_CLOCK_ENABLE_ADDRESS,
+                I2S_CLOCK_ENABLE_BINDINGS, stage / "i2s-clock-enable-linked")
+            if len(i2s_clock_enable_provider) != I2S_CLOCK_ENABLE_PROVIDER_SIZE:
+                raise ValueError("I2S clock enable linked body changed size")
+            image[i2s_clock_enable_offset:i2s_clock_enable_offset + I2S_CLOCK_ENABLE_PROVIDER_SIZE] = i2s_clock_enable_provider
+            providers.append((i2s_clock_enable_offset, I2S_CLOCK_ENABLE_PROVIDER_SIZE))
+            (stage / "i2s-clock-enable-provider.bin").write_bytes(i2s_clock_enable_provider)
+            i2s_clock_enable_receipt = {"source": str(I2S_CLOCK_ENABLE_SOURCE),
+                                        "source_sha256": digest((ROOT / I2S_CLOCK_ENABLE_SOURCE).read_bytes()),
+                                        "address": hex(I2S_CLOCK_ENABLE_ADDRESS), "bytes": I2S_CLOCK_ENABLE_PROVIDER_SIZE,
+                                        "stock_sha256": digest(stock[i2s_clock_enable_offset:i2s_clock_enable_offset + I2S_CLOCK_ENABLE_PROVIDER_SIZE]),
+                                        "source_region_sha256": digest(i2s_clock_enable_provider),
+                                        "bindings": {name: hex(value) for name, value in I2S_CLOCK_ENABLE_BINDINGS.items()},
+                                        "compile_command": i2s_clock_enable_command,
+                                        "link_command": i2s_clock_enable_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1830,6 +1892,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "syspll_release_provider": syspll_release_receipt,
             "audio_clock_stop_provider": audio_clock_stop_receipt,
             "pdm_clock_enable_provider": pdm_clock_enable_receipt,
+            "i2s_clock_enable_provider": i2s_clock_enable_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1914,6 +1977,8 @@ if __name__ == "__main__":
                         help="also replace the 104-byte audio clock stop function")
     parser.add_argument("--with-pdm-clock-enable", action="store_true",
                         help="also replace the 36-byte PDM clock enable function")
+    parser.add_argument("--with-i2s-clock-enable", action="store_true",
+                        help="also replace the 180-byte I2S clock enable function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1927,4 +1992,4 @@ if __name__ == "__main__":
           args.with_xtal_ls_request, args.with_xtal_ls_release, args.with_ext_request,
           args.with_ext_release, args.with_hfrc_release, args.with_hfrc2_release,
           args.with_syspll_release, args.with_audio_clock_stop,
-          args.with_pdm_clock_enable)
+          args.with_pdm_clock_enable, args.with_i2s_clock_enable)
