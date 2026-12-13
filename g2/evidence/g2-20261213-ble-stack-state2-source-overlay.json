@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main BLE stack state-two handoff C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_stack_state2_536608_body",
+    "source": "g2/src/apollo-main/ble/ble-stack/display_ble_stack_state2_536608.c",
+    "source_sha256": "5a0ad58e64b1916ac8188964bbd6a55258d4fdbe8f33e627adc416c40e98eb21",
+    "address": "0x536608",
+    "bytes": 24,
+    "stock_span_bytes": 24,
+    "stock_sha256": "f965a56845a2eb172cc714eafd0e18a1bf9b2df49cdc92223ac858fb6dfe0c77",
+    "source_region_sha256": "52fdbbba2d7593fe551db9ea1231236a95f56872eff6306abcff97f0844be06d",
+    "stock_bindings": {
+      "WsfMsgSend": "0x4bf9ba"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-fno-optimize-sibling-calls",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-stack/display_ble_stack_state2_536608.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-xfysd63r/ble-stack-state2.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-xfysd63r/ble-stack-state2-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-xfysd63r/ble-stack-state2-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-xfysd63r/ble-stack-state2.o",
+      "--defsym=WsfMsgSend=0x4bf9ba"
+    ]
+  },
+  "candidate_payload_sha256": "c138221aea490da6d38dd0d289a60118bc67dfda6d74b0c00cb7e6b5a61bd64a",
+  "candidate_bundle_sha256": "d25b3f93bd30deaf21e82cc0960cdd3285b23e2af80aa794f22b0eb5d4e41cf2",
+  "ownership": {
+    "apollo_main_source_built_bytes": 15178,
+    "apollo_main_binary_pull_through_bytes": 2854348
+  },
+  "simulator": {
+    "focused_send": {
+      "prior": {
+        "log": "ble-stack-state2-on-hci-prior.log",
+        "log_sha256": "d57ad4fe19856aa7543448fbf6e64b1d32394f3439f35343fa429f62b70ce927",
+        "send": "('STATE2_SEND', 7, 537350144, 537350160, 287454020)",
+        "void_return_r0": "('STATE2_RETURN', 0)"
+      },
+      "candidate": {
+        "log": "ble-stack-state2-on-hci-candidate.log",
+        "log_sha256": "7e5b24d797d23881c62a1f18ca1148afa92755a58de8a784b13ccf470f3fc505",
+        "send": "('STATE2_SEND', 7, 537350144, 537350160, 287454020)",
+        "void_return_r0": "('STATE2_RETURN', 7)"
+      },
+      "send_args_and_message_fields_match": true,
+      "void_return_r0_differs": "stock returns 0 in this harness; C returns handler id 7; r0 is unspecified for the void interface"
+    },
+    "four_second_boot": {
+      "log": "ble-stack-state2-on-hci-candidate-boot-4s.log",
+      "log_sha256": "8bb10c45babb8b7f5f1202fa83139561acb509d259207ee8fb86586435093929",
+      "state2_entered_once": true,
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "ea8c45e1341ec3551f0d3fc9a433b8ccf59d3dd1c1abe879dcf38e32254fe578",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 11,
+    "changed_range": [
+      "0xfe60b",
+      "0xfe61e"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from radio state prepare milestone: build/sources-radio-state-prepare-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The 24-byte handoff function is fully source owned; other BLE stack functions remain stock backed.",
+    "The void return register differs in a direct harness, although the call inputs and normal boot match.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
