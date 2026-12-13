@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio context check C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_context_check_52e4b4",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context_check.c",
+    "source_sha256": "2382ea94434c03770ae1da205176da64d720177993b321a62ebaadfc411e8111",
+    "address": "0x52e4b4",
+    "bytes": 216,
+    "stock_span_bytes": 282,
+    "source_region_sha256": "31e1d4143e8aa0dc32b6d21d200ef1a3ead3f3b38800524ebbd66f9a3531f2f7",
+    "stock_sha256": "cbb89fea0ed2a0096f3013e8337326471c82a81762368818fb00892b8ba10767",
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 192,
+        "kind": "code"
+      },
+      {
+        "start": 192,
+        "end": 216,
+        "kind": "data"
+      }
+    ],
+    "stock_bindings": {
+      "audio_ble_hci_boot_delay_491102": "0x491102",
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee",
+      "audio_ble_hci_radio_detect_bytes_log_711d58": "0x711d58",
+      "audio_ble_hci_radio_detect_log_774b04": "0x774b04",
+      "audio_ble_hci_radio_detect_mismatch_log_7515cc": "0x7515cc",
+      "audio_ble_hci_radio_detect_word_20074228": "0x20074228",
+      "audio_ble_hci_radio_reset_4910f4": "0x4910f4",
+      "audio_ble_radio_context_setup_52e49a": "0x52e49a",
+      "audio_ble_radio_exchange_receive_52e1ea": "0x52e1ea",
+      "g2_gpio_hal_write": "0x480fd6"
+    },
+    "remaining_stock_bytes_in_span": 66
+  },
+  "candidate_payload_sha256": "d046dc7ecdf48381122b59045bfe10120cae7de1c7fd6c4caa38348471ea3d8f",
+  "candidate_bundle_sha256": "a2792f351b60e1e0c2ba8fcfd54b21d34b8dd46e76ad7232e9b3a8c15f6bd110",
+  "ownership": {
+    "apollo_main_source_built_bytes": 10366,
+    "apollo_main_binary_pull_through_bytes": 2859160
+  },
+  "simulator": {
+    "null_context": {
+      "stock": {
+        "log": "context-check-prior-null.log",
+        "log_sha256": "56ffd544d955a658850cd8c810860154cad49b50eac63ff0586e82b0ab20ced5",
+        "first_return": "('RADIO_CHECK_RETURN', 12, 0)"
+      },
+      "candidate": {
+        "log": "context-check-candidate-null.log",
+        "log_sha256": "82908b5ebb49961193cb5666d1044059e1468b2d3d0235bed8053eaaa8c35e06",
+        "first_return": "('RADIO_CHECK_RETURN', 12, 0)"
+      },
+      "first_return_match": true
+    },
+    "four_second_boot": {
+      "log": "context-check-boot-4s.log",
+      "log_sha256": "b59c47ff9138b7f16d41191417eac641f5cfb01fe144f524110870cf6495853d",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "watchdog_reload": 0,
+      "fatal_error": false
+    },
+    "active_boot_function_entries": 1,
+    "first_boot_context_pointer": "0x20073dc4",
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_exchange_begin_bundle_sha256": "525edb0e797cd73184c7a8e44bae1bcd2d0bac3d942ee8f27d0b707997ad54fe",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 206,
+    "changed_range": [
+      "0xf64b4",
+      "0xf658b"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from radio exchange begin milestone; C source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-radio-exchange-begin-20261213/report.json; C source tree unchanged, all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The adjacent radio exchange receive remains stock-backed; a scratch C candidate was rejected after its busy guard and boot read invalid literal addresses at the halfword entry.",
+    "The direct test covers null context; normal boot confirms this provider is entered and preserves the visible HCI and display trace.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
