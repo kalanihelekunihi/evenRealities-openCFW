@@ -163,6 +163,11 @@ LFRC_RELEASE_SOURCE = LFRC_REQUEST_SOURCE
 LFRC_RELEASE_ADDRESS = 0x4C3C2E
 LFRC_RELEASE_PROVIDER_SIZE = 38
 LFRC_RELEASE_BINDINGS = LFRC_REQUEST_BINDINGS
+XTAL_LS_REQUEST_SOURCE = LFRC_REQUEST_SOURCE
+XTAL_LS_REQUEST_ADDRESS = 0x4C3C60
+XTAL_LS_REQUEST_PROVIDER_SIZE = 56
+XTAL_LS_REQUEST_BINDINGS = {**LFRC_REQUEST_BINDINGS,
+                            "g2_stock_ram_200001c8": 0x200001C8}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -202,7 +207,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hf2adj_apply: bool = False,
           with_clock_config: bool = False,
           with_lfrc_request: bool = False,
-          with_lfrc_release: bool = False) -> None:
+          with_lfrc_release: bool = False,
+          with_xtal_ls_request: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -253,6 +259,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("LFRC request overlay requires the preceding clock configuration overlay")
     if with_lfrc_release and not with_lfrc_request:
         raise ValueError("LFRC release overlay requires the preceding LFRC request overlay")
+    if with_xtal_ls_request and not with_lfrc_release:
+        raise ValueError("XTAL LS request overlay requires the preceding LFRC release overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1293,6 +1301,39 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                     "bindings": {name: hex(value) for name, value in LFRC_RELEASE_BINDINGS.items()},
                                     "compile_command": lfrc_release_command,
                                     "link_command": lfrc_release_link}
+        xtal_ls_request_receipt = None
+        if with_xtal_ls_request:
+            xtal_ls_offset = WRAPPER_SIZE + XTAL_LS_REQUEST_ADDRESS - LOAD_ADDRESS
+            xtal_ls_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= xtal_ls_offset and
+                                  xtal_ls_offset + XTAL_LS_REQUEST_PROVIDER_SIZE <= region["end"]), None)
+            if xtal_ls_owner is None or xtal_ls_owner["owner"] != "binary-pull-through":
+                raise ValueError("XTAL LS request region is not stock-backed in baseline")
+            xtal_ls_matches = [item for item in functions(lfrc_obj)
+                               if item["symbol"] == "audio_xtal_ls_request"]
+            if len(xtal_ls_matches) != 1 or xtal_ls_matches[0]["size"] != XTAL_LS_REQUEST_PROVIDER_SIZE:
+                raise ValueError("XTAL LS request is not a bounded 56-byte function")
+            if xtal_ls_matches[0]["content_ranges"] != [
+                    {"start": 0, "end": 52, "kind": "code"},
+                    {"start": 52, "end": 56, "kind": "data"}]:
+                raise ValueError("XTAL LS request code/data layout changed")
+            if {item["symbol"] for item in xtal_ls_matches[0]["relocation_records"]} != set(XTAL_LS_REQUEST_BINDINGS):
+                raise ValueError("XTAL LS request stock binding set changed")
+            xtal_ls_provider, xtal_ls_link = link_function(
+                lfrc_obj, xtal_ls_matches[0], XTAL_LS_REQUEST_ADDRESS,
+                XTAL_LS_REQUEST_BINDINGS, stage / "xtal-ls-request-linked")
+            if len(xtal_ls_provider) != XTAL_LS_REQUEST_PROVIDER_SIZE:
+                raise ValueError("XTAL LS request linked body changed size")
+            image[xtal_ls_offset:xtal_ls_offset + XTAL_LS_REQUEST_PROVIDER_SIZE] = xtal_ls_provider
+            providers.append((xtal_ls_offset, XTAL_LS_REQUEST_PROVIDER_SIZE))
+            (stage / "xtal-ls-request-provider.bin").write_bytes(xtal_ls_provider)
+            xtal_ls_request_receipt = {"source": str(XTAL_LS_REQUEST_SOURCE),
+                                       "source_sha256": digest((ROOT / XTAL_LS_REQUEST_SOURCE).read_bytes()),
+                                       "address": hex(XTAL_LS_REQUEST_ADDRESS), "bytes": XTAL_LS_REQUEST_PROVIDER_SIZE,
+                                       "stock_sha256": digest(stock[xtal_ls_offset:xtal_ls_offset + XTAL_LS_REQUEST_PROVIDER_SIZE]),
+                                       "source_region_sha256": digest(xtal_ls_provider),
+                                       "bindings": {name: hex(value) for name, value in XTAL_LS_REQUEST_BINDINGS.items()},
+                                       "link_command": xtal_ls_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1361,6 +1402,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "clock_config_provider": clock_config_receipt,
             "lfrc_request_provider": lfrc_request_receipt,
             "lfrc_release_provider": lfrc_release_receipt,
+            "xtal_ls_request_provider": xtal_ls_request_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1427,6 +1469,8 @@ if __name__ == "__main__":
                         help="also replace the 44-byte LFRC request function")
     parser.add_argument("--with-lfrc-release", action="store_true",
                         help="also replace the 38-byte LFRC release function")
+    parser.add_argument("--with-xtal-ls-request", action="store_true",
+                        help="also replace the 56-byte XTAL LS request function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1436,4 +1480,5 @@ if __name__ == "__main__":
           args.with_clock_count, args.with_xtal_status, args.with_xtal_release,
           args.with_xtal_request, args.with_clock_counter_wait, args.with_hfadj_disable,
           args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
-          args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release)
+          args.with_clock_config, args.with_lfrc_request, args.with_lfrc_release,
+          args.with_xtal_ls_request)
