@@ -247,6 +247,11 @@ I2S_CLOCK_ENABLE_BINDINGS = {"g2_codec_clock_pin_0a": 0x20000114,
                              "g2_codec_clock_pin_1d": 0x20000128,
                              "g2_codec_clock_pin_1e": 0x2000012C,
                              "g2_codec_pin_function": 0x480F0C}
+PDM_CLOCK_DISABLE_SOURCE = Path("g2/src/apollo-main/drivers/codec-host/C1-bsp-pdm/am_bsp_pdm_pins.c")
+PDM_CLOCK_DISABLE_ADDRESS = 0x4C3204
+PDM_CLOCK_DISABLE_PROVIDER_SIZE = 32
+PDM_CLOCK_DISABLE_BINDINGS = {"g2_audio_clock_pin_config": 0x78EE48,
+                              "am_hal_gpio_pinconfig_480f0c": 0x480F0C}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -296,7 +301,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_syspll_release: bool = False,
           with_audio_clock_stop: bool = False,
           with_pdm_clock_enable: bool = False,
-          with_i2s_clock_enable: bool = False) -> None:
+          with_i2s_clock_enable: bool = False,
+          with_pdm_clock_disable: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -367,6 +373,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("PDM clock enable overlay requires the preceding audio clock stop overlay")
     if with_i2s_clock_enable and not with_pdm_clock_enable:
         raise ValueError("I2S clock enable overlay requires the preceding PDM clock enable overlay")
+    if with_pdm_clock_disable and not with_i2s_clock_enable:
+        raise ValueError("PDM clock disable overlay requires the preceding I2S clock enable overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1815,6 +1823,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                         "bindings": {name: hex(value) for name, value in I2S_CLOCK_ENABLE_BINDINGS.items()},
                                         "compile_command": i2s_clock_enable_command,
                                         "link_command": i2s_clock_enable_link}
+        pdm_clock_disable_receipt = None
+        if with_pdm_clock_disable:
+            pdm_clock_disable_offset = WRAPPER_SIZE + PDM_CLOCK_DISABLE_ADDRESS - LOAD_ADDRESS
+            pdm_clock_disable_owner = next((region for region in main_accounting["regions"]
+                                            if region["start"] <= pdm_clock_disable_offset and
+                                            pdm_clock_disable_offset + PDM_CLOCK_DISABLE_PROVIDER_SIZE <= region["end"]), None)
+            if pdm_clock_disable_owner is None or pdm_clock_disable_owner["owner"] != "binary-pull-through":
+                raise ValueError("PDM clock disable region is not stock-backed in baseline")
+            pdm_clock_disable_obj = stage / "pdm-clock-disable-notail.o"
+            pdm_clock_disable_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                         "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                         "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                         "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                         "-fwrapv", "-fno-builtin", "-Os", "-fno-optimize-sibling-calls",
+                                         "-ffunction-sections", "-fdata-sections", "-falign-functions=2",
+                                         f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                                         "-c", str(ROOT / PDM_CLOCK_DISABLE_SOURCE), "-o", str(pdm_clock_disable_obj)]
+            with (stage / "pdm-clock-disable-compile.log").open("w") as log:
+                subprocess.run(pdm_clock_disable_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            pdm_clock_disable_matches = [item for item in functions(pdm_clock_disable_obj)
+                                         if item["symbol"] == "am_bsp_pdm_pins_disable_4c3204"]
+            if len(pdm_clock_disable_matches) != 1 or pdm_clock_disable_matches[0]["size"] != PDM_CLOCK_DISABLE_PROVIDER_SIZE:
+                raise ValueError("PDM clock disable is not a bounded 32-byte function")
+            if pdm_clock_disable_matches[0]["content_ranges"] != [
+                {"start": 0, "end": 28, "kind": "code"},
+                {"start": 28, "end": 32, "kind": "data"}]:
+                raise ValueError("PDM clock disable code/data layout changed")
+            if {item["symbol"] for item in pdm_clock_disable_matches[0]["relocation_records"]} != set(PDM_CLOCK_DISABLE_BINDINGS):
+                raise ValueError("PDM clock disable stock binding set changed")
+            pdm_clock_disable_provider, pdm_clock_disable_link = link_function(
+                pdm_clock_disable_obj, pdm_clock_disable_matches[0], PDM_CLOCK_DISABLE_ADDRESS,
+                PDM_CLOCK_DISABLE_BINDINGS, stage / "pdm-clock-disable-linked")
+            if len(pdm_clock_disable_provider) != PDM_CLOCK_DISABLE_PROVIDER_SIZE:
+                raise ValueError("PDM clock disable linked body changed size")
+            image[pdm_clock_disable_offset:pdm_clock_disable_offset + PDM_CLOCK_DISABLE_PROVIDER_SIZE] = pdm_clock_disable_provider
+            providers.append((pdm_clock_disable_offset, PDM_CLOCK_DISABLE_PROVIDER_SIZE))
+            (stage / "pdm-clock-disable-provider.bin").write_bytes(pdm_clock_disable_provider)
+            pdm_clock_disable_receipt = {"source": str(PDM_CLOCK_DISABLE_SOURCE),
+                                         "source_sha256": digest((ROOT / PDM_CLOCK_DISABLE_SOURCE).read_bytes()),
+                                         "address": hex(PDM_CLOCK_DISABLE_ADDRESS), "bytes": PDM_CLOCK_DISABLE_PROVIDER_SIZE,
+                                         "stock_sha256": digest(stock[pdm_clock_disable_offset:pdm_clock_disable_offset + PDM_CLOCK_DISABLE_PROVIDER_SIZE]),
+                                         "source_region_sha256": digest(pdm_clock_disable_provider),
+                                         "bindings": {name: hex(value) for name, value in PDM_CLOCK_DISABLE_BINDINGS.items()},
+                                         "compile_command": pdm_clock_disable_command,
+                                         "link_command": pdm_clock_disable_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1893,6 +1947,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "audio_clock_stop_provider": audio_clock_stop_receipt,
             "pdm_clock_enable_provider": pdm_clock_enable_receipt,
             "i2s_clock_enable_provider": i2s_clock_enable_receipt,
+            "pdm_clock_disable_provider": pdm_clock_disable_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1979,6 +2034,8 @@ if __name__ == "__main__":
                         help="also replace the 36-byte PDM clock enable function")
     parser.add_argument("--with-i2s-clock-enable", action="store_true",
                         help="also replace the 180-byte I2S clock enable function")
+    parser.add_argument("--with-pdm-clock-disable", action="store_true",
+                        help="also replace the 32-byte PDM clock disable function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1992,4 +2049,5 @@ if __name__ == "__main__":
           args.with_xtal_ls_request, args.with_xtal_ls_release, args.with_ext_request,
           args.with_ext_release, args.with_hfrc_release, args.with_hfrc2_release,
           args.with_syspll_release, args.with_audio_clock_stop,
-          args.with_pdm_clock_enable, args.with_i2s_clock_enable)
+          args.with_pdm_clock_enable, args.with_i2s_clock_enable,
+          args.with_pdm_clock_disable)
