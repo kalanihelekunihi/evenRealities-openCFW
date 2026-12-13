@@ -300,6 +300,8 @@ GPIO_SERVICE_ADDRESS = 0x4816C6
 GPIO_SERVICE_PROVIDER_SIZE = 104
 GPIO_SERVICE_BINDINGS = {".bss.gpio_ppfnHandlers": 0x20068228,
                          ".bss.gpio_pppvIrqArgs": 0x20068928}
+GPIO_IRQ_CLEAR_ADDRESS = 0x4815F2
+GPIO_IRQ_CLEAR_PROVIDER_SIZE = 46
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -358,7 +360,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_table: bool = False,
           with_gpio_bank_isrs: bool = False,
           with_gpio_irq59: bool = False,
-          with_gpio_service: bool = False) -> None:
+          with_gpio_service: bool = False,
+          with_gpio_irq_clear: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -447,6 +450,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO IRQ59 overlay requires the preceding bank ISR overlay")
     if with_gpio_service and not with_gpio_irq59:
         raise ValueError("GPIO interrupt service overlay requires the preceding IRQ59 overlay")
+    if with_gpio_irq_clear and not with_gpio_service:
+        raise ValueError("GPIO IRQ clear overlay requires the preceding service overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2293,6 +2298,38 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                     "bindings": {name: hex(value) for name, value in GPIO_SERVICE_BINDINGS.items()},
                                     "compile_command": service_command,
                                     "link_command": service_link}
+        gpio_irq_clear_receipt = None
+        if with_gpio_irq_clear:
+            clear_offset = WRAPPER_SIZE + GPIO_IRQ_CLEAR_ADDRESS - LOAD_ADDRESS
+            clear_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= clear_offset and
+                                clear_offset + GPIO_IRQ_CLEAR_PROVIDER_SIZE <= region["end"]), None)
+            if clear_owner is None or clear_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO IRQ clear is not stock-backed in baseline")
+            clear_matches = [item for item in functions(service_obj)
+                             if item["symbol"] == "am_hal_gpio_interrupt_irq_clear"]
+            if len(clear_matches) != 1 or clear_matches[0]["size"] != GPIO_IRQ_CLEAR_PROVIDER_SIZE:
+                raise ValueError("GPIO IRQ clear is not a bounded 46-byte function")
+            if clear_matches[0]["content_ranges"] != [{"start": 0, "end": 46, "kind": "code"}]:
+                raise ValueError("GPIO IRQ clear content layout changed")
+            if clear_matches[0]["relocation_records"]:
+                raise ValueError("GPIO IRQ clear has unexpected stock bindings")
+            clear_provider, clear_link = link_function(
+                service_obj, clear_matches[0], GPIO_IRQ_CLEAR_ADDRESS, {},
+                stage / "gpio-irq-clear-linked")
+            if len(clear_provider) != GPIO_IRQ_CLEAR_PROVIDER_SIZE:
+                raise ValueError("GPIO IRQ clear linked body changed size")
+            image[clear_offset:clear_offset + GPIO_IRQ_CLEAR_PROVIDER_SIZE] = clear_provider
+            providers.append((clear_offset, GPIO_IRQ_CLEAR_PROVIDER_SIZE))
+            (stage / "gpio-irq-clear-provider.bin").write_bytes(clear_provider)
+            gpio_irq_clear_receipt = {"source": str(GPIO_SERVICE_SOURCE),
+                                      "source_sha256": digest((ROOT / GPIO_SERVICE_SOURCE).read_bytes()),
+                                      "address": hex(GPIO_IRQ_CLEAR_ADDRESS),
+                                      "bytes": GPIO_IRQ_CLEAR_PROVIDER_SIZE,
+                                      "stock_sha256": digest(stock[clear_offset:clear_offset + GPIO_IRQ_CLEAR_PROVIDER_SIZE]),
+                                      "source_region_sha256": digest(clear_provider),
+                                      "compile_command": service_command,
+                                      "link_command": clear_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2380,6 +2417,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_bank_isr_providers": gpio_bank_isr_receipts,
             "gpio_irq59_provider": gpio_irq59_receipt,
             "gpio_service_provider": gpio_service_receipt,
+            "gpio_irq_clear_provider": gpio_irq_clear_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2484,6 +2522,8 @@ if __name__ == "__main__":
                         help="also replace the 44-byte GPIO IRQ59 handler")
     parser.add_argument("--with-gpio-service", action="store_true",
                         help="also replace the 104-byte GPIO interrupt service function")
+    parser.add_argument("--with-gpio-irq-clear", action="store_true",
+                        help="also replace the 46-byte GPIO IRQ clear function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2502,4 +2542,4 @@ if __name__ == "__main__":
           args.with_codec_gpio_selector, args.with_gpio_input,
           args.with_nvic_helpers, args.with_gpio_table,
           args.with_gpio_bank_isrs, args.with_gpio_irq59,
-          args.with_gpio_service)
+          args.with_gpio_service, args.with_gpio_irq_clear)

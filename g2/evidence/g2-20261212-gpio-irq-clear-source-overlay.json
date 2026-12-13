@@ -1,0 +1,114 @@
+{
+  "candidate_bundle_sha256": "1a4dcf14d3daa6b94ab28437fe74a301ddc0016a9361d9ded1452bab14a70cb4",
+  "candidate_payload_sha256": "7f0f290d709dd6226522d38716560af85d2ed1d78fc3836ca548672f669c4803",
+  "candidate_report_sha256": "fe3f1139936aec1b8a0b1fd786a8b6a0aefd6e7eec5e613cb5b3003598112370",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 12,
+    "source_code_bytes": 46,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 12 bytes of the stock function span remain binary pull-through and are not reached from the C entry in tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return."
+  ],
+  "milestone": "2.2.6.10 Apollo main GPIO IRQ clear C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2865728,
+    "apollo_main_source_built_bytes": 3798
+  },
+  "provider_address": "0x4815f2",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "58669a2d792e9ba924b2b61e0abf59b473a84ae18db06b50c46796a40d021378",
+    "direct_cases": [
+      {
+        "candidate_log_sha256": "50d6aca3efb9485e9759ba24c373e79f305b540732237a0ce729f3f265832d69",
+        "candidate_return_and_pending": [
+          6,
+          5
+        ],
+        "case": "invalid",
+        "stock_log_sha256": "1350d90cb24af7d0e4f3093fce24dcef24d35017bfdfa18ff54efff65874f8bb",
+        "stock_return_and_pending": [
+          6,
+          5
+        ]
+      },
+      {
+        "candidate_log_sha256": "ae9a4e2014f9ddc47b7453f556e61e09fe2d6c05672475d4e7916d08ab484155",
+        "candidate_return_and_pending": [
+          0,
+          1
+        ],
+        "case": "irq56",
+        "stock_log_sha256": "2fa1e8db9c5932f4cf038a558c3767ac75f6405e68110c49484957db5ed54a95",
+        "stock_return_and_pending": [
+          0,
+          1
+        ]
+      },
+      {
+        "candidate_log_sha256": "16ab9c14941bbe18e831773d8ba5bb7f402e8d4448b03af182f8cf27d2e87de9",
+        "candidate_return_and_pending": [
+          0,
+          1
+        ],
+        "case": "irq59",
+        "stock_log_sha256": "916ca505fdf170e184a7d9748b298607feb9e005e2e840e62eb72989433b160f",
+        "stock_return_and_pending": [
+          0,
+          1
+        ]
+      },
+      {
+        "candidate_log_sha256": "9993acb6af4069691c7ea7d4fd4b4f284373089b19ce275643cf162852ce5a5e",
+        "candidate_return_and_pending": [
+          0,
+          1
+        ],
+        "case": "irq125",
+        "stock_log_sha256": "8466c0ec20eb9f0f5eda7330628db283aef03f79623624f73c3b206bab7ee291",
+        "stock_return_and_pending": [
+          0,
+          1
+        ]
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "preflight_mainapp_exact_full_builder": true,
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_gpio.c",
+  "source_provider_bytes": 46,
+  "source_region_sha256": "0aff914030622877dea380cffe3f2b031e1aefc982337253099df666a63895ac",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 58,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_gpio_service_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_build": "pass from unchanged C sources in preceding milestone",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
