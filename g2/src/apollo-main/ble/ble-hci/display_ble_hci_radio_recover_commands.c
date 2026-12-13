@@ -7,7 +7,7 @@ extern uint64_t audio_ble_radio_exchange_52e612(void *,const void *,uint32_t,
                                                  void *,uint32_t *);
 extern uint32_t audio_ble_radio_crc_local_4d34f8(const void *,uint32_t,const uint32_t *);
 
-static uint32_t exchange(void *context,const uint8_t *command,uint32_t length,
+static inline __attribute__((always_inline)) uint32_t exchange(void *context,const uint8_t *command,uint32_t length,
                          uint8_t *response) {
     uint32_t received=0u;
     __builtin_memset(response,0,16u);
