@@ -638,6 +638,14 @@ RADIO_COMMAND_EXCHANGE_BINDINGS = {
     "audio_ble_hci_boot_delay_491102": 0x491102,
     "audio_ble_radio_exchange_receive_52e1ea": 0x52E1EA,
 }
+RADIO_RECONFIGURE_CELLS_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_reconfigure_cells.c")
+RADIO_RECONFIGURE_CELLS = (
+    ("audio_ble_radio_configure_52e5ce", 0x52E5CE, 34, 36,
+     {"g2_stock_ram_20074228": 0x20074228,
+      "g2_stock_ram_20074f30": 0x20074F30}),
+    ("audio_ble_radio_tune_52e5f2", 0x52E5F2, 24, 32,
+     {"g2_stock_ram_20074228": 0x20074228}),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -732,7 +740,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_recover_pulse: bool = False,
           with_radio_pin_reset: bool = False,
           with_radio_exchange_receive: bool = False,
-          with_radio_command_exchange: bool = False) -> None:
+          with_radio_command_exchange: bool = False,
+          with_radio_reconfigure_cells: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -893,6 +902,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio exchange receive requires the preceding pin reset overlay")
     if with_radio_command_exchange and not with_radio_exchange_receive:
         raise ValueError("Radio command exchange requires the preceding receive overlay")
+    if with_radio_reconfigure_cells and not with_radio_command_exchange:
+        raise ValueError("Radio reconfiguration cells require the preceding command overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4491,6 +4502,57 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_COMMAND_EXCHANGE_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_reconfigure_cells_receipts = []
+        if with_radio_reconfigure_cells:
+            obj = stage / "radio-reconfigure-cells.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_RECONFIGURE_CELLS_SOURCE), "-o", str(obj)]
+            with (stage / "radio-reconfigure-cells-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            compiled = functions(obj)
+            for symbol, address, size, span, bindings in RADIO_RECONFIGURE_CELLS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"Radio cell {symbol} is not stock-backed")
+                matches = [item for item in compiled if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"Radio cell {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": size, "kind": "code"}]:
+                    raise ValueError(f"Radio cell {symbol} layout changed")
+                if set(matches[0]["relocation_symbols"]) != set(bindings):
+                    raise ValueError(f"Radio cell {symbol} bindings changed")
+                body, link_command = link_function(
+                    obj, matches[0], address, bindings,
+                    stage / f"radio-cell-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"Radio cell {symbol} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"radio-cell-{symbol}-provider.bin").write_bytes(body)
+                radio_reconfigure_cells_receipts.append({
+                    "symbol": symbol,
+                    "source": str(RADIO_RECONFIGURE_CELLS_SOURCE),
+                    "source_sha256": digest((ROOT / RADIO_RECONFIGURE_CELLS_SOURCE).read_bytes()),
+                    "address": hex(address),
+                    "bytes": size,
+                    "stock_span_bytes": span,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {key: hex(value)
+                                       for key, value in bindings.items()},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -4614,6 +4676,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_pin_reset_provider": radio_pin_reset_receipt,
             "radio_exchange_receive_provider": radio_exchange_receive_receipt,
             "radio_command_exchange_provider": radio_command_exchange_receipt,
+            "radio_reconfigure_cells_providers": radio_reconfigure_cells_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4790,6 +4853,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio response receive")
     parser.add_argument("--with-radio-command-exchange", action="store_true",
                         help="also replace EM9305 radio command exchange")
+    parser.add_argument("--with-radio-reconfigure-cells", action="store_true",
+                        help="also replace EM9305 radio configuration RAM cells")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4826,4 +4891,4 @@ if __name__ == "__main__":
           args.with_radio_context_check, args.with_radio_context_setup,
           args.with_radio_reset_wait, args.with_radio_recover_pulse,
           args.with_radio_pin_reset, args.with_radio_exchange_receive,
-          args.with_radio_command_exchange)
+          args.with_radio_command_exchange, args.with_radio_reconfigure_cells)
