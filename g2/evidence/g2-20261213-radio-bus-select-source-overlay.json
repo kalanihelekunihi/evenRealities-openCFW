@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio bus select C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_begin_select_52e072",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_serial_children.c",
+    "source_sha256": "56c9b4a2082803209df0b6e6b35c1dc9b5fa745ee29132d35e6e01c5d27a3972",
+    "address": "0x52e072",
+    "bytes": 42,
+    "stock_span_bytes": 48,
+    "source_region_sha256": "477d896385c6d9c97b36c2091bb681a0888c528e35eecc7381ba4c6c4ab8445c",
+    "stock_bindings": {
+      "audio_ble_radio_stack_option_55c7e8": "0x55c7e8",
+      "audio_ble_radio_stack_start_55c32e": "0x55c32e"
+    },
+    "remaining_stock_bytes_in_span": 6,
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 42,
+        "kind": "code"
+      }
+    ]
+  },
+  "candidate_payload_sha256": "e71600d95a85e88496ff9b38075013d4298890a4f1f2985530fd962b3f928d76",
+  "candidate_bundle_sha256": "03c0e91652d012718b9f60041711a850f3630dfdaa5121f9716515d68f954a08",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9694,
+    "apollo_main_binary_pull_through_bytes": 2859832
+  },
+  "simulator": {
+    "direct_cases": [
+      {
+        "case": "inactive",
+        "first_trace": [
+          "('RADIO_SELECT_RETURN', 12, 0)"
+        ],
+        "stock_log_sha256": "3a0f68621d2206ecaeccdc76a7279da70139898d6ad7cbf2b9ccec4434311d7f",
+        "candidate_log_sha256": "e1ad1fb5aea62ba91c0ebb475ec6383da44d3e5f94e62cd2849c7e7d67989f1c"
+      },
+      {
+        "case": "busy",
+        "first_trace": [
+          "('RADIO_SELECT_RETURN', 2, 1)"
+        ],
+        "stock_log_sha256": "b0b35023e3c062781b9fe8ff75d5b9df76140b559b81ac107376f3fd664259ac",
+        "candidate_log_sha256": "ff4ad217b3f1fb00c2bcf7f7123394917d9c202d458375d0b404c69b75be81ef"
+      },
+      {
+        "case": "valid",
+        "first_trace": [
+          "('RADIO_SELECT_OPTION', 0, 0, 1)",
+          "('RADIO_SELECT_START', 0)",
+          "('RADIO_SELECT_RETURN', 0, 1)"
+        ],
+        "stock_log_sha256": "effbb8accdb2295fd1e2ac187f479fa44e2b534139b1785a6337599f924db735",
+        "candidate_log_sha256": "8b065cd104f84d904d26fdf5f4cb68eab0b6a6b4f6b6e0d5412cd9386c2f4890"
+      }
+    ],
+    "selected_gcc_four_second_boots": [
+      {
+        "log": "begin-select-gcc-boot-4s.log",
+        "log_sha256": "e879a97efe64361d4b788115bc497ebe366eefb1737592df9cdbf6af74b9436f",
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ]
+      },
+      {
+        "log": "begin-select-gcc-boot-2-4s.log",
+        "log_sha256": "e7b1300069c930cb4a9bbb2384d062e966738b9d2a5def13c6f5d0bdef6ce2e8",
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ]
+      },
+      {
+        "log": "begin-select-gcc-boot-3-4s.log",
+        "log_sha256": "757de707bf3f546ec6a6c38973771f1a4c02c2bf2f8c015e0d19e70216712fd2",
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ]
+      },
+      {
+        "log": "begin-select-gcc-serial-boot-4s.log",
+        "log_sha256": "4ebbbab57e82cd4a0830d5278195c050977999ddd07417537b14bfab6095d049",
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ]
+      }
+    ],
+    "rejected_clang_boot_packet_counts": [
+      57,
+      56,
+      56
+    ],
+    "image_identical_to_independent_scratch_provider": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from IOM transfer loop milestone; source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-iom-transfer-loops-20261213/report.json; source tree unchanged, all seven G2 and three R1 payload reports green"
+  },
+  "regression": {
+    "prior_radio_serial_bytes_bundle_sha256": "a6b7b5fada67b173162a0884552d2b08814b1c5b30cca8ffe043a5ad6158f8f8",
+    "prior_image_exact_outside_one_function_span": true,
+    "changed_mainapp_bytes": 41,
+    "all_changes_within_radio_bus_select_function": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "An earlier Clang -Oz scratch provider emitted one extra HCI command on one of three simulator boots; GCC -Os was selected after four normal boot traces. The timing cause was not proven.",
+    "Direct valid-path tests use a null IOM stack and verify call arguments and state, while ordinary boot verifies the active radio path.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

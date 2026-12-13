@@ -517,6 +517,14 @@ RADIO_SERIAL_BYTE_FUNCTIONS = (
     ("audio_ble_radio_serial_get_52dcde", 0x52DCDE, 42, 62,
      [{"start": 0, "end": 42, "kind": "code"}], "-Os", True),
 )
+RADIO_SELECT_SYMBOL = "audio_ble_radio_begin_select_52e072"
+RADIO_SELECT_ADDRESS = 0x52E072
+RADIO_SELECT_SIZE = 42
+RADIO_SELECT_SPAN = 48
+RADIO_SELECT_BINDINGS = {
+    "audio_ble_radio_stack_option_55c7e8": 0x55C7E8,
+    "audio_ble_radio_stack_start_55c32e": 0x55C32E,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -601,7 +609,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_reset: bool = False,
           with_radio_alt_mode: bool = False,
           with_radio_switch: bool = False,
-          with_radio_serial_bytes: bool = False) -> None:
+          with_radio_serial_bytes: bool = False,
+          with_radio_bus_select: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -742,6 +751,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio switch requires the preceding alternate pin overlay")
     if with_radio_serial_bytes and not with_radio_switch:
         raise ValueError("Radio serial bytes require the preceding switch overlay")
+    if with_radio_bus_select and not with_radio_serial_bytes:
+        raise ValueError("Radio bus select requires the preceding serial byte overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3827,6 +3838,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "alignment_command": alignment_command,
                     "link_command": link_command,
                 })
+        radio_bus_select_receipt = None
+        if with_radio_bus_select:
+            offset = WRAPPER_SIZE + RADIO_SELECT_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_SELECT_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio bus select is not stock-backed")
+            obj = stage / "radio-bus-select.o"
+            compile_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55", "-mthumb",
+                               "-mfloat-abi=hard", "-mfpu=fpv5-d16", "-Os",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-ffreestanding", "-fno-builtin",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_SERIAL_BYTES_SOURCE), "-o", str(obj)]
+            with (stage / "radio-bus-select-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_SELECT_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_SELECT_SIZE:
+                raise ValueError("Radio bus select is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_SELECT_SIZE, "kind": "code"}]:
+                raise ValueError("Radio bus select layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_SELECT_BINDINGS):
+                raise ValueError("Radio bus select bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_SELECT_ADDRESS, RADIO_SELECT_BINDINGS,
+                stage / "radio-bus-select-linked")
+            if len(body) != RADIO_SELECT_SIZE:
+                raise ValueError("Radio bus select linked body changed size")
+            image[offset:offset + RADIO_SELECT_SIZE] = body
+            providers.append((offset, RADIO_SELECT_SIZE))
+            (stage / "radio-bus-select-provider.bin").write_bytes(body)
+            radio_bus_select_receipt = {
+                "symbol": RADIO_SELECT_SYMBOL, "source": str(RADIO_SERIAL_BYTES_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_SERIAL_BYTES_SOURCE).read_bytes()),
+                "address": hex(RADIO_SELECT_ADDRESS), "bytes": RADIO_SELECT_SIZE,
+                "stock_span_bytes": RADIO_SELECT_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_SELECT_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_SELECT_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3940,6 +3997,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_alt_mode_provider": radio_alt_mode_receipt,
             "radio_switch_provider": radio_switch_receipt,
             "radio_serial_byte_providers": radio_serial_byte_receipts,
+            "radio_bus_select_provider": radio_bus_select_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4096,6 +4154,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio enable pin switch")
     parser.add_argument("--with-radio-serial-bytes", action="store_true",
                         help="also replace EM9305 bit-banged serial byte read and write")
+    parser.add_argument("--with-radio-bus-select", action="store_true",
+                        help="also replace EM9305 serial bus selection")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4127,4 +4187,4 @@ if __name__ == "__main__":
           args.with_radio_platform_pins, args.with_radio_context_init,
           args.with_radio_acquire, args.with_radio_reset,
           args.with_radio_alt_mode, args.with_radio_switch,
-          args.with_radio_serial_bytes)
+          args.with_radio_serial_bytes, args.with_radio_bus_select)
