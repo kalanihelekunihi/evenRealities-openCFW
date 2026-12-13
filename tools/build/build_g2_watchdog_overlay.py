@@ -582,6 +582,12 @@ RADIO_CONTEXT_SETUP_ADDRESS = 0x52E49A
 RADIO_CONTEXT_SETUP_SIZE = 16
 RADIO_CONTEXT_SETUP_SPAN = 26
 RADIO_CONTEXT_SETUP_BINDINGS = {"g2_codec_pin_function": 0x480F0D}
+RADIO_RESET_WAIT_SOURCE = RADIO_CONTEXT_SETUP_SOURCE
+RADIO_RESET_WAIT_SYMBOL = "audio_ble_hci_radio_reset_4910f4"
+RADIO_RESET_WAIT_ADDRESS = 0x4910F4
+RADIO_RESET_WAIT_SIZE = 10
+RADIO_RESET_WAIT_SPAN = 14
+RADIO_RESET_WAIT_BINDINGS = {"audio_ble_vendor_yield_4807a0": 0x4807A0}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -671,7 +677,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_tx_space: bool = False,
           with_radio_exchange_begin: bool = False,
           with_radio_context_check: bool = False,
-          with_radio_context_setup: bool = False) -> None:
+          with_radio_context_setup: bool = False,
+          with_radio_reset_wait: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -822,6 +829,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio context check requires the preceding exchange overlay")
     if with_radio_context_setup and not with_radio_context_check:
         raise ValueError("Radio context setup requires the preceding check overlay")
+    if with_radio_reset_wait and not with_radio_context_setup:
+        raise ValueError("Radio reset wait requires the preceding context setup overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4172,6 +4181,55 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "alignment_command": align_command,
                 "link_command": link_command,
             }
+        radio_reset_wait_receipt = None
+        if with_radio_reset_wait:
+            offset = WRAPPER_SIZE + RADIO_RESET_WAIT_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_RESET_WAIT_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio reset wait is not stock-backed")
+            obj = stage / "radio-reset-wait.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_RESET_WAIT_SOURCE), "-o", str(obj)]
+            with (stage / "radio-reset-wait-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_RESET_WAIT_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_RESET_WAIT_SIZE:
+                raise ValueError("Radio reset wait is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_RESET_WAIT_SIZE, "kind": "code"}]:
+                raise ValueError("Radio reset wait layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_RESET_WAIT_BINDINGS):
+                raise ValueError("Radio reset wait bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_RESET_WAIT_ADDRESS,
+                RADIO_RESET_WAIT_BINDINGS, stage / "radio-reset-wait-linked")
+            if len(body) != RADIO_RESET_WAIT_SIZE:
+                raise ValueError("Radio reset wait linked body changed size")
+            image[offset:offset + RADIO_RESET_WAIT_SIZE] = body
+            providers.append((offset, RADIO_RESET_WAIT_SIZE))
+            (stage / "radio-reset-wait-provider.bin").write_bytes(body)
+            radio_reset_wait_receipt = {
+                "symbol": RADIO_RESET_WAIT_SYMBOL,
+                "source": str(RADIO_RESET_WAIT_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_RESET_WAIT_SOURCE).read_bytes()),
+                "address": hex(RADIO_RESET_WAIT_ADDRESS),
+                "bytes": RADIO_RESET_WAIT_SIZE,
+                "stock_span_bytes": RADIO_RESET_WAIT_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_RESET_WAIT_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_RESET_WAIT_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -4290,6 +4348,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_exchange_begin_provider": radio_exchange_begin_receipt,
             "radio_context_check_provider": radio_context_check_receipt,
             "radio_context_setup_provider": radio_context_setup_receipt,
+            "radio_reset_wait_provider": radio_reset_wait_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4456,6 +4515,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio context check")
     parser.add_argument("--with-radio-context-setup", action="store_true",
                         help="also replace EM9305 radio context setup")
+    parser.add_argument("--with-radio-reset-wait", action="store_true",
+                        help="also replace EM9305 radio reset wait")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4489,4 +4550,5 @@ if __name__ == "__main__":
           args.with_radio_alt_mode, args.with_radio_switch,
           args.with_radio_serial_bytes, args.with_radio_bus_select,
           args.with_radio_tx_space, args.with_radio_exchange_begin,
-          args.with_radio_context_check, args.with_radio_context_setup)
+          args.with_radio_context_check, args.with_radio_context_setup,
+          args.with_radio_reset_wait)

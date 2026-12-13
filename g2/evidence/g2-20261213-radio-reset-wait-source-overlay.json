@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio reset wait C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_reset_4910f4",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context_children.c",
+    "source_sha256": "f512d66b11c742d8c1d853fe0b9d900e46d906ca74b9d99eccd6ea194b210958",
+    "address": "0x4910f4",
+    "bytes": 10,
+    "stock_span_bytes": 14,
+    "source_region_sha256": "cdfb1b9744ed7ebbbf64eb793d40bff5a83d5d401a9a5a980dec184a617ded0e",
+    "stock_sha256": "ea0a3dea184ca5b7823988815dfdcd2d85fb5654669dbbff6b4325577189c177",
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 10,
+        "kind": "code"
+      }
+    ],
+    "stock_bindings": {
+      "audio_ble_vendor_yield_4807a0": "0x4807a0"
+    },
+    "remaining_stock_bytes_in_span": 4
+  },
+  "candidate_payload_sha256": "9b2693fa8aca79a9147b295dd00adc7324997a89ea27917e85ac929bba48b855",
+  "candidate_bundle_sha256": "15b6c98d769401a840b1cc49136e77215ccdd8158b61597107ce86d0f42d820d",
+  "ownership": {
+    "apollo_main_source_built_bytes": 10392,
+    "apollo_main_binary_pull_through_bytes": 2859134
+  },
+  "simulator": {
+    "direct_cases": [
+      {
+        "case": "zero",
+        "stock": {
+          "log": "radio-reset-wait-prior-zero.log",
+          "log_sha256": "894803928c65739348e30795c322d9b8c6cf087fc677366259f40d7f5d2b6ac5",
+          "first_yield_call": "('RADIO_WAIT_CALL', 0)"
+        },
+        "candidate": {
+          "log": "radio-reset-wait-candidate-zero.log",
+          "log_sha256": "619a458a3098c4270046f91870eb4016157bbbe5e1087a91c1a126767338dd94",
+          "first_yield_call": "('RADIO_WAIT_CALL', 0)"
+        },
+        "first_yield_call_match": true
+      },
+      {
+        "case": "two",
+        "stock": {
+          "log": "radio-reset-wait-prior-two.log",
+          "log_sha256": "5af632c25854642710ad374928099346960c9f00bb06f8fdce4486e410d898ed",
+          "first_yield_call": "('RADIO_WAIT_CALL', 2000)"
+        },
+        "candidate": {
+          "log": "radio-reset-wait-candidate-two.log",
+          "log_sha256": "2b56739c780f0ffe4c9a4b2f56693fb19ce0d1f09e58d50dd1f2a6e4ac8663e1",
+          "first_yield_call": "('RADIO_WAIT_CALL', 2000)"
+        },
+        "first_yield_call_match": true
+      }
+    ],
+    "four_second_boot": {
+      "log": "radio-reset-wait-boot-4s.log",
+      "log_sha256": "3d199038eda0fd3f6c31115b6dfded3efac04b5a9b158ba713ce3eaf865f790e",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "watchdog_reload": 0,
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_context_setup_bundle_sha256": "efaf75eec8f138d4cca25ebc022449c9046424fe02383236b2d5afa2ef7c3a5a",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 7,
+    "changed_range": [
+      "0x590f7",
+      "0x590fd"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from radio exchange begin milestone; C source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-radio-exchange-begin-20261213/report.json; C source tree unchanged, all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Direct probes verify the first yield call for zero and two millisecond arguments; the stock yield routine did not return within the direct step budget.",
+    "Ordinary boot checks the active radio path and visible outputs.",
+    "The radio exchange receive remains stock-backed after a scratch literal alignment mismatch.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
