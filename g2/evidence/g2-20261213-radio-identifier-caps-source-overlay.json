@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 identifier capabilities C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_identifier_caps_480c7c",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_identifier_caps.c",
+    "source_sha256": "3880da55aa84af3fddb0fd67672b310fefac6c5f9030c0cee4e1438df5b5943e",
+    "address": "0x480c7c",
+    "bytes": 90,
+    "stock_span_bytes": 90,
+    "stock_sha256": "9853010924a45b11f9c86e681c7b66d46a3c154b390ba4c58471ccf7f046f646",
+    "source_region_sha256": "f59b79968195c3952adaf830087a2f0dfd280319a1415b19d8dc51ea800b1f77",
+    "stock_bindings": {
+      "audio_ble_hci_radio_read_word_4d3f3c": "0x4d3f3c"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_identifier_caps.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-87dnev2i/radio-identifier-caps.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-87dnev2i/radio-identifier-caps-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-87dnev2i/radio-identifier-caps-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-87dnev2i/radio-identifier-caps.o",
+      "--defsym=audio_ble_hci_radio_read_word_4d3f3c=0x4d3f3c"
+    ]
+  },
+  "candidate_payload_sha256": "c394ef7c80a62f4627a829436b06b4bb10d2da022be514bb8035abe41b6faecc",
+  "candidate_bundle_sha256": "e5673bb96662f4f4db2f7339c2fcc8bb1ed9472ff23ace4a51055ceecda2e147",
+  "ownership": {
+    "apollo_main_source_built_bytes": 14478,
+    "apollo_main_binary_pull_through_bytes": 2855048
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-identifier-caps-boot-4s.log",
+      "log_sha256": "677b46031d8206805c1e0ace7e143cd3145c22edd950aea681e7205f43602469",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "prior_scratch_image_exact_tracked": true,
+    "direct_capability_cases": {
+      "read-error": {
+        "prior": {
+          "log": "radio-identifier-caps-prior-read-error.log",
+          "log_sha256": "cbbbbdc3b25fb84675545411f2be7c55c8e01b2d2828d75b5c7f846a467c2349",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x23L')"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-caps-candidate-read-error.log",
+          "log_sha256": "a52e72d6daa45287b3be5a62d4d2fde63f2ee5ed61bf943daa52b40c653d4046",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x23L')"
+          ]
+        },
+        "trace_match": true
+      },
+      "read-success": {
+        "prior": {
+          "log": "radio-identifier-caps-prior-read-success.log",
+          "log_sha256": "28d7912304ed68ad5bc25c1cb68ab9feb1c816b40773a850d608249b333fae61",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x10045L')"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-caps-candidate-read-success.log",
+          "log_sha256": "d48c35ba46d0c1fbc624acd581c48736f235ce2013b22a1ea0070beb887c06fb",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x10045L')"
+          ]
+        },
+        "trace_match": true
+      },
+      "revision-special": {
+        "prior": {
+          "log": "radio-identifier-caps-prior-revision-special.log",
+          "log_sha256": "566293d45e6001422974f33154228f172e981ee15c97ae69504a3a648adead3e",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x30244L', '0x22L')"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-caps-candidate-revision-special.log",
+          "log_sha256": "53298ae6a19678533a459fa4af3c42c62a93ab316cad977432d2bd7cf9a61e34",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x30244L', '0x22L')"
+          ]
+        },
+        "trace_match": true
+      },
+      "revision-three": {
+        "prior": {
+          "log": "radio-identifier-caps-prior-revision-three.log",
+          "log_sha256": "c1be0037c7fc7c497a62c8b9f634a6996e0cd3dd0d0be42ce20325f6a488f030",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x30245L', '0x23L')"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-caps-candidate-revision-three.log",
+          "log_sha256": "29dc35e5942d5b0807d8276df80bee7a2d85388fa4a2423946bce2b465973632",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x30245L', '0x23L')"
+          ]
+        },
+        "trace_match": true
+      },
+      "word-255": {
+        "prior": {
+          "log": "radio-identifier-caps-prior-word-255.log",
+          "log_sha256": "a0a3d69aa87ca33e836a02f9c9589a0eb780901216c47791e93fb1b149e50a83",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x100ffL', '0x22L')"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-caps-candidate-word-255.log",
+          "log_sha256": "cca6fda2c35d58b856d9224fa8d6c82e26e715d62df413ea3c8b947514a7da1c",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x100ffL', '0x22L')"
+          ]
+        },
+        "trace_match": true
+      },
+      "word-256": {
+        "prior": {
+          "log": "radio-identifier-caps-prior-word-256.log",
+          "log_sha256": "8ce811457590c370ef63d61731394010ffd23799647f3552f7c9bedbd6ac672b",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x10000L', '0x22L')"
+          ]
+        },
+        "candidate": {
+          "log": "radio-identifier-caps-candidate-word-256.log",
+          "log_sha256": "390c6059cf7a352dca1aab4839d4b00fbb9507b1c477559f23375960cd0b2f7f",
+          "trace_through_first_return": [
+            "('CAPS_READ_WORD', 1, 580, 1)",
+            "('CAPS_RETURN', '0x10000L', '0x22L')"
+          ]
+        },
+        "trace_match": true
+      }
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "63256ada9d7cbffeb755c3f2588dd2b327800c4889fb0111d22699a3d59fa3dc",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 83,
+    "changed_range": [
+      "0x48c7e",
+      "0x48cd5"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from file mode milestone: build/sources-radio-file-mode-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 90 of the 246 stock function bytes; the remaining 156 bytes retain stock ownership.",
+    "The read-word dependency remains stock-backed; direct cases use identical simulator-only read responses.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
