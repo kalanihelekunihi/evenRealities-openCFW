@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM error recovery C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "name": "audio_ble_vendor_recover_55bdac",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_recover.c",
+    "source_sha256": "ba19e5168a927467e9a6deabe64d658ea6eaa11d41127e34e94ccb4ea6413d8b",
+    "address": "0x55bdac",
+    "source_region_bytes": 252,
+    "source_region_sha256": "5398a8c05575269ce2bda4ccc98411705c61afd72b10c8a587fc572a966fdcb0",
+    "stock_span_bytes": 368,
+    "remaining_stock_bytes_in_span": 116,
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 244,
+        "kind": "code"
+      },
+      {
+        "start": 244,
+        "end": 252,
+        "kind": "data"
+      }
+    ],
+    "stock_bindings": {
+      "audio_ble_vendor_yield_4807a0": "0x4807a0"
+    }
+  },
+  "candidate_payload_sha256": "1336e23f8a6dc4a3434b5db4b9fccf11e8c4971574c01c56e8758cbd6cd78875",
+  "candidate_bundle_sha256": "ff10831a21babc977e87d1ebc7ab4cba11a020b45b834f7a2543bac9e5f02903",
+  "candidate_report_sha256": "8255978d7a3cb1ba3420fbadaf03160aa3c75092c2dbcfbd7cf955c72c609048",
+  "ownership": {
+    "apollo_main_source_built_bytes": 6992,
+    "apollo_main_binary_pull_through_bytes": 2862534
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "status0",
+        "stock_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "candidate_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "stock_log_sha256": "c23f363e5b559eb57ba9d277f77ea2db443f07522f4da3382c87e7c7efcc90f2",
+        "candidate_log_sha256": "9528366671f5f337e2e9281cbaf69c8ddf2a961f75f381bdbd8f76fcd34cb6af"
+      },
+      {
+        "case": "status800",
+        "stock_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "candidate_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "stock_log_sha256": "4915b0002eb76681bb486c47d520e26d0e70a07c41b90623295cef66885ec9fe",
+        "candidate_log_sha256": "d79db497643e32b504bdd1589a5cb49ca19b8ecff1d00f0ef984966528d90d5b"
+      },
+      {
+        "case": "status0-channel1",
+        "stock_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "candidate_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "stock_log_sha256": "2a86158ff42784ca1a78545e3d4562c65f862cfb76e7685cecaf8c878e1937a5",
+        "candidate_log_sha256": "d187ebe1a79f904e911a942e11086288c08dc50cbed2f732713fb9194f873526"
+      },
+      {
+        "case": "status800-channel1",
+        "stock_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "candidate_first_return": "('IOM_RECOVER_RETURN', 0, 4294934528L)",
+        "stock_log_sha256": "2e1bc976d3e0625feab632af9d1572fdc1fd194a00b4e6423ad05b48bdef2e2d",
+        "candidate_log_sha256": "de6f13e3a1f90cc3e597082ce89618505f26bbe3b6e968967de2c698bb73dd0d"
+      }
+    ],
+    "status_0x210_probe": {
+      "stock_log_sha256": "3b11305756be3e0465aa9a18bd063b704c2bc8c73946d3f029830d3d0686b51d",
+      "candidate_log_sha256": "44d280a5935f8fcb3048b6ae57d58ef2901f38b067d498998247b88170deda2a",
+      "returned_in_probe": false
+    },
+    "boot_log_sha256": "aed9c7e79fba9e6ea1f9baf39b4770b2fc8aa62d91154a3200c7de68789ca119",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "The status 0x210 recovery branch did not reach the return hook for stock or candidate in the current simulator fixture; no parity claim is made for that branch.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ],
+  "regression": {
+    "prior_iom_divider_bundle_sha256": "efd23f2da2c695134f0afefe958e2c2103979235627058ded539b09fe4cd7ad3",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 239,
+    "all_changes_within_iom_recover_provider": true
+  }
+}
