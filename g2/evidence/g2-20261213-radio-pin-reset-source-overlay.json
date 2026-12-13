@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio reset pin sequence C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_reset_52e8a4",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_recover_pulse.c",
+    "source_sha256": "bce3447baf53aa8cfc17a7eb340c9d6948f8c4cd2e9db540d083064ea8de8bfd",
+    "address": "0x52e8a4",
+    "bytes": 26,
+    "stock_span_bytes": 26,
+    "source_region_sha256": "669177bcb24a513c6f2f9c3c71a25ac2c47a4402b3539acd952a08733bfa0321",
+    "stock_sha256": "572649adebd170b2eb272b04d9b8b077b32dd157029256163cf0ef2d52bd8364",
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 26,
+        "kind": "code"
+      }
+    ],
+    "stock_bindings": {
+      "audio_ble_hci_radio_reset_4910f4": "0x4910f4",
+      "g2_gpio_hal_write": "0x480fd6"
+    },
+    "remaining_stock_bytes_in_span": 0
+  },
+  "candidate_payload_sha256": "7a29bcc3a272476c6553d2d12162ea1b95ecefe219840eff7c28ec3bee064d96",
+  "candidate_bundle_sha256": "b535153a8c23782baaf12febf58a7a7286d8b8642fa5376b99430f291beaa585",
+  "ownership": {
+    "apollo_main_source_built_bytes": 10488,
+    "apollo_main_binary_pull_through_bytes": 2859038
+  },
+  "simulator": {
+    "direct_with_common_c_wait_stub": {
+      "stub_source_sha256": "f63c4105fba8c2fefba6ecc2369340c65d2b9996bcca94bdcd091837ec0991ec",
+      "stock": {
+        "log": "radio-pin-reset-prior-stub.log",
+        "log_sha256": "004903dd88bd45b059e74f2d28981e51f46ebaee0ccf00b80b15fd0bf3c3c477",
+        "through_return": [
+          "('RADIO_TX_GPIO', 93, 0)",
+          "('RADIO_PIN_RESET_WAIT', 10)",
+          "('RADIO_TX_GPIO', 93, 1)",
+          "('RADIO_PIN_RESET_RETURN', 0, 0)"
+        ]
+      },
+      "candidate": {
+        "log": "radio-pin-reset-candidate-stub.log",
+        "log_sha256": "20f10143ce04877fbbc136b02b6876b6d059a765a60fc727d49a6d1270845858",
+        "through_return": [
+          "('RADIO_TX_GPIO', 93, 0)",
+          "('RADIO_PIN_RESET_WAIT', 10)",
+          "('RADIO_TX_GPIO', 93, 1)",
+          "('RADIO_PIN_RESET_RETURN', 0, 0)"
+        ]
+      },
+      "full_trace_match": true
+    },
+    "four_second_boot": {
+      "log": "radio-pin-reset-boot-4s.log",
+      "log_sha256": "8a01b19756a6fece0d74ab2c775a4372fa3084560b3830aa7aa18b2fb1aaa752",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "watchdog_reload": 0,
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_recover_pulse_bundle_sha256": "334cf4aaabbf324628917dff4bf62a3e2cb414d8c96233804aacba8822a7f71d",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 9,
+    "changed_range": [
+      "0xf68a6",
+      "0xf68bc"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from radio exchange begin milestone; C source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-radio-exchange-begin-20261213/report.json; C source tree unchanged, all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The direct reset sequence uses the same simulator-only C no-op wait dependency in both images; ordinary boot uses the real wait dependency.",
+    "The radio exchange receive remains stock-backed while its new pure-code scratch candidate is being tested.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

@@ -598,6 +598,15 @@ RADIO_RECOVER_PULSE_BINDINGS = {
     "g2_codec_pin_function": 0x480F0D,
     "g2_gpio_hal_write": 0x480FD6,
 }
+RADIO_PIN_RESET_SOURCE = RADIO_RECOVER_PULSE_SOURCE
+RADIO_PIN_RESET_SYMBOL = "audio_ble_hci_radio_reset_52e8a4"
+RADIO_PIN_RESET_ADDRESS = 0x52E8A4
+RADIO_PIN_RESET_SIZE = 26
+RADIO_PIN_RESET_SPAN = 26
+RADIO_PIN_RESET_BINDINGS = {
+    "audio_ble_hci_radio_reset_4910f4": 0x4910F4,
+    "g2_gpio_hal_write": 0x480FD6,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -689,7 +698,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_context_check: bool = False,
           with_radio_context_setup: bool = False,
           with_radio_reset_wait: bool = False,
-          with_radio_recover_pulse: bool = False) -> None:
+          with_radio_recover_pulse: bool = False,
+          with_radio_pin_reset: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -844,6 +854,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio reset wait requires the preceding context setup overlay")
     if with_radio_recover_pulse and not with_radio_reset_wait:
         raise ValueError("Radio recovery pulse requires the preceding reset wait overlay")
+    if with_radio_pin_reset and not with_radio_recover_pulse:
+        raise ValueError("Radio pin reset requires the preceding recovery pulse overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4292,6 +4304,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_RECOVER_PULSE_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_pin_reset_receipt = None
+        if with_radio_pin_reset:
+            offset = WRAPPER_SIZE + RADIO_PIN_RESET_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_PIN_RESET_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio pin reset is not stock-backed")
+            obj = stage / "radio-pin-reset.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-fno-optimize-sibling-calls", "-ffreestanding",
+                               "-fwrapv", "-fno-builtin", "-ffunction-sections",
+                               "-fdata-sections", "-fshort-enums",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_PIN_RESET_SOURCE), "-o", str(obj)]
+            with (stage / "radio-pin-reset-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_PIN_RESET_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_PIN_RESET_SIZE:
+                raise ValueError("Radio pin reset is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_PIN_RESET_SIZE, "kind": "code"}]:
+                raise ValueError("Radio pin reset layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_PIN_RESET_BINDINGS):
+                raise ValueError("Radio pin reset bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_PIN_RESET_ADDRESS,
+                RADIO_PIN_RESET_BINDINGS, stage / "radio-pin-reset-linked")
+            if len(body) != RADIO_PIN_RESET_SIZE:
+                raise ValueError("Radio pin reset linked body changed size")
+            image[offset:offset + RADIO_PIN_RESET_SIZE] = body
+            providers.append((offset, RADIO_PIN_RESET_SIZE))
+            (stage / "radio-pin-reset-provider.bin").write_bytes(body)
+            radio_pin_reset_receipt = {
+                "symbol": RADIO_PIN_RESET_SYMBOL,
+                "source": str(RADIO_PIN_RESET_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_PIN_RESET_SOURCE).read_bytes()),
+                "address": hex(RADIO_PIN_RESET_ADDRESS),
+                "bytes": RADIO_PIN_RESET_SIZE,
+                "stock_span_bytes": RADIO_PIN_RESET_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_PIN_RESET_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_PIN_RESET_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -4412,6 +4474,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_context_setup_provider": radio_context_setup_receipt,
             "radio_reset_wait_provider": radio_reset_wait_receipt,
             "radio_recover_pulse_provider": radio_recover_pulse_receipt,
+            "radio_pin_reset_provider": radio_pin_reset_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4582,6 +4645,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio reset wait")
     parser.add_argument("--with-radio-recover-pulse", action="store_true",
                         help="also replace EM9305 radio recovery pulse")
+    parser.add_argument("--with-radio-pin-reset", action="store_true",
+                        help="also replace EM9305 radio reset pin sequence")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4616,4 +4681,5 @@ if __name__ == "__main__":
           args.with_radio_serial_bytes, args.with_radio_bus_select,
           args.with_radio_tx_space, args.with_radio_exchange_begin,
           args.with_radio_context_check, args.with_radio_context_setup,
-          args.with_radio_reset_wait, args.with_radio_recover_pulse)
+          args.with_radio_reset_wait, args.with_radio_recover_pulse,
+          args.with_radio_pin_reset)
