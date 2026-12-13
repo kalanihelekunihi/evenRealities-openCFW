@@ -2,9 +2,9 @@
 #include <stdint.h>
 
 /* Indexed native ROM tables 0x78c97c and 0x774bac, exact bounded extents. */
-static const uint16_t audio_ble_radio_identifier_mode_table_78c97c[4] =
+__attribute__((weak)) const uint16_t audio_ble_radio_identifier_mode_table_78c97c[4] =
     {0x400u,0x800u,0xc00u,0x1000u};
-static const uint16_t audio_ble_radio_identifier_triple_table_774bac[12] =
+__attribute__((weak)) const uint16_t audio_ble_radio_identifier_triple_table_774bac[12] =
     {0x80u,0x100u,0x400u,0x80u,0x100u,0x800u,
      0x100u,0x200u,0x800u,0x100u,0x200u,0xc00u};
 extern void audio_ble_hci_boot_delay_491102(uint32_t);
