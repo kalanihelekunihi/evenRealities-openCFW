@@ -153,6 +153,12 @@ CLOCK_CONFIG_PROVIDER_SIZE = 34
 CLOCK_CONFIG_BINDINGS = {"audio_hfrc_config": 0x4C38A0,
                          "audio_hfrc2_config": 0x4C399E,
                          "audio_syspll_config": 0x4C3B44}
+LFRC_REQUEST_SOURCE = Path("g2/src/apollo-main/hal/clock/clock/clock-public-dispatch/dispatch.c")
+LFRC_REQUEST_ADDRESS = 0x4C3BFC
+LFRC_REQUEST_PROVIDER_SIZE = 44
+LFRC_REQUEST_BINDINGS = {"audio_clock_user": 0x4C37A8,
+                         "stock_save_irq": 0x473940,
+                         "audio_clock_set": 0x4C37FE}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -190,7 +196,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hf2adj_disable: bool = False,
           with_hfadj_apply: bool = False,
           with_hf2adj_apply: bool = False,
-          with_clock_config: bool = False) -> None:
+          with_clock_config: bool = False,
+          with_lfrc_request: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -237,6 +244,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HF2ADJ apply overlay requires the preceding HFADJ apply overlay")
     if with_clock_config and not with_hf2adj_apply:
         raise ValueError("clock configuration overlay requires the preceding HF2ADJ apply overlay")
+    if with_lfrc_request and not with_clock_config:
+        raise ValueError("LFRC request overlay requires the preceding clock configuration overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1188,6 +1197,51 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                     "bindings": {name: hex(value) for name, value in CLOCK_CONFIG_BINDINGS.items()},
                                     "compile_command": clock_config_command,
                                     "link_command": clock_config_link}
+        lfrc_request_receipt = None
+        if with_lfrc_request:
+            lfrc_request_offset = WRAPPER_SIZE + LFRC_REQUEST_ADDRESS - LOAD_ADDRESS
+            lfrc_request_owner = next((region for region in main_accounting["regions"]
+                                       if region["start"] <= lfrc_request_offset and
+                                       lfrc_request_offset + LFRC_REQUEST_PROVIDER_SIZE <= region["end"]), None)
+            if lfrc_request_owner is None or lfrc_request_owner["owner"] != "binary-pull-through":
+                raise ValueError("LFRC request region is not stock-backed in baseline")
+            lfrc_qualification = stage / "lfrc-dispatch-qualification"
+            lfrc_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                            "--out", str(lfrc_qualification),
+                            "--source", str(LFRC_REQUEST_SOURCE),
+                            "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                            "--link-functions", "--match-functions"]
+            with (stage / "lfrc-dispatch-compile.log").open("w") as log:
+                subprocess.run(lfrc_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            lfrc_report = json.loads((lfrc_qualification / "qualification.json").read_text())
+            if lfrc_report.get("candidate_units") != 1 or lfrc_report.get("compiled_units") != 1:
+                raise ValueError("LFRC dispatch source did not compile as one unit")
+            lfrc_obj = lfrc_qualification / "compilation/0000/unit.o"
+            lfrc_matches = [item for item in functions(lfrc_obj)
+                            if item["symbol"] == "audio_lfrc_request"]
+            if len(lfrc_matches) != 1 or lfrc_matches[0]["size"] != LFRC_REQUEST_PROVIDER_SIZE:
+                raise ValueError("LFRC request is not a bounded 44-byte function")
+            if any(item["kind"] != "code" for item in lfrc_matches[0]["content_ranges"]):
+                raise ValueError("LFRC request contains embedded data")
+            if {item["symbol"] for item in lfrc_matches[0]["relocation_records"]} != set(LFRC_REQUEST_BINDINGS):
+                raise ValueError("LFRC request stock binding set changed")
+            lfrc_provider, lfrc_link = link_function(lfrc_obj, lfrc_matches[0],
+                                                    LFRC_REQUEST_ADDRESS, LFRC_REQUEST_BINDINGS,
+                                                    stage / "lfrc-request-linked")
+            if len(lfrc_provider) != LFRC_REQUEST_PROVIDER_SIZE:
+                raise ValueError("LFRC request linked body changed size")
+            image[lfrc_request_offset:lfrc_request_offset + LFRC_REQUEST_PROVIDER_SIZE] = lfrc_provider
+            providers.append((lfrc_request_offset, LFRC_REQUEST_PROVIDER_SIZE))
+            (stage / "lfrc-request-provider.bin").write_bytes(lfrc_provider)
+            lfrc_request_receipt = {"source": str(LFRC_REQUEST_SOURCE),
+                                    "source_sha256": digest((ROOT / LFRC_REQUEST_SOURCE).read_bytes()),
+                                    "address": hex(LFRC_REQUEST_ADDRESS), "bytes": LFRC_REQUEST_PROVIDER_SIZE,
+                                    "stock_sha256": digest(stock[lfrc_request_offset:lfrc_request_offset + LFRC_REQUEST_PROVIDER_SIZE]),
+                                    "source_region_sha256": digest(lfrc_provider),
+                                    "bindings": {name: hex(value) for name, value in LFRC_REQUEST_BINDINGS.items()},
+                                    "compile_command": lfrc_command,
+                                    "link_command": lfrc_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1254,6 +1308,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hfadj_apply_provider": hfadj_apply_receipt,
             "hf2adj_apply_provider": hf2adj_apply_receipt,
             "clock_config_provider": clock_config_receipt,
+            "lfrc_request_provider": lfrc_request_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1316,6 +1371,8 @@ if __name__ == "__main__":
                         help="also replace the 12-byte HF2ADJ apply function")
     parser.add_argument("--with-clock-config", action="store_true",
                         help="also replace the 34-byte clock configuration dispatcher")
+    parser.add_argument("--with-lfrc-request", action="store_true",
+                        help="also replace the 44-byte LFRC request function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1325,4 +1382,4 @@ if __name__ == "__main__":
           args.with_clock_count, args.with_xtal_status, args.with_xtal_release,
           args.with_xtal_request, args.with_clock_counter_wait, args.with_hfadj_disable,
           args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
-          args.with_clock_config)
+          args.with_clock_config, args.with_lfrc_request)
