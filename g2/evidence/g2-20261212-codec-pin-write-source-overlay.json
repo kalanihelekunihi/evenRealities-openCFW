@@ -1,0 +1,154 @@
+{
+  "bindings": {
+    "g2_gpio_hal_write": "0x480fd6"
+  },
+  "candidate_bundle_sha256": "9d443d877c96066784a6a16ef2b2ec5e0d94e57cced2e7961abeda0e8230c053",
+  "candidate_payload_sha256": "558e3111d0c6a19f2986d221a5063a6608239ae357cb1bf94f95cc4f2fe9a76c",
+  "candidate_report_sha256": "df1a0bedb346871102e8de00e1efd34aac38a442b49fdca0b13bb54bf39bdc92",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 10,
+    "source_code_bytes": 24,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 10 bytes of the stock function span remain binary pull-through; they are not reached from the C entry in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "The synthetic HAL-error case injects return status 1 immediately after the HAL call in both stock and candidate; the simulator did not naturally reject invalid pin 999.",
+    "Direct call comparisons stop at the first function return for each case; additional single-step hooks after return are probe artifacts."
+  ],
+  "milestone": "2.2.6.10 Apollo main codec GPIO write consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866532,
+    "apollo_main_source_built_bytes": 2994
+  },
+  "provider_address": "0x53a5be",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_2_log_sha256": "638aecdf08ee9febdb4023b851f644b26edf3f4061bf79773f941e787f5515b8",
+    "candidate_3_log_sha256": "e74554e7b541b1d44119eb4424587cf1d9139a8eb30f501044fb6872faf623ff",
+    "candidate_4_log_sha256": "91fa05dda586d4e3a8ff2c8fd1f5b514e1da629f630a51468de392116d38238c",
+    "candidate_boot_log_sha256": "e3e502f84d6b758719d5c8b892ef5462d86823acdceb7134f5018b9bf22ef176",
+    "candidate_cases_log_sha256": "b902bd2790316785aa3f93bbfc96bb0a27c874adc085b51266ca19ee75c0ccc6",
+    "candidate_error_final_log_sha256": "a99022efd6e99792ff88472a2bf7d17ecfbd45c3cfc63194fd6f4fe72c05bee1",
+    "direct_cases": [
+      {
+        "candidate_hal_args": [
+          50,
+          0
+        ],
+        "candidate_return": 0,
+        "case": "value_0",
+        "stock_hal_args": [
+          50,
+          0
+        ],
+        "stock_return": 0
+      },
+      {
+        "candidate_hal_args": [
+          50,
+          1
+        ],
+        "candidate_return": 0,
+        "case": "value_1",
+        "stock_hal_args": [
+          50,
+          1
+        ],
+        "stock_return": 0
+      },
+      {
+        "candidate_hal_args": [
+          50,
+          1
+        ],
+        "candidate_return": 0,
+        "case": "value_257_low_byte_1",
+        "stock_hal_args": [
+          50,
+          1
+        ],
+        "stock_return": 0
+      },
+      {
+        "candidate_hal_args": [
+          50,
+          0
+        ],
+        "candidate_return": 0,
+        "case": "value_2",
+        "stock_hal_args": [
+          50,
+          0
+        ],
+        "stock_return": 0
+      },
+      {
+        "candidate_hal_args": [
+          999,
+          1
+        ],
+        "candidate_return": 0,
+        "case": "pin_999_simulator_success",
+        "stock_hal_args": [
+          999,
+          1
+        ],
+        "stock_return": 0
+      },
+      {
+        "candidate_hal_args": [
+          50,
+          0
+        ],
+        "candidate_return": 4294967295,
+        "case": "synthetic_hal_status_1",
+        "stock_hal_args": [
+          50,
+          0
+        ],
+        "stock_return": 4294967295
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_2_log_sha256": "4ac0627d8d32d41427e6c883fe8f1f1febc582920a61fa046662291149d4effe",
+    "stock_3_log_sha256": "972abe6b4c4e4270123a52ced6703e0f7dd172f960a037b33f8fa20b84408e3d",
+    "stock_4_log_sha256": "b746da24ce2ffd0b8be0b095242ac7049d2da840999e722a7c59bedf8be3c1c7",
+    "stock_cases_log_sha256": "d0a59b9d3d457f27cb527342658cd85d93f1566f632391f10a2a58ac89720393",
+    "stock_error_final_log_sha256": "38496d6591199e1181ccdd3624d9d28ae444b5131a91863ebe92e29c7651caf3",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/drivers/codec-host/codec-gpio-selector/gpio.c",
+  "source_provider_bytes": 24,
+  "source_region_sha256": "737cfea40d5dc2cdfeaee5cd2feb72ed15402bc5a442e42b6fc04ecf335ad25f",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 34,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_pdm_clock_disable_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}

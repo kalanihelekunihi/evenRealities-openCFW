@@ -252,6 +252,10 @@ PDM_CLOCK_DISABLE_ADDRESS = 0x4C3204
 PDM_CLOCK_DISABLE_PROVIDER_SIZE = 32
 PDM_CLOCK_DISABLE_BINDINGS = {"g2_audio_clock_pin_config": 0x78EE48,
                               "am_hal_gpio_pinconfig_480f0c": 0x480F0C}
+CODEC_PIN_WRITE_SOURCE = Path("g2/src/apollo-main/drivers/codec-host/codec-gpio-selector/gpio.c")
+CODEC_PIN_WRITE_ADDRESS = 0x53A5BE
+CODEC_PIN_WRITE_PROVIDER_SIZE = 24
+CODEC_PIN_WRITE_BINDINGS = {"g2_gpio_hal_write": 0x480FD6}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -302,7 +306,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_audio_clock_stop: bool = False,
           with_pdm_clock_enable: bool = False,
           with_i2s_clock_enable: bool = False,
-          with_pdm_clock_disable: bool = False) -> None:
+          with_pdm_clock_disable: bool = False,
+          with_codec_pin_write: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -375,6 +380,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("I2S clock enable overlay requires the preceding PDM clock enable overlay")
     if with_pdm_clock_disable and not with_i2s_clock_enable:
         raise ValueError("PDM clock disable overlay requires the preceding I2S clock enable overlay")
+    if with_codec_pin_write and not with_pdm_clock_disable:
+        raise ValueError("codec pin write overlay requires the preceding PDM clock disable overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1869,6 +1876,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                          "bindings": {name: hex(value) for name, value in PDM_CLOCK_DISABLE_BINDINGS.items()},
                                          "compile_command": pdm_clock_disable_command,
                                          "link_command": pdm_clock_disable_link}
+        codec_pin_write_receipt = None
+        if with_codec_pin_write:
+            codec_pin_write_offset = WRAPPER_SIZE + CODEC_PIN_WRITE_ADDRESS - LOAD_ADDRESS
+            codec_pin_write_owner = next((region for region in main_accounting["regions"]
+                                          if region["start"] <= codec_pin_write_offset and
+                                          codec_pin_write_offset + CODEC_PIN_WRITE_PROVIDER_SIZE <= region["end"]), None)
+            if codec_pin_write_owner is None or codec_pin_write_owner["owner"] != "binary-pull-through":
+                raise ValueError("codec pin write region is not stock-backed in baseline")
+            codec_pin_write_obj = stage / "codec-pin-write-pure-os.o"
+            codec_pin_write_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                       "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                       "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                       "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                       "-fwrapv", "-fno-builtin", "-Os", "-ffunction-sections",
+                                       "-fdata-sections", "-mpure-code", "-falign-functions=2",
+                                       f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                                       "-c", str(ROOT / CODEC_PIN_WRITE_SOURCE), "-o", str(codec_pin_write_obj)]
+            with (stage / "codec-pin-write-compile.log").open("w") as log:
+                subprocess.run(codec_pin_write_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            codec_pin_write_matches = [item for item in functions(codec_pin_write_obj)
+                                       if item["symbol"] == "g2_codec_pin_write"]
+            if len(codec_pin_write_matches) != 1 or codec_pin_write_matches[0]["size"] != CODEC_PIN_WRITE_PROVIDER_SIZE:
+                raise ValueError("codec pin write is not a bounded 24-byte function")
+            if any(item["kind"] != "code" for item in codec_pin_write_matches[0]["content_ranges"]):
+                raise ValueError("codec pin write contains embedded data")
+            if {item["symbol"] for item in codec_pin_write_matches[0]["relocation_records"]} != set(CODEC_PIN_WRITE_BINDINGS):
+                raise ValueError("codec pin write stock binding set changed")
+            codec_pin_write_provider, codec_pin_write_link = link_function(
+                codec_pin_write_obj, codec_pin_write_matches[0], CODEC_PIN_WRITE_ADDRESS,
+                CODEC_PIN_WRITE_BINDINGS, stage / "codec-pin-write-linked")
+            if len(codec_pin_write_provider) != CODEC_PIN_WRITE_PROVIDER_SIZE:
+                raise ValueError("codec pin write linked body changed size")
+            image[codec_pin_write_offset:codec_pin_write_offset + CODEC_PIN_WRITE_PROVIDER_SIZE] = codec_pin_write_provider
+            providers.append((codec_pin_write_offset, CODEC_PIN_WRITE_PROVIDER_SIZE))
+            (stage / "codec-pin-write-provider.bin").write_bytes(codec_pin_write_provider)
+            codec_pin_write_receipt = {"source": str(CODEC_PIN_WRITE_SOURCE),
+                                       "source_sha256": digest((ROOT / CODEC_PIN_WRITE_SOURCE).read_bytes()),
+                                       "address": hex(CODEC_PIN_WRITE_ADDRESS), "bytes": CODEC_PIN_WRITE_PROVIDER_SIZE,
+                                       "stock_sha256": digest(stock[codec_pin_write_offset:codec_pin_write_offset + CODEC_PIN_WRITE_PROVIDER_SIZE]),
+                                       "source_region_sha256": digest(codec_pin_write_provider),
+                                       "bindings": {name: hex(value) for name, value in CODEC_PIN_WRITE_BINDINGS.items()},
+                                       "compile_command": codec_pin_write_command,
+                                       "link_command": codec_pin_write_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1948,6 +1999,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "pdm_clock_enable_provider": pdm_clock_enable_receipt,
             "i2s_clock_enable_provider": i2s_clock_enable_receipt,
             "pdm_clock_disable_provider": pdm_clock_disable_receipt,
+            "codec_pin_write_provider": codec_pin_write_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2036,6 +2088,8 @@ if __name__ == "__main__":
                         help="also replace the 180-byte I2S clock enable function")
     parser.add_argument("--with-pdm-clock-disable", action="store_true",
                         help="also replace the 32-byte PDM clock disable function")
+    parser.add_argument("--with-codec-pin-write", action="store_true",
+                        help="also replace the 24-byte codec GPIO write function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2050,4 +2104,4 @@ if __name__ == "__main__":
           args.with_ext_release, args.with_hfrc_release, args.with_hfrc2_release,
           args.with_syspll_release, args.with_audio_clock_stop,
           args.with_pdm_clock_enable, args.with_i2s_clock_enable,
-          args.with_pdm_clock_disable)
+          args.with_pdm_clock_disable, args.with_codec_pin_write)
