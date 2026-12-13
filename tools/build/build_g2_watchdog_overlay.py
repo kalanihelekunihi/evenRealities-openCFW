@@ -331,6 +331,16 @@ IOM_IRQ_HELPERS = (
     ("am_hal_iom_interrupt_status_get_55c4d0", 0x55C4D0, 64, 68, 56),
     ("am_hal_iom_interrupt_clear_55c518", 0x55C518, 44, 46, 36),
 )
+IOM_CQ_INIT_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_start_children.c")
+IOM_CQ_OPTION_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_option_children.c")
+IOM_CQ_HELPERS = (
+    ("audio_ble_vendor_stack_dma_prepare_55c0dc", IOM_CQ_INIT_SOURCE,
+     0x55C0DC, 62, 62, "audio_ble_vendor_dma_queue_538d58", 0x538D58),
+    ("audio_ble_vendor_option_before_store_55c13a", IOM_CQ_OPTION_SOURCE,
+     0x55C13A, 34, 46, "audio_ble_vendor_dma_release_538e3c", 0x538E3C),
+    ("audio_ble_vendor_option_after_load_55c168", IOM_CQ_OPTION_SOURCE,
+     0x55C168, 8, 12, "audio_ble_vendor_dma_resume_538e8c", 0x538E8C),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -396,7 +406,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_state_write: bool = False,
           with_gpio_pinconfig: bool = False,
           with_gpio_interrupt_control: bool = False,
-          with_iom_irq_helpers: bool = False) -> None:
+          with_iom_irq_helpers: bool = False,
+          with_iom_cq_helpers: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -499,6 +510,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO interrupt control requires the preceding pin configuration overlay")
     if with_iom_irq_helpers and not with_gpio_interrupt_control:
         raise ValueError("IOM IRQ helpers require the preceding GPIO interrupt control overlay")
+    if with_iom_cq_helpers and not with_iom_irq_helpers:
+        raise ValueError("IOM command queue helpers require the preceding IRQ helpers overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2652,6 +2665,64 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "source_region_sha256": digest(body),
                     "compile_command": iom_command, "link_command": link_command,
                 })
+        iom_cq_receipts = []
+        if with_iom_cq_helpers:
+            cq_objects = {}
+            cq_commands = {
+                IOM_CQ_INIT_SOURCE: [
+                    "clang", "--target=arm-none-eabi", "-mcpu=cortex-m55+nomve",
+                    "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                    "-ffp-contract=off", "-std=c11", "-O2", "-ffreestanding",
+                    "-fwrapv", "-fno-builtin", "-ffunction-sections", "-fdata-sections",
+                    "-fshort-enums", "-I", str(ROOT / "g2/src/apollo-main/include")],
+                IOM_CQ_OPTION_SOURCE: [
+                    "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                    "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                    "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                    "-ffunction-sections", "-fdata-sections", "-mpure-code",
+                    "-falign-functions=2"],
+            }
+            for source, command in cq_commands.items():
+                obj = stage / f"iom-cq-{source.stem}.o"
+                compile_command = [*command, "-c", str(ROOT / source), "-o", str(obj)]
+                with (stage / f"iom-cq-{source.stem}-compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                cq_objects[source] = (obj, functions(obj), compile_command)
+            for symbol, source, address, size, span, callee, callee_address in IOM_CQ_HELPERS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"IOM command queue helper {symbol} is not stock-backed")
+                obj, compiled, compile_command = cq_objects[source]
+                matches = [item for item in compiled if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"IOM command queue helper {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": size, "kind": "code"}]:
+                    raise ValueError(f"IOM command queue helper {symbol} layout changed")
+                relocations = matches[0]["relocation_records"]
+                if len(relocations) != 1 or relocations[0]["symbol"] != callee:
+                    raise ValueError(f"IOM command queue helper {symbol} bindings changed")
+                body, link_command = link_function(
+                    obj, matches[0], address, {callee: callee_address},
+                    stage / f"iom-cq-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"IOM command queue helper {symbol} linked body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"iom-cq-{symbol}-provider.bin").write_bytes(body)
+                iom_cq_receipts.append({
+                    "symbol": symbol, "source": str(source),
+                    "source_sha256": digest((ROOT / source).read_bytes()),
+                    "address": hex(address), "bytes": size, "stock_span_bytes": span,
+                    "stock_sha256": digest(stock[offset:offset + size]),
+                    "source_region_sha256": digest(body),
+                    "stock_binding": {callee: hex(callee_address)},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2746,6 +2817,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_pinconfig_provider": gpio_pinconfig_receipt,
             "gpio_interrupt_control_provider": gpio_interrupt_control_receipt,
             "iom_irq_helper_providers": iom_irq_receipts,
+            "iom_cq_helper_providers": iom_cq_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2864,6 +2936,8 @@ if __name__ == "__main__":
                         help="also replace the 212-byte GPIO interrupt control function")
     parser.add_argument("--with-iom-irq-helpers", action="store_true",
                         help="also replace three IOM interrupt helper functions")
+    parser.add_argument("--with-iom-cq-helpers", action="store_true",
+                        help="also replace three IOM command queue helper functions")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2885,4 +2959,5 @@ if __name__ == "__main__":
           args.with_gpio_service, args.with_gpio_irq_clear,
           args.with_gpio_irq_status, args.with_gpio_interrupt_suite,
           args.with_gpio_state_write, args.with_gpio_pinconfig,
-          args.with_gpio_interrupt_control, args.with_iom_irq_helpers)
+          args.with_gpio_interrupt_control, args.with_iom_irq_helpers,
+          args.with_iom_cq_helpers)

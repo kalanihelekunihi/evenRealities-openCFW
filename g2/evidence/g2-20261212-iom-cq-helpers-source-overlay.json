@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM command queue init, enable, and disable C overlays",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "name": "audio_ble_vendor_stack_dma_prepare_55c0dc",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stack_start_children.c",
+      "source_sha256": "c2e6f905391b34c3eac59ada071d93ecc596ac1b523fe4289d53f1cd0032826f",
+      "address": "0x55c0dc",
+      "source_region_bytes": 62,
+      "source_region_sha256": "39197af5de19deb198d6101c1dc2e42dc848611bdf2f955439e4815ce31545ca",
+      "stock_span_bytes": 62,
+      "remaining_stock_bytes_in_span": 0,
+      "stock_binding": {
+        "audio_ble_vendor_dma_queue_538d58": "0x538d58"
+      }
+    },
+    {
+      "name": "audio_ble_vendor_option_before_store_55c13a",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_option_children.c",
+      "source_sha256": "d5c72ed157e3d1cdf8719be5c822f2fb2db8a32015b4b6014ce4054538e37b3d",
+      "address": "0x55c13a",
+      "source_region_bytes": 34,
+      "source_region_sha256": "db8ce9f0a5ac4a913bbcacf64f49252c97014975c8b6000534c76be328adf275",
+      "stock_span_bytes": 46,
+      "remaining_stock_bytes_in_span": 12,
+      "stock_binding": {
+        "audio_ble_vendor_dma_release_538e3c": "0x538e3c"
+      }
+    },
+    {
+      "name": "audio_ble_vendor_option_after_load_55c168",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_option_children.c",
+      "source_sha256": "d5c72ed157e3d1cdf8719be5c822f2fb2db8a32015b4b6014ce4054538e37b3d",
+      "address": "0x55c168",
+      "source_region_bytes": 8,
+      "source_region_sha256": "fd91b6c38f7e06c76293d4ea241788f7a4854e59618ac644c55e5b29fd770d39",
+      "stock_span_bytes": 12,
+      "remaining_stock_bytes_in_span": 4,
+      "stock_binding": {
+        "audio_ble_vendor_dma_resume_538e8c": "0x538e8c"
+      }
+    }
+  ],
+  "candidate_payload_sha256": "9cb9bd1b2253ca0b47000bef709461c090d547e2f97fda0f2fa76215f6386b45",
+  "candidate_bundle_sha256": "a0b6ab4dd675bdb9674917309be427b52759f74b9b3c52c3de8e2fda6d707634",
+  "candidate_report_sha256": "c12e0903a244651ffcdcd325651283bf3ad0e7f3a3b8d8717a97367380bc5a0c",
+  "ownership": {
+    "apollo_main_source_built_bytes": 4942,
+    "apollo_main_binary_pull_through_bytes": 2864584
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "cq_init",
+        "stock_first_return": "('IOM_CQ_INIT_RETURN', 6, 0, 0, 0)",
+        "candidate_first_return": "('IOM_CQ_INIT_RETURN', 6, 0, 0, 0)",
+        "stock_log_sha256": "a2df6bf4e640172074793c08069490260abc9a6e3424474e8b9ce66b2e2a659f",
+        "candidate_log_sha256": "0cddcef4bb5268d533a6e25edd99f0e4e456d6b6c7e26ed8fac668f7dfecc742"
+      },
+      {
+        "case": "cq_init_valid",
+        "stock_first_return": "('IOM_CQ_INIT_RETURN', 0, 537325352, 256, 0)",
+        "candidate_first_return": "('IOM_CQ_INIT_RETURN', 0, 537325352, 256, 0)",
+        "stock_log_sha256": "9ed3db25d6f64c2db07cd588b185384f5630c688262a64dc40a6be7817d957fd",
+        "candidate_log_sha256": "dba7ffe2b46c67effc9de09ef46cb5b141711b8f0369a3dc7ce21a14cad2cfe6"
+      },
+      {
+        "case": "cq_enable",
+        "stock_first_return": "('IOM_CQ_RETURN', 2, 0)",
+        "candidate_first_return": "('IOM_CQ_RETURN', 2, 0)",
+        "stock_log_sha256": "49bf59a04741eac1fd2829f904dbb3a2319f573b2810702e8f45202161184b5e",
+        "candidate_log_sha256": "9b7c52a6c44a0f4735275cea8783d1136b2add5c7150f972eb8cdec669e1544b"
+      },
+      {
+        "case": "cq_enable_valid",
+        "stock_first_return": "('IOM_CQ_RETURN', 0, 1, 63819213)",
+        "candidate_first_return": "('IOM_CQ_RETURN', 0, 1, 63819213)",
+        "stock_log_sha256": "35236583002a35f330ba50b90ddcaa34f53629b448761d8c914d2187376a0f78",
+        "candidate_log_sha256": "919d4cbbdefe7a4d02a68389dff36a304dcff9ae71b38f7bc5abb5ed4d1eb9d1"
+      },
+      {
+        "case": "cq_disable",
+        "stock_first_return": "('IOM_CQ_RETURN', 2, 0)",
+        "candidate_first_return": "('IOM_CQ_RETURN', 2, 0)",
+        "stock_log_sha256": "ca4b4f23d207436e76d447731116bc5b030f9d6be929a30ed04134d99f5de6d0",
+        "candidate_log_sha256": "f265a3230c3cf5769e3360113db07df7418f4f30d07b25f949192c2aab5c8667"
+      },
+      {
+        "case": "cq_disable_valid",
+        "stock_first_return": "('IOM_CQ_RETURN', 0, 0, 30264781)",
+        "candidate_first_return": "('IOM_CQ_RETURN', 0, 0, 30264781)",
+        "stock_log_sha256": "8a772786c29cf1d6cca8a45e9a3065e7834d4674516347658d1a722f23b5881c",
+        "candidate_log_sha256": "439ef73ac84436f8f83e5fb037a63a0f6c15c761812ad9a00a40701caffb3cf1"
+      }
+    ],
+    "first_return_parity": true,
+    "boot_log_sha256": "e2f012c81662697671560eac3a54e88d12abe78b5d8653d459bd806a31e4824d",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ],
+  "regression": {
+    "prior_iom_irq_bundle_sha256": "bb705bf21fc75151fa54ddae9adae1df8827440f98cfa018f67d34c9281bd110",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 83,
+    "all_changes_within_three_iom_cq_providers": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "focused_apollo_main": "2744/2744 compiled, 0 known failures, 0 duplicate strong symbols",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  }
+}
