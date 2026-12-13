@@ -392,6 +392,12 @@ IOM_CONTROL_HELPERS = (
      Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_wait_finish.c"),
      0x55BD70, 58, 60, "clang-o2"),
 )
+IOM_CQ_RESET_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stop_hal.c")
+IOM_CQ_RESET_SYMBOL = "audio_ble_vendor_stack_stop_hal_55c11a"
+IOM_CQ_RESET_ADDRESS = 0x55C11A
+IOM_CQ_RESET_SIZE = 26
+IOM_CQ_RESET_SPAN = 32
+IOM_CQ_RESET_BINDINGS = {"audio_ble_vendor_dma_close_53909a": 0x53909A}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -464,7 +470,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_iom_disable: bool = False,
           with_iom_lifecycle: bool = False,
           with_iom_transfer_helpers: bool = False,
-          with_iom_control_helpers: bool = False) -> None:
+          with_iom_control_helpers: bool = False,
+          with_iom_cq_reset: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -581,6 +588,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("IOM transfer helpers require the preceding lifecycle overlay")
     if with_iom_control_helpers and not with_iom_transfer_helpers:
         raise ValueError("IOM control helpers require the preceding transfer overlay")
+    if with_iom_cq_reset and not with_iom_control_helpers:
+        raise ValueError("IOM command queue reset requires the preceding control overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3089,6 +3098,53 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "source_region_sha256": digest(body),
                     "compile_command": compile_command, "link_command": link_command,
                 })
+        iom_cq_reset_receipt = None
+        if with_iom_cq_reset:
+            offset = WRAPPER_SIZE + IOM_CQ_RESET_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + IOM_CQ_RESET_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("IOM command queue reset is not stock-backed")
+            obj = stage / "iom-cq-reset.o"
+            compile_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                               "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11", "-Os",
+                               "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mpure-code", "-falign-functions=2", "-I",
+                               str(ROOT / "g2/src/apollo-main/include"), "-c",
+                               str(ROOT / IOM_CQ_RESET_SOURCE), "-o", str(obj)]
+            with (stage / "iom-cq-reset-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == IOM_CQ_RESET_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != IOM_CQ_RESET_SIZE:
+                raise ValueError("IOM command queue reset is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": IOM_CQ_RESET_SIZE, "kind": "code"}]:
+                raise ValueError("IOM command queue reset layout changed")
+            if matches[0]["relocation_symbols"] != list(IOM_CQ_RESET_BINDINGS):
+                raise ValueError("IOM command queue reset bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], IOM_CQ_RESET_ADDRESS, IOM_CQ_RESET_BINDINGS,
+                stage / "iom-cq-reset-linked")
+            if len(body) != IOM_CQ_RESET_SIZE:
+                raise ValueError("IOM command queue reset linked body changed size")
+            image[offset:offset + IOM_CQ_RESET_SIZE] = body
+            providers.append((offset, IOM_CQ_RESET_SIZE))
+            (stage / "iom-cq-reset-provider.bin").write_bytes(body)
+            iom_cq_reset_receipt = {
+                "symbol": IOM_CQ_RESET_SYMBOL, "source": str(IOM_CQ_RESET_SOURCE),
+                "source_sha256": digest((ROOT / IOM_CQ_RESET_SOURCE).read_bytes()),
+                "address": hex(IOM_CQ_RESET_ADDRESS), "bytes": IOM_CQ_RESET_SIZE,
+                "stock_span_bytes": IOM_CQ_RESET_SPAN,
+                "stock_sha256": digest(stock[offset:offset + IOM_CQ_RESET_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in IOM_CQ_RESET_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3190,6 +3246,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "iom_lifecycle_providers": iom_lifecycle_receipts,
             "iom_transfer_providers": iom_transfer_receipts,
             "iom_control_providers": iom_control_receipts,
+            "iom_cq_reset_provider": iom_cq_reset_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -3322,6 +3379,8 @@ if __name__ == "__main__":
                         help="also replace IOM transfer validator and command encoder")
     parser.add_argument("--with-iom-control-helpers", action="store_true",
                         help="also replace IOM submodule enable and interrupt error helpers")
+    parser.add_argument("--with-iom-cq-reset", action="store_true",
+                        help="also replace IOM command queue reset")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3347,4 +3406,4 @@ if __name__ == "__main__":
           args.with_iom_cq_helpers, args.with_iom_program_dma,
           args.with_iom_interrupt_service, args.with_iom_disable,
           args.with_iom_lifecycle, args.with_iom_transfer_helpers,
-          args.with_iom_control_helpers)
+          args.with_iom_control_helpers, args.with_iom_cq_reset)

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main IOM command queue reset C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "name": "audio_ble_vendor_stack_stop_hal_55c11a",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_vendor_stop_hal.c",
+    "source_sha256": "c69054013ba3422bbd50c2286f5f09388653eaf1119e6ff18c8f9b22dfc08c45",
+    "address": "0x55c11a",
+    "source_region_bytes": 26,
+    "source_region_sha256": "1aa200b62ce6e562907fcd41b24ff9b1391d1092daa3b7886646fce74b5d432b",
+    "stock_span_bytes": 32,
+    "remaining_stock_bytes_in_span": 6,
+    "stock_bindings": {
+      "audio_ble_vendor_dma_close_53909a": "0x53909a"
+    }
+  },
+  "candidate_payload_sha256": "5f564b823faf3516f6162273077d026f4d365f322961b8bca364d0560490adb4",
+  "candidate_bundle_sha256": "983c46a15929d5a66bc5a53f2688ca99585a5b2898c4e590ef24f1e4e704dda5",
+  "candidate_report_sha256": "2bbb38d8095f00e7329b74abad6be7960e4d92eee9a540134cc56c574b0a3238",
+  "ownership": {
+    "apollo_main_source_built_bytes": 6348,
+    "apollo_main_binary_pull_through_bytes": 2863178
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_cases": [
+      {
+        "case": "empty",
+        "stock_first_return": "('IOM_CQ_RESET_RETURN', 0, 0)",
+        "candidate_first_return": "('IOM_CQ_RESET_RETURN', 0, 0)",
+        "stock_log_sha256": "8f95173f0396d485f1207195de31bd4a3dbcf399853502536df319fd6c45c853",
+        "candidate_log_sha256": "85c4091ce435be804d0824b0fb69b8ea9e2b06fc85e9c3b4e51e982637fbbab3"
+      },
+      {
+        "case": "queue",
+        "stock_first_return": "('IOM_CQ_RESET_RETURN', 0, 0)",
+        "candidate_first_return": "('IOM_CQ_RESET_RETURN', 0, 0)",
+        "stock_log_sha256": "9e98e7538ab0270007515d225cf631b60fd9f3f522637caee047f0a3511dd136",
+        "candidate_log_sha256": "4a17735b6fa32a9421016ff5d80abbd0e9b7f8491875cce122edb758c82f2274"
+      }
+    ],
+    "boot_log_sha256": "70afb3da6f0efaad74f36e46c15af223f6494c91ac68407ff483e464576aa98d",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_tracked_builder": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payload reports green; zero known failures and duplicate strong symbols"
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ],
+  "regression": {
+    "prior_iom_control_bundle_sha256": "9f2e36c7ebee1fcfa916f0bc97d39c1373dec02629b90d08dcf95096895f7add",
+    "prior_bundle_exact_regression": true,
+    "changed_mainapp_bytes": 18,
+    "all_changes_within_iom_cq_reset_provider": true
+  }
+}
