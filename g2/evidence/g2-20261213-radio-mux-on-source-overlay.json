@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio IRQ priority C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_mux_on_4b4786",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_scheduler.c",
+    "source_sha256": "2b959c64398cd9ae53cb72b43164bbbc0690d64c74535295d3447cc1ec96f405",
+    "address": "0x4b4786",
+    "bytes": 36,
+    "stock_span_bytes": 36,
+    "stock_sha256": "e1d2b380cc468c981ac3910b4a72b7fef54869b6c262c952e21b21022ce2e7b9",
+    "source_region_sha256": "659f1996c5bded7806b27cf72f6d423cbc7037806a4eae7aa90acda85b2e6038",
+    "stock_bindings": {},
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_scheduler.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-_70r6z6h/radio-mux-on.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-_70r6z6h/radio-mux-on-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-_70r6z6h/radio-mux-on-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-_70r6z6h/radio-mux-on.o"
+    ]
+  },
+  "candidate_payload_sha256": "4740513fdce3bc65ddbd04307dee91c7c94c2e7a4c6e2ab1b465c61256373faa",
+  "candidate_bundle_sha256": "63256ada9d7cbffeb755c3f2588dd2b327800c4889fb0111d22699a3d59fa3dc",
+  "ownership": {
+    "apollo_main_source_built_bytes": 14388,
+    "apollo_main_binary_pull_through_bytes": 2855138
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-mux-on-boot-4s.log",
+      "log_sha256": "5d5d922a357da9874e7398dd5620ba635c5e8365841f2109b15819719ca28fae",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "prior_scratch_image_exact_tracked": true,
+    "direct_irq_priority_cases": {
+      "irq59": {
+        "prior": {
+          "log": "radio-mux-on-prior-irq59.log",
+          "log_sha256": "cfef2e01a27e0e9ee2076a303c5f679d482b116d738e64a92525eade10ecec09",
+          "priority_byte_at_return": "('RADIO_MUX_RETURN', '0x40L')"
+        },
+        "candidate": {
+          "log": "radio-mux-on-candidate-irq59.log",
+          "log_sha256": "58ffb48e93438272004af38f1e72c57a96386c82bde1a25959959d9486efefcf",
+          "priority_byte_at_return": "('RADIO_MUX_RETURN', '0x40L')"
+        },
+        "priority_byte_match": true
+      },
+      "irq0": {
+        "prior": {
+          "log": "radio-mux-on-prior-irq0.log",
+          "log_sha256": "87c7dca44b7252ebf5f8507335081c75cb0415b101a61eeeae95db3a15ffb17e",
+          "priority_byte_at_return": "('RADIO_MUX_RETURN', '0xf0L')"
+        },
+        "candidate": {
+          "log": "radio-mux-on-candidate-irq0.log",
+          "log_sha256": "44e285b741dd1d570c2f2fd3ef05e43a6bcdfee1c3ba66d8561023973d3946c1",
+          "priority_byte_at_return": "('RADIO_MUX_RETURN', '0xf0L')"
+        },
+        "priority_byte_match": true
+      },
+      "negative": {
+        "prior": {
+          "log": "radio-mux-on-prior-negative.log",
+          "log_sha256": "e213ce4671954f01eb5d203967616cceff4647f70fac54e64b8f5773929cc292",
+          "priority_byte_at_return": "('RADIO_MUX_RETURN', '0x70L')"
+        },
+        "candidate": {
+          "log": "radio-mux-on-candidate-negative.log",
+          "log_sha256": "1e513740382b6a7d4d71840735de43cefdc0f35171b5a55e05a446aabc73f3c8",
+          "priority_byte_at_return": "('RADIO_MUX_RETURN', '0x70L')"
+        },
+        "priority_byte_match": true
+      }
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "1830807e83ad5da25fa4b1424d0852f6bb637ecb79aa68514d783f0aa60d7d43",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 35,
+    "changed_range": [
+      "0x7c786",
+      "0x7c7a9"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from file mode milestone: build/sources-radio-file-mode-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 36 of the 40 stock function bytes; the remaining 4 bytes retain stock ownership.",
+    "Direct cases exercise the simulator NVIC priority byte for external and system IRQs.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
