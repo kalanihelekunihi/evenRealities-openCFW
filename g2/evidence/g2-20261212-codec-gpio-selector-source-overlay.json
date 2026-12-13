@@ -1,0 +1,427 @@
+{
+  "bindings": {
+    "g2_codec_pin_write": "0x53a5be",
+    "g2_codec_shared_enable_mask": "0x2007436c",
+    "g2_gpio_critical_save": "0x473940"
+  },
+  "candidate_bundle_sha256": "9460b40ce71f18d08e40cc360385904b9b44fe4a347c3a7fdf23bf5d412fe7d8",
+  "candidate_payload_sha256": "1459264a8672ddb083d8ff418d5f3ecadc68f587f657157f90a011e5677d5e24",
+  "candidate_report_sha256": "b544a84c58651b171c39eb0a7161dd93eaebfbe20669309996a00dba214d0bdf",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 120,
+    "source_code_bytes": 150,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 120 bytes of the stock function span remain binary pull-through; they are not reached from the C entry in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return for each case; additional single-step hooks after return are probe artifacts."
+  ],
+  "milestone": "2.2.6.10 Apollo main codec GPIO selector consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2866382,
+    "apollo_main_source_built_bytes": 3144
+  },
+  "provider_address": "0x509024",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_alias257_log_sha256": "9b36e8f6831da3b105e695a03eec6e3d03b7e4b2fc4fded532469097a4e6fb7e",
+    "candidate_boot_log_sha256": "4d4e7107904d04e4eee67270012df31e582f670d26e42acef93603e4d5b1696b",
+    "candidate_ch1_on_log_sha256": "d1237b1d3100df9ecba5b01b398ee0f8665f8c0721127786cd43e53108970be5",
+    "candidate_ch2_on_log_sha256": "28b9554805d9caef9bfc2d15ae7a69d9c259b4342d9b9f217a57cb3217c49837",
+    "candidate_ch3_on_log_sha256": "51c89d01359467ed7d961978d5d8b1ba5021a2b6c9ab0fbe476e61fd769e2769",
+    "candidate_ch4_on_log_sha256": "3ceb42287d50defb07751ba2e987d16d50b4c2d56dd9e62f9824d05b81496633",
+    "candidate_ch6_off_log_sha256": "49a307d36c4536583030c7dc65093295ac155ac6d57ff9527c4db6f83e5bfcf4",
+    "candidate_ch6_on_log_sha256": "840d2f52629e6acbe51fc5d2e6e3bc26c6f20e9ac3e252cdc9a350068ba6f774",
+    "candidate_ch6_other_log_sha256": "71c2eb997acf67748a9e515c771071817236cf107c421cc131d564a9628a0ff8",
+    "candidate_ch7_on_log_sha256": "5278f12a509a1b02ef9ef5924e1ab05085266a245fe6a20278cfb6390d63d5b2",
+    "candidate_ch8_off_log_sha256": "84b2df80eb92def9631f5af291f55f9a3e191e708b9a2cd14f91def8cb2a4d28",
+    "candidate_ch9_on_log_sha256": "581460b9b982dabfb3384481118446bacb39bb6728b3fc380221f20234ccd3ee",
+    "candidate_unknown_log_sha256": "9e2b200b73d71ed260ceeea1aa5b63a607e0b0ee35c818e081e67a9e4799939c",
+    "direct_cases": [
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            129,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "ch1_on",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            129,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            9,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "ch2_on",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            9,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            128,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "ch3_on",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            128,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            142,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "ch4_on",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            142,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            143,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "ch7_on",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            143,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            146,
+            0,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "ch8_off",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            146,
+            0,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            1,
+            64
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            64
+          ]
+        ],
+        "case": "ch6_on",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            1,
+            64
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            64
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            0,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            0
+          ]
+        ],
+        "case": "ch6_off",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            0,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            1,
+            64
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            64
+          ]
+        ],
+        "case": "ch6_other",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            1,
+            64
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            64
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            1,
+            512
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            512
+          ]
+        ],
+        "case": "ch9_on",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            134,
+            1,
+            512
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            0,
+            512
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "unknown",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      },
+      {
+        "candidate_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            129,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ],
+        "case": "alias257",
+        "stock_events": [
+          [
+            "GPIO_SELECTOR_PIN",
+            129,
+            1,
+            0
+          ],
+          [
+            "GPIO_SELECTOR_RETURN",
+            42330,
+            0
+          ]
+        ]
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_alias257_log_sha256": "dec410d2a61e4646eb9391e33f327526941f6d960a75bcf596a9d6e05a93e4dd",
+    "stock_ch1_on_log_sha256": "9246ccc60aa53e5cd99502e4814991cad5ed47d359427f02fd8a1c018b26f82d",
+    "stock_ch2_on_log_sha256": "5ddef6056521259e00979b6ba2b48ac2a96c00477bd64b88d1170a14bf4992ec",
+    "stock_ch3_on_log_sha256": "87aa4352216c878feb0f48e7715b3d346c2e804a62dc639ceab295525376487d",
+    "stock_ch4_on_log_sha256": "1371dc788ce1844e72fe171b6bfdc20b03e2ebe9209fd462022f100464b52377",
+    "stock_ch6_off_log_sha256": "83b2789b6fc4a050439f760be98f916e84ad3b5827074dcb2830e27fb2b4a679",
+    "stock_ch6_on_log_sha256": "bd51e5dc2e73789164c6102680c656dc6d52f7ee9a89073f22d537c59b116f41",
+    "stock_ch6_other_log_sha256": "052af414e275a50f50990e7d49c73f683458dea8d1dfd8c81c3c9be9616be4e2",
+    "stock_ch7_on_log_sha256": "14b54b7ff06162a64ab5d73de85191511d7719cef505c0f58fddd81711134790",
+    "stock_ch8_off_log_sha256": "d2465cad5b0a1fdbfa728dd0f93e9e1f737d65cccd0ebadbc3b5047cf1f54c01",
+    "stock_ch9_on_log_sha256": "fe922c736e9600c42424cc4fa38c761c7f5ccbfb390bc9fae66ef75531372d34",
+    "stock_unknown_log_sha256": "d5046b1a7fc20e706e96f48578046144e705ed549f40f92c238a270ea763d99d",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/drivers/codec-host/codec-gpio-selector/gpio.c",
+  "source_provider_bytes": 150,
+  "source_region_sha256": "1e7f4676da6e627234350777151f31617d9b50949fe09b84e468a4e299662fdd",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 270,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_codec_pin_write_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}

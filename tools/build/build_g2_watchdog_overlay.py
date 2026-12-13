@@ -256,6 +256,12 @@ CODEC_PIN_WRITE_SOURCE = Path("g2/src/apollo-main/drivers/codec-host/codec-gpio-
 CODEC_PIN_WRITE_ADDRESS = 0x53A5BE
 CODEC_PIN_WRITE_PROVIDER_SIZE = 24
 CODEC_PIN_WRITE_BINDINGS = {"g2_gpio_hal_write": 0x480FD6}
+CODEC_GPIO_SELECTOR_SOURCE = CODEC_PIN_WRITE_SOURCE
+CODEC_GPIO_SELECTOR_ADDRESS = 0x509024
+CODEC_GPIO_SELECTOR_PROVIDER_SIZE = 150
+CODEC_GPIO_SELECTOR_BINDINGS = {"g2_codec_pin_write": 0x53A5BE,
+                                "g2_codec_shared_enable_mask": 0x2007436C,
+                                "g2_gpio_critical_save": 0x473940}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -307,7 +313,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_pdm_clock_enable: bool = False,
           with_i2s_clock_enable: bool = False,
           with_pdm_clock_disable: bool = False,
-          with_codec_pin_write: bool = False) -> None:
+          with_codec_pin_write: bool = False,
+          with_codec_gpio_selector: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -382,6 +389,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("PDM clock disable overlay requires the preceding I2S clock enable overlay")
     if with_codec_pin_write and not with_pdm_clock_disable:
         raise ValueError("codec pin write overlay requires the preceding PDM clock disable overlay")
+    if with_codec_gpio_selector and not with_codec_pin_write:
+        raise ValueError("codec GPIO selector overlay requires the preceding pin write overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1920,6 +1929,50 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                        "bindings": {name: hex(value) for name, value in CODEC_PIN_WRITE_BINDINGS.items()},
                                        "compile_command": codec_pin_write_command,
                                        "link_command": codec_pin_write_link}
+        codec_gpio_selector_receipt = None
+        if with_codec_gpio_selector:
+            codec_gpio_selector_offset = WRAPPER_SIZE + CODEC_GPIO_SELECTOR_ADDRESS - LOAD_ADDRESS
+            codec_gpio_selector_owner = next((region for region in main_accounting["regions"]
+                                              if region["start"] <= codec_gpio_selector_offset and
+                                              codec_gpio_selector_offset + CODEC_GPIO_SELECTOR_PROVIDER_SIZE <= region["end"]), None)
+            if codec_gpio_selector_owner is None or codec_gpio_selector_owner["owner"] != "binary-pull-through":
+                raise ValueError("codec GPIO selector region is not stock-backed in baseline")
+            codec_gpio_selector_obj = stage / "codec-gpio-selector-pure-os.o"
+            codec_gpio_selector_command = ["arm-none-eabi-gcc", "-DG2_STOCK_PWRCTRL_ORDER",
+                                           "-DG2_STOCK_TF_TIMEOUT_ARG", "-mcpu=cortex-m55+nomve",
+                                           "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                           "-ffp-contract=off", "-std=c11", "-ffreestanding",
+                                           "-fwrapv", "-fno-builtin", "-Os", "-ffunction-sections",
+                                           "-fdata-sections", "-mpure-code", "-falign-functions=2",
+                                           f"-I{ROOT / 'g2/src/apollo-main/include'}",
+                                           "-c", str(ROOT / CODEC_GPIO_SELECTOR_SOURCE), "-o", str(codec_gpio_selector_obj)]
+            with (stage / "codec-gpio-selector-compile.log").open("w") as log:
+                subprocess.run(codec_gpio_selector_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            codec_gpio_selector_matches = [item for item in functions(codec_gpio_selector_obj)
+                                           if item["symbol"] == "g2_codec_gpio_write"]
+            if len(codec_gpio_selector_matches) != 1 or codec_gpio_selector_matches[0]["size"] != CODEC_GPIO_SELECTOR_PROVIDER_SIZE:
+                raise ValueError("codec GPIO selector is not a bounded 150-byte function")
+            if any(item["kind"] != "code" for item in codec_gpio_selector_matches[0]["content_ranges"]):
+                raise ValueError("codec GPIO selector contains embedded data")
+            if {item["symbol"] for item in codec_gpio_selector_matches[0]["relocation_records"]} != set(CODEC_GPIO_SELECTOR_BINDINGS):
+                raise ValueError("codec GPIO selector stock binding set changed")
+            codec_gpio_selector_provider, codec_gpio_selector_link = link_function(
+                codec_gpio_selector_obj, codec_gpio_selector_matches[0], CODEC_GPIO_SELECTOR_ADDRESS,
+                CODEC_GPIO_SELECTOR_BINDINGS, stage / "codec-gpio-selector-linked")
+            if len(codec_gpio_selector_provider) != CODEC_GPIO_SELECTOR_PROVIDER_SIZE:
+                raise ValueError("codec GPIO selector linked body changed size")
+            image[codec_gpio_selector_offset:codec_gpio_selector_offset + CODEC_GPIO_SELECTOR_PROVIDER_SIZE] = codec_gpio_selector_provider
+            providers.append((codec_gpio_selector_offset, CODEC_GPIO_SELECTOR_PROVIDER_SIZE))
+            (stage / "codec-gpio-selector-provider.bin").write_bytes(codec_gpio_selector_provider)
+            codec_gpio_selector_receipt = {"source": str(CODEC_GPIO_SELECTOR_SOURCE),
+                                           "source_sha256": digest((ROOT / CODEC_GPIO_SELECTOR_SOURCE).read_bytes()),
+                                           "address": hex(CODEC_GPIO_SELECTOR_ADDRESS), "bytes": CODEC_GPIO_SELECTOR_PROVIDER_SIZE,
+                                           "stock_sha256": digest(stock[codec_gpio_selector_offset:codec_gpio_selector_offset + CODEC_GPIO_SELECTOR_PROVIDER_SIZE]),
+                                           "source_region_sha256": digest(codec_gpio_selector_provider),
+                                           "bindings": {name: hex(value) for name, value in CODEC_GPIO_SELECTOR_BINDINGS.items()},
+                                           "compile_command": codec_gpio_selector_command,
+                                           "link_command": codec_gpio_selector_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2000,6 +2053,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "i2s_clock_enable_provider": i2s_clock_enable_receipt,
             "pdm_clock_disable_provider": pdm_clock_disable_receipt,
             "codec_pin_write_provider": codec_pin_write_receipt,
+            "codec_gpio_selector_provider": codec_gpio_selector_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2090,6 +2144,8 @@ if __name__ == "__main__":
                         help="also replace the 32-byte PDM clock disable function")
     parser.add_argument("--with-codec-pin-write", action="store_true",
                         help="also replace the 24-byte codec GPIO write function")
+    parser.add_argument("--with-codec-gpio-selector", action="store_true",
+                        help="also replace the 150-byte codec GPIO selector function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2104,4 +2160,5 @@ if __name__ == "__main__":
           args.with_ext_release, args.with_hfrc_release, args.with_hfrc2_release,
           args.with_syspll_release, args.with_audio_clock_stop,
           args.with_pdm_clock_enable, args.with_i2s_clock_enable,
-          args.with_pdm_clock_disable, args.with_codec_pin_write)
+          args.with_pdm_clock_disable, args.with_codec_pin_write,
+          args.with_codec_gpio_selector)
