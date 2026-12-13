@@ -345,6 +345,19 @@ IOM_PROGRAM_DMA_ADDRESS = 0x55C174
 IOM_PROGRAM_DMA_PROVIDER_SIZE = 84
 IOM_PROGRAM_DMA_STOCK_SPAN = 108
 IOM_PROGRAM_DMA_SYMBOL = "am_hal_iom_program_dma_55c174"
+IOM_SERVICE_ADDRESS = 0x55C558
+IOM_SERVICE_PROVIDER_SIZE = 544
+IOM_SERVICE_STOCK_SPAN = 648
+IOM_SERVICE_SYMBOL = "am_hal_iom_interrupt_service_55c558"
+IOM_SERVICE_BINDINGS = {
+    "audio_ble_vendor_finish_55bd70": 0x55BD70,
+    "audio_ble_vendor_recover_55bdac": 0x55BDAC,
+    IOM_PROGRAM_DMA_SYMBOL: IOM_PROGRAM_DMA_ADDRESS,
+    "display_driver_uled_mspi_queue_snapshot_53901a": 0x53901A,
+    "display_driver_uled_mspi_queue_release_5390fc": 0x5390FC,
+    "audio_ble_vendor_option_before_store_55c13a": 0x55C13A,
+    "audio_ble_vendor_option_after_load_55c168": 0x55C168,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -412,7 +425,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_interrupt_control: bool = False,
           with_iom_irq_helpers: bool = False,
           with_iom_cq_helpers: bool = False,
-          with_iom_program_dma: bool = False) -> None:
+          with_iom_program_dma: bool = False,
+          with_iom_interrupt_service: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -519,6 +533,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("IOM command queue helpers require the preceding IRQ helpers overlay")
     if with_iom_program_dma and not with_iom_cq_helpers:
         raise ValueError("IOM DMA programming requires the preceding command queue overlay")
+    if with_iom_interrupt_service and not with_iom_program_dma:
+        raise ValueError("IOM interrupt service requires the preceding DMA programming overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2776,6 +2792,55 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "source_region_sha256": digest(body),
                 "compile_command": dma_command, "link_command": link_command,
             }
+        iom_service_receipt = None
+        if with_iom_interrupt_service:
+            address = IOM_SERVICE_ADDRESS
+            size = IOM_SERVICE_PROVIDER_SIZE
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("IOM interrupt service is not stock-backed")
+            service_obj = stage / "iom-interrupt-service-oz.o"
+            service_command = ["clang", "--target=arm-none-eabi", "-mcpu=cortex-m55+nomve",
+                               "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                               "-ffp-contract=off", "-std=c11", "-Oz", "-ffreestanding",
+                               "-fwrapv", "-fno-builtin", "-ffunction-sections", "-fdata-sections",
+                               "-fshort-enums", "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / IOM_IRQ_SOURCE), "-o", str(service_obj)]
+            with (stage / "iom-interrupt-service-compile.log").open("w") as log:
+                subprocess.run(service_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(service_obj)
+                       if item["symbol"] == IOM_SERVICE_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != size:
+                raise ValueError("IOM interrupt service function is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": 536, "kind": "code"},
+                    {"start": 536, "end": size, "kind": "data"}]:
+                raise ValueError("IOM interrupt service layout changed")
+            relocations = matches[0]["relocation_records"]
+            if len(relocations) != 9 or {item["symbol"] for item in relocations} != set(IOM_SERVICE_BINDINGS):
+                raise ValueError("IOM interrupt service stock bindings changed")
+            body, link_command = link_function(
+                service_obj, matches[0], address, IOM_SERVICE_BINDINGS,
+                stage / "iom-interrupt-service-linked")
+            if len(body) != size:
+                raise ValueError("IOM interrupt service linked body changed size")
+            image[offset:offset + size] = body
+            providers.append((offset, size))
+            (stage / "iom-interrupt-service-provider.bin").write_bytes(body)
+            iom_service_receipt = {
+                "symbol": IOM_SERVICE_SYMBOL, "source": str(IOM_IRQ_SOURCE),
+                "source_sha256": digest((ROOT / IOM_IRQ_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": size,
+                "stock_span_bytes": IOM_SERVICE_STOCK_SPAN,
+                "stock_sha256": digest(stock[offset:offset + size]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in IOM_SERVICE_BINDINGS.items()},
+                "compile_command": service_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2872,6 +2937,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "iom_irq_helper_providers": iom_irq_receipts,
             "iom_cq_helper_providers": iom_cq_receipts,
             "iom_program_dma_provider": iom_program_dma_receipt,
+            "iom_interrupt_service_provider": iom_service_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2994,6 +3060,8 @@ if __name__ == "__main__":
                         help="also replace three IOM command queue helper functions")
     parser.add_argument("--with-iom-program-dma", action="store_true",
                         help="also replace the 84-byte IOM DMA programming function")
+    parser.add_argument("--with-iom-interrupt-service", action="store_true",
+                        help="also replace the 544-byte IOM interrupt service function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -3016,4 +3084,5 @@ if __name__ == "__main__":
           args.with_gpio_irq_status, args.with_gpio_interrupt_suite,
           args.with_gpio_state_write, args.with_gpio_pinconfig,
           args.with_gpio_interrupt_control, args.with_iom_irq_helpers,
-          args.with_iom_cq_helpers, args.with_iom_program_dma)
+          args.with_iom_cq_helpers, args.with_iom_program_dma,
+          args.with_iom_interrupt_service)
