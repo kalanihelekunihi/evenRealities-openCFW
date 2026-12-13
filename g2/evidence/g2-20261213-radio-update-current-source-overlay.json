@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 current-image CRC verification C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_update_current_52e7c0",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_update_crc.c",
+    "source_sha256": "c75316a402f5ff7ea81739df4c38202aa457b72d6be81230b5b1cc6ec449c4b9",
+    "address": "0x52e7c0",
+    "bytes": 124,
+    "stock_span_bytes": 140,
+    "stock_sha256": "d7a966af7ee37d1b8e48823a004a9d777d970dec1026373ca188689b8dc363cd",
+    "source_region_sha256": "d64157430d8133078b19ac89d8bd5523ae9332f8f754e6992b0a20cfb6feb0ca",
+    "stock_bindings": {
+      "audio_ble_radio_image_rows_52e788": "0x52e788",
+      "audio_ble_radio_crc_remote_52e6ac": "0x52e6ac",
+      "audio_ble_radio_crc_local_4d34f8": "0x4d34f8",
+      "audio_ble_radio_crc_remote_fail_log_751614": "0x751614",
+      "audio_ble_radio_crc_mismatch_log_7263fc": "0x7263fc",
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_update_crc.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gapccns2/radio-update-current.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gapccns2/radio-update-current-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gapccns2/radio-update-current-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gapccns2/radio-update-current.o",
+      "--defsym=audio_ble_hci_boot_log_4733ee=0x4733ee",
+      "--defsym=audio_ble_radio_crc_local_4d34f8=0x4d34f8",
+      "--defsym=audio_ble_radio_crc_mismatch_log_7263fc=0x7263fc",
+      "--defsym=audio_ble_radio_crc_remote_52e6ac=0x52e6ac",
+      "--defsym=audio_ble_radio_crc_remote_fail_log_751614=0x751614",
+      "--defsym=audio_ble_radio_image_rows_52e788=0x52e788"
+    ]
+  },
+  "candidate_payload_sha256": "78dc10e91d488f44fbb77e0bba03ef73996b0fc21ab09cd15b6428d97d917301",
+  "candidate_bundle_sha256": "7dda93532c9f5265f7ef1290e0b397e9a0b30f567af96d90a7b973b42cf97190",
+  "ownership": {
+    "apollo_main_source_built_bytes": 11986,
+    "apollo_main_binary_pull_through_bytes": 2857540
+  },
+  "simulator": {
+    "direct_with_common_row_and_crc_stubs": {
+      "empty": {
+        "prior": {
+          "log": "radio-crc-current-prior-empty.log",
+          "log_sha256": "c5d02b1c150ee1a4b9dc4da8cff840646a398b9a1ad0d54474af7c78d9fb6ed6",
+          "trace_through_return": [
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-crc-current-candidate-empty.log",
+          "log_sha256": "12d98d0ed4314820dbccf6b25203dc498023f830e2f195124dfbff7e7b736f83",
+          "trace_through_return": [
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "success": {
+        "prior": {
+          "log": "radio-crc-current-prior-success.log",
+          "log_sha256": "93a5b376296c861d0c0ba1441a8f2d6b570709278f9d12bc03661729ed80f8ba",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOCAL', 537387776, 64)",
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-crc-current-candidate-success.log",
+          "log_sha256": "3efc1c7bde64eb1f4f838767333238d1c4f8fd0db3ca5515f8dbba2395d6606f",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOCAL', 537387776, 64)",
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "mismatch": {
+        "prior": {
+          "log": "radio-crc-current-prior-mismatch.log",
+          "log_sha256": "9b2d4a7d753d4ca4cdb5d0d43593e530c292c5115ed4e8821e5791e11d9d66f3",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOCAL', 537387776, 64)",
+            "('RADIO_CRC_LOG', 7496700)",
+            "('RADIO_CRC_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-crc-current-candidate-mismatch.log",
+          "log_sha256": "7f9fb9c6e6cf140e1c298ce55c447a22f791ddad8333db18907914258a9e0316",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOCAL', 537387776, 64)",
+            "('RADIO_CRC_LOG', 7496700)",
+            "('RADIO_CRC_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "remote-error": {
+        "prior": {
+          "log": "radio-crc-current-prior-remote-error.log",
+          "log_sha256": "1fe10aa115f129d0518a84cc1e6ee4aebdcb055e26d315d74e27fbc604c323d9",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOG', 7673364)",
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-crc-current-candidate-remote-error.log",
+          "log_sha256": "fdbec25b6f7306520188ce5dafe0532de6960be29b122f5d7de2f5674f773c90",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOG', 7673364)",
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "two-rows": {
+        "prior": {
+          "log": "radio-crc-current-prior-two-rows.log",
+          "log_sha256": "3530eb22a22b8f90f2446d99450adabbc06e1cb83a340e0fa46e3867ea56d9fb",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOCAL', 537387776, 64)",
+            "('RADIO_CRC_REMOTE', 268447744, 268447776)",
+            "('RADIO_CRC_LOCAL', 537387840, 32)",
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-crc-current-candidate-two-rows.log",
+          "log_sha256": "f3027505f9dc51a9570c7872a6108ba76f158f9a2130117f7adb2b121a160149",
+          "trace_through_return": [
+            "('RADIO_CRC_REMOTE', 268443648, 268443712)",
+            "('RADIO_CRC_LOCAL', 537387776, 64)",
+            "('RADIO_CRC_REMOTE', 268447744, 268447776)",
+            "('RADIO_CRC_LOCAL', 537387840, 32)",
+            "('RADIO_CRC_RETURN', 1)"
+          ]
+        },
+        "full_trace_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "radio-crc-current-pure-code-boot-4s.log",
+      "log_sha256": "233194ef41b7e9ad04cd5198a47bd457d1df85ff14ff0ffe330dda0ff5fec864",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "f0dd0baf52d67f004273873c1331e996587fcd0c98f8043372bc18388deb1614",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 115,
+    "changed_range": [
+      "0xf67c0",
+      "0xf683c"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips",
+    "full_g2_r1_sources": "exit 0: all seven G2 and three R1 payloads compiled; zero failures, zero duplicate strong symbols, no manifest drift; build/sources-radio-update-current-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The 124-byte compiled function occupies part of the 140-byte stock span; 16 trailing bytes retain baseline ownership.",
+    "The focused direct cases use identical simulator-only row and CRC stubs in both images; ordinary boot uses the real dependencies.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
