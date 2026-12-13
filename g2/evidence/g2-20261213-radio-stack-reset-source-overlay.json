@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 vendor stack reset C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_stack_reset_55c286",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_reset_mask.c",
+    "source_sha256": "94fc3505a2c5eb4572a9ef92142445f8a6f374eff976bb67e2ae7b90acd11c93",
+    "address": "0x55c286",
+    "bytes": 54,
+    "stock_span_bytes": 54,
+    "stock_sha256": "07bf692eb90f8a83cadaa66059d82deeb20d9d0f5fe5ac4aeca584f8b00c5f3f",
+    "source_region_sha256": "c71797a2db9b28cc554daaa0688085cc8841caf8653da6dbdbea37b46dc65bcc",
+    "stock_bindings": {
+      "audio_ble_hci_radio_stack_stop_55c430": "0x55c430"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_reset_mask.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-ghcv5ird/radio-stack-reset.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-ghcv5ird/radio-stack-reset-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-ghcv5ird/radio-stack-reset-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-ghcv5ird/radio-stack-reset.o",
+      "--defsym=audio_ble_hci_radio_stack_stop_55c430=0x55c430"
+    ]
+  },
+  "candidate_payload_sha256": "6231e8992c42262fc118e62eaf577f62baa56db30b71df69aad637de61bc01d6",
+  "candidate_bundle_sha256": "017ee77ca8cf3519cf8df9b864dbdafefa83ad0ae50a05372541c56983b1d524",
+  "ownership": {
+    "apollo_main_source_built_bytes": 14326,
+    "apollo_main_binary_pull_through_bytes": 2855200
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-stack-reset-boot-4s.log",
+      "log_sha256": "325495ae2786fa63dec0f0376509e7a055dea50b28f43806838589f70a0c7686",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "exact_hci_and_frames_match_prior": true
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "prior_scratch_image_exact_tracked": true,
+    "direct_stack_reset_cases": {
+      "null": {
+        "prior": {
+          "log": "radio-stack-reset-prior-null.log",
+          "log_sha256": "dc8b689f1a18c70eb6dcf8c12d4285f6d5a61d7b81ae78940a072d73869f18c5",
+          "first_return": "('STACK_RESET_RETURN', 2, 305419896, '0x0L')"
+        },
+        "candidate": {
+          "log": "radio-stack-reset-candidate-null.log",
+          "log_sha256": "22abecaa81baeac12d91f7de53c57c53414502c461a2994b60b4580f41c9136b",
+          "first_return": "('STACK_RESET_RETURN', 2, 305419896, '0x0L')"
+        },
+        "first_return_match": true
+      },
+      "bad-magic": {
+        "prior": {
+          "log": "radio-stack-reset-prior-bad-magic.log",
+          "log_sha256": "2ad95319a050719038622d768953f4eef23be9995d30fcab84ab996887cf1a79",
+          "first_return": "('STACK_RESET_RETURN', 2, 305419896, '0x0L')"
+        },
+        "candidate": {
+          "log": "radio-stack-reset-candidate-bad-magic.log",
+          "log_sha256": "91153390a7749fa5a5286c1f7d6db8084f15588147f0479766d5c9daeb8da424",
+          "first_return": "('STACK_RESET_RETURN', 2, 305419896, '0x0L')"
+        },
+        "first_return_match": true
+      },
+      "idle": {
+        "prior": {
+          "log": "radio-stack-reset-prior-idle.log",
+          "log_sha256": "65570f2e2c5cd2e5421f3f9a189d2fd5fd39e8ec152a87b33c253ab3f2a876bf",
+          "first_return": "('STACK_RESET_RETURN', 0, 305419896, '0x123456L')"
+        },
+        "candidate": {
+          "log": "radio-stack-reset-candidate-idle.log",
+          "log_sha256": "b941e844a73bf596ce36b33572dafac915fe49b36c8d71ca20f0f7a4a1fcf58d",
+          "first_return": "('STACK_RESET_RETURN', 0, 305419896, '0x123456L')"
+        },
+        "first_return_match": true
+      },
+      "active": {
+        "prior": {
+          "log": "radio-stack-reset-prior-active.log",
+          "log_sha256": "980aaf52d578852143ae90c705de5f20e5c441bdcf3930c47c0b09a1cdd47461",
+          "first_return": "('STACK_RESET_RETURN', 0, 305419896, '0x123456L')"
+        },
+        "candidate": {
+          "log": "radio-stack-reset-candidate-active.log",
+          "log_sha256": "ab88e7b09b9b45f17ebc410045735ac720cb92de00fe4559c4178429b525d260",
+          "first_return": "('STACK_RESET_RETURN', 0, 305419896, '0x123456L')"
+        },
+        "first_return_match": true
+      }
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "7933f2632f0f50b1a738fac13441e94a1ecc34c3393ee6a6936ca9a28d30893b",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 35,
+    "changed_range": [
+      "0x124286",
+      "0x1242ba"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from file mode milestone: build/sources-radio-file-mode-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The radio stack stop dependency remains stock-backed.",
+    "Direct cases use simulator-controlled state; ordinary boot uses the real dependencies.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

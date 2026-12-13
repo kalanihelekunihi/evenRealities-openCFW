@@ -856,6 +856,11 @@ RADIO_FILE_MODE_BINDINGS = {
     "audio_ble_radio_file_mode_rplus": 0x52F3E8,
     "audio_ble_radio_file_mode_r": 0x52F3F4,
 }
+RADIO_STACK_RESET_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_reset_mask.c")
+RADIO_STACK_RESET_SYMBOL = "audio_ble_hci_radio_stack_reset_55c286"
+RADIO_STACK_RESET_ADDRESS = 0x55C286
+RADIO_STACK_RESET_SIZE = 54
+RADIO_STACK_RESET_BINDINGS = {"audio_ble_hci_radio_stack_stop_55c430": 0x55C430}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -971,7 +976,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_update_attempt: bool = False,
           with_radio_header_copy: bool = False,
           with_radio_file_size: bool = False,
-          with_radio_file_mode: bool = False) -> None:
+          with_radio_file_mode: bool = False,
+          with_radio_stack_reset: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1174,6 +1180,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio file size requires the preceding header copy overlay")
     if with_radio_file_mode and not with_radio_file_size:
         raise ValueError("Radio file mode requires the preceding file size overlay")
+    if with_radio_stack_reset and not with_radio_file_mode:
+        raise ValueError("Radio stack reset requires the preceding file mode overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -5841,6 +5849,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_FILE_MODE_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_stack_reset_receipt = None
+        if with_radio_stack_reset:
+            offset = WRAPPER_SIZE + RADIO_STACK_RESET_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_STACK_RESET_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio stack reset command is not stock-backed")
+            obj = stage / "radio-stack-reset.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_STACK_RESET_SOURCE), "-o", str(obj)]
+            with (stage / "radio-stack-reset-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_STACK_RESET_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_STACK_RESET_SIZE:
+                raise ValueError("Radio stack reset command is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_STACK_RESET_SIZE, "kind": "code"}]:
+                raise ValueError("Radio stack reset command layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_STACK_RESET_BINDINGS):
+                raise ValueError("Radio stack reset bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_STACK_RESET_ADDRESS,
+                RADIO_STACK_RESET_BINDINGS, stage / "radio-stack-reset-linked")
+            if len(body) != RADIO_STACK_RESET_SIZE:
+                raise ValueError("Radio stack reset body changed size")
+            image[offset:offset + RADIO_STACK_RESET_SIZE] = body
+            providers.append((offset, RADIO_STACK_RESET_SIZE))
+            (stage / "radio-stack-reset-provider.bin").write_bytes(body)
+            radio_stack_reset_receipt = {
+                "symbol": RADIO_STACK_RESET_SYMBOL,
+                "source": str(RADIO_STACK_RESET_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_STACK_RESET_SOURCE).read_bytes()),
+                "address": hex(RADIO_STACK_RESET_ADDRESS),
+                "bytes": RADIO_STACK_RESET_SIZE,
+                "stock_span_bytes": RADIO_STACK_RESET_SIZE,
+                "stock_sha256": digest(stock[offset:offset + RADIO_STACK_RESET_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_STACK_RESET_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -5985,6 +6043,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_header_copy_provider": radio_header_copy_receipt,
             "radio_file_size_provider": radio_file_size_receipt,
             "radio_file_mode_provider": radio_file_mode_receipt,
+            "radio_stack_reset_provider": radio_stack_reset_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -6203,6 +6262,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 image file size helper")
     parser.add_argument("--with-radio-file-mode", action="store_true",
                         help="also replace EM9305 image file mode helper")
+    parser.add_argument("--with-radio-stack-reset", action="store_true",
+                        help="also replace EM9305 vendor stack reset helper")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -6249,4 +6310,5 @@ if __name__ == "__main__":
           args.with_radio_recover_read, args.with_radio_recover_set,
           args.with_radio_recover_commit, args.with_radio_nvm_commit,
           args.with_radio_update_attempt, args.with_radio_header_copy,
-          args.with_radio_file_size, args.with_radio_file_mode)
+          args.with_radio_file_size, args.with_radio_file_mode,
+          args.with_radio_stack_reset)
