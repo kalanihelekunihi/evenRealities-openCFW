@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 NVM info page commit C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_commit_52eefa",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_commit.c",
+    "source_sha256": "9e76bb3d00ba70076884ad801bec9a4dcf8e674b5c7bfdc0580c553a010b1428",
+    "address": "0x52eefa",
+    "bytes": 120,
+    "stock_span_bytes": 120,
+    "stock_sha256": "19d021eaf4dbb7ffd67aa5004eaf7a049b843932557cf1bfebb062450202b0f4",
+    "source_region_sha256": "d4ebb7d5f32b9ea1515e27a859f7d579da5d27c3b85f2455b7650a4206012928",
+    "stock_bindings": {
+      "audio_uart_buffer_zero": "0x43c0e4",
+      "audio_ble_radio_read_command_52ea28": "0x52ea28",
+      "audio_ble_radio_erase_info_52e948": "0x52e948",
+      "audio_ble_radio_write_command_52eaf8": "0x52eaf8",
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee",
+      "audio_ble_radio_nvm_read_fail": "0x73b9b0",
+      "audio_ble_radio_nvm_erase_fail": "0x73b984",
+      "audio_ble_radio_nvm_write_fail": "0x73b958"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_commit.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-adq167ml/radio-nvm-commit.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-adq167ml/radio-nvm-commit-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-adq167ml/radio-nvm-commit-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-adq167ml/radio-nvm-commit.o",
+      "--defsym=audio_ble_hci_boot_log_4733ee=0x4733ee",
+      "--defsym=audio_ble_radio_erase_info_52e948=0x52e948",
+      "--defsym=audio_ble_radio_nvm_erase_fail=0x73b984",
+      "--defsym=audio_ble_radio_nvm_read_fail=0x73b9b0",
+      "--defsym=audio_ble_radio_nvm_write_fail=0x73b958",
+      "--defsym=audio_ble_radio_read_command_52ea28=0x52ea28",
+      "--defsym=audio_ble_radio_write_command_52eaf8=0x52eaf8",
+      "--defsym=audio_uart_buffer_zero=0x43c0e4"
+    ]
+  },
+  "candidate_payload_sha256": "6217de48ade064831969dc81e5043673f41735ff0fc2d278ca67a1440fc3bfda",
+  "candidate_bundle_sha256": "aaaae38c29f2f7de67070320d53a8070c8b5607754f0984e39cf40cb87cef11b",
+  "ownership": {
+    "apollo_main_source_built_bytes": 13928,
+    "apollo_main_binary_pull_through_bytes": 2855598
+  },
+  "simulator": {
+    "four_second_boot": {
+      "log": "radio-nvm-commit-pure-code-boot-4s.log",
+      "log_sha256": "2d18f13496b39d6f78ab4c45c6f8fc16243a1d9ed6ead3038abd18b21df58c8e",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "fixture_script": "radio-nvm-commit-pure-code-display.resc"
+    },
+    "tracked_image_identical_to_independent_scratch": true,
+    "direct_with_common_child_stubs": {
+      "success": {
+        "prior": {
+          "log": "radio-nvm-commit-prior-success.log",
+          "log_sha256": "0de41d1f8186ede94444c3ce9ef8f3a498fdc531ec3032c3ed93f2c44b5bd99b",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_WRITE', 4202496, 248, [221, 204, 187, 170, 0, 0, 0, 0])",
+            "('NVM_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-nvm-commit-candidate-success.log",
+          "log_sha256": "1fea778770bb393177b7dde786a0685e138ea8115acbe276d30c53114658ac53",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_WRITE', 4202496, 248, [221, 204, 187, 170, 0, 0, 0, 0])",
+            "('NVM_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "read-error": {
+        "prior": {
+          "log": "radio-nvm-commit-prior-read-error.log",
+          "log_sha256": "d7090e84660d9b92a76e2fb14efe8135c9d7cc5c4f55f9a1eb15895462afaed6",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_LOG', 7584176, 7)",
+            "('NVM_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-nvm-commit-candidate-read-error.log",
+          "log_sha256": "e155c62f09ec278954c8650a08bf77265452832b0f6adbaecea9f47cb89da1cf",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_LOG', 7584176, 7)",
+            "('NVM_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "erase-error": {
+        "prior": {
+          "log": "radio-nvm-commit-prior-erase-error.log",
+          "log_sha256": "c2006385dcd3b0205ffc6c3ebb9837f9c37bda2ead261c9c82d4c3df2806204d",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_LOG', 7584132, 7)",
+            "('NVM_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-nvm-commit-candidate-erase-error.log",
+          "log_sha256": "72fdc909cc3f98e0bb65106bed57a62c5c0e69815d9c411ccb73f95358140892",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_LOG', 7584132, 7)",
+            "('NVM_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "write-error": {
+        "prior": {
+          "log": "radio-nvm-commit-prior-write-error.log",
+          "log_sha256": "e9fe8ae9d982d3a7d83117ed41e5c9993ef2654705235b5f47751fbcbb6b5074",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_WRITE', 4202496, 248, [221, 204, 187, 170, 0, 0, 0, 0])",
+            "('NVM_LOG', 7584088, 7)",
+            "('NVM_RETURN', 7)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-nvm-commit-candidate-write-error.log",
+          "log_sha256": "f7eec7fa689f7c8affc7b2ce6b1360b98b26d2492550dbb9a1af6cb96e3ef272",
+          "trace_through_return": [
+            "('NVM_READ', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_WRITE', 4202496, 248, [221, 204, 187, 170, 0, 0, 0, 0])",
+            "('NVM_LOG', 7584088, 7)",
+            "('NVM_RETURN', 7)"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "pattern": {
+        "prior": {
+          "log": "radio-nvm-commit-prior-pattern.log",
+          "log_sha256": "d8d5d0a95d9be8b9916b1454b6031ad4081508c3a20651e0fa616c952dea281a",
+          "trace_through_return": [
+            "('NVM_READ_PATTERN', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_WRITE', 4202496, 248, [221, 204, 187, 170, 4, 5, 6, 7], [244, 245, 246, 247])",
+            "('NVM_RETURN', 0)"
+          ]
+        },
+        "candidate": {
+          "log": "radio-nvm-commit-candidate-pattern.log",
+          "log_sha256": "ec93563c87c91ed01c68a99a3aced004b45a9d7a9be512a258df67eb58cc1292",
+          "trace_through_return": [
+            "('NVM_READ_PATTERN', 4202496, 248)",
+            "('NVM_ERASE', 1, 1)",
+            "('NVM_WRITE', 4202496, 248, [221, 204, 187, 170, 4, 5, 6, 7], [244, 245, 246, 247])",
+            "('NVM_RETURN', 0)"
+          ]
+        },
+        "full_trace_match": true
+      }
+    }
+  },
+  "regression": {
+    "prior_bundle_sha256": "b841a8f5d931bc234984f61d0ce350040fcc74c27f813d42b5ea9d7b110ff3c5",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 109,
+    "changed_range": [
+      "0xf6efa",
+      "0xf6f71"
+    ],
+    "tracked_mainapp_exact_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips; build/g2-gpio-pinconfig-probe/g2-test-radio-nvm-commit.log",
+    "full_g2_r1_sources": "pass: 7 G2 and 3 R1 payloads; zero known failures or duplicate strong symbols; stable manifests; build/sources-radio-nvm-commit-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 120 of the 122 stock function bytes; the remaining 2 bytes retain stock ownership.",
+    "Error strings remain weak C definitions; the bounded overlay binds their verified stock ROM addresses.",
+    "The direct cases use identical simulator-only child stubs in both images; ordinary boot uses the real dependencies.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
