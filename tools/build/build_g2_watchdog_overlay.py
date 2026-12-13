@@ -322,6 +322,9 @@ GPIO_PINCONFIG_ADDRESS = 0x480F0C
 GPIO_PINCONFIG_PROVIDER_SIZE = 116
 GPIO_PINCONFIG_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_pinconfig.c")
 GPIO_PINCONFIG_BINDINGS = {"g_gpio_ds_ext": 0x768BA8, "g_gpio_ds_capable": 0x768BC4}
+GPIO_INTERRUPT_CONTROL_ADDRESS = 0x4810B0
+GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE = 212
+GPIO_INTERRUPT_CONTROL_SOURCE = Path("g2/src/apollo-main/hal/a-46-hal-gpio/gpio_interrupt_control.c")
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -385,7 +388,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_gpio_irq_status: bool = False,
           with_gpio_interrupt_suite: bool = False,
           with_gpio_state_write: bool = False,
-          with_gpio_pinconfig: bool = False) -> None:
+          with_gpio_pinconfig: bool = False,
+          with_gpio_interrupt_control: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -484,6 +488,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO state write requires the preceding interrupt suite overlay")
     if with_gpio_pinconfig and not with_gpio_state_write:
         raise ValueError("GPIO pin configuration requires the preceding state write overlay")
+    if with_gpio_interrupt_control and not with_gpio_pinconfig:
+        raise ValueError("GPIO interrupt control requires the preceding pin configuration overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2550,6 +2556,49 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "bindings": {name: hex(address) for name, address in GPIO_PINCONFIG_BINDINGS.items()},
                 "compile_command": config_command, "link_command": config_link,
             }
+        gpio_interrupt_control_receipt = None
+        if with_gpio_interrupt_control:
+            control_offset = WRAPPER_SIZE + GPIO_INTERRUPT_CONTROL_ADDRESS - LOAD_ADDRESS
+            control_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= control_offset and
+                                  control_offset + GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE <= region["end"]), None)
+            if control_owner is None or control_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO interrupt control is not stock-backed in baseline")
+            control_obj = stage / "gpio-interrupt-control-pure-os.o"
+            control_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                               "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                               "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-Os", "-ffunction-sections", "-fdata-sections",
+                               "-mpure-code", "-falign-functions=2",
+                               "-c", str(ROOT / GPIO_INTERRUPT_CONTROL_SOURCE),
+                               "-o", str(control_obj)]
+            with (stage / "gpio-interrupt-control-compile.log").open("w") as log:
+                subprocess.run(control_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(control_obj)
+                       if item["symbol"] == "am_hal_gpio_interrupt_control_4810b0"]
+            if len(matches) != 1 or matches[0]["size"] != GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE:
+                raise ValueError("GPIO interrupt control is not a bounded 212-byte function")
+            if matches[0]["content_ranges"] != [{"start": 0, "end": 212, "kind": "code"}]:
+                raise ValueError("GPIO interrupt control content layout changed")
+            if matches[0]["relocation_records"]:
+                raise ValueError("GPIO interrupt control has unexpected stock bindings")
+            control_provider, control_link = link_function(
+                control_obj, matches[0], GPIO_INTERRUPT_CONTROL_ADDRESS, {},
+                stage / "gpio-interrupt-control-linked")
+            if len(control_provider) != GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE:
+                raise ValueError("GPIO interrupt control linked body changed size")
+            image[control_offset:control_offset + GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE] = control_provider
+            providers.append((control_offset, GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE))
+            (stage / "gpio-interrupt-control-provider.bin").write_bytes(control_provider)
+            gpio_interrupt_control_receipt = {
+                "source": str(GPIO_INTERRUPT_CONTROL_SOURCE),
+                "source_sha256": digest((ROOT / GPIO_INTERRUPT_CONTROL_SOURCE).read_bytes()),
+                "address": hex(GPIO_INTERRUPT_CONTROL_ADDRESS), "bytes": GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE,
+                "stock_sha256": digest(stock[control_offset:control_offset + GPIO_INTERRUPT_CONTROL_PROVIDER_SIZE]),
+                "source_region_sha256": digest(control_provider),
+                "compile_command": control_command, "link_command": control_link,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2642,6 +2691,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_interrupt_suite_providers": gpio_interrupt_suite_receipts,
             "gpio_state_write_provider": gpio_state_write_receipt,
             "gpio_pinconfig_provider": gpio_pinconfig_receipt,
+            "gpio_interrupt_control_provider": gpio_interrupt_control_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2756,6 +2806,8 @@ if __name__ == "__main__":
                         help="also replace the 108-byte GPIO state write function")
     parser.add_argument("--with-gpio-pinconfig", action="store_true",
                         help="also replace the 116-byte GPIO pin configuration function")
+    parser.add_argument("--with-gpio-interrupt-control", action="store_true",
+                        help="also replace the 212-byte GPIO interrupt control function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2776,4 +2828,5 @@ if __name__ == "__main__":
           args.with_gpio_bank_isrs, args.with_gpio_irq59,
           args.with_gpio_service, args.with_gpio_irq_clear,
           args.with_gpio_irq_status, args.with_gpio_interrupt_suite,
-          args.with_gpio_state_write, args.with_gpio_pinconfig)
+          args.with_gpio_state_write, args.with_gpio_pinconfig,
+          args.with_gpio_interrupt_control)

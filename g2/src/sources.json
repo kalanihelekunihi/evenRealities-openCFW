@@ -36932,6 +36932,14 @@
    "origin": "reconstructed 2026-12-12 from stock 2.2.6.10 and pinned Apollo510 GPIO HAL"
   },
   {
+   "source": "g2/src/apollo-main/hal/a-46-hal-gpio/gpio_interrupt_control.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-2",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-12 from stock 2.2.6.10 and pinned Apollo510 GPIO HAL"
+  },
+  {
    "source": "g2/src/apollo-main/app/a-46-at-core/at_core.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
