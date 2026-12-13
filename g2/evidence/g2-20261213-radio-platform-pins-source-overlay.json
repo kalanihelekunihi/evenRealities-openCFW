@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 radio platform pin setup C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_platform_init_52dc40",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context.c",
+    "source_sha256": "73e70e713becc145e0e81ff4778e5e1e44fd70b94ad8c0e2d0e7e1adf025a634",
+    "address": "0x52dc40",
+    "bytes": 88,
+    "stock_span_bytes": 88,
+    "source_region_sha256": "75136a833ffa1d19389ad7c04515232f77b4bd48aaf4b2657d1179a28cd269ee",
+    "stock_bindings": {
+      "g2_codec_pin_function": "0x480f0d",
+      "audio_ble_hci_radio_platform_pin_200001b0": "0x200001b0",
+      "g2_gpio_hal_write": "0x480fd7"
+    },
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 76,
+        "kind": "code"
+      },
+      {
+        "start": 76,
+        "end": 88,
+        "kind": "data"
+      }
+    ],
+    "thumb_entry_bindings": [
+      "g2_codec_pin_function",
+      "g2_gpio_hal_write"
+    ]
+  },
+  "candidate_payload_sha256": "e3bfa4780dafdd4e86fa162de472dc12ce5ce1e8f850904c6220c182528a22fa",
+  "candidate_bundle_sha256": "cc36357810735c7f7cbb7bc29ffed3aa4455479841dad2bba191cc39becd60c1",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9128,
+    "apollo_main_binary_pull_through_bytes": 2860398
+  },
+  "simulator": {
+    "virtual_seconds": 4,
+    "direct_call_trace": [
+      "('RADIO_PIN_FUNCTION', 149, 387)",
+      "('RADIO_PIN_FUNCTION', 117, 147)",
+      "('RADIO_PIN_FUNCTION', 93, 387)",
+      "('RADIO_PIN_FUNCTION', 15, 147)",
+      "('RADIO_PIN_FUNCTION', 136, 387)",
+      "('RADIO_PIN_FUNCTION', 138, 0)",
+      "('RADIO_PIN_WRITE', 149, 1)",
+      "('RADIO_PIN_WRITE', 93, 0)",
+      "('RADIO_PIN_WRITE', 136, 0)",
+      "('RADIO_PIN_RETURN', 305419896)"
+    ],
+    "direct_stock_log_sha256": "56f23a301333e56b940ae7390a1e62f61f6620e9c3b6f16a5cd20a496efc3e76",
+    "direct_candidate_log_sha256": "eecc082de964561c6b0886b917c683ec2c65ac43b72ccd24b40a37e6d7b9c543",
+    "boot_log_sha256": "106a956db735e7abee2df0040abb02ced674cba32129e3577df29b92591e37d5",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "hci_sequence_matches_prior": true,
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "display_frames_match_prior": true,
+    "watchdog_config": "0x020CE005",
+    "watchdog_reload": 0,
+    "image_identical_to_independent_scratch_provider": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "reused exit 0 from IOM transfer loop milestone; source tree unchanged",
+    "full_g2_r1_sources": "reused exit 0 from build/sources-iom-transfer-loops-20261213/report.json; source tree unchanged, all seven G2 and three R1 payload reports green"
+  },
+  "regression": {
+    "prior_iom_transfer_loop_bundle_sha256": "3d70f486774ddbd87f7e39afcbde9e775d8380b7f3b93db87dd590c37bbc8e42",
+    "prior_image_exact_outside_one_function_span": true,
+    "changed_mainapp_bytes": 82,
+    "all_changes_within_radio_platform_pin_function": true
+  },
+  "limits": [
+    "This is a hybrid source overlay, not a source-complete release.",
+    "Direct call and boot parity are simulator observations; no physical device was used.",
+    "G1 is not complete and no firmware tag is made."
+  ]
+}
