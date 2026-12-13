@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main BLE WsfQueueDeq C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "WsfQueueDeq",
+    "source": "third-party/upstream/cordio/wsf/sources/targets/baremetal/wsf_queue.c",
+    "source_sha256": "fd61409f72d30958269b8a6e2080ce2249b8a01dd5370db189a4db55523f7762",
+    "generated_sha256": "541ffff4b1c4877d17f56f017e59d14009139e45f1a87a54a6418a150470cdc4",
+    "address": "0x538c4a",
+    "bytes": 30,
+    "stock_span_bytes": 30,
+    "stock_sha256": "5fdc47afeca0079a77798ab009f8c3aa50ca630e3b671ffe5860bb9a69154d39",
+    "source_region_sha256": "c3613e23b50a0d3341c9a82ac6e9b55934eff4df9828c56a83d86d9d9b4df360",
+    "stock_bindings": {
+      "WsfCsEnter": "0x52b8a4",
+      "WsfCsExit": "0x52b8b6"
+    },
+    "compile_command": [
+      "clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-inline",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter",
+      "-Wno-unused-function",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/att",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/cfg",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/hci",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/l2c",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/smp",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/sec/common",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/hci/ambiq",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/util",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/port/freertos",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/include/app",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/apps/app",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/gatt",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/services",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/cordio_recovered_config.h",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/wsf_trace_g2.h",
+      "-DATT_NUM_SIMUL_NTF=10",
+      "-fshort-enums",
+      "-DG2_CORDIO_STOCK_FILE=\"D:\\\\01_workspace\\\\s200_ap510b_iar_git\\\\third_party\\\\cordio\\\\wsf\\\\sources\\\\port\\\\freertos\\\\wsf_queue.c\"",
+      "-Oz",
+      "-mpure-code",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kz__b3an/ble-wsf-queue.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kz__b3an/ble-wsf-queue.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kz__b3an/ble-wsf-queue-deq-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kz__b3an/ble-wsf-queue-deq-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kz__b3an/ble-wsf-queue.o",
+      "--defsym=WsfCsEnter=0x52b8a4",
+      "--defsym=WsfCsExit=0x52b8b6"
+    ]
+  },
+  "source_origin": "pinned Cordio r20.05c third-party/upstream/cordio/wsf/sources/targets/baremetal/wsf_queue.c, using existing manifest generation recipe",
+  "candidate_payload_sha256": "80fc3ab9b5a7f5dea968efa224bc7a179d4fbfbe667822c89114df6a568892ae",
+  "candidate_bundle_sha256": "fc84602735b0c0f476abfcce577c096ae062108463c21da84e9c2b166cefecad",
+  "ownership": {
+    "apollo_main_source_built_bytes": 15506,
+    "apollo_main_binary_pull_through_bytes": 2854020
+  },
+  "simulator": {
+    "direct_seeded_queues": {
+      "empty": {
+        "prior": {
+          "log": "ble-wsf-queue-deq-empty-prior.log",
+          "sha256": "a8577b5d77e9261712d0974b61ed90f44219fa0436b99ca69b3bd075a52b9c19",
+          "observed_calls": [
+            "('CS_EXIT', 85)",
+            "('QUEUE_DEQ_RETURN', 0)"
+          ],
+          "queue_words": [
+            "0x00000000",
+            "0x00000000"
+          ]
+        },
+        "candidate": {
+          "log": "ble-wsf-queue-deq-empty-candidate.log",
+          "sha256": "9d0259682e5a5b54e18d60c8319664b758d8840789794ed4270db62117cafb99",
+          "observed_calls": [
+            "('CS_EXIT', 85)",
+            "('QUEUE_DEQ_RETURN', 0)"
+          ],
+          "queue_words": [
+            "0x00000000",
+            "0x00000000"
+          ]
+        },
+        "observed_match": true
+      },
+      "one": {
+        "prior": {
+          "log": "ble-wsf-queue-deq-one-prior.log",
+          "sha256": "0f52df4e7f170a20160b4d3bdb9de23b48f8bf19f0f4232c8b88abcc29c4f880",
+          "observed_calls": [
+            "('CS_EXIT', 0)",
+            "('QUEUE_DEQ_RETURN', 537354240)"
+          ],
+          "queue_words": [
+            "0x00000000",
+            "0x00000000"
+          ]
+        },
+        "candidate": {
+          "log": "ble-wsf-queue-deq-one-candidate.log",
+          "sha256": "5b39e2bb3e6141784ed0600bbba6dccfae7b883220fd2414795fddf39a278e2a",
+          "observed_calls": [
+            "('CS_EXIT', 0)",
+            "('QUEUE_DEQ_RETURN', 537354240)"
+          ],
+          "queue_words": [
+            "0x00000000",
+            "0x00000000"
+          ]
+        },
+        "observed_match": true
+      },
+      "two": {
+        "prior": {
+          "log": "ble-wsf-queue-deq-two-prior.log",
+          "sha256": "169b953215e94ea9bfce6fa68c1abda8522ad1fdcc92c3417bae9b64e6a4ed70",
+          "observed_calls": [
+            "('CS_EXIT', 537354272)",
+            "('QUEUE_DEQ_RETURN', 537354240)"
+          ],
+          "queue_words": [
+            "0x20076020",
+            "0x20076020"
+          ]
+        },
+        "candidate": {
+          "log": "ble-wsf-queue-deq-two-candidate.log",
+          "sha256": "17ee4d5b3db9f45be206b6c5da241d02b5726d7a40976b990898f6634fd11e84",
+          "observed_calls": [
+            "('CS_EXIT', 537354272)",
+            "('QUEUE_DEQ_RETURN', 537354240)"
+          ],
+          "queue_words": [
+            "0x20076020",
+            "0x20076020"
+          ]
+        },
+        "observed_match": true
+      }
+    },
+    "four_second_boot": {
+      "prior": {
+        "log": "ble-wsf-queue-deq-prior-boot-repeat-4s.log",
+        "log_sha256": "469e4eb4c504e04ca57c6f31a13f32dd79236e810b5f88d7119e1d697698d938",
+        "dequeue_entries": 226,
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      },
+      "candidate": {
+        "log": "ble-wsf-queue-deq-candidate-boot-repeat-4s.log",
+        "log_sha256": "c59f58c1d967500cd367837716a54f3c483965b0546fb0edde37214524e306ee",
+        "dequeue_entries": 226,
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      },
+      "candidate_first": {
+        "log": "ble-wsf-queue-deq-boot-4s.log",
+        "log_sha256": "40bc2d1c2772928032d6a58713a0ba1500f52f84e0bd1a3bac97fb95a75082ea",
+        "dequeue_entries": 226,
+        "hci_packets": 58,
+        "hci_sequence_sha256": "61241013f79c743221fd0a7308f3d7cd9db5b05e0ac1cb69520a3a8e42d132ba",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      }
+    },
+    "controlled_repeat_exact_hci_and_frames_match_prior": true,
+    "first_candidate_run_extra_hci_retries": [
+      "01182000",
+      "01182000"
+    ],
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "07e2e36db39d8532cf14268f3f396d7590f1555ef995236d88d39894136166b7",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 22
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4906 units, r1 1449 units",
+    "g2_core_test": "pass: expected skips 4+1+1; npm metadata served from local cache",
+    "full_g2_r1_sources": "reused preceding shift1 full source report: build/sources-ble-stack-shift1-20261213/report.json; unchanged sources manifest"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 30 of 36 stock function bytes; trailing 6 bytes remain stock-backed.",
+    "Initial candidate boot had two additional repeats of HCI packet 01182000; a controlled repeat matched the prior exactly.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
