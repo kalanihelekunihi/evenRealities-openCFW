@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 transmit-space C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_tx_space_52df50",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_tx_space.c",
+    "source_sha256": "836752a5fb9cdc7d6de15b8d8dbd229e8b95cc375c64abaa05728fac5bf5b236",
+    "address": "0x52df50",
+    "bytes": 224,
+    "stock_span_bytes": 264,
+    "source_region_sha256": "5471919fd81e6e5c5d42710685731f739dc3c87a2be5e5ce9adbf1bcdae646a6",
+    "stock_sha256": "c4755b1e8c46bcd129f6e5b4d98814174c9ed26259d0e550575a419b1fa151f9",
+    "compiled_layout": [
+      {
+        "start": 0,
+        "end": 212,
+        "kind": "code"
+      },
+      {
+        "start": 212,
+        "end": 224,
+        "kind": "data"
+      }
+    ],
+    "stock_bindings": {
+      "g2_gpio_hal_write": "0x480fd6",
+      "audio_ble_hci_boot_delay_491102": "0x491102",
+      "audio_ble_radio_io_mode_52dd1c": "0x52dd1c",
+      "audio_ble_radio_serial_put_52dc98": "0x52dc98",
+      "audio_ble_radio_serial_get_52dcde": "0x52dcde",
+      "audio_ble_vendor_send_55cf40": "0x55cf40",
+      "audio_ble_hci_boot_log_4733ee": "0x4733ee",
+      "audio_ble_hci_radio_dispatch_cell_20074f4f": "0x20074f4f",
+      "audio_ble_radio_tx_space_log_6ff930": "0x6ff930"
+    },
+    "remaining_stock_bytes_in_span": 40
+  },
+  "candidate_payload_sha256": "ca93a2af5aa2c0309459af7c203cc0071bacd6aade3a35fbe3f7b4c2e02f0d60",
+  "candidate_bundle_sha256": "ff189233a41c17f80ea3a9c936ab5d6669e659019071d1ed8362ded3337691a1",
+  "ownership": {
+    "apollo_main_source_built_bytes": 9918,
+    "apollo_main_binary_pull_through_bytes": 2859608
+  },
+  "simulator": {
+    "ready_iom_path": [
+      {
+        "log": "tx-space-prior-ready.log",
+        "log_sha256": "996e00265e34139e8594843a930499c9ed591404126ce29a80e0093ef7e9fbce",
+        "through_return": [
+          "('RADIO_TX_GPIO', 149, 0)",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_SEND', 0)",
+          "RADIO_TX_LOG",
+          "('RADIO_TX_RETURN', 0, 1)"
+        ]
+      },
+      {
+        "log": "tx-space-candidate-ready.log",
+        "log_sha256": "ef45a284772cca4edd92dc5d47466749667ea266ad2e6c18039e031970b2317a",
+        "through_return": [
+          "('RADIO_TX_GPIO', 149, 0)",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_SEND', 0)",
+          "RADIO_TX_LOG",
+          "('RADIO_TX_RETURN', 0, 1)"
+        ]
+      }
+    ],
+    "serial_mode_retry_path": [
+      {
+        "log": "tx-space-prior-serial.log",
+        "log_sha256": "19fd8fd5cc984ebeed5169ab7c5472a961ff9843505ef1fdf6461edbd3f77b02",
+        "through_return": [
+          "('RADIO_TX_GPIO', 149, 0)",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_RETURN', 0, 1)"
+        ]
+      },
+      {
+        "log": "tx-space-candidate-serial.log",
+        "log_sha256": "62cc12da05df22f785fabe4bde6362553da3866861514123a120ad5f7dad5e3c",
+        "through_return": [
+          "('RADIO_TX_GPIO', 149, 0)",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_GPIO', 149, 0)",
+          "RADIO_TX_MODE",
+          "('RADIO_TX_RETURN', 0, 1)"
+        ]
+      }
+    ],
+    "ready_iom_traces_match": true,
+    "serial_mode_traces_match": true,
+    "four_second_boot": {
+      "log": "tx-space-boot-4s.log",
+      "log_sha256": "2ddb94f0111235c7e7cfcbff8175e17b998a0f50cd4c4a9f82a42a90ae21cc9f",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": "0x020ce005",
+      "watchdog_reload": 0,
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bus_select_bundle_sha256": "03c0e91652d012718b9f60041711a850f3630dfdaa5121f9716515d68f954a08",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 216,
+    "changed_range": [
+      "0xf5f50",
+      "0xf602e"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0",
+    "full_g2_r1_sources": "exit 0: build/sources-radio-tx-space-20261213/report.json; all seven G2 and three R1 payloads green"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The direct ready IOM case reaches vendor send with a null stack and checks the error path; it does not establish a successful controller transfer.",
+    "The serial direct case exercises ten zero-byte retries and return; a nonzero response is not covered.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

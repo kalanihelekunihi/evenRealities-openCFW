@@ -525,6 +525,22 @@ RADIO_SELECT_BINDINGS = {
     "audio_ble_radio_stack_option_55c7e8": 0x55C7E8,
     "audio_ble_radio_stack_start_55c32e": 0x55C32E,
 }
+RADIO_TX_SPACE_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_tx_space.c")
+RADIO_TX_SPACE_SYMBOL = "audio_ble_radio_tx_space_52df50"
+RADIO_TX_SPACE_ADDRESS = 0x52DF50
+RADIO_TX_SPACE_SIZE = 224
+RADIO_TX_SPACE_SPAN = 264
+RADIO_TX_SPACE_BINDINGS = {
+    "g2_gpio_hal_write": 0x480FD6,
+    "audio_ble_hci_boot_delay_491102": 0x491102,
+    "audio_ble_radio_io_mode_52dd1c": 0x52DD1C,
+    "audio_ble_radio_serial_put_52dc98": 0x52DC98,
+    "audio_ble_radio_serial_get_52dcde": 0x52DCDE,
+    "audio_ble_vendor_send_55cf40": 0x55CF40,
+    "audio_ble_hci_boot_log_4733ee": 0x4733EE,
+    "audio_ble_hci_radio_dispatch_cell_20074f4f": 0x20074F4F,
+    "audio_ble_radio_tx_space_log_6ff930": 0x6FF930,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -610,7 +626,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_alt_mode: bool = False,
           with_radio_switch: bool = False,
           with_radio_serial_bytes: bool = False,
-          with_radio_bus_select: bool = False) -> None:
+          with_radio_bus_select: bool = False,
+          with_radio_tx_space: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -753,6 +770,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio serial bytes require the preceding switch overlay")
     if with_radio_bus_select and not with_radio_serial_bytes:
         raise ValueError("Radio bus select requires the preceding serial byte overlay")
+    if with_radio_tx_space and not with_radio_bus_select:
+        raise ValueError("Radio transmit space requires the preceding bus select overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -3884,6 +3903,54 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_SELECT_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_tx_space_receipt = None
+        if with_radio_tx_space:
+            offset = WRAPPER_SIZE + RADIO_TX_SPACE_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_TX_SPACE_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio transmit space is not stock-backed")
+            obj = stage / "radio-tx-space.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_TX_SPACE_SOURCE), "-o", str(obj)]
+            with (stage / "radio-tx-space-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_TX_SPACE_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_TX_SPACE_SIZE:
+                raise ValueError("Radio transmit space is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": 212, "kind": "code"},
+                    {"start": 212, "end": 224, "kind": "data"}]:
+                raise ValueError("Radio transmit space layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_TX_SPACE_BINDINGS):
+                raise ValueError("Radio transmit space bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_TX_SPACE_ADDRESS, RADIO_TX_SPACE_BINDINGS,
+                stage / "radio-tx-space-linked")
+            if len(body) != RADIO_TX_SPACE_SIZE:
+                raise ValueError("Radio transmit space linked body changed size")
+            image[offset:offset + RADIO_TX_SPACE_SIZE] = body
+            providers.append((offset, RADIO_TX_SPACE_SIZE))
+            (stage / "radio-tx-space-provider.bin").write_bytes(body)
+            radio_tx_space_receipt = {
+                "symbol": RADIO_TX_SPACE_SYMBOL, "source": str(RADIO_TX_SPACE_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_TX_SPACE_SOURCE).read_bytes()),
+                "address": hex(RADIO_TX_SPACE_ADDRESS), "bytes": RADIO_TX_SPACE_SIZE,
+                "stock_span_bytes": RADIO_TX_SPACE_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_TX_SPACE_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_TX_SPACE_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -3998,6 +4065,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_switch_provider": radio_switch_receipt,
             "radio_serial_byte_providers": radio_serial_byte_receipts,
             "radio_bus_select_provider": radio_bus_select_receipt,
+            "radio_tx_space_provider": radio_tx_space_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4156,6 +4224,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 bit-banged serial byte read and write")
     parser.add_argument("--with-radio-bus-select", action="store_true",
                         help="also replace EM9305 serial bus selection")
+    parser.add_argument("--with-radio-tx-space", action="store_true",
+                        help="also replace EM9305 transmit-space polling")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4187,4 +4257,5 @@ if __name__ == "__main__":
           args.with_radio_platform_pins, args.with_radio_context_init,
           args.with_radio_acquire, args.with_radio_reset,
           args.with_radio_alt_mode, args.with_radio_switch,
-          args.with_radio_serial_bytes, args.with_radio_bus_select)
+          args.with_radio_serial_bytes, args.with_radio_bus_select,
+          args.with_radio_tx_space)
