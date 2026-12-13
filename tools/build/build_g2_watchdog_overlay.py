@@ -295,6 +295,11 @@ GPIO_IRQ59_ADDRESS = 0x4B80BE
 GPIO_IRQ59_PROVIDER_SIZE = 44
 GPIO_IRQ59_BINDINGS = {"am_hal_gpio_interrupt_status_get_4812f6": 0x4812F6,
                        **GPIO_BANK_ISR_BINDINGS}
+GPIO_SERVICE_SOURCE = Path("third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_gpio.c")
+GPIO_SERVICE_ADDRESS = 0x4816C6
+GPIO_SERVICE_PROVIDER_SIZE = 104
+GPIO_SERVICE_BINDINGS = {".bss.gpio_ppfnHandlers": 0x20068228,
+                         ".bss.gpio_pppvIrqArgs": 0x20068928}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -352,7 +357,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_nvic_helpers: bool = False,
           with_gpio_table: bool = False,
           with_gpio_bank_isrs: bool = False,
-          with_gpio_irq59: bool = False) -> None:
+          with_gpio_irq59: bool = False,
+          with_gpio_service: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -439,6 +445,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("GPIO bank ISR overlay requires the preceding table overlay")
     if with_gpio_irq59 and not with_gpio_bank_isrs:
         raise ValueError("GPIO IRQ59 overlay requires the preceding bank ISR overlay")
+    if with_gpio_service and not with_gpio_irq59:
+        raise ValueError("GPIO interrupt service overlay requires the preceding IRQ59 overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -2239,6 +2247,52 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "bindings": {name: hex(value) for name, value in GPIO_IRQ59_BINDINGS.items()},
                                    "compile_command": irq59_command,
                                    "link_command": irq59_link}
+        gpio_service_receipt = None
+        if with_gpio_service:
+            service_offset = WRAPPER_SIZE + GPIO_SERVICE_ADDRESS - LOAD_ADDRESS
+            service_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= service_offset and
+                                  service_offset + GPIO_SERVICE_PROVIDER_SIZE <= region["end"]), None)
+            if service_owner is None or service_owner["owner"] != "binary-pull-through":
+                raise ValueError("GPIO interrupt service is not stock-backed in baseline")
+            service_obj = stage / "gpio-service-pure-os.o"
+            service_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                               "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                               "-std=c11", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-Os", "-ffunction-sections", "-fdata-sections",
+                               "-mpure-code", "-falign-functions=2",
+                               f"-I{ROOT / 'third-party/upstream/ambiqhal-apollo510/mcu/apollo510'}",
+                               f"-I{ROOT / 'third-party/upstream/ambiqhal-apollo510-slice/ambiqhal/CMSIS/AmbiqMicro/Include'}",
+                               f"-I{ROOT / 'third-party/upstream/ambiqhal-apollo510-slice/cmsis-5-590/CMSIS/Core/Include'}",
+                               "-c", str(ROOT / GPIO_SERVICE_SOURCE), "-o", str(service_obj)]
+            with (stage / "gpio-service-compile.log").open("w") as log:
+                subprocess.run(service_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            service_matches = [item for item in functions(service_obj)
+                               if item["symbol"] == "am_hal_gpio_interrupt_service"]
+            if len(service_matches) != 1 or service_matches[0]["size"] != GPIO_SERVICE_PROVIDER_SIZE:
+                raise ValueError("GPIO interrupt service is not a bounded 104-byte function")
+            if service_matches[0]["content_ranges"] != [{"start": 0, "end": 104, "kind": "code"}]:
+                raise ValueError("GPIO interrupt service content layout changed")
+            if {item["symbol"] for item in service_matches[0]["relocation_records"]} != {
+                    "gpio_ppfnHandlers", "gpio_pppvIrqArgs"}:
+                raise ValueError("GPIO interrupt service handler table references changed")
+            service_provider, service_link = link_function(
+                service_obj, service_matches[0], GPIO_SERVICE_ADDRESS,
+                GPIO_SERVICE_BINDINGS, stage / "gpio-service-linked")
+            if len(service_provider) != GPIO_SERVICE_PROVIDER_SIZE:
+                raise ValueError("GPIO interrupt service linked body changed size")
+            image[service_offset:service_offset + GPIO_SERVICE_PROVIDER_SIZE] = service_provider
+            providers.append((service_offset, GPIO_SERVICE_PROVIDER_SIZE))
+            (stage / "gpio-service-provider.bin").write_bytes(service_provider)
+            gpio_service_receipt = {"source": str(GPIO_SERVICE_SOURCE),
+                                    "source_sha256": digest((ROOT / GPIO_SERVICE_SOURCE).read_bytes()),
+                                    "address": hex(GPIO_SERVICE_ADDRESS), "bytes": GPIO_SERVICE_PROVIDER_SIZE,
+                                    "stock_sha256": digest(stock[service_offset:service_offset + GPIO_SERVICE_PROVIDER_SIZE]),
+                                    "source_region_sha256": digest(service_provider),
+                                    "bindings": {name: hex(value) for name, value in GPIO_SERVICE_BINDINGS.items()},
+                                    "compile_command": service_command,
+                                    "link_command": service_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -2325,6 +2379,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "gpio_table_provider": gpio_table_receipt,
             "gpio_bank_isr_providers": gpio_bank_isr_receipts,
             "gpio_irq59_provider": gpio_irq59_receipt,
+            "gpio_service_provider": gpio_service_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -2427,6 +2482,8 @@ if __name__ == "__main__":
                         help="also replace the three GPIO bank ISR functions")
     parser.add_argument("--with-gpio-irq59", action="store_true",
                         help="also replace the 44-byte GPIO IRQ59 handler")
+    parser.add_argument("--with-gpio-service", action="store_true",
+                        help="also replace the 104-byte GPIO interrupt service function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -2444,4 +2501,5 @@ if __name__ == "__main__":
           args.with_pdm_clock_disable, args.with_codec_pin_write,
           args.with_codec_gpio_selector, args.with_gpio_input,
           args.with_nvic_helpers, args.with_gpio_table,
-          args.with_gpio_bank_isrs, args.with_gpio_irq59)
+          args.with_gpio_bank_isrs, args.with_gpio_irq59,
+          args.with_gpio_service)

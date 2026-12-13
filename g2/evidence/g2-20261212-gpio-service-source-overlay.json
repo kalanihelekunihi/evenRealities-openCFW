@@ -1,0 +1,134 @@
+{
+  "candidate_bundle_sha256": "15ad768f2a9073a6a51e42478cdec1f840ea0a8452170a8ab5d31d6f42f1cc25",
+  "candidate_payload_sha256": "564e8653bddc16d5c4f501464d3d457653facf07cb9773cf90eabedd3f967dc9",
+  "candidate_report_sha256": "3b63b9a28aae511b2ede329a7c889547dc21d26c8e0625848c01968011eb0fdb",
+  "content_layout": {
+    "remaining_stock_bytes_in_span": 12,
+    "source_code_bytes": 104,
+    "source_constant_data_bytes": 0
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 12 bytes of the stock function span remain binary pull-through and are not reached from the C entry in tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release.",
+    "Direct call comparisons stop at the first function return."
+  ],
+  "milestone": "2.2.6.10 Apollo main GPIO interrupt service C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2865774,
+    "apollo_main_source_built_bytes": 3752
+  },
+  "provider_address": "0x4816c6",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "8d802a6f4204a31daba058287a93998da9d753ae733873381349059a1f9ac270",
+    "direct_cases": [
+      {
+        "candidate_events": [
+          "('GPIO_SERVICE_RETURN', 5)"
+        ],
+        "candidate_log_sha256": "1931c058f6b53da5ccda52d42700b1c09b70a5f0cfb2220aedc3115dbf4b8b4e",
+        "case": "invalid",
+        "stock_events": [
+          "('GPIO_SERVICE_RETURN', 5)"
+        ],
+        "stock_log_sha256": "6930dd7bc617cdd77351b769f81a40d6a98f78a4618aef8fe34ab8476ed19417"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_SERVICE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "d4e5f19048efac8dcfaace916e79446e6a4f231323d2d103a3fda9260ce38c7a",
+        "case": "empty56",
+        "stock_events": [
+          "('GPIO_SERVICE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "d063b0a83e43f819b8a0a1d289508a46c1b1495ea7a91ed22f48726069a8f49a"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_SERVICE_RETURN', 7)"
+        ],
+        "candidate_log_sha256": "70b6ecbe8ef2e154783b7800b9c53c395e30d53f8f597597b6c975aeef2aaa3f",
+        "case": "unhandled56",
+        "stock_events": [
+          "('GPIO_SERVICE_RETURN', 7)"
+        ],
+        "stock_log_sha256": "f6d3a89d7f1dc6b42c9c920989d9c3416b3738f191bf0424f9e66f01018d45bd"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_SERVICE_RETURN', 7)"
+        ],
+        "candidate_log_sha256": "6fe72236584265f76fedf389f7ad0d8c33c2a824965b874042f2cb8d1cf48973",
+        "case": "unhandled59",
+        "stock_events": [
+          "('GPIO_SERVICE_RETURN', 7)"
+        ],
+        "stock_log_sha256": "587e2f6613ee57eade59c79332d281ecdf6befa1965be8367976bee0fe616883"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_SERVICE_RETURN', 7)"
+        ],
+        "candidate_log_sha256": "c2b847363864c08591934ddbc83efbc18a15c3455249823db0fa50fdebc1608c",
+        "case": "unhandled125",
+        "stock_events": [
+          "('GPIO_SERVICE_RETURN', 7)"
+        ],
+        "stock_log_sha256": "e41cfc7286cae7510865dbc29733894c4b8021df59256c95edf27951b98bdd23"
+      },
+      {
+        "candidate_events": [
+          "('GPIO_SERVICE_HANDLER', 42330)",
+          "('GPIO_SERVICE_RETURN', 0)"
+        ],
+        "candidate_log_sha256": "e970f35453ad9043425663604e1a54716ea66e51e2f697b8fc62c52e8751ddb0",
+        "case": "handled56",
+        "stock_events": [
+          "('GPIO_SERVICE_HANDLER', 42330)",
+          "('GPIO_SERVICE_RETURN', 0)"
+        ],
+        "stock_log_sha256": "1f8ba9916a3068af3ec2795d9a4b1c5dbbd6f7657235131242d866647c3d5b1b"
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "preflight_mainapp_exact_full_builder": true,
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_gpio.c",
+  "source_provider_bytes": 104,
+  "source_region_sha256": "a6867daa5d3b7f85fd68e884c9225426ecd2c762cf1f4c80151e1e98728c4c7a",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 116,
+  "stock_ram_bindings": {
+    ".bss.gpio_ppfnHandlers": "0x20068228",
+    ".bss.gpio_pppvIrqArgs": "0x20068928"
+  },
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_gpio_irq59_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_build": "pass from unchanged C sources in preceding milestone",
+    "sources_check": "pass from unchanged C sources in preceding milestone"
+  }
+}
