@@ -952,6 +952,15 @@ BLE_STACK_STATE2_SYMBOL = "audio_ble_stack_state2_536608_body"
 BLE_STACK_STATE2_ADDRESS = 0x536608
 BLE_STACK_STATE2_SIZE = 24
 BLE_STACK_STATE2_BINDINGS = {"WsfMsgSend": 0x4BF9BA}
+BLE_STACK_STATE0_SOURCE = Path("g2/src/apollo-main/ble/ble-stack/display_ble_stack_state0_5365a6.c")
+BLE_STACK_STATE0_SYMBOL = "audio_ble_stack_state0_5365a6_body"
+BLE_STACK_STATE0_ADDRESS = 0x5365A6
+BLE_STACK_STATE0_SIZE = 88
+BLE_STACK_STATE0_BINDINGS = {
+    "audio_ble_stack_copy16_542a44": 0x542A44,
+    "audio_ble_stack_shift1_53655c": 0x53655C,
+    "audio_ble_stack_state1_5364a4": 0x5364A4,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1081,7 +1090,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_subsystem_init: bool = False,
           with_ble_privacy_start: bool = False,
           with_ble_hci_core_init: bool = False,
-          with_ble_stack_state2: bool = False) -> None:
+          with_ble_stack_state2: bool = False,
+          with_ble_stack_state0: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1312,6 +1322,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI core init requires the preceding privacy overlay")
     if with_ble_stack_state2 and not with_ble_hci_core_init:
         raise ValueError("BLE stack state two requires the preceding HCI core overlay")
+    if with_ble_stack_state0 and not with_ble_stack_state2:
+        raise ValueError("BLE stack state zero requires the preceding state-two overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -6680,6 +6692,55 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in BLE_STACK_STATE2_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ble_stack_state0_receipt = None
+        if with_ble_stack_state0:
+            offset = WRAPPER_SIZE + BLE_STACK_STATE0_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_STACK_STATE0_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE stack state zero is not stock-backed")
+            obj = stage / "ble-stack-state0.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-c", str(ROOT / BLE_STACK_STATE0_SOURCE), "-o", str(obj)]
+            with (stage / "ble-stack-state0-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == BLE_STACK_STATE0_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != BLE_STACK_STATE0_SIZE:
+                raise ValueError("BLE stack state zero is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": BLE_STACK_STATE0_SIZE, "kind": "code"}]:
+                raise ValueError("BLE stack state zero layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(BLE_STACK_STATE0_BINDINGS):
+                raise ValueError("BLE stack state zero bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], BLE_STACK_STATE0_ADDRESS,
+                BLE_STACK_STATE0_BINDINGS, stage / "ble-stack-state0-linked")
+            if len(body) != BLE_STACK_STATE0_SIZE:
+                raise ValueError("BLE stack state zero body changed size")
+            image[offset:offset + BLE_STACK_STATE0_SIZE] = body
+            providers.append((offset, BLE_STACK_STATE0_SIZE))
+            (stage / "ble-stack-state0-provider.bin").write_bytes(body)
+            ble_stack_state0_receipt = {
+                "symbol": BLE_STACK_STATE0_SYMBOL,
+                "source": str(BLE_STACK_STATE0_SOURCE),
+                "source_sha256": digest((ROOT / BLE_STACK_STATE0_SOURCE).read_bytes()),
+                "address": hex(BLE_STACK_STATE0_ADDRESS),
+                "bytes": BLE_STACK_STATE0_SIZE,
+                "stock_span_bytes": BLE_STACK_STATE0_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_STACK_STATE0_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in BLE_STACK_STATE0_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -6838,6 +6899,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_privacy_start_provider": ble_privacy_start_receipt,
             "ble_hci_core_init_provider": ble_hci_core_init_receipt,
             "ble_stack_state2_provider": ble_stack_state2_receipt,
+            "ble_stack_state0_provider": ble_stack_state0_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -7084,6 +7146,8 @@ if __name__ == "__main__":
                         help="also replace BLE HCI core initializer")
     parser.add_argument("--with-ble-stack-state2", action="store_true",
                         help="also replace BLE stack state-two handoff")
+    parser.add_argument("--with-ble-stack-state0", action="store_true",
+                        help="also replace BLE stack state-zero transition")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -7137,4 +7201,5 @@ if __name__ == "__main__":
           args.with_radio_state_prepare, args.with_ble_subsystem_primary,
           args.with_ble_subsystem_rows, args.with_ble_subsystem_link,
           args.with_ble_subsystem_init, args.with_ble_privacy_start,
-          args.with_ble_hci_core_init, args.with_ble_stack_state2)
+          args.with_ble_hci_core_init, args.with_ble_stack_state2,
+          args.with_ble_stack_state0)
