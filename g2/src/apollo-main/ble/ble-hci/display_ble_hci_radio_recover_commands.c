@@ -40,8 +40,7 @@ uint32_t audio_ble_radio_recover_special_52efba(void *context) {
 }
 
 uint32_t audio_ble_radio_recover_commit_52efec(void *context,const uint8_t *mode) {
-    uint8_t command[0x8cu];
-    __builtin_memset(command,0,sizeof(command));
+    uint8_t command[24]={0};
     command[0]=1u;command[1]=3u;command[2]=0xfdu;command[3]=0x14u;
     command[4]=0x80u;command[5]=0x5cu;command[6]=0x40u;
     command[8]=2u;

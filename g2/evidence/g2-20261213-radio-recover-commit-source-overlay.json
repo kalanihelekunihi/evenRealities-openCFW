@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 recovery commit command C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_recover_commit_52efec",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_recover_commands.c",
+    "source_sha256": "4919a4803c21dcb33a12afffcd9b8e6064b952c15ffea1da7033c992e36f7964",
+    "address": "0x52efec",
+    "bytes": 98,
+    "stock_span_bytes": 98,
+    "stock_sha256": "0adbafb046fdf32ac453fc878527a8866221ab0793a63bf845741eea63891ebb",
+    "source_region_sha256": "5965b0bdb764d847d8b107de2e056bcf57d13639c4634544785c56dc5e48dc77",
+    "stock_bindings": {
+      "audio_ble_radio_crc_local_4d34f8": "0x4d34f8",
+      "audio_ble_radio_exchange_52e612": "0x52e612"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_recover_commands.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qsqd6hrq/radio-recover-commit.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qsqd6hrq/radio-recover-commit-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qsqd6hrq/radio-recover-commit-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qsqd6hrq/radio-recover-commit.o",
+      "--defsym=audio_ble_radio_crc_local_4d34f8=0x4d34f8",
+      "--defsym=audio_ble_radio_exchange_52e612=0x52e612"
+    ]
+  },
+  "candidate_payload_sha256": "33a6b8613c3d6e295c3d091038fd8b03dc41e45f455da451aae88de96e68a7a6",
+  "candidate_bundle_sha256": "b841a8f5d931bc234984f61d0ce350040fcc74c27f813d42b5ea9d7b110ff3c5",
+  "ownership": {
+    "apollo_main_source_built_bytes": 13808,
+    "apollo_main_binary_pull_through_bytes": 2855718
+  },
+  "simulator": {
+    "direct_with_common_exchange_stub": {
+      "success": {
+        "prior": {
+          "log": "radio-recover-commit-prior-success.log",
+          "log_sha256": "f26d4f2dd4b0ffbc3268c2c08ad385ffe32941f03809772c86612245d4a9752e",
+          "trace_through_return": [
+            "('RADIO_RECOVER_COMMIT_EXCHANGE', 24, [1, 3, 253, 20, 128, 92, 64, 0, 2, 0, 0, 0, 197, 136, 202, 63, 1, 2, 3, 4, 5, 6, 7, 8])",
+            "('RADIO_RECOVER_COMMIT_RETURN', 0, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-recover-commit-candidate-success.log",
+          "log_sha256": "9160d26a0628dff734401856584c9abada0f75d89d65eac08d8616bdfa7a44bb",
+          "trace_through_return": [
+            "('RADIO_RECOVER_COMMIT_EXCHANGE', 24, [1, 3, 253, 20, 128, 92, 64, 0, 2, 0, 0, 0, 197, 136, 202, 63, 1, 2, 3, 4, 5, 6, 7, 8])",
+            "('RADIO_RECOVER_COMMIT_RETURN', 0, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "error": {
+        "prior": {
+          "log": "radio-recover-commit-prior-error.log",
+          "log_sha256": "058b60de53a2b2dc3a73a3c3e4175a9ce0f672fb0a030333a6b94af63ff25371",
+          "trace_through_return": [
+            "('RADIO_RECOVER_COMMIT_EXCHANGE', 24, [1, 3, 253, 20, 128, 92, 64, 0, 2, 0, 0, 0, 197, 136, 202, 63, 1, 2, 3, 4, 5, 6, 7, 8])",
+            "('RADIO_RECOVER_COMMIT_RETURN', 7, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-recover-commit-candidate-error.log",
+          "log_sha256": "a7b60a6d4663ecc95a7b7566a7d4b8930b55e5b8ab8e917f64c20b66fe8c1181",
+          "trace_through_return": [
+            "('RADIO_RECOVER_COMMIT_EXCHANGE', 24, [1, 3, 253, 20, 128, 92, 64, 0, 2, 0, 0, 0, 197, 136, 202, 63, 1, 2, 3, 4, 5, 6, 7, 8])",
+            "('RADIO_RECOVER_COMMIT_RETURN', 7, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        },
+        "full_trace_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "radio-recover-commit-24-pure-code-boot-4s.log",
+      "log_sha256": "e1d7f5d0de113bad4154f0e65547e6f38d4790d9067212626dd2c981933d1175",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false,
+      "fixture_script": "radio-recover-commit-24-pure-code-display.resc"
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "bf68babc30c7fc44f308a100c0c076f82ff8bcfc759f6cef3c6d512139740123",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 92,
+    "changed_range": [
+      "0xf6fec",
+      "0xf704d"
+    ],
+    "tracked_mainapp_exact_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips; build/g2-gpio-pinconfig-probe/g2-test-radio-recover-commit.log",
+    "full_g2_r1_sources": "pass: 7 G2 and 3 R1 payloads; zero known failures or duplicate strong symbols; stable manifests; build/sources-radio-recover-commit-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 98 of the 162 stock function bytes; the remaining 64 bytes retain stock ownership.",
+    "The stock 140-byte request template at 0x6d40e0 has only four nonzero header bytes; C constructs the transmitted 24 bytes.",
+    "The direct cases use the same simulator-only exchange stub in both images; ordinary boot uses the real dependency.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
