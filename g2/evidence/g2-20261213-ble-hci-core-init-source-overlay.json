@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main BLE HCI core initializer C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_hci_reset_state",
+    "source": "g2/src/apollo-main/ble/ble-stack/display_ble_stack_lowers.c",
+    "source_sha256": "41d8920deb64d495ca203c6fabb80cc538944744f6fe8b5b80cbbdfee22fe0a4",
+    "address": "0x52ac02",
+    "bytes": 70,
+    "stock_span_bytes": 70,
+    "stock_sha256": "d6ec081c4975ea7c03592ce3c5a40bf02312b5eda966a1146081c959c7f9c9c5",
+    "source_region_sha256": "716eb8b8fd0bd0b3efd2b65dd3c5cdebf90cf7fc36ed21c11d102b31dd376a94",
+    "stock_bindings": {
+      "audio_ble_hci_controller_state_20071478": "0x20071478",
+      "audio_ble_hci_controller_lower_530c00": "0x530c00"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-stack/display_ble_stack_lowers.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-37lzex0n/ble-hci-core-init.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-37lzex0n/ble-hci-core-init-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-37lzex0n/ble-hci-core-init-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-37lzex0n/ble-hci-core-init.o",
+      "--defsym=audio_ble_hci_controller_lower_530c00=0x530c00",
+      "--defsym=audio_ble_hci_controller_state_20071478=0x20071478"
+    ]
+  },
+  "candidate_payload_sha256": "7a76d9a55be5a34c19b43500753e157d16c128ea06517a3310702507a056d0d2",
+  "candidate_bundle_sha256": "ea8c45e1341ec3551f0d3fc9a433b8ccf59d3dd1c1abe879dcf38e32254fe578",
+  "ownership": {
+    "apollo_main_source_built_bytes": 15154,
+    "apollo_main_binary_pull_through_bytes": 2854372
+  },
+  "simulator": {
+    "four_second_boot": {
+      "prior": {
+        "log": "ble-hci-core-init-on-privacy-prior-boot-4s.log",
+        "log_sha256": "b1846280d6d9e8f6ef586e3652b0d318f7ec41edfae26591ea93b2f526dddde9",
+        "call_sequence": [
+          "HCI_CORE_INIT_ENTER",
+          "HCI_CORE_LOWER_ENTER"
+        ],
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      },
+      "candidate": {
+        "log": "ble-hci-core-init-on-privacy-candidate-boot-4s.log",
+        "log_sha256": "68050bba06abe5498799b95729b98503de1ba38546b34fd69482d68f0f0d402e",
+        "call_sequence": [
+          "HCI_CORE_INIT_ENTER",
+          "HCI_CORE_LOWER_ENTER"
+        ],
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      }
+    },
+    "controller_state_before_lower": {
+      "state_prior": {
+        "log": "ble-hci-core-init-on-privacy-prior-state.log",
+        "log_sha256": "346a1dcc65bc82cb358b82c9fd83b86fd3ed37666e73a3026382efc37cfc563e",
+        "captured_state": "('HCI_CORE_STATE_BEFORE_LOWER', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 14, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])"
+      },
+      "state_candidate": {
+        "log": "ble-hci-core-init-on-privacy-candidate-state.log",
+        "log_sha256": "94af84888fd15d8ec1d70dae4fccddc86fd1214401aab7b7fff97a58dbbc5a00",
+        "captured_state": "('HCI_CORE_STATE_BEFORE_LOWER', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 14, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])"
+      },
+      "seeded_prior": {
+        "log": "ble-hci-core-init-seeded-prior.log",
+        "log_sha256": "9caead3a05df2e8689feb289fc535eb0cdf27f10320fce4ded99baf00909d51d",
+        "captured_state": "('HCI_CORE_SEEDED_BEFORE_LOWER', [165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 0, 0, 0, 0, 0, 0, 0, 0, 165, 165, 165, 165, 27, 0, 165, 165, 14, 13, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 0, 0, 0, 0])"
+      },
+      "seeded_candidate": {
+        "log": "ble-hci-core-init-seeded-candidate.log",
+        "log_sha256": "6db74c8249087c5bc367e52f63bf6c03b98db0dbbcaede6ff92de3309fad5bb9",
+        "captured_state": "('HCI_CORE_SEEDED_BEFORE_LOWER', [165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 0, 0, 0, 0, 0, 0, 0, 0, 165, 165, 165, 165, 27, 0, 165, 165, 14, 13, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 165, 0, 0, 0, 0])"
+      }
+    },
+    "exact_state_call_order_hci_and_frames_match_prior": true,
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "cb3ab5b2bc4183c8a346a655ac82faae23e34e8467193eaeeeaa2541c8b03a84",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 69,
+    "changed_range": [
+      "0xf2c02",
+      "0xf2c47"
+    ]
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "pass: make g2-test exit 0, six expected prerequisite skips (4+1+1)",
+    "full_g2_r1_sources": "reused unchanged C source and manifests from radio state prepare milestone: build/sources-radio-state-prepare-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 70 of the 104 stock function bytes; the remaining 34 bytes retain stock ownership.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
