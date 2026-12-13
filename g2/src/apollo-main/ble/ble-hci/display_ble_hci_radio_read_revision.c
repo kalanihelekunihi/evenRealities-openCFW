@@ -12,13 +12,13 @@ int32_t audio_ble_radio_read_command_52ea28(void *context,uint32_t command,
                                               void *output,uint32_t length) {
     uint8_t packet[0x100u];
     uint8_t response[0x104u];
-    __builtin_memset(packet,0,sizeof(packet));
+    for(uint32_t i=0;i<sizeof(packet)/4u;i++) ((volatile uint32_t *)packet)[i]=0u;
     if(context==0||output==0)return 1;
     packet[0]=1u;packet[1]=1u;packet[2]=0xfdu;packet[3]=5u;
     packet[4]=(uint8_t)command;packet[5]=(uint8_t)(command>>8);
     packet[6]=(uint8_t)(command>>16);packet[7]=(uint8_t)(command>>24);
     packet[8]=(uint8_t)length;
-    __builtin_memset(response,0,sizeof(response));
+    for(uint32_t i=0;i<sizeof(response)/4u;i++) ((volatile uint32_t *)response)[i]=0u;
     uint32_t received=0u;
     int32_t result=(int32_t)audio_ble_radio_exchange_52e612(context,packet,9u,response,&received);
     if(result==0) {
