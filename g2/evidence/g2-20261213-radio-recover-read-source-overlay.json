@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main EM9305 recovery read command C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "audio_ble_radio_recover_read_52f094",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_recover_commands.c",
+    "source_sha256": "76299df43873b5f36fa86557a2e0e80c93aede3b9ef2680d9f30a45f25a3a2f1",
+    "address": "0x52f094",
+    "bytes": 54,
+    "stock_span_bytes": 54,
+    "stock_sha256": "ef3c65efd4b350cbcaaa638313587a17d63b2323828fe1ca9d8ad4de259ce226",
+    "source_region_sha256": "798872c49fc12d5270dafcdbb1a20ddf7253b59f31c8862889e9450ece22a9cc",
+    "stock_bindings": {
+      "audio_ble_radio_recover_read_command_789fbc": "0x789fbc",
+      "audio_ble_radio_exchange_52e612": "0x52e612"
+    },
+    "compile_command": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-mpure-code",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_recover_commands.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zpen9pm8/radio-recover-read.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zpen9pm8/radio-recover-read-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zpen9pm8/radio-recover-read-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zpen9pm8/radio-recover-read.o",
+      "--defsym=audio_ble_radio_exchange_52e612=0x52e612",
+      "--defsym=audio_ble_radio_recover_read_command_789fbc=0x789fbc"
+    ]
+  },
+  "candidate_payload_sha256": "ef156f27a62d292081484c7fe4ef967be754627753107821a3604f50232e5dc1",
+  "candidate_bundle_sha256": "2b4f328c405ad79f3707979cc524fcf7f72ababd980cea55bc8c24694a0c77c0",
+  "ownership": {
+    "apollo_main_source_built_bytes": 13656,
+    "apollo_main_binary_pull_through_bytes": 2855870
+  },
+  "simulator": {
+    "direct_with_common_exchange_stub": {
+      "success": {
+        "prior": {
+          "log": "radio-recover-read-prior-success.log",
+          "log_sha256": "11fc4a70d920d3f941e12a7f036f1a3bca385d84e29b0eb971a6d6015f84c58d",
+          "trace_through_return": [
+            "('RADIO_RECOVER_READ_EXCHANGE', 9, [1, 1, 253, 5, 136, 75, 240, 0, 8])",
+            "('RADIO_RECOVER_READ_RETURN', 0, [17, 34, 51, 68, 0, 0, 0, 0])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-recover-read-candidate-success.log",
+          "log_sha256": "c3c07d9d6ecbf687e4bb1d01f005a367744cc8b060c3afebafd89476cf44ab05",
+          "trace_through_return": [
+            "('RADIO_RECOVER_READ_EXCHANGE', 9, [1, 1, 253, 5, 136, 75, 240, 0, 8])",
+            "('RADIO_RECOVER_READ_RETURN', 0, [17, 34, 51, 68, 0, 0, 0, 0])"
+          ]
+        },
+        "full_trace_match": true
+      },
+      "error": {
+        "prior": {
+          "log": "radio-recover-read-prior-error.log",
+          "log_sha256": "323ff9ab5318889020d167b75b2b28a55f21310501e929443ec42c6d5333f077",
+          "trace_through_return": [
+            "('RADIO_RECOVER_READ_EXCHANGE', 9, [1, 1, 253, 5, 136, 75, 240, 0, 8])",
+            "('RADIO_RECOVER_READ_RETURN', 7, [17, 34, 51, 68, 0, 0, 0, 0])"
+          ]
+        },
+        "candidate": {
+          "log": "radio-recover-read-candidate-error.log",
+          "log_sha256": "f4dc5caae40f668adbb10763a0fd50b416e5b3e646d62c3e3ea1c9081e32600a",
+          "trace_through_return": [
+            "('RADIO_RECOVER_READ_EXCHANGE', 9, [1, 1, 253, 5, 136, 75, 240, 0, 8])",
+            "('RADIO_RECOVER_READ_RETURN', 7, [17, 34, 51, 68, 0, 0, 0, 0])"
+          ]
+        },
+        "full_trace_match": true
+      }
+    },
+    "four_second_boot": {
+      "log": "radio-recover-read-pure-code-boot-4s.log",
+      "log_sha256": "ac0243a31d3e310d3fbe02b5e0b2618ab11ca70990593c8f4eda5b290238a1f2",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_sha256": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "exact_hci_and_frames_match_prior": true,
+      "watchdog_status": "0x020ce005",
+      "fatal_error": false
+    },
+    "tracked_image_identical_to_independent_scratch": true
+  },
+  "regression": {
+    "prior_bundle_sha256": "0742fd3ea90069e69b80c72ab258871e3a9e80193bd11b5f4a286551ab9aeafe",
+    "prior_image_exact_outside_function_span": true,
+    "changed_mainapp_bytes": 51,
+    "changed_range": [
+      "0xf7094",
+      "0xf70c9"
+    ],
+    "tracked_mainapp_exact_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4905 units, r1 1449 units",
+    "g2_core_test": "exit 0 with project Python environment; six prerequisite skips; build/g2-gpio-pinconfig-probe/g2-test-radio-recover-read.log",
+    "full_g2_r1_sources": "pass: 7 G2 and 3 R1 payloads; zero known failures or duplicate strong symbols; stable manifests; build/sources-radio-recover-read-20261213/report.json"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "Compiled function occupies 54 of the 70 stock function bytes; the remaining 16 bytes retain stock ownership.",
+    "The request template at 0x789fbc retains stock ownership, though the exact bytes are declared in C.",
+    "The direct cases use the same simulator-only exchange stub in both images; ordinary boot uses the real dependency.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}

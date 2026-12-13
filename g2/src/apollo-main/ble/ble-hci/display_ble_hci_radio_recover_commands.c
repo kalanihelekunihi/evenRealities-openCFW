@@ -14,18 +14,21 @@ static inline __attribute__((always_inline)) uint32_t exchange(void *context,con
     return (uint32_t)audio_ble_radio_exchange_52e612(context,command,length,response,&received);
 }
 
+const uint8_t audio_ble_radio_recover_read_command_789fbc[12]={1u,1u,0xfdu,5u,0x88u,0x4bu,0xf0u,0u,8u,0u,0u,0u};
+const uint8_t audio_ble_radio_recover_set_command_789fb0[12]={1u,1u,0xfdu,5u,0xa0u,0x7cu,0x40u,0u,8u,0u,0u,0u};
+
 uint32_t audio_ble_radio_recover_read_52f094(void *context,void *output) {
-    const uint8_t command[12]={1u,1u,0xfdu,5u,0x88u,0x4bu,0xf0u,0u,8u,0u,0u,0u};
+
     uint8_t response[16];
-    uint32_t result=exchange(context,command,9u,response);
+    uint32_t result=exchange(context,audio_ble_radio_recover_read_command_789fbc,9u,response);
     __builtin_memcpy(output,response+7u,8u);
     return result;
 }
 
 uint32_t audio_ble_radio_recover_set_52ef74(void *context,void *output) {
-    const uint8_t command[12]={1u,1u,0xfdu,5u,0xa0u,0x7cu,0x40u,0u,8u,0u,0u,0u};
+
     uint8_t response[16];
-    uint32_t result=exchange(context,command,9u,response);
+    uint32_t result=exchange(context,audio_ble_radio_recover_set_command_789fb0,9u,response);
     __builtin_memcpy(output,response+7u,8u);
     return result;
 }

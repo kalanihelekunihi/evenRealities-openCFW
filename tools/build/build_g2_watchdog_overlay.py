@@ -769,6 +769,14 @@ RADIO_RECOVER_SPECIAL_SYMBOL = "audio_ble_radio_recover_special_52efba"
 RADIO_RECOVER_SPECIAL_ADDRESS = 0x52EFBA
 RADIO_RECOVER_SPECIAL_SIZE = 50
 RADIO_RECOVER_SPECIAL_BINDINGS = {"audio_ble_radio_exchange_52e612": 0x52E612}
+RADIO_RECOVER_READ_SOURCE = RADIO_RECOVER_SPECIAL_SOURCE
+RADIO_RECOVER_READ_SYMBOL = "audio_ble_radio_recover_read_52f094"
+RADIO_RECOVER_READ_ADDRESS = 0x52F094
+RADIO_RECOVER_READ_SIZE = 54
+RADIO_RECOVER_READ_BINDINGS = {
+    "audio_ble_radio_recover_read_command_789fbc": 0x789FBC,
+    "audio_ble_radio_exchange_52e612": 0x52E612,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -876,7 +884,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_pump_prepare: bool = False,
           with_radio_read_command: bool = False,
           with_radio_read_revision: bool = False,
-          with_radio_recover_special: bool = False) -> None:
+          with_radio_recover_special: bool = False,
+          with_radio_recover_read: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1063,6 +1072,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio revision wrapper requires the preceding read command overlay")
     if with_radio_recover_special and not with_radio_read_revision:
         raise ValueError("Radio recovery special command requires the preceding revision overlay")
+    if with_radio_recover_read and not with_radio_recover_special:
+        raise ValueError("Radio recovery read requires the preceding special command overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -5330,6 +5341,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_RECOVER_SPECIAL_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_recover_read_receipt = None
+        if with_radio_recover_read:
+            offset = WRAPPER_SIZE + RADIO_RECOVER_READ_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_RECOVER_READ_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio recovery read command is not stock-backed")
+            obj = stage / "radio-recover-read.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_RECOVER_READ_SOURCE), "-o", str(obj)]
+            with (stage / "radio-recover-read-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_RECOVER_READ_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_RECOVER_READ_SIZE:
+                raise ValueError("Radio recovery read command is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_RECOVER_READ_SIZE, "kind": "code"}]:
+                raise ValueError("Radio recovery read command layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_RECOVER_READ_BINDINGS):
+                raise ValueError("Radio recovery read bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_RECOVER_READ_ADDRESS,
+                RADIO_RECOVER_READ_BINDINGS, stage / "radio-recover-read-linked")
+            if len(body) != RADIO_RECOVER_READ_SIZE:
+                raise ValueError("Radio recovery read body changed size")
+            image[offset:offset + RADIO_RECOVER_READ_SIZE] = body
+            providers.append((offset, RADIO_RECOVER_READ_SIZE))
+            (stage / "radio-recover-read-provider.bin").write_bytes(body)
+            radio_recover_read_receipt = {
+                "symbol": RADIO_RECOVER_READ_SYMBOL,
+                "source": str(RADIO_RECOVER_READ_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_RECOVER_READ_SOURCE).read_bytes()),
+                "address": hex(RADIO_RECOVER_READ_ADDRESS),
+                "bytes": RADIO_RECOVER_READ_SIZE,
+                "stock_span_bytes": RADIO_RECOVER_READ_SIZE,
+                "stock_sha256": digest(stock[offset:offset + RADIO_RECOVER_READ_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_RECOVER_READ_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -5466,6 +5527,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_read_command_provider": radio_read_command_receipt,
             "radio_read_revision_provider": radio_read_revision_receipt,
             "radio_recover_special_provider": radio_recover_special_receipt,
+            "radio_recover_read_provider": radio_recover_read_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -5668,6 +5730,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 firmware revision read wrapper")
     parser.add_argument("--with-radio-recover-special", action="store_true",
                         help="also replace EM9305 recovery special command")
+    parser.add_argument("--with-radio-recover-read", action="store_true",
+                        help="also replace EM9305 recovery read command")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -5710,4 +5774,5 @@ if __name__ == "__main__":
           args.with_radio_write_command, args.with_radio_update_current,
           args.with_radio_update_check, args.with_radio_crc_local,
           args.with_radio_pump_prepare, args.with_radio_read_command,
-          args.with_radio_read_revision, args.with_radio_recover_special)
+          args.with_radio_read_revision, args.with_radio_recover_special,
+          args.with_radio_recover_read)
