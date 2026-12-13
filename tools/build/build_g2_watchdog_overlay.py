@@ -652,6 +652,17 @@ RADIO_ERASE_INFO_ADDRESS = 0x52E948
 RADIO_ERASE_INFO_SIZE = 98
 RADIO_ERASE_INFO_SPAN = 108
 RADIO_ERASE_INFO_BINDINGS = {"audio_ble_radio_exchange_52e612": 0x52E612}
+RADIO_ERASE_NVM_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_update_erase.c")
+RADIO_ERASE_NVM_SYMBOL = "audio_ble_radio_update_erase_52e9b4"
+RADIO_ERASE_NVM_ADDRESS = 0x52E9B4
+RADIO_ERASE_NVM_SIZE = 88
+RADIO_ERASE_NVM_SPAN = 104
+RADIO_ERASE_NVM_BINDINGS = {
+    "audio_ble_hci_boot_log_4733ee": 0x4733EE,
+    "audio_ble_radio_erase_start_768b00": 0x768B00,
+    "__aeabi_memclr4": 0x48949C,
+    "audio_ble_radio_exchange_52e612": 0x52E612,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -748,7 +759,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_exchange_receive: bool = False,
           with_radio_command_exchange: bool = False,
           with_radio_reconfigure_cells: bool = False,
-          with_radio_erase_info: bool = False) -> None:
+          with_radio_erase_info: bool = False,
+          with_radio_erase_nvm: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -913,6 +925,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio reconfiguration cells require the preceding command overlay")
     if with_radio_erase_info and not with_radio_reconfigure_cells:
         raise ValueError("Radio info erase requires the preceding configuration cells overlay")
+    if with_radio_erase_nvm and not with_radio_erase_info:
+        raise ValueError("Radio NVM erase requires the preceding info erase overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4612,6 +4626,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_ERASE_INFO_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_erase_nvm_receipt = None
+        if with_radio_erase_nvm:
+            offset = WRAPPER_SIZE + RADIO_ERASE_NVM_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_ERASE_NVM_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio NVM erase is not stock-backed")
+            obj = stage / "radio-erase-nvm.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_ERASE_NVM_SOURCE), "-o", str(obj)]
+            with (stage / "radio-erase-nvm-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_ERASE_NVM_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_ERASE_NVM_SIZE:
+                raise ValueError("Radio NVM erase is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_ERASE_NVM_SIZE, "kind": "code"}]:
+                raise ValueError("Radio NVM erase layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_ERASE_NVM_BINDINGS):
+                raise ValueError("Radio NVM erase bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_ERASE_NVM_ADDRESS,
+                RADIO_ERASE_NVM_BINDINGS, stage / "radio-erase-nvm-linked")
+            if len(body) != RADIO_ERASE_NVM_SIZE:
+                raise ValueError("Radio NVM erase linked body changed size")
+            image[offset:offset + RADIO_ERASE_NVM_SIZE] = body
+            providers.append((offset, RADIO_ERASE_NVM_SIZE))
+            (stage / "radio-erase-nvm-provider.bin").write_bytes(body)
+            radio_erase_nvm_receipt = {
+                "symbol": RADIO_ERASE_NVM_SYMBOL,
+                "source": str(RADIO_ERASE_NVM_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_ERASE_NVM_SOURCE).read_bytes()),
+                "address": hex(RADIO_ERASE_NVM_ADDRESS),
+                "bytes": RADIO_ERASE_NVM_SIZE,
+                "stock_span_bytes": RADIO_ERASE_NVM_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_ERASE_NVM_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_ERASE_NVM_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -4737,6 +4801,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_command_exchange_provider": radio_command_exchange_receipt,
             "radio_reconfigure_cells_providers": radio_reconfigure_cells_receipts,
             "radio_erase_info_provider": radio_erase_info_receipt,
+            "radio_erase_nvm_provider": radio_erase_nvm_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4917,6 +4982,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio configuration RAM cells")
     parser.add_argument("--with-radio-erase-info", action="store_true",
                         help="also replace EM9305 radio info-page erase command")
+    parser.add_argument("--with-radio-erase-nvm", action="store_true",
+                        help="also replace EM9305 radio NVM main-area erase command")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -4954,4 +5021,4 @@ if __name__ == "__main__":
           args.with_radio_reset_wait, args.with_radio_recover_pulse,
           args.with_radio_pin_reset, args.with_radio_exchange_receive,
           args.with_radio_command_exchange, args.with_radio_reconfigure_cells,
-          args.with_radio_erase_info)
+          args.with_radio_erase_info, args.with_radio_erase_nvm)
