@@ -1009,6 +1009,14 @@ BLE_WSF_QUEUE_PUSH_SYMBOL = "WsfQueuePush"
 BLE_WSF_QUEUE_PUSH_ADDRESS = 0x538C6E
 BLE_WSF_QUEUE_PUSH_SIZE = 28
 BLE_WSF_QUEUE_PUSH_BINDINGS = BLE_WSF_QUEUE_ENQ_BINDINGS
+BLE_WSF_QUEUE_INSERT_SYMBOL = "WsfQueueInsert"
+BLE_WSF_QUEUE_INSERT_ADDRESS = 0x538C8C
+BLE_WSF_QUEUE_INSERT_SIZE = 58
+BLE_WSF_QUEUE_INSERT_BINDINGS = {
+    **BLE_WSF_QUEUE_ENQ_BINDINGS,
+    "WsfQueueEnq": BLE_WSF_QUEUE_ENQ_ADDRESS,
+    "WsfQueuePush": BLE_WSF_QUEUE_PUSH_ADDRESS,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1148,7 +1156,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_msg_enq: bool = False,
           with_ble_wsf_queue_enq: bool = False,
           with_ble_wsf_queue_deq: bool = False,
-          with_ble_wsf_queue_push: bool = False) -> None:
+          with_ble_wsf_queue_push: bool = False,
+          with_ble_wsf_queue_insert: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1399,6 +1408,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF queue dequeue requires the preceding queue enqueue overlay")
     if with_ble_wsf_queue_push and not with_ble_wsf_queue_deq:
         raise ValueError("BLE WSF queue push requires the preceding queue dequeue overlay")
+    if with_ble_wsf_queue_insert and not with_ble_wsf_queue_push:
+        raise ValueError("BLE WSF queue insert requires the preceding queue push overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7249,6 +7260,46 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_queue_insert_receipt = None
+        if with_ble_wsf_queue_insert:
+            offset = WRAPPER_SIZE + BLE_WSF_QUEUE_INSERT_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_QUEUE_INSERT_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF queue insert is not stock-backed")
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == BLE_WSF_QUEUE_INSERT_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != BLE_WSF_QUEUE_INSERT_SIZE:
+                raise ValueError("BLE WSF queue insert is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": BLE_WSF_QUEUE_INSERT_SIZE, "kind": "code"}]:
+                raise ValueError("BLE WSF queue insert layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(BLE_WSF_QUEUE_INSERT_BINDINGS):
+                raise ValueError("BLE WSF queue insert bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], BLE_WSF_QUEUE_INSERT_ADDRESS,
+                BLE_WSF_QUEUE_INSERT_BINDINGS, stage / "ble-wsf-queue-insert-linked")
+            if len(body) != BLE_WSF_QUEUE_INSERT_SIZE:
+                raise ValueError("BLE WSF queue insert body changed size")
+            image[offset:offset + BLE_WSF_QUEUE_INSERT_SIZE] = body
+            providers.append((offset, BLE_WSF_QUEUE_INSERT_SIZE))
+            (stage / "ble-wsf-queue-insert-provider.bin").write_bytes(body)
+            ble_wsf_queue_insert_receipt = {
+                "symbol": BLE_WSF_QUEUE_INSERT_SYMBOL,
+                "source": str(BLE_WSF_QUEUE_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_QUEUE_SOURCE).read_bytes()),
+                "generated_sha256": digest(source_text.encode()),
+                "address": hex(BLE_WSF_QUEUE_INSERT_ADDRESS),
+                "bytes": BLE_WSF_QUEUE_INSERT_SIZE,
+                "stock_span_bytes": BLE_WSF_QUEUE_INSERT_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_QUEUE_INSERT_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in BLE_WSF_QUEUE_INSERT_BINDINGS.items()},
+                "compile_command": compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7417,6 +7468,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_queue_enq_provider": ble_wsf_queue_enq_receipt,
             "ble_wsf_queue_deq_provider": ble_wsf_queue_deq_receipt,
             "ble_wsf_queue_push_provider": ble_wsf_queue_push_receipt,
+            "ble_wsf_queue_insert_provider": ble_wsf_queue_insert_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -7683,6 +7735,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF queue dequeue")
     parser.add_argument("--with-ble-wsf-queue-push", action="store_true",
                         help="also replace BLE WSF queue push")
+    parser.add_argument("--with-ble-wsf-queue-insert", action="store_true",
+                        help="also replace BLE WSF queue insert")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -7741,4 +7795,5 @@ if __name__ == "__main__":
           args.with_ble_calc128_trio, args.with_ble_wsf_msg_send,
           args.with_ble_wsf_msg_alloc_free, args.with_ble_wsf_msg_data_alloc,
           args.with_ble_wsf_msg_enq, args.with_ble_wsf_queue_enq,
-          args.with_ble_wsf_queue_deq, args.with_ble_wsf_queue_push)
+          args.with_ble_wsf_queue_deq, args.with_ble_wsf_queue_push,
+          args.with_ble_wsf_queue_insert)
