@@ -663,6 +663,17 @@ RADIO_ERASE_NVM_BINDINGS = {
     "__aeabi_memclr4": 0x48949C,
     "audio_ble_radio_exchange_52e612": 0x52E612,
 }
+RADIO_CRC_REMOTE_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_crc_remote.c")
+RADIO_CRC_REMOTE_SYMBOL = "audio_ble_radio_crc_remote_52e6ac"
+RADIO_CRC_REMOTE_ADDRESS = 0x52E6AC
+RADIO_CRC_REMOTE_SIZE = 130
+RADIO_CRC_REMOTE_SPAN = 214
+RADIO_CRC_REMOTE_BINDINGS = {
+    "audio_ble_radio_exchange_52e612": 0x52E612,
+    "__aeabi_memclr4": 0x48949C,
+    "audio_ble_radio_crc_fail_log_7263c8": 0x7263C8,
+    "audio_ble_hci_boot_log_4733ee": 0x4733EE,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -760,7 +771,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_radio_command_exchange: bool = False,
           with_radio_reconfigure_cells: bool = False,
           with_radio_erase_info: bool = False,
-          with_radio_erase_nvm: bool = False) -> None:
+          with_radio_erase_nvm: bool = False,
+          with_radio_crc_remote: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -927,6 +939,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Radio info erase requires the preceding configuration cells overlay")
     if with_radio_erase_nvm and not with_radio_erase_info:
         raise ValueError("Radio NVM erase requires the preceding info erase overlay")
+    if with_radio_crc_remote and not with_radio_erase_nvm:
+        raise ValueError("Radio remote CRC requires the preceding NVM erase overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -4676,6 +4690,56 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    for key, value in RADIO_ERASE_NVM_BINDINGS.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        radio_crc_remote_receipt = None
+        if with_radio_crc_remote:
+            offset = WRAPPER_SIZE + RADIO_CRC_REMOTE_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + RADIO_CRC_REMOTE_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("Radio remote CRC is not stock-backed")
+            obj = stage / "radio-crc-remote.o"
+            compile_command = ["clang", "--target=arm-none-eabi",
+                               "-mcpu=cortex-m55+nomve", "-mthumb", "-mfpu=fpv5-d16",
+                               "-mfloat-abi=hard", "-ffp-contract=off", "-std=c11",
+                               "-Oz", "-ffreestanding", "-fwrapv", "-fno-builtin",
+                               "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                               "-mllvm", "-enable-machine-outliner=never", "-mpure-code",
+                               "-I", str(ROOT / "g2/src/apollo-main/include"),
+                               "-c", str(ROOT / RADIO_CRC_REMOTE_SOURCE), "-o", str(obj)]
+            with (stage / "radio-crc-remote-compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj)
+                       if item["symbol"] == RADIO_CRC_REMOTE_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != RADIO_CRC_REMOTE_SIZE:
+                raise ValueError("Radio remote CRC is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": RADIO_CRC_REMOTE_SIZE, "kind": "code"}]:
+                raise ValueError("Radio remote CRC layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(RADIO_CRC_REMOTE_BINDINGS):
+                raise ValueError("Radio remote CRC bindings changed")
+            body, link_command = link_function(
+                obj, matches[0], RADIO_CRC_REMOTE_ADDRESS,
+                RADIO_CRC_REMOTE_BINDINGS, stage / "radio-crc-remote-linked")
+            if len(body) != RADIO_CRC_REMOTE_SIZE:
+                raise ValueError("Radio remote CRC linked body changed size")
+            image[offset:offset + RADIO_CRC_REMOTE_SIZE] = body
+            providers.append((offset, RADIO_CRC_REMOTE_SIZE))
+            (stage / "radio-crc-remote-provider.bin").write_bytes(body)
+            radio_crc_remote_receipt = {
+                "symbol": RADIO_CRC_REMOTE_SYMBOL,
+                "source": str(RADIO_CRC_REMOTE_SOURCE),
+                "source_sha256": digest((ROOT / RADIO_CRC_REMOTE_SOURCE).read_bytes()),
+                "address": hex(RADIO_CRC_REMOTE_ADDRESS),
+                "bytes": RADIO_CRC_REMOTE_SIZE,
+                "stock_span_bytes": RADIO_CRC_REMOTE_SPAN,
+                "stock_sha256": digest(stock[offset:offset + RADIO_CRC_REMOTE_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in RADIO_CRC_REMOTE_BINDINGS.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -4802,6 +4866,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "radio_reconfigure_cells_providers": radio_reconfigure_cells_receipts,
             "radio_erase_info_provider": radio_erase_info_receipt,
             "radio_erase_nvm_provider": radio_erase_nvm_receipt,
+            "radio_crc_remote_provider": radio_crc_remote_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -4984,6 +5049,8 @@ if __name__ == "__main__":
                         help="also replace EM9305 radio info-page erase command")
     parser.add_argument("--with-radio-erase-nvm", action="store_true",
                         help="also replace EM9305 radio NVM main-area erase command")
+    parser.add_argument("--with-radio-crc-remote", action="store_true",
+                        help="also replace EM9305 remote CRC request")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -5021,4 +5088,5 @@ if __name__ == "__main__":
           args.with_radio_reset_wait, args.with_radio_recover_pulse,
           args.with_radio_pin_reset, args.with_radio_exchange_receive,
           args.with_radio_command_exchange, args.with_radio_reconfigure_cells,
-          args.with_radio_erase_info, args.with_radio_erase_nvm)
+          args.with_radio_erase_info, args.with_radio_erase_nvm,
+          args.with_radio_crc_remote)

@@ -3,7 +3,7 @@
 extern uint64_t audio_ble_radio_exchange_52e612(void *,const void *,uint32_t,
                                                  void *,uint32_t *);
 extern void audio_ble_hci_boot_log_4733ee(const char *,...);
-static const char crc_fail[]="send crc32 calc fail, status: 0x%x, start addr:%x\r\n";
+const char audio_ble_radio_crc_fail_log_7263c8[]="send crc32 calc fail, status: 0x%x, start addr:%x\r\n";
 int32_t audio_ble_radio_crc_remote_52e6ac(void *context,uint32_t start,
                                            uint32_t end,uint32_t *result_crc) {
     uint8_t packet[0x100u];
@@ -23,7 +23,7 @@ int32_t audio_ble_radio_crc_remote_52e6ac(void *context,uint32_t start,
             *result_crc=(uint32_t)response[7]|((uint32_t)response[8]<<8u)|
                         ((uint32_t)response[9]<<16u)|((uint32_t)response[10]<<24u);
         } else {
-            audio_ble_hci_boot_log_4733ee(crc_fail,response[6],start);
+            audio_ble_hci_boot_log_4733ee(audio_ble_radio_crc_fail_log_7263c8,response[6],start);
             status=15;
         }
     }
