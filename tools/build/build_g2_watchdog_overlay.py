@@ -147,6 +147,12 @@ HF2ADJ_APPLY_SOURCE = HFADJ_APPLY_SOURCE
 HF2ADJ_APPLY_ADDRESS = 0x4C4668
 HF2ADJ_APPLY_PROVIDER_SIZE = 12
 HF2ADJ_APPLY_BINDINGS = {"audio_hfrc2_config": 0x4C399E}
+CLOCK_CONFIG_SOURCE = Path("g2/src/apollo-main/hal/clock/clock/clock-driver-config/config.c")
+CLOCK_CONFIG_ADDRESS = 0x4C446C
+CLOCK_CONFIG_PROVIDER_SIZE = 34
+CLOCK_CONFIG_BINDINGS = {"audio_hfrc_config": 0x4C38A0,
+                         "audio_hfrc2_config": 0x4C399E,
+                         "audio_syspll_config": 0x4C3B44}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -183,7 +189,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hfadj_disable: bool = False,
           with_hf2adj_disable: bool = False,
           with_hfadj_apply: bool = False,
-          with_hf2adj_apply: bool = False) -> None:
+          with_hf2adj_apply: bool = False,
+          with_clock_config: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -228,6 +235,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HFADJ apply overlay requires the preceding HF2ADJ disable overlay")
     if with_hf2adj_apply and not with_hfadj_apply:
         raise ValueError("HF2ADJ apply overlay requires the preceding HFADJ apply overlay")
+    if with_clock_config and not with_hf2adj_apply:
+        raise ValueError("clock configuration overlay requires the preceding HF2ADJ apply overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1134,6 +1143,51 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                     "source_region_sha256": digest(hf2adj_apply_provider),
                                     "bindings": {name: hex(value) for name, value in HF2ADJ_APPLY_BINDINGS.items()},
                                     "link_command": hf2adj_apply_link}
+        clock_config_receipt = None
+        if with_clock_config:
+            clock_config_offset = WRAPPER_SIZE + CLOCK_CONFIG_ADDRESS - LOAD_ADDRESS
+            clock_config_owner = next((region for region in main_accounting["regions"]
+                                       if region["start"] <= clock_config_offset and
+                                       clock_config_offset + CLOCK_CONFIG_PROVIDER_SIZE <= region["end"]), None)
+            if clock_config_owner is None or clock_config_owner["owner"] != "binary-pull-through":
+                raise ValueError("clock configuration region is not stock-backed in baseline")
+            clock_config_qualification = stage / "clock-config-qualification"
+            clock_config_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                                    "--out", str(clock_config_qualification),
+                                    "--source", str(CLOCK_CONFIG_SOURCE),
+                                    "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                                    "--link-functions", "--match-functions"]
+            with (stage / "clock-config-compile.log").open("w") as log:
+                subprocess.run(clock_config_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            clock_config_report = json.loads((clock_config_qualification / "qualification.json").read_text())
+            if clock_config_report.get("candidate_units") != 1 or clock_config_report.get("compiled_units") != 1:
+                raise ValueError("clock configuration source did not compile as one unit")
+            clock_config_obj = clock_config_qualification / "compilation/0000/unit.o"
+            clock_config_matches = [item for item in functions(clock_config_obj)
+                                    if item["symbol"] == "audio_clock_config"]
+            if len(clock_config_matches) != 1 or clock_config_matches[0]["size"] != CLOCK_CONFIG_PROVIDER_SIZE:
+                raise ValueError("clock configuration is not a bounded 34-byte function")
+            if any(item["kind"] != "code" for item in clock_config_matches[0]["content_ranges"]):
+                raise ValueError("clock configuration contains embedded data")
+            if {item["symbol"] for item in clock_config_matches[0]["relocation_records"]} != set(CLOCK_CONFIG_BINDINGS):
+                raise ValueError("clock configuration stock binding set changed")
+            clock_config_provider, clock_config_link = link_function(
+                clock_config_obj, clock_config_matches[0], CLOCK_CONFIG_ADDRESS,
+                CLOCK_CONFIG_BINDINGS, stage / "clock-config-linked")
+            if len(clock_config_provider) != CLOCK_CONFIG_PROVIDER_SIZE:
+                raise ValueError("clock configuration linked body changed size")
+            image[clock_config_offset:clock_config_offset + CLOCK_CONFIG_PROVIDER_SIZE] = clock_config_provider
+            providers.append((clock_config_offset, CLOCK_CONFIG_PROVIDER_SIZE))
+            (stage / "clock-config-provider.bin").write_bytes(clock_config_provider)
+            clock_config_receipt = {"source": str(CLOCK_CONFIG_SOURCE),
+                                    "source_sha256": digest((ROOT / CLOCK_CONFIG_SOURCE).read_bytes()),
+                                    "address": hex(CLOCK_CONFIG_ADDRESS), "bytes": CLOCK_CONFIG_PROVIDER_SIZE,
+                                    "stock_sha256": digest(stock[clock_config_offset:clock_config_offset + CLOCK_CONFIG_PROVIDER_SIZE]),
+                                    "source_region_sha256": digest(clock_config_provider),
+                                    "bindings": {name: hex(value) for name, value in CLOCK_CONFIG_BINDINGS.items()},
+                                    "compile_command": clock_config_command,
+                                    "link_command": clock_config_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1199,6 +1253,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hf2adj_disable_provider": hf2adj_disable_receipt,
             "hfadj_apply_provider": hfadj_apply_receipt,
             "hf2adj_apply_provider": hf2adj_apply_receipt,
+            "clock_config_provider": clock_config_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1259,6 +1314,8 @@ if __name__ == "__main__":
                         help="also replace the 84-byte HFADJ apply function")
     parser.add_argument("--with-hf2adj-apply", action="store_true",
                         help="also replace the 12-byte HF2ADJ apply function")
+    parser.add_argument("--with-clock-config", action="store_true",
+                        help="also replace the 34-byte clock configuration dispatcher")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1267,4 +1324,5 @@ if __name__ == "__main__":
           args.with_clock_set, args.with_clock_bit_count, args.with_clock_any,
           args.with_clock_count, args.with_xtal_status, args.with_xtal_release,
           args.with_xtal_request, args.with_clock_counter_wait, args.with_hfadj_disable,
-          args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply)
+          args.with_hf2adj_disable, args.with_hfadj_apply, args.with_hf2adj_apply,
+          args.with_clock_config)
