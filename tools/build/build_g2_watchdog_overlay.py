@@ -1048,6 +1048,10 @@ BLE_WSF_CS_SOURCE = Path("g2/src/apollo-main/ble/ble-wsf/display_ble_wsf_queue_c
 BLE_WSF_CS_FUNCTIONS = (("WsfCsEnter", 0x52B8A4), ("WsfCsExit", 0x52B8B6))
 BLE_WSF_CS_DEPTH_POOL = 0x52BAB8
 BLE_WSF_CS_DEPTH_ADDRESS = 0x20075045
+BLE_WSF_TASK_MSG_QUEUE_SOURCE = Path("g2/src/apollo-main/ble/ble-wsf/display_ble_wsf_queue_ready.c")
+BLE_WSF_TASK_MSG_QUEUE_ADDRESS = 0x52B97C
+BLE_WSF_TASK_MSG_QUEUE_POOL = 0x52BAC8
+BLE_WSF_TASK_MSG_QUEUE_POINTER = 0x20073264
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1195,7 +1199,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_msg_deq_peek: bool = False,
           with_ble_wsf_os_ready: bool = False,
           with_ble_wsf_task_lock: bool = False,
-          with_ble_wsf_cs: bool = False) -> None:
+          with_ble_wsf_cs: bool = False,
+          with_ble_wsf_task_msg_queue: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1462,6 +1467,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF task lock requires the preceding ready overlay")
     if with_ble_wsf_cs and not with_ble_wsf_task_lock:
         raise ValueError("BLE WSF critical section requires the preceding task lock overlay")
+    if with_ble_wsf_task_msg_queue and not with_ble_wsf_cs:
+        raise ValueError("BLE WSF task message queue requires the preceding critical section overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7714,6 +7721,69 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "nesting_byte": hex(BLE_WSF_CS_DEPTH_ADDRESS),
                     "compile_command": cs_compile_command,
                 })
+        ble_wsf_task_msg_queue_receipt = None
+        if with_ble_wsf_task_msg_queue:
+            address = BLE_WSF_TASK_MSG_QUEUE_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + 4 <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF task message queue is not stock-backed")
+            pool_offset = WRAPPER_SIZE + BLE_WSF_TASK_MSG_QUEUE_POOL - LOAD_ADDRESS
+            if (struct.unpack_from("<I", stock, pool_offset)[0] !=
+                    BLE_WSF_TASK_MSG_QUEUE_POINTER or
+                    struct.unpack_from("<I", image, pool_offset)[0] !=
+                    BLE_WSF_TASK_MSG_QUEUE_POINTER):
+                raise ValueError("BLE WSF message queue literal changed")
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_TASK_MSG_QUEUE_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("BLE WSF task message queue source unit changed")
+            obj_queue = stage / "ble-wsf-task-msg-queue.o"
+            queue_compile_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                                     "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                     "-std=c11", "-ffreestanding", "-fno-builtin", "-Os",
+                                     "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                                     "-c", str(ROOT / BLE_WSF_TASK_MSG_QUEUE_SOURCE),
+                                     "-o", str(obj_queue)]
+            with (stage / "ble-wsf-task-msg-queue-compile.log").open("w") as log:
+                subprocess.run(queue_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_queue)
+                       if item["symbol"] == "WsfTaskMsgQueue"]
+            if len(matches) != 1:
+                raise ValueError("BLE WSF task message queue source symbol changed")
+            candidate = matches[0]
+            if (candidate["size"] != 8 or candidate["content_ranges"] != [
+                    {"start": 0, "end": 4, "kind": "code"},
+                    {"start": 4, "end": 8, "kind": "data"}] or
+                    candidate["relocation_symbols"] != ["audio_wsf_task_state"] or
+                    candidate["relocations"] != [4] or
+                    candidate["data"][:4] != b"\x00\x48\x70\x47"):
+                raise ValueError("BLE WSF task message queue layout changed")
+            pc = (address + 4) & ~3
+            displacement = BLE_WSF_TASK_MSG_QUEUE_POOL - pc
+            if displacement < 0 or displacement > 1020 or displacement % 4:
+                raise ValueError("BLE WSF task message queue literal out of range")
+            body = struct.pack("<H", 0x4800 | (displacement // 4)) + b"\x70\x47"
+            if body != stock[offset:offset + 4]:
+                raise ValueError("BLE WSF task message queue no longer matches stock")
+            image[offset:offset + 4] = body
+            providers.append((offset, 4))
+            (stage / "ble-wsf-task-msg-queue-provider.bin").write_bytes(body)
+            ble_wsf_task_msg_queue_receipt = {
+                "symbol": "WsfTaskMsgQueue",
+                "source": str(BLE_WSF_TASK_MSG_QUEUE_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_TASK_MSG_QUEUE_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": 4,
+                "stock_sha256": digest(stock[offset:offset + 4]),
+                "source_region_sha256": digest(body),
+                "matches_stock": body == stock[offset:offset + 4],
+                "shared_literal_pool": hex(BLE_WSF_TASK_MSG_QUEUE_POOL),
+                "message_queue_pointer": hex(BLE_WSF_TASK_MSG_QUEUE_POINTER),
+                "compile_command": queue_compile_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7890,6 +7960,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_os_ready_provider": ble_wsf_os_ready_receipt,
             "ble_wsf_task_lock_providers": ble_wsf_task_lock_receipts,
             "ble_wsf_cs_providers": ble_wsf_cs_receipts,
+            "ble_wsf_task_msg_queue_provider": ble_wsf_task_msg_queue_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8172,6 +8243,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF task lock and unlock")
     parser.add_argument("--with-ble-wsf-cs", action="store_true",
                         help="also replace BLE WSF critical-section entry and exit")
+    parser.add_argument("--with-ble-wsf-task-msg-queue", action="store_true",
+                        help="also replace BLE WSF task message queue")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8234,4 +8307,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_queue_insert, args.with_ble_wsf_queue_remove,
           args.with_ble_wsf_queue_count, args.with_ble_wsf_os_next,
           args.with_ble_wsf_msg_deq_peek, args.with_ble_wsf_os_ready,
-          args.with_ble_wsf_task_lock, args.with_ble_wsf_cs)
+          args.with_ble_wsf_task_lock, args.with_ble_wsf_cs,
+          args.with_ble_wsf_task_msg_queue)

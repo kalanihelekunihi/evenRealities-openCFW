@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 WsfTaskMsgQueue C source provider",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "WsfTaskMsgQueue",
+    "source": "g2/src/apollo-main/ble/ble-wsf/display_ble_wsf_queue_ready.c",
+    "source_sha256": "23662e75b805f84f305cfe44052a008a1b5c4855e07035223d82597369f10400",
+    "address": "0x52b97c",
+    "bytes": 4,
+    "stock_sha256": "c38df642688ef2e1df139d8ba9e7854fe109c68c84bfe8e97010f955fa56291b",
+    "source_region_sha256": "c38df642688ef2e1df139d8ba9e7854fe109c68c84bfe8e97010f955fa56291b",
+    "matches_stock": true,
+    "shared_literal_pool": "0x52bac8",
+    "message_queue_pointer": "0x20073264",
+    "compile_command": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-Os",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-wsf/display_ble_wsf_queue_ready.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-alesmgvt/ble-wsf-task-msg-queue.o"
+    ]
+  },
+  "direct_simulator": {
+    "prior": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-msg-queue-prior.log",
+      "sha256": "5ef79dabbf7c1e2f866826b189856fcf497812a11ba983ffa51bc46368cedb15",
+      "return_value": 537342564,
+      "return_hook_reached": true
+    },
+    "candidate": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-msg-queue-candidate.log",
+      "sha256": "cd97fcabfa8489f4fb6f30bbb25092c8ec9dd40a44ed75881a6d0412d8cd3163",
+      "return_value": 537342564,
+      "return_hook_reached": true
+    }
+  },
+  "four_second_boot": {
+    "ble-wsf-cs-unhooked-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-cs-unhooked-boot-4s.log",
+      "sha256": "fc1ee9be6195c1c0adab2332608da6987424be3ff97ad42d69632277420ef8dd",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "ble-wsf-task-msg-queue-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-msg-queue-boot-4s.log",
+      "sha256": "5708d2fd153cc289960610c10e4aebfc831e291db5b6af7ecc4a414b39d1f0f1",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    }
+  },
+  "byte_identity": {
+    "prior_image_equal": true,
+    "compiled_code_matches_stock": true,
+    "candidate_payload_sha256": "71e0af7679e7cebc25b6333e29b517a8098c95c3631bb4f55a5b48a2615ed535",
+    "candidate_bundle_sha256": "e74287e660ff595d308a6be2cdd518059f8b84f58d7d4362c92d632966b0e2db"
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: G2 4906, R1 1449 units",
+    "g2_core_test": "pass: expected skips 4+1+1",
+    "full_source_report_reused": "build/sources-ble-wsf-os-next-fixed-20261215/report.json; manifest and C source unchanged"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 15788,
+    "apollo_main_binary_pull_through_bytes": 2853738,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Shared queue pointer literal remains stock-backed.",
+    "Image remains hybrid; G1 incomplete and no release tag.",
+    "No physical device was used."
+  ]
+}
