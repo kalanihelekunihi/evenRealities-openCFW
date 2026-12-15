@@ -1052,6 +1052,16 @@ BLE_WSF_TASK_MSG_QUEUE_SOURCE = Path("g2/src/apollo-main/ble/ble-wsf/display_ble
 BLE_WSF_TASK_MSG_QUEUE_ADDRESS = 0x52B97C
 BLE_WSF_TASK_MSG_QUEUE_POOL = 0x52BAC8
 BLE_WSF_TASK_MSG_QUEUE_POINTER = 0x20073264
+BLE_WSF_TASK_SET_READY_SOURCE = BLE_WSF_TASK_MSG_QUEUE_SOURCE
+BLE_WSF_TASK_SET_READY_ADDRESS = 0x52B95E
+BLE_WSF_TASK_SET_READY_SIZE = 30
+BLE_WSF_TASK_SET_READY_POOL = 0x52BAC4
+BLE_WSF_TASK_SET_READY_BINDINGS = {
+    "WsfCsEnter": 0x52B8A4,
+    "WsfCsExit": 0x52B8B6,
+    "WsfSetOsSpecificEvent": 0x52B8D8,
+    "audio_wsf_task_state": 0x20073230,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1200,7 +1210,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_os_ready: bool = False,
           with_ble_wsf_task_lock: bool = False,
           with_ble_wsf_cs: bool = False,
-          with_ble_wsf_task_msg_queue: bool = False) -> None:
+          with_ble_wsf_task_msg_queue: bool = False,
+          with_ble_wsf_task_set_ready: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1469,6 +1480,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF critical section requires the preceding task lock overlay")
     if with_ble_wsf_task_msg_queue and not with_ble_wsf_cs:
         raise ValueError("BLE WSF task message queue requires the preceding critical section overlay")
+    if with_ble_wsf_task_set_ready and not with_ble_wsf_task_msg_queue:
+        raise ValueError("BLE WSF task ready requires the preceding message queue overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7784,6 +7797,83 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "message_queue_pointer": hex(BLE_WSF_TASK_MSG_QUEUE_POINTER),
                 "compile_command": queue_compile_command,
             }
+        ble_wsf_task_set_ready_receipt = None
+        if with_ble_wsf_task_set_ready:
+            address = BLE_WSF_TASK_SET_READY_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_TASK_SET_READY_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF task ready is not stock-backed")
+            pool_offset = WRAPPER_SIZE + BLE_WSF_TASK_SET_READY_POOL - LOAD_ADDRESS
+            for payload in (stock, image):
+                if struct.unpack_from("<I", payload, pool_offset)[0] != 0x20073230:
+                    raise ValueError("BLE WSF task state literal changed")
+            obj_ready = stage / "ble-wsf-task-set-ready.o"
+            ready_compile_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                                     "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                     "-std=c11", "-ffreestanding", "-fno-builtin", "-Os",
+                                     "-fno-optimize-sibling-calls", "-ffunction-sections",
+                                     "-fdata-sections", "-fshort-enums", "-c",
+                                     str(ROOT / BLE_WSF_TASK_SET_READY_SOURCE), "-o", str(obj_ready)]
+            with (stage / "ble-wsf-task-set-ready-compile.log").open("w") as log:
+                subprocess.run(ready_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_ready)
+                       if item["symbol"] == "WsfTaskSetReady"]
+            if len(matches) != 1:
+                raise ValueError("BLE WSF task ready source symbol changed")
+            candidate = matches[0]
+            if (candidate["size"] != 36 or candidate["content_ranges"] != [
+                    {"start": 0, "end": 32, "kind": "code"},
+                    {"start": 32, "end": 36, "kind": "data"}] or
+                    set(candidate["relocation_symbols"]) !=
+                    set(BLE_WSF_TASK_SET_READY_BINDINGS)):
+                raise ValueError("BLE WSF task ready code layout changed")
+            link_dir = stage / "ble-wsf-task-set-ready-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .provider 0x52b95e : SUBALIGN(2) "
+                "{ *(.text.WsfTaskSetReady) } /DISCARD/ : { *(*) } }\n")
+            elf = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(elf),
+                            str(obj_ready),
+                            *[f"--defsym={name}=0x{value:x}" for name, value in
+                              sorted(BLE_WSF_TASK_SET_READY_BINDINGS.items())]]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            linked = [item for item in functions(elf)
+                      if item["symbol"] == "WsfTaskSetReady"]
+            if (len(linked) != 1 or linked[0]["address"] != address or
+                    linked[0]["size"] != 36 or linked[0]["relocations"] or
+                    linked[0]["data"][8:10] != b"\x05\x4b" or
+                    linked[0]["data"][28:32] != b"\x10\xbd\x00\xbf"):
+                raise ValueError("BLE WSF task ready linked layout changed")
+            pc = (address + 8 + 4) & ~3
+            displacement = BLE_WSF_TASK_SET_READY_POOL - pc
+            if displacement < 0 or displacement > 1020 or displacement % 4:
+                raise ValueError("BLE WSF task ready literal out of range")
+            body = bytearray(linked[0]["data"][:BLE_WSF_TASK_SET_READY_SIZE])
+            body[8:10] = struct.pack("<H", 0x4B00 | (displacement // 4))
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "ble-wsf-task-set-ready-provider.bin").write_bytes(body)
+            ble_wsf_task_set_ready_receipt = {
+                "symbol": "WsfTaskSetReady",
+                "source": str(BLE_WSF_TASK_SET_READY_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_TASK_SET_READY_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(body),
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "source_region_sha256": digest(body),
+                "shared_literal_pool": hex(BLE_WSF_TASK_SET_READY_POOL),
+                "stock_bindings": {key: hex(value) for key, value in
+                                   BLE_WSF_TASK_SET_READY_BINDINGS.items()},
+                "compile_command": ready_compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7961,6 +8051,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_task_lock_providers": ble_wsf_task_lock_receipts,
             "ble_wsf_cs_providers": ble_wsf_cs_receipts,
             "ble_wsf_task_msg_queue_provider": ble_wsf_task_msg_queue_receipt,
+            "ble_wsf_task_set_ready_provider": ble_wsf_task_set_ready_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8245,6 +8336,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF critical-section entry and exit")
     parser.add_argument("--with-ble-wsf-task-msg-queue", action="store_true",
                         help="also replace BLE WSF task message queue")
+    parser.add_argument("--with-ble-wsf-task-set-ready", action="store_true",
+                        help="also replace BLE WSF task ready-bit setter")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8308,4 +8401,4 @@ if __name__ == "__main__":
           args.with_ble_wsf_queue_count, args.with_ble_wsf_os_next,
           args.with_ble_wsf_msg_deq_peek, args.with_ble_wsf_os_ready,
           args.with_ble_wsf_task_lock, args.with_ble_wsf_cs,
-          args.with_ble_wsf_task_msg_queue)
+          args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready)

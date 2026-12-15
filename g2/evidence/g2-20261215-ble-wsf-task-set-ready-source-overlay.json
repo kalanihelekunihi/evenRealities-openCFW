@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 WsfTaskSetReady C source provider",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "WsfTaskSetReady",
+    "source": "g2/src/apollo-main/ble/ble-wsf/display_ble_wsf_queue_ready.c",
+    "source_sha256": "23662e75b805f84f305cfe44052a008a1b5c4855e07035223d82597369f10400",
+    "address": "0x52b95e",
+    "bytes": 30,
+    "stock_sha256": "feaf10178e32248aebd53109fd9c1a95e1d757484102fc7a775203160e257ff7",
+    "source_region_sha256": "411c99cbfa6bb33f81a7533ecaaf79772027b1443560eba6bfbd94176fcea73a",
+    "shared_literal_pool": "0x52bac4",
+    "stock_bindings": {
+      "WsfCsEnter": "0x52b8a4",
+      "WsfCsExit": "0x52b8b6",
+      "WsfSetOsSpecificEvent": "0x52b8d8",
+      "audio_wsf_task_state": "0x20073230"
+    },
+    "compile_command": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-Os",
+      "-fno-optimize-sibling-calls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-enums",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-wsf/display_ble_wsf_queue_ready.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-sezcblh7/ble-wsf-task-set-ready.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-sezcblh7/ble-wsf-task-set-ready-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-sezcblh7/ble-wsf-task-set-ready-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-sezcblh7/ble-wsf-task-set-ready.o",
+      "--defsym=WsfCsEnter=0x52b8a4",
+      "--defsym=WsfCsExit=0x52b8b6",
+      "--defsym=WsfSetOsSpecificEvent=0x52b8d8",
+      "--defsym=audio_wsf_task_state=0x20073230"
+    ]
+  },
+  "direct_simulator": {
+    "bit1": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-set-ready-bit1-prior.log",
+        "sha256": "18900b7917ad8369482b7898690fdd42109436d52d6dc0b38bd07e9cd0d9ae00",
+        "event_calls": 1,
+        "return_hooks": 1,
+        "ready_bit_after": "0x21",
+        "cs_depth_after": "0x00"
+      },
+      "candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-set-ready-bit1-candidate.log",
+        "sha256": "39a066431f52eb602aa4b6f061ca199209770e288e179fa64a8be886215e5354",
+        "event_calls": 1,
+        "return_hooks": 1,
+        "ready_bit_after": "0x21",
+        "cs_depth_after": "0x00"
+      }
+    },
+    "bit80": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-set-ready-bit80-prior.log",
+        "sha256": "0038a6010d772c7f647d9ff4da81c40da99391b889bcfc3d19131cb41413cba2",
+        "event_calls": 1,
+        "return_hooks": 1,
+        "ready_bit_after": "0xA0",
+        "cs_depth_after": "0x00"
+      },
+      "candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-set-ready-bit80-candidate.log",
+        "sha256": "d978957f68bf9d94eb7096357090ce98d2e1bf0184f0c99f0cc9485bb3f3b7e1",
+        "event_calls": 1,
+        "return_hooks": 1,
+        "ready_bit_after": "0xA0",
+        "cs_depth_after": "0x00"
+      }
+    }
+  },
+  "four_second_boot": {
+    "ble-wsf-task-msg-queue-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-msg-queue-boot-4s.log",
+      "sha256": "5708d2fd153cc289960610c10e4aebfc831e291db5b6af7ecc4a414b39d1f0f1",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "ble-wsf-task-set-ready-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-task-set-ready-boot-4s.log",
+      "sha256": "d57b428c4afd381715ca13a503c402d9697f365cee929f32b6e758ac6739ce00",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    }
+  },
+  "regression": {
+    "prior_mainapp_sha256": "8729d82d9a8e89346a3b15917e631fd26d76ed7979f35434409e406e3fcd1e93",
+    "candidate_mainapp_sha256": "bfaeec8033b33546e3ae2dec1f95562eefab7ab3c204245cbe1fbb3030da4b6b",
+    "changed_mainapp_bytes": 6,
+    "changed_only_in_provider_body": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: G2 4906, R1 1449 units",
+    "g2_core_test": "pass: expected skips 4+1+1",
+    "full_source_report_reused": "build/sources-ble-wsf-os-next-fixed-20261215/report.json; manifest and C source unchanged"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 15818,
+    "apollo_main_binary_pull_through_bytes": 2853708,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The task-state pointer is read from a retained stock literal pool.",
+    "Direct tests hook WsfSetOsSpecificEvent to observe the call and return; the boot test executes its real body.",
+    "Image remains hybrid; G1 incomplete and no release tag.",
+    "No physical device was used."
+  ]
+}
