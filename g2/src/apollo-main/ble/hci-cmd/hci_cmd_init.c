@@ -188,3 +188,17 @@ void HciLeSetAdvEnableCmd(uint8_t enable)
         hciCmdSend(p);
     }
 }
+
+void HciLeSetAdvDataCmd(uint8_t len, const uint8_t *data)
+{
+    uint8_t *p = hciCmdAlloc(0x2008u, 32u);
+
+    if (p != 0) {
+        p[3] = len;
+        memcpy(p + 4u, data, len);
+        for (uint32_t i = len; i < 31u; ++i) {
+            p[4u + i] = 0u;
+        }
+        hciCmdSend(p);
+    }
+}
