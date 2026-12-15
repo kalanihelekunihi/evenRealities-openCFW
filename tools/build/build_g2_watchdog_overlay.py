@@ -1025,6 +1025,11 @@ BLE_WSF_QUEUE_COUNT_SYMBOL = "WsfQueueCount"
 BLE_WSF_QUEUE_COUNT_ADDRESS = 0x538CF6
 BLE_WSF_QUEUE_COUNT_SIZE = 28
 BLE_WSF_QUEUE_COUNT_BINDINGS = BLE_WSF_QUEUE_ENQ_BINDINGS
+BLE_WSF_OS_NEXT_SOURCE = Path("g2/src/apollo-main/ble/wsf-handler/display_wsf_handler_register.c")
+BLE_WSF_OS_NEXT_SYMBOL = "WsfOsSetNextHandler"
+BLE_WSF_OS_NEXT_ADDRESS = 0x52B980
+BLE_WSF_OS_NEXT_SIZE = 30
+BLE_WSF_OS_NEXT_BINDINGS = {"audio_wsf_task_state": 0x20073230}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1167,7 +1172,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_queue_push: bool = False,
           with_ble_wsf_queue_insert: bool = False,
           with_ble_wsf_queue_remove: bool = False,
-          with_ble_wsf_queue_count: bool = False) -> None:
+          with_ble_wsf_queue_count: bool = False,
+          with_ble_wsf_os_next: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1424,6 +1430,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF queue remove requires the preceding queue insert overlay")
     if with_ble_wsf_queue_count and not with_ble_wsf_queue_remove:
         raise ValueError("BLE WSF queue count requires the preceding queue remove overlay")
+    if with_ble_wsf_os_next and not with_ble_wsf_queue_count:
+        raise ValueError("BLE WSF OS next handler requires the preceding queue count overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7394,6 +7402,59 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_os_next_receipt = None
+        if with_ble_wsf_os_next:
+            offset = WRAPPER_SIZE + BLE_WSF_OS_NEXT_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_OS_NEXT_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF OS next handler is not stock-backed")
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_OS_NEXT_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("BLE WSF OS next handler source unit changed")
+            profile = [flag.replace("{root}", str(ROOT))
+                       for flag in manifest["profiles"][units[0]["profile"]]]
+            obj_next = stage / "ble-wsf-os-next.o"
+            next_compile_command = ["clang", *profile, *units[0].get("flags", []),
+                                    "-Oz", "-mpure-code", "-c",
+                                    str(ROOT / BLE_WSF_OS_NEXT_SOURCE), "-o", str(obj_next)]
+            with (stage / "ble-wsf-os-next-compile.log").open("w") as log:
+                subprocess.run(next_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_next)
+                       if item["symbol"] == BLE_WSF_OS_NEXT_SYMBOL]
+            if len(matches) != 1 or matches[0]["size"] != BLE_WSF_OS_NEXT_SIZE:
+                raise ValueError("BLE WSF OS next handler is not bounded")
+            if matches[0]["content_ranges"] != [
+                    {"start": 0, "end": BLE_WSF_OS_NEXT_SIZE, "kind": "code"}]:
+                raise ValueError("BLE WSF OS next handler layout changed")
+            if set(matches[0]["relocation_symbols"]) != set(BLE_WSF_OS_NEXT_BINDINGS):
+                raise ValueError("BLE WSF OS next handler bindings changed")
+            body, link_command = link_function(
+                obj_next, matches[0], BLE_WSF_OS_NEXT_ADDRESS,
+                BLE_WSF_OS_NEXT_BINDINGS, stage / "ble-wsf-os-next-linked")
+            if len(body) != BLE_WSF_OS_NEXT_SIZE:
+                raise ValueError("BLE WSF OS next handler body changed size")
+            image[offset:offset + BLE_WSF_OS_NEXT_SIZE] = body
+            providers.append((offset, BLE_WSF_OS_NEXT_SIZE))
+            (stage / "ble-wsf-os-next-provider.bin").write_bytes(body)
+            ble_wsf_os_next_receipt = {
+                "symbol": BLE_WSF_OS_NEXT_SYMBOL,
+                "source": str(BLE_WSF_OS_NEXT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_OS_NEXT_SOURCE).read_bytes()),
+                "address": hex(BLE_WSF_OS_NEXT_ADDRESS),
+                "bytes": BLE_WSF_OS_NEXT_SIZE,
+                "stock_span_bytes": BLE_WSF_OS_NEXT_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_OS_NEXT_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value)
+                                   for key, value in BLE_WSF_OS_NEXT_BINDINGS.items()},
+                "compile_command": next_compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7565,6 +7626,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_queue_insert_provider": ble_wsf_queue_insert_receipt,
             "ble_wsf_queue_remove_provider": ble_wsf_queue_remove_receipt,
             "ble_wsf_queue_count_provider": ble_wsf_queue_count_receipt,
+            "ble_wsf_os_next_provider": ble_wsf_os_next_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -7837,6 +7899,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF queue remove")
     parser.add_argument("--with-ble-wsf-queue-count", action="store_true",
                         help="also replace BLE WSF queue count")
+    parser.add_argument("--with-ble-wsf-os-next", action="store_true",
+                        help="also replace BLE WSF next handler registration")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -7897,4 +7961,4 @@ if __name__ == "__main__":
           args.with_ble_wsf_msg_enq, args.with_ble_wsf_queue_enq,
           args.with_ble_wsf_queue_deq, args.with_ble_wsf_queue_push,
           args.with_ble_wsf_queue_insert, args.with_ble_wsf_queue_remove,
-          args.with_ble_wsf_queue_count)
+          args.with_ble_wsf_queue_count, args.with_ble_wsf_os_next)
