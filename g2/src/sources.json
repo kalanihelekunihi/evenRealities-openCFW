@@ -34650,7 +34650,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command initialization, timeout, and completion"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, and completion"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45755,6 +45755,14 @@
     [
      "void hciCmdSend(uint8_t *pData)\n{",
      "#if 0 /* opencfw G2: keep - hciCmdSend is provided by the product/hand copy, not this pinned body */\nvoid hciCmdSend(uint8_t *pData)\n{"
+    ],
+    [
+     "  return p;\n}",
+     "  return p;\n}\n#endif /* opencfw G2: end of excluded hciCmdAlloc */"
+    ],
+    [
+     "uint8_t *hciCmdAlloc(uint16_t opcode, uint16_t len)\n{",
+     "#if 0 /* opencfw G2: keep - hciCmdAlloc is provided by the product/hand copy, not this pinned body */\nuint8_t *hciCmdAlloc(uint16_t opcode, uint16_t len)\n{"
     ],
     [
      "  hciCmdSend(NULL);\n}",

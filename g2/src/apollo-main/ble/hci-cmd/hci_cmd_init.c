@@ -1,6 +1,19 @@
 #include <stdint.h>
 
 extern uint8_t audio_ble_hci_cmd_state_20073a90[];
+extern void *WsfMsgAlloc(uint16_t len);
+
+uint8_t *hciCmdAlloc(uint16_t opcode, uint16_t len)
+{
+    uint8_t *p = WsfMsgAlloc((uint16_t)(len + 3u));
+
+    if (p != 0) {
+        p[0] = (uint8_t)opcode;
+        p[1] = (uint8_t)(opcode >> 8);
+        p[2] = (uint8_t)len;
+    }
+    return p;
+}
 
 void hciCmdInit(void)
 {
