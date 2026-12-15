@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, remote feature, advertising enable, and advertising data commands"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, remote feature, advertising enable, advertising data, and advertising parameter commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45883,6 +45883,14 @@
     [
      "void HciLeSetAdvDataCmd(uint8_t len, uint8_t *pData)\n{",
      "#if 0 /* opencfw G2: keep - HciLeSetAdvDataCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetAdvDataCmd(uint8_t len, uint8_t *pData)\n{"
+    ],
+    [
+     "UINT8_TO_BSTREAM(p, advChanMap);\n    UINT8_TO_BSTREAM(p, advFiltPolicy);\n    hciCmdSend(pBuf);\n  }\n}",
+     "UINT8_TO_BSTREAM(p, advChanMap);\n    UINT8_TO_BSTREAM(p, advFiltPolicy);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetAdvParamCmd */"
+    ],
+    [
+     "void HciLeSetAdvParamCmd(uint16_t advIntervalMin, uint16_t advIntervalMax, uint8_t advType,\n                         uint8_t ownAddrType, uint8_t peerAddrType, uint8_t *pPeerAddr,\n                         uint8_t advChanMap, uint8_t advFiltPolicy)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeSetAdvParamCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetAdvParamCmd(uint16_t advIntervalMin, uint16_t advIntervalMax, uint8_t advType,\n                         uint8_t ownAddrType, uint8_t peerAddrType, uint8_t *pPeerAddr,\n                         uint8_t advChanMap, uint8_t advFiltPolicy)\n{"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

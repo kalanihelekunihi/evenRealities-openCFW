@@ -202,3 +202,30 @@ void HciLeSetAdvDataCmd(uint8_t len, const uint8_t *data)
         hciCmdSend(p);
     }
 }
+
+extern void BdaToBstream(uint8_t *out, const uint8_t *address);
+extern uint8_t *BdaClr(uint8_t *out);
+void HciLeSetAdvParamCmd(uint16_t interval_min, uint16_t interval_max,
+                         uint8_t type, uint8_t own_address_type,
+                         uint8_t peer_address_type, const uint8_t *peer_address,
+                         uint8_t channel_map, uint8_t filter_policy)
+{
+    uint8_t *p = hciCmdAlloc(0x2006u, 15u);
+    if (p != 0) {
+        p[3] = (uint8_t)interval_min;
+        p[4] = (uint8_t)(interval_min >> 8);
+        p[5] = (uint8_t)interval_max;
+        p[6] = (uint8_t)(interval_max >> 8);
+        p[7] = type;
+        p[8] = own_address_type;
+        p[9] = peer_address_type;
+        if (peer_address != 0) {
+            BdaToBstream(p + 10u, peer_address);
+        } else {
+            BdaClr(p + 10u);
+        }
+        p[16] = channel_map;
+        p[17] = filter_policy;
+        hciCmdSend(p);
+    }
+}
