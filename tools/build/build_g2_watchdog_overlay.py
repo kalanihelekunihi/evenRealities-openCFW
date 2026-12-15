@@ -1110,6 +1110,22 @@ BLE_WSF_TIMER_EXPIRED_BINDINGS = {
     "WsfQueueRemove": 0x538CC8,
     "audio_wsf_timer_list": 0x200741B0,
 }
+BLE_WSF_DISPATCHER_SOURCE = BLE_WSF_TIMER_EXPIRED_SOURCE
+BLE_WSF_DISPATCHER_SYMBOL = "wsfOsDispatcher"
+BLE_WSF_DISPATCHER_ADDRESS = 0x52B9D0
+BLE_WSF_DISPATCHER_SIZE = 216
+BLE_WSF_DISPATCHER_STOCK_SIZE = 232
+BLE_WSF_DISPATCHER_BINDINGS = {
+    "WsfTimerUpdateTicks": 0x52A574,
+    "xEventGroupWaitBits": 0x47EBF8,
+    "WsfCsEnter": 0x52B8A4,
+    "WsfCsExit": 0x52B8B6,
+    "WsfMsgDeq": 0x4BF9EC,
+    "WsfMsgFree": 0x4BF9B0,
+    "WsfTimerServiceExpired": 0x52A542,
+    "audio_wsf_task_state": 0x20073230,
+    "audio_wsf_event_group": 0x20074EF0,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1263,7 +1279,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_os_event: bool = False,
           with_ble_wsf_os_init: bool = False,
           with_ble_wsf_set_event: bool = False,
-          with_ble_wsf_timer_expired: bool = False) -> None:
+          with_ble_wsf_timer_expired: bool = False,
+          with_ble_wsf_dispatcher: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1542,6 +1559,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF set event requires the preceding OS init overlay")
     if with_ble_wsf_timer_expired and not with_ble_wsf_set_event:
         raise ValueError("BLE WSF expired timer requires the preceding set event overlay")
+    if with_ble_wsf_dispatcher and not with_ble_wsf_timer_expired:
+        raise ValueError("BLE WSF dispatcher requires the preceding expired timer overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -8263,6 +8282,63 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": timer_compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_dispatcher_receipt = None
+        if with_ble_wsf_dispatcher:
+            address = BLE_WSF_DISPATCHER_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_DISPATCHER_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF dispatcher is not stock-backed")
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_DISPATCHER_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("BLE WSF dispatcher source unit changed")
+            obj_dispatcher = stage / "ble-wsf-dispatcher.o"
+            dispatcher_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fno-builtin", "-Os", "-ffunction-sections",
+                "-fdata-sections", "-fshort-enums", "-c",
+                str(ROOT / BLE_WSF_DISPATCHER_SOURCE), "-o", str(obj_dispatcher)]
+            with (stage / "ble-wsf-dispatcher-compile.log").open("w") as log:
+                subprocess.run(dispatcher_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_dispatcher)
+                       if item["symbol"] == BLE_WSF_DISPATCHER_SYMBOL]
+            if len(matches) != 1:
+                raise ValueError("BLE WSF dispatcher source symbol changed")
+            candidate = matches[0]
+            if (candidate["size"] != BLE_WSF_DISPATCHER_SIZE or
+                    candidate["content_ranges"] != [
+                        {"start": 0, "end": 204, "kind": "code"},
+                        {"start": 204, "end": 216, "kind": "data"}] or
+                    set(candidate["relocation_symbols"]) !=
+                    set(BLE_WSF_DISPATCHER_BINDINGS)):
+                raise ValueError("BLE WSF dispatcher source layout changed")
+            body, link_command = link_function(
+                obj_dispatcher, candidate, address, BLE_WSF_DISPATCHER_BINDINGS,
+                stage / "ble-wsf-dispatcher-linked")
+            if len(body) != BLE_WSF_DISPATCHER_SIZE:
+                raise ValueError("BLE WSF dispatcher linked body changed")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "ble-wsf-dispatcher-provider.bin").write_bytes(body)
+            ble_wsf_dispatcher_receipt = {
+                "symbol": BLE_WSF_DISPATCHER_SYMBOL,
+                "source": str(BLE_WSF_DISPATCHER_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_DISPATCHER_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(body),
+                "stock_span_bytes": BLE_WSF_DISPATCHER_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_DISPATCHER_STOCK_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in
+                                   BLE_WSF_DISPATCHER_BINDINGS.items()},
+                "compile_command": dispatcher_compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -8445,6 +8521,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_os_init_provider": ble_wsf_os_init_receipt,
             "ble_wsf_set_event_provider": ble_wsf_set_event_receipt,
             "ble_wsf_timer_expired_provider": ble_wsf_timer_expired_receipt,
+            "ble_wsf_dispatcher_provider": ble_wsf_dispatcher_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8739,6 +8816,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF handler-event setter")
     parser.add_argument("--with-ble-wsf-timer-expired", action="store_true",
                         help="also replace BLE WSF expired-timer service")
+    parser.add_argument("--with-ble-wsf-dispatcher", action="store_true",
+                        help="also replace BLE WSF OS dispatcher")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8804,4 +8883,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_task_lock, args.with_ble_wsf_cs,
           args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready,
           args.with_ble_wsf_os_event, args.with_ble_wsf_os_init,
-          args.with_ble_wsf_set_event, args.with_ble_wsf_timer_expired)
+          args.with_ble_wsf_set_event, args.with_ble_wsf_timer_expired,
+          args.with_ble_wsf_dispatcher)
