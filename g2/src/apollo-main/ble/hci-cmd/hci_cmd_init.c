@@ -114,3 +114,33 @@ void HciLeEncryptCmd(const uint8_t *key, const uint8_t *data)
         hciCmdSend(p);
     }
 }
+
+void HciLeRandCmd(void)
+{
+    uint8_t *p = hciCmdAlloc(0x2018u, 0u);
+    if (p != 0) hciCmdSend(p);
+}
+
+void HciLeReadBufSizeCmd(void)
+{
+    uint8_t *p = hciCmdAlloc(0x2002u, 0u);
+    if (p != 0) hciCmdSend(p);
+}
+
+void HciLeReadLocalSupFeatCmd(void)
+{
+    uint8_t *p = hciCmdAlloc(0x2003u, 0u);
+    if (p != 0) hciCmdSend(p);
+}
+
+void HciLeReadSupStatesCmd(void)
+{
+    uint8_t *p = hciCmdAlloc(0x201cu, 0u);
+    if (p != 0) hciCmdSend(p);
+}
+
+void HciLeReadWhiteListSizeCmd(void)
+{
+    uint8_t *p = hciCmdAlloc(0x200fu, 0u);
+    if (p != 0) hciCmdSend(p);
+}

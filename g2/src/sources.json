@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, and encrypt commands"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, and no-argument commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45803,6 +45803,46 @@
     [
      "void HciLeEncryptCmd(uint8_t *pKey, uint8_t *pData)\n{",
      "#if 0 /* opencfw G2: keep - HciLeEncryptCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeEncryptCmd(uint8_t *pKey, uint8_t *pData)\n{"
+    ],
+    [
+     "HCI_LEN_LE_RAND)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_RAND)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeRandCmd */"
+    ],
+    [
+     "void HciLeRandCmd(void)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeRandCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeRandCmd(void)\n{"
+    ],
+    [
+     "HCI_OPCODE_LE_READ_BUF_SIZE, HCI_LEN_LE_READ_BUF_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_OPCODE_LE_READ_BUF_SIZE, HCI_LEN_LE_READ_BUF_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeReadBufSizeCmd */"
+    ],
+    [
+     "void HciLeReadBufSizeCmd(void)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeReadBufSizeCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadBufSizeCmd(void)\n{"
+    ],
+    [
+     "HCI_LEN_LE_READ_LOCAL_SUP_FEAT)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_READ_LOCAL_SUP_FEAT)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeReadLocalSupFeatCmd */"
+    ],
+    [
+     "void HciLeReadLocalSupFeatCmd(void)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeReadLocalSupFeatCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadLocalSupFeatCmd(void)\n{"
+    ],
+    [
+     "HCI_LEN_LE_READ_SUP_STATES)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_READ_SUP_STATES)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeReadSupStatesCmd */"
+    ],
+    [
+     "void HciLeReadSupStatesCmd(void)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeReadSupStatesCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadSupStatesCmd(void)\n{"
+    ],
+    [
+     "HCI_LEN_LE_READ_WHITE_LIST_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_READ_WHITE_LIST_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeReadWhiteListSizeCmd */"
+    ],
+    [
+     "void HciLeReadWhiteListSizeCmd(void)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeReadWhiteListSizeCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadWhiteListSizeCmd(void)\n{"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"
