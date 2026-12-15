@@ -1039,6 +1039,11 @@ BLE_WSF_OS_READY_SYMBOL = "wsfOsReadyToSleep"
 BLE_WSF_OS_READY_ADDRESS = 0x52B99E
 BLE_WSF_OS_READY_SIZE = 20
 BLE_WSF_OS_READY_BINDINGS = BLE_WSF_OS_NEXT_BINDINGS
+BLE_WSF_TASK_LOCK_SOURCE = Path("g2/src/apollo-main/ble/wsf-task/display_wsf_task_lock.c")
+BLE_WSF_TASK_LOCK_FUNCTIONS = (
+    ("WsfTaskLock", 0x52B8C8, 4, 8, {"audio_wsf_cs_enter": 0x52B8A4}),
+    ("WsfTaskUnlock", 0x52B8D0, 4, 8, {"audio_wsf_cs_exit": 0x52B8B6}),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1184,7 +1189,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_queue_count: bool = False,
           with_ble_wsf_os_next: bool = False,
           with_ble_wsf_msg_deq_peek: bool = False,
-          with_ble_wsf_os_ready: bool = False) -> None:
+          with_ble_wsf_os_ready: bool = False,
+          with_ble_wsf_task_lock: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1447,6 +1453,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF message dequeue and peek require the preceding OS handler overlay")
     if with_ble_wsf_os_ready and not with_ble_wsf_msg_deq_peek:
         raise ValueError("BLE WSF ready to sleep requires the preceding message overlay")
+    if with_ble_wsf_task_lock and not with_ble_wsf_os_ready:
+        raise ValueError("BLE WSF task lock requires the preceding ready overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7588,6 +7596,59 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": ready_compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_task_lock_receipts = []
+        if with_ble_wsf_task_lock:
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_TASK_LOCK_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("BLE WSF task lock source unit changed")
+            profile = [flag.replace("{root}", str(ROOT))
+                       for flag in manifest["profiles"][units[0]["profile"]]]
+            obj_task = stage / "ble-wsf-task-lock.o"
+            task_compile_command = ["clang", *profile, *units[0].get("flags", []),
+                                    "-c", str(ROOT / BLE_WSF_TASK_LOCK_SOURCE),
+                                    "-o", str(obj_task)]
+            with (stage / "ble-wsf-task-lock-compile.log").open("w") as log:
+                subprocess.run(task_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for symbol, address, size, stock_span, bindings in BLE_WSF_TASK_LOCK_FUNCTIONS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_span <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"BLE WSF {symbol} is not stock-backed")
+                matches = [item for item in functions(obj_task)
+                           if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"BLE WSF {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": size, "kind": "code"}]:
+                    raise ValueError(f"BLE WSF {symbol} layout changed")
+                if set(matches[0]["relocation_symbols"]) != set(bindings):
+                    raise ValueError(f"BLE WSF {symbol} bindings changed")
+                body, link_command = link_function(
+                    obj_task, matches[0], address, bindings,
+                    stage / f"ble-wsf-task-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"BLE WSF {symbol} body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"ble-wsf-task-{symbol}-provider.bin").write_bytes(body)
+                ble_wsf_task_lock_receipts.append({
+                    "symbol": symbol,
+                    "source": str(BLE_WSF_TASK_LOCK_SOURCE),
+                    "source_sha256": digest((ROOT / BLE_WSF_TASK_LOCK_SOURCE).read_bytes()),
+                    "address": hex(address),
+                    "bytes": size,
+                    "stock_span_bytes": stock_span,
+                    "stock_sha256": digest(stock[offset:offset + stock_span]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": task_compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7762,6 +7823,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_os_next_provider": ble_wsf_os_next_receipt,
             "ble_wsf_msg_deq_peek_providers": ble_wsf_msg_deq_peek_receipts,
             "ble_wsf_os_ready_provider": ble_wsf_os_ready_receipt,
+            "ble_wsf_task_lock_providers": ble_wsf_task_lock_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8040,6 +8102,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF message dequeue and peek")
     parser.add_argument("--with-ble-wsf-os-ready", action="store_true",
                         help="also replace BLE WSF ready to sleep")
+    parser.add_argument("--with-ble-wsf-task-lock", action="store_true",
+                        help="also replace BLE WSF task lock and unlock")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8101,4 +8165,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_queue_deq, args.with_ble_wsf_queue_push,
           args.with_ble_wsf_queue_insert, args.with_ble_wsf_queue_remove,
           args.with_ble_wsf_queue_count, args.with_ble_wsf_os_next,
-          args.with_ble_wsf_msg_deq_peek, args.with_ble_wsf_os_ready)
+          args.with_ble_wsf_msg_deq_peek, args.with_ble_wsf_os_ready,
+          args.with_ble_wsf_task_lock)
