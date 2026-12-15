@@ -1136,6 +1136,39 @@ BLE_WSF_TIMER_INTERVAL_FUNCTIONS = (
      {"WsfTaskLock": 0x52B8C8, "WsfTaskUnlock": 0x52B8D0,
       "audio_wsf_timer_list": 0x200741B0}),
 )
+BLE_WSF_TIMER_TICKS_SOURCE = BLE_WSF_TIMER_INTERVAL_SOURCE
+BLE_WSF_TIMER_TICKS_SYMBOL = "WsfTimerUpdateTicks"
+BLE_WSF_TIMER_TICKS_ADDRESS = 0x52A574
+BLE_WSF_TIMER_TICKS_CODE_SIZE = 150
+BLE_WSF_TIMER_TICKS_STOCK_SIZE = 160
+BLE_WSF_TIMER_TICKS_BINDINGS = {
+    "xTaskGetTickCount": 0x454EFE,
+    "WsfTimerUpdate": 0x52A4E6,
+    "WsfTimerNextExpiration": 0x52A51A,
+    "audio_uart_ring_persist_wait_event_47e7b0": 0x47E7B0,
+    "audio_log_flags": 0x43D0CE,
+    "audio_log_extended": 0x43D574,
+    "compress_log_output": 0x43CE9E,
+    "ulSetInterruptMask": 0x5FA0A4,
+    "audio_wsf_timer_last_tick": 0x20074EF8,
+    "audio_wsf_timer_handle": 0x20074EF4,
+}
+BLE_WSF_TIMER_TICKS_STRINGS = (
+    (".rodata.change_failed", ".s1", 0x768250),
+    (".rodata.change_failed_short", ".s2", 0x746CF4),
+    (".rodata.update_ticks_fn", ".s3", 0x784B6C),
+    (".rodata.wsf_file", ".s4", 0x6DF034),
+    (".rodata.wsf_tag", ".s5", 0x78C968),
+)
+BLE_WSF_TIMER_TICKS_LITERAL_LOADS = (
+    (0x06, 5, 0x52A624, 0x4D24),
+    (0x28, 1, 0x52A618, 0x491C),
+    (0x56, 0, 0x52A628, 0x4812),
+    (0x58, 1, 0x52A634, 0x4912),
+    (0x5A, 2, 0x52A630, 0x4A13),
+    (0x5C, 3, 0x52A62C, 0x4B13),
+    (0x7C, 1, 0x52A638, 0x490C),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1291,7 +1324,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_set_event: bool = False,
           with_ble_wsf_timer_expired: bool = False,
           with_ble_wsf_dispatcher: bool = False,
-          with_ble_wsf_timer_interval: bool = False) -> None:
+          with_ble_wsf_timer_interval: bool = False,
+          with_ble_wsf_timer_ticks: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1574,6 +1608,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF dispatcher requires the preceding expired timer overlay")
     if with_ble_wsf_timer_interval and not with_ble_wsf_dispatcher:
         raise ValueError("BLE WSF timer interval requires the preceding dispatcher overlay")
+    if with_ble_wsf_timer_ticks and not with_ble_wsf_timer_interval:
+        raise ValueError("BLE WSF timer ticks requires the preceding interval overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -8441,6 +8477,114 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": interval_compile_command,
                     "link_command": link_command,
                 })
+        ble_wsf_timer_ticks_receipt = None
+        if with_ble_wsf_timer_ticks:
+            address = BLE_WSF_TIMER_TICKS_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_TIMER_TICKS_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF timer ticks is not stock-backed")
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_TIMER_TICKS_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-2":
+                raise ValueError("BLE WSF timer ticks source unit changed")
+            profile = [flag.replace("{root}", str(ROOT))
+                       for flag in manifest["profiles"][units[0]["profile"]]]
+            obj_ticks = stage / "ble-wsf-timer-ticks.o"
+            ticks_compile_command = [
+                "clang", *profile, "-Wno-nonportable-include-path", "-include",
+                str(ROOT / "g2/src/apollo-main/include/g2_fw_version.h"),
+                *units[0].get("flags", []), "-c",
+                str(ROOT / BLE_WSF_TIMER_TICKS_SOURCE), "-o", str(obj_ticks)]
+            with (stage / "ble-wsf-timer-ticks-compile.log").open("w") as log:
+                subprocess.run(ticks_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_ticks)
+                       if item["symbol"] == BLE_WSF_TIMER_TICKS_SYMBOL]
+            if len(matches) != 1:
+                raise ValueError("BLE WSF timer ticks source symbol changed")
+            candidate = matches[0]
+            expected_relocations = set(BLE_WSF_TIMER_TICKS_BINDINGS)
+            expected_relocations.update(item[0] for item in BLE_WSF_TIMER_TICKS_STRINGS)
+            if (candidate["size"] != 180 or candidate["content_ranges"] != [
+                    {"start": 0, "end": 152, "kind": "code"},
+                    {"start": 152, "end": 180, "kind": "data"}] or
+                    set(candidate["relocation_symbols"]) != expected_relocations):
+                raise ValueError("BLE WSF timer ticks source layout changed")
+            link_dir = stage / "ble-wsf-timer-ticks-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            lines = ["SECTIONS { .provider 0x52a574 : { *(.text.WsfTimerUpdateTicks) }"]
+            lines += [f"{section} 0x{value:x} : {{ *({source_section}) }}"
+                      for source_section, section, value in BLE_WSF_TIMER_TICKS_STRINGS]
+            lines += ["/DISCARD/ : { *(*) } }"]
+            script.write_text("\n".join(lines) + "\n")
+            elf = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(elf),
+                            str(obj_ticks),
+                            *[f"--defsym={name}=0x{value:x}" for name, value in
+                              sorted(BLE_WSF_TIMER_TICKS_BINDINGS.items())]]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for source_section, section, string_address in BLE_WSF_TIMER_TICKS_STRINGS:
+                string_file = link_dir / f"{section[1:]}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f"{section}={string_file}", str(elf)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                data = string_file.read_bytes()
+                string_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+                if (not data or data[-1] != 0 or
+                        stock[string_offset:string_offset + len(data)] != data or
+                        image[string_offset:string_offset + len(data)] != data):
+                    raise ValueError(f"BLE WSF timer ticks {source_section} differs from stock")
+            linked = [item for item in functions(elf)
+                      if item["symbol"] == BLE_WSF_TIMER_TICKS_SYMBOL]
+            if (len(linked) != 1 or linked[0]["address"] != address or
+                    linked[0]["size"] != 180 or linked[0]["relocations"]):
+                raise ValueError("BLE WSF timer ticks linked layout changed")
+            body = bytearray(linked[0]["data"][:BLE_WSF_TIMER_TICKS_CODE_SIZE])
+            pool_values = {
+                0x52A624: 0x20074EF8, 0x52A618: 0x20074EF4,
+                0x52A628: 0x768250, 0x52A634: 0x78C968,
+                0x52A630: 0x6DF034, 0x52A62C: 0x784B6C,
+                0x52A638: 0x746CF4,
+            }
+            for instruction_offset, register, pool, original_opcode in BLE_WSF_TIMER_TICKS_LITERAL_LOADS:
+                if struct.unpack_from("<H", body, instruction_offset)[0] != original_opcode:
+                    raise ValueError("BLE WSF timer ticks literal load changed")
+                pool_offset = WRAPPER_SIZE + pool - LOAD_ADDRESS
+                for payload in (stock, image):
+                    if struct.unpack_from("<I", payload, pool_offset)[0] != pool_values[pool]:
+                        raise ValueError("BLE WSF timer ticks stock pool changed")
+                pc = (address + instruction_offset + 4) & ~3
+                displacement = pool - pc
+                if displacement < 0 or displacement > 1020 or displacement % 4:
+                    raise ValueError("BLE WSF timer ticks literal out of range")
+                struct.pack_into("<H", body, instruction_offset,
+                                 0x4800 | (register << 8) | (displacement // 4))
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "ble-wsf-timer-ticks-provider.bin").write_bytes(body)
+            ble_wsf_timer_ticks_receipt = {
+                "symbol": BLE_WSF_TIMER_TICKS_SYMBOL,
+                "source": str(BLE_WSF_TIMER_TICKS_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_TIMER_TICKS_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(body),
+                "stock_span_bytes": BLE_WSF_TIMER_TICKS_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_TIMER_TICKS_STOCK_SIZE]),
+                "source_region_sha256": digest(body),
+                "shared_literal_pool": [hex(item[2]) for item in
+                                        BLE_WSF_TIMER_TICKS_LITERAL_LOADS],
+                "stock_strings": [hex(item[2]) for item in BLE_WSF_TIMER_TICKS_STRINGS],
+                "stock_bindings": {key: hex(value) for key, value in
+                                   BLE_WSF_TIMER_TICKS_BINDINGS.items()},
+                "compile_command": ticks_compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -8625,6 +8769,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_timer_expired_provider": ble_wsf_timer_expired_receipt,
             "ble_wsf_dispatcher_provider": ble_wsf_dispatcher_receipt,
             "ble_wsf_timer_interval_providers": ble_wsf_timer_interval_receipts,
+            "ble_wsf_timer_ticks_provider": ble_wsf_timer_ticks_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8923,6 +9068,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF OS dispatcher")
     parser.add_argument("--with-ble-wsf-timer-interval", action="store_true",
                         help="also replace BLE WSF timer update and next expiration")
+    parser.add_argument("--with-ble-wsf-timer-ticks", action="store_true",
+                        help="also replace BLE WSF timer tick service")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8989,4 +9136,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready,
           args.with_ble_wsf_os_event, args.with_ble_wsf_os_init,
           args.with_ble_wsf_set_event, args.with_ble_wsf_timer_expired,
-          args.with_ble_wsf_dispatcher, args.with_ble_wsf_timer_interval)
+          args.with_ble_wsf_dispatcher, args.with_ble_wsf_timer_interval,
+          args.with_ble_wsf_timer_ticks)

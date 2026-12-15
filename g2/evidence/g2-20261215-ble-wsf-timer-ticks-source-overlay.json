@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 WsfTimerUpdateTicks C source provider",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "WsfTimerUpdateTicks",
+    "source": "g2/src/apollo-main/rtos/wsf-timer-gaps/wsf_timer_update.c",
+    "source_sha256": "0a555f47db3a8e32f9616435e1ccea84200a755f83418d7554e5099d6cc46139",
+    "address": "0x52a574",
+    "bytes": 150,
+    "stock_span_bytes": 160,
+    "stock_sha256": "cf614de8167182c5bb63b000714586fda2b2f639abcd3793967a1ab871533d5e",
+    "source_region_sha256": "adf6f268ca1fe5c9ceb40ffbe8ef1024f0ab444008bd277e5a3d1708aa441126",
+    "shared_literal_pool": [
+      "0x52a624",
+      "0x52a618",
+      "0x52a628",
+      "0x52a634",
+      "0x52a630",
+      "0x52a62c",
+      "0x52a638"
+    ],
+    "stock_strings": [
+      "0x768250",
+      "0x746cf4",
+      "0x784b6c",
+      "0x6df034",
+      "0x78c968"
+    ],
+    "stock_bindings": {
+      "xTaskGetTickCount": "0x454efe",
+      "WsfTimerUpdate": "0x52a4e6",
+      "WsfTimerNextExpiration": "0x52a51a",
+      "audio_uart_ring_persist_wait_event_47e7b0": "0x47e7b0",
+      "audio_log_flags": "0x43d0ce",
+      "audio_log_extended": "0x43d574",
+      "compress_log_output": "0x43ce9e",
+      "ulSetInterruptMask": "0x5fa0a4",
+      "audio_wsf_timer_last_tick": "0x20074ef8",
+      "audio_wsf_timer_handle": "0x20074ef4"
+    },
+    "compile_command": [
+      "clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/rtos/wsf-timer-gaps/wsf_timer_update.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kea34tg_/ble-wsf-timer-ticks.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kea34tg_/ble-wsf-timer-ticks-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kea34tg_/ble-wsf-timer-ticks-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-kea34tg_/ble-wsf-timer-ticks.o",
+      "--defsym=WsfTimerNextExpiration=0x52a51a",
+      "--defsym=WsfTimerUpdate=0x52a4e6",
+      "--defsym=audio_log_extended=0x43d574",
+      "--defsym=audio_log_flags=0x43d0ce",
+      "--defsym=audio_uart_ring_persist_wait_event_47e7b0=0x47e7b0",
+      "--defsym=audio_wsf_timer_handle=0x20074ef4",
+      "--defsym=audio_wsf_timer_last_tick=0x20074ef8",
+      "--defsym=compress_log_output=0x43ce9e",
+      "--defsym=ulSetInterruptMask=0x5fa0a4",
+      "--defsym=xTaskGetTickCount=0x454efe"
+    ]
+  },
+  "direct_simulator": {
+    "no_elapsed": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-no_elapsed-prior.log",
+        "sha256": "c9d271f3ed56b11932f3f82fea7bcd2dd3789c1ee8fe20cacffc739278d934ce",
+        "events_through_first_return": [
+          [
+            "WSF_TIMER_TICKS_RETURN",
+            100,
+            0,
+            0
+          ]
+        ]
+      },
+      "candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-no_elapsed-candidate.log",
+        "sha256": "bb9721afc3c99ddda5cbb804ece04f1f6d3e9015f3c591bc790e28817b372ff8",
+        "events_through_first_return": [
+          [
+            "WSF_TIMER_TICKS_RETURN",
+            100,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "elapsed20": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-elapsed20-prior.log",
+        "sha256": "ca61716531d7387526d5de0bc4adfe650b0bd9043a0c47f9ba9d0e30ea5a2ce1",
+        "events_through_first_return": [
+          [
+            "WSF_TIMER_UPDATE",
+            2
+          ],
+          [
+            "WSF_TIMER_TICKS_RETURN",
+            120,
+            0,
+            0
+          ]
+        ]
+      },
+      "candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-elapsed20-candidate.log",
+        "sha256": "a3e15e2a2118e917a6a9b28cf13a47786e94cb7173793f8c56c44a320c83066d",
+        "events_through_first_return": [
+          [
+            "WSF_TIMER_UPDATE",
+            2
+          ],
+          [
+            "WSF_TIMER_TICKS_RETURN",
+            120,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "next5": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-next5-prior.log",
+        "sha256": "0d1a4bb2c54a81ef027e51a9dfefc603e5f137c9b67df853db3b1e4785f7e4df",
+        "events_through_first_return": [
+          [
+            "WSF_TIMER_CHANGE",
+            537333248,
+            4,
+            50,
+            0,
+            100
+          ],
+          [
+            "WSF_TIMER_TICKS_RETURN",
+            100,
+            5,
+            0
+          ]
+        ]
+      },
+      "candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-next5-candidate.log",
+        "sha256": "fcfe5a5a466fb4ccfebe556d0b2a0a3b98f18259f50045c54bb0e58e2bc71480",
+        "events_through_first_return": [
+          [
+            "WSF_TIMER_CHANGE",
+            537333248,
+            4,
+            50,
+            0,
+            100
+          ],
+          [
+            "WSF_TIMER_TICKS_RETURN",
+            100,
+            5,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "four_second_boot": {
+    "ble-wsf-timer-interval-tracked-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-interval-tracked-boot-4s.log",
+      "sha256": "5db50e2c66fc84f41dbb061e0f82cfcffbb1f24a3832ae45c4e83b40e5a5ff54",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "ble-wsf-timer-update-ticks-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-boot-4s.log",
+      "sha256": "f04cd3320fa95ba3be3a25d272004c145ad294feb9b1e069580e814cfc17717b",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "ble-wsf-timer-update-ticks-tracked-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-update-ticks-tracked-boot-4s.log",
+      "sha256": "f25a8d27f0c9bce8b27b27afce62a99fb4dd2ec4245c26eb4956feff9664aedf",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    }
+  },
+  "regression": {
+    "prior_mainapp_sha256": "ff99a616a9ccb2efa0d425a6972909be2743768adfa91983aa0a4100eca90156",
+    "candidate_mainapp_sha256": "3dd042d9ac00c1f1cd0ef655b27458355c39e5846181de5472e2b5e89f1d09e6",
+    "changed_mainapp_bytes": 137,
+    "changed_only_in_provider_body": true,
+    "tracked_equals_tested_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: G2 4906, R1 1449 units",
+    "g2_core_test": "pass: expected skips 4+1+1+1 (offline npm)",
+    "full_source_report_reused": "build/sources-ble-wsf-os-event-20261215/report.json",
+    "full_source_report_sha256": "2b2759665bffb6503a6fecbf19239d03846032ff48d75847ba6c4cdab664d8d3"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 16454,
+    "apollo_main_binary_pull_through_bytes": 2853072,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Ten trailing stock bytes are unreachable after the C return; shared literal pool and diagnostic strings remain stock-backed and byte checked.",
+    "Image remains hybrid; G1 incomplete and no release tag.",
+    "No physical device was used."
+  ]
+}
