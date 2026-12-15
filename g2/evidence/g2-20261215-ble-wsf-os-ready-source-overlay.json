@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 Apollo main BLE wsfOsReadyToSleep C overlay",
+  "status": "simulator_verified_hybrid_candidate",
+  "provider": {
+    "symbol": "wsfOsReadyToSleep",
+    "source": "g2/src/apollo-main/ble/ble-wsf/wsf_os_dispatcher_52b9d0.c",
+    "source_sha256": "0a803efa5570701c270f0d49693bb039ef0f0cbc60a269b1cd6f5671eb5216d2",
+    "address": "0x52b99e",
+    "bytes": 20,
+    "stock_span_bytes": 20,
+    "stock_sha256": "633892695925666e4dc9d7d89588807653985ae2321217b58b5c215bb6ab6ebc",
+    "source_region_sha256": "a26cbfccfda0aa074837cad2022969b20e2956940baf5ea50ad075b3d460354d",
+    "stock_bindings": {
+      "audio_wsf_task_state": "0x20073230"
+    },
+    "compile_command": [
+      "clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Oz",
+      "-mpure-code",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-wsf/wsf_os_dispatcher_52b9d0.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-heupfjef/ble-wsf-os-ready.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-heupfjef/ble-wsf-os-ready-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-heupfjef/ble-wsf-os-ready-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-heupfjef/ble-wsf-os-ready.o",
+      "--defsym=audio_wsf_task_state=0x20073230"
+    ]
+  },
+  "source_origin": "existing consolidated g2/src/apollo-main/ble/ble-wsf/wsf_os_dispatcher_52b9d0.c",
+  "candidate_payload_sha256": "0de0995e2bb3b187c967956bd9335317407eed19e31d8f3067cdcb27c3474a44",
+  "candidate_bundle_sha256": "eb3757d188a448a06e091f2a86434e78c828c5371f652362a94582a8d3af0687",
+  "ownership": {
+    "apollo_main_source_built_bytes": 15744,
+    "apollo_main_binary_pull_through_bytes": 2853782
+  },
+  "simulator": {
+    "direct_seeded_event_masks": {
+      "0": {
+        "prior": {
+          "log": "ble-wsf-os-ready-0-prior.log",
+          "sha256": "01cb37bec4431032db0b52850396ad0cbfc7399af3121469c4403d6ccb347ce8",
+          "first_return": 1,
+          "event_mask_after": "0x00"
+        },
+        "candidate": {
+          "log": "ble-wsf-os-ready-0-candidate.log",
+          "sha256": "3fd555a27eac08db018a6580393248c56cbc130048722a8d3e6fd5071ec1b66d",
+          "first_return": 1,
+          "event_mask_after": "0x00"
+        },
+        "observed_match": true
+      },
+      "1": {
+        "prior": {
+          "log": "ble-wsf-os-ready-1-prior.log",
+          "sha256": "75e51b7e4f1598b2788456be649052b69898d0af8d284b46a4a26d790242e14a",
+          "first_return": 0,
+          "event_mask_after": "0x01"
+        },
+        "candidate": {
+          "log": "ble-wsf-os-ready-1-candidate.log",
+          "sha256": "e1a8ec79b5bee07d946973abb83e9b616a16b8a0871ebf22424b43b432b7dda7",
+          "first_return": 0,
+          "event_mask_after": "0x01"
+        },
+        "observed_match": true
+      },
+      "4": {
+        "prior": {
+          "log": "ble-wsf-os-ready-4-prior.log",
+          "sha256": "e011a8c7e978c61fa21d810283908a1fc496ef54a5e974c5259104a5628c2d12",
+          "first_return": 0,
+          "event_mask_after": "0x04"
+        },
+        "candidate": {
+          "log": "ble-wsf-os-ready-4-candidate.log",
+          "sha256": "7f0e929c314f654c1cb5b6716875ff543dc86bcf92737fc44a5b4859bc15c7e2",
+          "first_return": 0,
+          "event_mask_after": "0x04"
+        },
+        "observed_match": true
+      },
+      "255": {
+        "prior": {
+          "log": "ble-wsf-os-ready-255-prior.log",
+          "sha256": "fe52565d22f2487e7d60ef07e770930dbcb88fd24a97c4ba64bf4e1179cc3ca2",
+          "first_return": 0,
+          "event_mask_after": "0xFF"
+        },
+        "candidate": {
+          "log": "ble-wsf-os-ready-255-candidate.log",
+          "sha256": "0a2ecbbfe6fed3e21c17b6cc6164c586ceb7d09595beaeaafc6f6cf184d2760d",
+          "first_return": 0,
+          "event_mask_after": "0xFF"
+        },
+        "observed_match": true
+      }
+    },
+    "four_second_boot": {
+      "prior": {
+        "log": "ble-wsf-msg-deq-peek-boot-4s.log",
+        "sha256": "d6de030d198cbbd12bb8e7f4734250f971c0f1ab41ad224fa294c0db8e26ec0a",
+        "ready_entries": null,
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      },
+      "candidate": {
+        "log": "ble-wsf-os-ready-boot-4s.log",
+        "sha256": "6fb1efcaea74dae352883e0a1ef026d197838855ae26e27701bdf312c03337c5",
+        "ready_entries": 4,
+        "hci_packets": 56,
+        "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+        "display_frame_sha256": [
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+          "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+        ],
+        "watchdog_status": "0x020ce005",
+        "fatal_error": false
+      }
+    },
+    "direct_cases_match_stock": true,
+    "boot_hci_and_frames_match_prior": true,
+    "tracked_image_identical_to_independent_scratch": true,
+    "complete_fixture": "base, controller-peripherals.resc, display-peripherals.resc"
+  },
+  "regression": {
+    "prior_bundle_sha256": "cc5395e5110b1fed4ad4a80269d03afe92a4f51dad0b02e71d5760ebdb72813f",
+    "prior_image_exact_outside_function_body": true,
+    "changed_mainapp_bytes": 17
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: g2 4906 units, r1 1449 units",
+    "g2_core_test": "pass: expected skips 4+1+1; npm metadata served from local cache",
+    "full_g2_r1_sources": "reused build/sources-ble-wsf-os-next-fixed-20261215/report.json; unchanged source manifest and C sources; 7 G2 and 3 R1 payloads green",
+    "full_g2_r1_sources_report_sha256": "db99ff719762b7ed5dc5592ef0cd0e03418a3de9e741ee5fc2b76f83736568a2"
+  },
+  "limits": [
+    "This remains a hybrid source overlay, not a source-complete release.",
+    "The stock function span is 20 bytes and is fully covered by C.",
+    "G1 is not complete and no firmware tag is made.",
+    "No physical device was used."
+  ]
+}
