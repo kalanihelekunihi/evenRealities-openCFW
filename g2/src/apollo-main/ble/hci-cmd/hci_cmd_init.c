@@ -51,3 +51,15 @@ void hciCmdRecvCmpl(uint8_t numCmdPkts)
     cmd[0x1au] = 1u;
     hciCmdSend(0);
 }
+
+void HciDisconnectCmd(uint16_t handle, uint8_t reason)
+{
+    uint8_t *p = hciCmdAlloc(0x0406u, 3u);
+
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        p[5] = reason;
+        hciCmdSend(p);
+    }
+}

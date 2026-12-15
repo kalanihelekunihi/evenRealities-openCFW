@@ -34650,7 +34650,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, and completion"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, and disconnect"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45755,6 +45755,14 @@
     [
      "void hciCmdSend(uint8_t *pData)\n{",
      "#if 0 /* opencfw G2: keep - hciCmdSend is provided by the product/hand copy, not this pinned body */\nvoid hciCmdSend(uint8_t *pData)\n{"
+    ],
+    [
+     "  }\n}\n\n/*************************************************************************************************/\n/*!\n *  \\brief  HCI LE add device white list command.",
+     "  }\n}\n#endif /* opencfw G2: end of excluded HciDisconnectCmd */\n\n/*************************************************************************************************/\n/*!\n *  \\brief  HCI LE add device white list command."
+    ],
+    [
+     "void HciDisconnectCmd(uint16_t handle, uint8_t reason)\n{",
+     "#if 0 /* opencfw G2: keep - HciDisconnectCmd is provided by the product/hand copy, not this pinned body */\nvoid HciDisconnectCmd(uint16_t handle, uint8_t reason)\n{"
     ],
     [
      "  return p;\n}",

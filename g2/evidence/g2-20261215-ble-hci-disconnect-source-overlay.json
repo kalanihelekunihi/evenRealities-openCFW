@@ -1,0 +1,134 @@
+{
+  "schema": "g2-ble-hci-disconnect-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "99578c9ac268ef6f7637a5b94244c189e52386afccaa15ffbcad23909a3258a0",
+  "provider": {
+    "symbol": "HciDisconnectCmd",
+    "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+    "source_sha256": "99578c9ac268ef6f7637a5b94244c189e52386afccaa15ffbcad23909a3258a0",
+    "address": "0x52af10",
+    "bytes": 32,
+    "stock_span_bytes": 48,
+    "stock_sha256": "98bd0f79f9d9ccd3a5e1a7445ca58d712b3208169675d12acfe343acdb8ef568",
+    "source_region_sha256": "6fef4a2eaffae24cae59b05556314da4b72ef4351dbce6574a81073fda2f3e8e",
+    "stock_bindings": {
+      "hciCmdAlloc": "0x52ae38",
+      "hciCmdSend": "0x52ae5e"
+    },
+    "compile_command": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-Os",
+      "-fno-optimize-sibling-calls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-asynchronous-unwind-tables",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q5576r7m/ble-hci-disconnect.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q5576r7m/ble-hci-disconnect-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q5576r7m/ble-hci-disconnect-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-q5576r7m/ble-hci-disconnect.o",
+      "--defsym=hciCmdAlloc=0x52ae38",
+      "--defsym=hciCmdSend=0x52ae5e"
+    ]
+  },
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-disconnect/overlay-report.json",
+  "tracked_overlay_report_sha256": "bc0b37a893a351a5686cf18324a8a19b564c8573446373dd3da9f6f02f73e985",
+  "direct_simulator": {
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-disconnect-null-prior.log",
+        "sha256": "1014b19ceb872539938de09ba6413eb54816ce9813a68fbe67a304aad513a76a",
+        "events": [
+          "('HCI_DISCONNECT_ALLOC', 1030, 3)",
+          "('HCI_DISCONNECT_RETURN', 238, 238, 238)"
+        ]
+      },
+      "candidate": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-disconnect-null-candidate.log",
+        "sha256": "8c8555a716142e623a96e782be27ddab0b03888b5ad746aa19a4d57d2149d048",
+        "events": [
+          "('HCI_DISCONNECT_ALLOC', 1030, 3)",
+          "('HCI_DISCONNECT_RETURN', 238, 238, 238)"
+        ]
+      }
+    },
+    "success": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-disconnect-success-prior.log",
+        "sha256": "f9ff68d9e9edec5e58ee728d8f0ebaabe200169cce9a0a06135138d376d05b04",
+        "events": [
+          "('HCI_DISCONNECT_ALLOC', 1030, 3)",
+          "('HCI_DISCONNECT_SEND', 537362176, 52, 18, 5)",
+          "('HCI_DISCONNECT_RETURN', 52, 18, 5)"
+        ]
+      },
+      "candidate": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-disconnect-success-candidate.log",
+        "sha256": "306985d51ddef60fb1bdafb4a960842494cd653e6e80606e9d7b3305e4e5f94a",
+        "events": [
+          "('HCI_DISCONNECT_ALLOC', 1030, 3)",
+          "('HCI_DISCONNECT_SEND', 537362176, 52, 18, 5)",
+          "('HCI_DISCONNECT_RETURN', 52, 18, 5)"
+        ]
+      }
+    }
+  },
+  "four_second_boot": {
+    "fixture": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-disconnect-tracked-display.resc",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-disconnect-tracked-display-4s.log",
+    "log_sha256": "d0dfe5d9ea2168c0d08382bd015edf1b4e01bd7d34c306ac3c867d61bd7533a7",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_hashes": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_status": "0x020CE005",
+    "fatal": false
+  },
+  "regression": {
+    "prior_mainapp_sha256": "30364b0d2ac24a837b0a4eb84a561802130740986b37c514568cd27d5a3ae2c7",
+    "candidate_mainapp_sha256": "4bb163172a4ad4dd482d4da3fb0f5a1600ec8735822b8452f9826ec59871b35f",
+    "changed_mainapp_bytes": 24,
+    "changed_only_in_provider_body": true,
+    "tracked_equals_tested_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4907, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-disconnect-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "7da215b22a8ce5959d7c351f34e0361de7ac56f02d29322d68446c4d64161107",
+    "full_source_report": "build/sources-hci-disconnect-20261215/report.json",
+    "full_source_report_sha256": "c82795eff0ea72ba7c99cafde90aad48ff4d1241c7c268af0a31ef20ba029b29",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, zero known failures or duplicate strong symbols; manifests unchanged"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 17002,
+    "apollo_main_binary_pull_through_bytes": 2852524,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The 16 trailing stock bytes after the disconnect return remain present and unreachable through its entry.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}
