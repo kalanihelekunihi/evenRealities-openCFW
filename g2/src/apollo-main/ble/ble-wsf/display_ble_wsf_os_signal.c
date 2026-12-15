@@ -7,6 +7,7 @@
 extern void *audio_wsf_event_group; /* selected WsfOsInit BSS, native 0x20074ef0 */
 extern int32_t xPortIsInsideInterrupt(void); /* upstream FreeRTOS port, 0x442228 */
 extern void vPortYield(void); /* upstream FreeRTOS port, 0x4420bc */
+extern volatile uint32_t g2_wsf_nvic_icsr; /* NVIC ICSR, 0xe000ed04 */
 extern int32_t xEventGroupSetBitsFromISR(void *,uint32_t,int32_t *); /* selected 0x47ee4a */
 extern uint32_t xEventGroupSetBits(void *,uint32_t); /* selected 0x47ed76 */
 void WsfSetOsSpecificEvent(void) {
@@ -15,7 +16,7 @@ void WsfSetOsSpecificEvent(void) {
     if(xPortIsInsideInterrupt()==1) {
         int32_t higher_priority_woken=0;
         if(xEventGroupSetBitsFromISR(handle,1u,&higher_priority_woken)!=0 && higher_priority_woken!=0)
-            *(volatile uint32_t *)(uintptr_t)0xe000ed04u=0x10000000u;
+            g2_wsf_nvic_icsr=0x10000000u;
     } else if(xEventGroupSetBits(handle,1u)!=0u) {
         vPortYield();
     }

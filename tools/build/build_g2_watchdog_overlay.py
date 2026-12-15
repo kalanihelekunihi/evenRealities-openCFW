@@ -1062,6 +1062,20 @@ BLE_WSF_TASK_SET_READY_BINDINGS = {
     "WsfSetOsSpecificEvent": 0x52B8D8,
     "audio_wsf_task_state": 0x20073230,
 }
+BLE_WSF_OS_EVENT_SOURCE = Path("g2/src/apollo-main/ble/ble-wsf/display_ble_wsf_os_signal.c")
+BLE_WSF_OS_EVENT_ADDRESS = 0x52B8D8
+BLE_WSF_OS_EVENT_CODE_SIZE = 68
+BLE_WSF_OS_EVENT_STOCK_SIZE = 70
+BLE_WSF_OS_EVENT_GROUP_POOL = 0x52BABC
+BLE_WSF_OS_EVENT_NVIC_POOL = 0x52BAC0
+BLE_WSF_OS_EVENT_BINDINGS = {
+    "xPortIsInsideInterrupt": 0x442228,
+    "xEventGroupSetBitsFromISR": 0x47EE4A,
+    "xEventGroupSetBits": 0x47ED76,
+    "vPortYield": 0x4420BC,
+    "audio_wsf_event_group": 0x20074EF0,
+    "g2_wsf_nvic_icsr": 0xE000ED04,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1211,7 +1225,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_task_lock: bool = False,
           with_ble_wsf_cs: bool = False,
           with_ble_wsf_task_msg_queue: bool = False,
-          with_ble_wsf_task_set_ready: bool = False) -> None:
+          with_ble_wsf_task_set_ready: bool = False,
+          with_ble_wsf_os_event: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1482,6 +1497,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF task message queue requires the preceding critical section overlay")
     if with_ble_wsf_task_set_ready and not with_ble_wsf_task_msg_queue:
         raise ValueError("BLE WSF task ready requires the preceding message queue overlay")
+    if with_ble_wsf_os_event and not with_ble_wsf_task_set_ready:
+        raise ValueError("BLE WSF OS event requires the preceding task ready overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7874,6 +7891,81 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": ready_compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_os_event_receipt = None
+        if with_ble_wsf_os_event:
+            address = BLE_WSF_OS_EVENT_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_OS_EVENT_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF OS event is not stock-backed")
+            for pool, value in ((BLE_WSF_OS_EVENT_GROUP_POOL, 0x20074EF0),
+                                (BLE_WSF_OS_EVENT_NVIC_POOL, 0xE000ED04)):
+                pool_offset = WRAPPER_SIZE + pool - LOAD_ADDRESS
+                for payload in (stock, image):
+                    if struct.unpack_from("<I", payload, pool_offset)[0] != value:
+                        raise ValueError("BLE WSF OS event shared literal changed")
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_OS_EVENT_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("BLE WSF OS event source unit changed")
+            obj_event = stage / "ble-wsf-os-event.o"
+            event_compile_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                                     "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                     "-std=c11", "-ffreestanding", "-fno-builtin", "-Os",
+                                     "-fno-optimize-sibling-calls", "-ffunction-sections",
+                                     "-fdata-sections", "-fshort-enums", "-c",
+                                     str(ROOT / BLE_WSF_OS_EVENT_SOURCE), "-o", str(obj_event)]
+            with (stage / "ble-wsf-os-event-compile.log").open("w") as log:
+                subprocess.run(event_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_event)
+                       if item["symbol"] == "WsfSetOsSpecificEvent"]
+            if len(matches) != 1:
+                raise ValueError("BLE WSF OS event source symbol changed")
+            candidate = matches[0]
+            if (candidate["size"] != 76 or candidate["content_ranges"] != [
+                    {"start": 0, "end": 68, "kind": "code"},
+                    {"start": 68, "end": 76, "kind": "data"}] or
+                    set(candidate["relocation_symbols"]) !=
+                    set(BLE_WSF_OS_EVENT_BINDINGS)):
+                raise ValueError("BLE WSF OS event code layout changed")
+            linked, link_command = link_function(
+                obj_event, candidate, address, BLE_WSF_OS_EVENT_BINDINGS,
+                stage / "ble-wsf-os-event-linked")
+            if (len(linked) != 76 or linked[:2] != b"\x10\x4b" or
+                    linked[40:42] != b"\x07\x4b"):
+                raise ValueError("BLE WSF OS event linked literal loads changed")
+            body = bytearray(linked[:BLE_WSF_OS_EVENT_CODE_SIZE])
+            for instruction_offset, pool, register in (
+                    (0, BLE_WSF_OS_EVENT_GROUP_POOL, 3),
+                    (40, BLE_WSF_OS_EVENT_NVIC_POOL, 3)):
+                pc = (address + instruction_offset + 4) & ~3
+                displacement = pool - pc
+                if displacement < 0 or displacement > 1020 or displacement % 4:
+                    raise ValueError("BLE WSF OS event literal out of range")
+                body[instruction_offset:instruction_offset + 2] = struct.pack(
+                    "<H", 0x4800 | (register << 8) | (displacement // 4))
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "ble-wsf-os-event-provider.bin").write_bytes(body)
+            ble_wsf_os_event_receipt = {
+                "symbol": "WsfSetOsSpecificEvent",
+                "source": str(BLE_WSF_OS_EVENT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_OS_EVENT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(body),
+                "stock_span_bytes": BLE_WSF_OS_EVENT_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_OS_EVENT_STOCK_SIZE]),
+                "source_region_sha256": digest(body),
+                "shared_literal_pools": [hex(BLE_WSF_OS_EVENT_GROUP_POOL),
+                                         hex(BLE_WSF_OS_EVENT_NVIC_POOL)],
+                "stock_bindings": {key: hex(value) for key, value in
+                                   BLE_WSF_OS_EVENT_BINDINGS.items()},
+                "compile_command": event_compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -8052,6 +8144,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_cs_providers": ble_wsf_cs_receipts,
             "ble_wsf_task_msg_queue_provider": ble_wsf_task_msg_queue_receipt,
             "ble_wsf_task_set_ready_provider": ble_wsf_task_set_ready_receipt,
+            "ble_wsf_os_event_provider": ble_wsf_os_event_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8338,6 +8431,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF task message queue")
     parser.add_argument("--with-ble-wsf-task-set-ready", action="store_true",
                         help="also replace BLE WSF task ready-bit setter")
+    parser.add_argument("--with-ble-wsf-os-event", action="store_true",
+                        help="also replace BLE WSF OS event wake path")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8401,4 +8496,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_queue_count, args.with_ble_wsf_os_next,
           args.with_ble_wsf_msg_deq_peek, args.with_ble_wsf_os_ready,
           args.with_ble_wsf_task_lock, args.with_ble_wsf_cs,
-          args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready)
+          args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready,
+          args.with_ble_wsf_os_event)
