@@ -1,0 +1,136 @@
+{
+  "schema": "g2-ble-hci-le-encrypt-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "ef8e5587ea59b4e493763a59e02eb0c2db9d2205762311b93e244cd787272183",
+  "provider": {
+    "symbol": "HciLeEncryptCmd",
+    "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+    "source_sha256": "ef8e5587ea59b4e493763a59e02eb0c2db9d2205762311b93e244cd787272183",
+    "address": "0x52b266",
+    "bytes": 50,
+    "stock_span_bytes": 62,
+    "stock_sha256": "781553d0d7c2121036d163dd2d210c41ae350fcdc70c9b679b1088838570e369",
+    "source_region_sha256": "1ef5e895c554ab3c39c715176a299326fa2dd5b9d35160ee3168f08f34832ebf",
+    "stock_bindings": {
+      "hciCmdAlloc": "0x52ae38",
+      "hciCmdSend": "0x52ae5e",
+      "memcpy": "0x439be4"
+    },
+    "compile_command": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-Os",
+      "-fno-optimize-sibling-calls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-asynchronous-unwind-tables",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qb4ad7gy/ble-hci-le-encrypt.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qb4ad7gy/ble-hci-le-encrypt-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qb4ad7gy/ble-hci-le-encrypt-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qb4ad7gy/ble-hci-le-encrypt.o",
+      "--defsym=hciCmdAlloc=0x52ae38",
+      "--defsym=hciCmdSend=0x52ae5e",
+      "--defsym=memcpy=0x439be4"
+    ]
+  },
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-le-encrypt/overlay-report.json",
+  "tracked_overlay_report_sha256": "1a302bdfcd95aa490bf5d08765566d5b2348cd516721dff37b515f8f7e4d86da",
+  "direct_simulator": {
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-le-encrypt-null-prior.log",
+        "sha256": "5d2cc09016b433faaa89a9353acbc58d2f8ad30f7fad28ec912a28c58b54c899",
+        "events": [
+          "('HCI_ENCRYPT_ALLOC', 8215, 32)",
+          "('HCI_ENCRYPT_RETURN', [238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-le-encrypt-null-tracked.log",
+        "sha256": "cfc0283c2335094da6de90652e618eec2b7cffe7f3a2f9a9e912e2cf04a308f6",
+        "events": [
+          "('HCI_ENCRYPT_ALLOC', 8215, 32)",
+          "('HCI_ENCRYPT_RETURN', [238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      }
+    },
+    "success": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-le-encrypt-success-prior.log",
+        "sha256": "f5130a5ef9c7dcbabd9d26eead8465d79ce2ffaab6e0a5a5a897b32f26faca5b",
+        "events": [
+          "('HCI_ENCRYPT_ALLOC', 8215, 32)",
+          "('HCI_ENCRYPT_SEND', 537362176, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31])",
+          "('HCI_ENCRYPT_RETURN', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-le-encrypt-success-tracked.log",
+        "sha256": "9001e344c00839089d1d9efe2f4cf6780137f18ed09b3ee352ba43e227dc64fe",
+        "events": [
+          "('HCI_ENCRYPT_ALLOC', 8215, 32)",
+          "('HCI_ENCRYPT_SEND', 537362176, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31])",
+          "('HCI_ENCRYPT_RETURN', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31])"
+        ]
+      }
+    }
+  },
+  "four_second_boot": {
+    "fixture": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-le-encrypt-tracked-display.resc",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-le-encrypt-tracked-display-4s.log",
+    "log_sha256": "5b03c764cec367b600e657787ecdc1452e12482a933538757d4cf5af0263353a",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_hashes": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_status": "0x020CE005",
+    "fatal": false
+  },
+  "regression": {
+    "prior_mainapp_sha256": "34029b0c1f789f28913d240aa855b899adac6057b96a63cd09648c1601e56817",
+    "candidate_mainapp_sha256": "edb88d9e374d92a9897d14ece7ba8bf2c6ed402ced8a3fc70b9af130a2a7b31e",
+    "changed_mainapp_bytes": 49,
+    "changed_only_in_crc_and_provider_body": true,
+    "tracked_provider_equals_tested_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-le-encrypt-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "97f1254b2df34362adec2b88d7645133cbc1705f201239b9390f20004a5bfffd",
+    "full_source_report": "build/sources-hci-le-encrypt-20261215/report.json",
+    "full_source_report_sha256": "7f9702596258388f6c78c1ef63ac6f44b0ce3bf7c986f338e475f89b468c3133",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, zero known failures or duplicate strong symbols; manifests unchanged; current source hash"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 17194,
+    "apollo_main_binary_pull_through_bytes": 2852332,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The 12 trailing stock bytes after the encrypt return remain present and unreachable through its entry.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

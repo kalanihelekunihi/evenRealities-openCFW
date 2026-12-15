@@ -1268,6 +1268,9 @@ BLE_HCI_READ_P256_STOCK_SIZE = 26
 BLE_HCI_READ_MAX_DATA_LEN_ADDRESS = 0x52B24C
 BLE_HCI_READ_MAX_DATA_LEN_CODE_SIZE = 20
 BLE_HCI_READ_MAX_DATA_LEN_STOCK_SIZE = 26
+BLE_HCI_LE_ENCRYPT_ADDRESS = 0x52B266
+BLE_HCI_LE_ENCRYPT_CODE_SIZE = 50
+BLE_HCI_LE_ENCRYPT_STOCK_SIZE = 62
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1437,7 +1440,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_disconnect: bool = False,
           with_ble_hci_cmd_send: bool = False,
           with_ble_hci_read_p256: bool = False,
-          with_ble_hci_read_max_data_len: bool = False) -> None:
+          with_ble_hci_read_max_data_len: bool = False,
+          with_ble_hci_le_encrypt: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1748,6 +1752,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI P256 read requires the preceding command send overlay")
     if with_ble_hci_read_max_data_len and not with_ble_hci_read_p256:
         raise ValueError("BLE HCI maximum data length read requires the preceding P256 read overlay")
+    if with_ble_hci_le_encrypt and not with_ble_hci_read_max_data_len:
+        raise ValueError("BLE HCI encrypt requires the preceding maximum data length read overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -9705,6 +9711,72 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": max_data_len_compile_command,
                 "link_command": max_data_len_link_command,
             }
+        ble_hci_le_encrypt_receipt = None
+        if with_ble_hci_le_encrypt:
+            address = BLE_HCI_LE_ENCRYPT_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_HCI_LE_ENCRYPT_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE HCI encrypt is not stock-backed")
+            obj_encrypt = stage / "ble-hci-le-encrypt.o"
+            encrypt_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                "-fno-optimize-sibling-calls", "-ffunction-sections", "-fdata-sections",
+                "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_CMD_INIT_SOURCE), "-o", str(obj_encrypt),
+            ]
+            with (stage / "ble-hci-le-encrypt-compile.log").open("w") as log:
+                subprocess.run(encrypt_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            encrypt_link_dir = stage / "ble-hci-le-encrypt-linked"
+            encrypt_link_dir.mkdir()
+            encrypt_script = encrypt_link_dir / "layout.ld"
+            encrypt_script.write_text(
+                f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                "{ *(.text.HciLeEncryptCmd) } /DISCARD/ : { *(*) } }\n")
+            encrypt_elf = encrypt_link_dir / "provider.elf"
+            encrypt_bindings = {
+                "hciCmdAlloc": BLE_HCI_CMD_ALLOC_ADDRESS,
+                "hciCmdSend": BLE_HCI_CMD_SEND_ADDRESS,
+                "memcpy": 0x439BE4,
+            }
+            encrypt_link_command = [
+                "arm-none-eabi-ld", "-T", str(encrypt_script),
+                "-o", str(encrypt_elf), str(obj_encrypt),
+                *(f"--defsym={symbol}=0x{value:x}"
+                  for symbol, value in encrypt_bindings.items()),
+            ]
+            with (encrypt_link_dir / "link.log").open("w") as log:
+                subprocess.run(encrypt_link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            encrypt_output = encrypt_link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={encrypt_output}", str(encrypt_elf)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            encrypt_body = encrypt_output.read_bytes()
+            if (len(encrypt_body) != BLE_HCI_LE_ENCRYPT_CODE_SIZE or
+                    struct.unpack_from("<H", encrypt_body, 0)[0] != 0xB570 or
+                    struct.unpack_from("<H", encrypt_body, len(encrypt_body) - 2)[0] != 0xBD70):
+                raise ValueError("BLE HCI encrypt compiled layout changed")
+            image[offset:offset + len(encrypt_body)] = encrypt_body
+            providers.append((offset, len(encrypt_body)))
+            (stage / "ble-hci-le-encrypt-provider.bin").write_bytes(encrypt_body)
+            ble_hci_le_encrypt_receipt = {
+                "symbol": "HciLeEncryptCmd", "source": str(BLE_HCI_CMD_INIT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_HCI_CMD_INIT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(encrypt_body),
+                "stock_span_bytes": BLE_HCI_LE_ENCRYPT_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_HCI_LE_ENCRYPT_STOCK_SIZE]),
+                "source_region_sha256": digest(encrypt_body),
+                "stock_bindings": {key: hex(value) for key, value in encrypt_bindings.items()},
+                "compile_command": encrypt_compile_command,
+                "link_command": encrypt_link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -9904,6 +9976,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_cmd_send_provider": ble_hci_cmd_send_receipt,
             "ble_hci_read_p256_provider": ble_hci_read_p256_receipt,
             "ble_hci_read_max_data_len_provider": ble_hci_read_max_data_len_receipt,
+            "ble_hci_le_encrypt_provider": ble_hci_le_encrypt_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -10230,6 +10303,8 @@ if __name__ == "__main__":
                         help="also replace BLE HCI local P256 public key read command")
     parser.add_argument("--with-ble-hci-read-max-data-len", action="store_true",
                         help="also replace BLE HCI maximum data length read command")
+    parser.add_argument("--with-ble-hci-le-encrypt", action="store_true",
+                        help="also replace BLE HCI LE encrypt command")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -10303,4 +10378,5 @@ if __name__ == "__main__":
           args.with_ble_hci_reset_suite, args.with_ble_hci_cmd_init,
           args.with_ble_hci_cmd_recv_cmpl, args.with_ble_hci_cmd_alloc,
           args.with_ble_hci_disconnect, args.with_ble_hci_cmd_send,
-          args.with_ble_hci_read_p256, args.with_ble_hci_read_max_data_len)
+          args.with_ble_hci_read_p256, args.with_ble_hci_read_max_data_len,
+          args.with_ble_hci_le_encrypt)

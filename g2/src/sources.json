@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, and LE read commands"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, and encrypt commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45795,6 +45795,14 @@
     [
      "void HciLeReadMaxDataLen(void)\n{",
      "#if 0 /* opencfw G2: keep - HciLeReadMaxDataLen is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadMaxDataLen(void)\n{"
+    ],
+    [
+     "memcpy(p, pData, HCI_ENCRYPT_DATA_LEN);\n    hciCmdSend(pBuf);\n  }\n}",
+     "memcpy(p, pData, HCI_ENCRYPT_DATA_LEN);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeEncryptCmd */"
+    ],
+    [
+     "void HciLeEncryptCmd(uint8_t *pKey, uint8_t *pData)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeEncryptCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeEncryptCmd(uint8_t *pKey, uint8_t *pData)\n{"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

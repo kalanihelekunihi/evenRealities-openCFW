@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stddef.h>
 
 extern uint8_t audio_ble_hci_cmd_state_20073a90[];
 extern void *WsfMsgAlloc(uint16_t len);
@@ -99,4 +100,17 @@ void HciLeReadMaxDataLen(void)
     uint8_t *p = hciCmdAlloc(0x202fu, 0u);
 
     if (p != 0) hciCmdSend(p);
+}
+
+extern void *memcpy(void *dst, const void *src, size_t len);
+
+void HciLeEncryptCmd(const uint8_t *key, const uint8_t *data)
+{
+    uint8_t *p = hciCmdAlloc(0x2017u, 32u);
+
+    if (p != 0) {
+        memcpy(p + 3u, key, 16u);
+        memcpy(p + 19u, data, 16u);
+        hciCmdSend(p);
+    }
 }
