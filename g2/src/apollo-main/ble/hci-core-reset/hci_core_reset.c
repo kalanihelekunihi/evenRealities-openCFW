@@ -102,10 +102,10 @@ void HciResetSequence(void)
 void hciClearCmdQueue(void)
 {
     uint8_t *cmd = audio_ble_hci_cmd_state_20073a90;
-    uint8_t handler_id;
+    uint32_t handler_id;
     uint8_t *buf;
 
-    while ((buf = WsfMsgDeq(cmd + 0x10u, &handler_id)) != NULL)
+    while ((buf = WsfMsgDeq(cmd + 0x10u, (uint8_t *)&handler_id)) != NULL)
         WsfMsgFree(buf);
     cmd[0x1au] = 1u;
 }

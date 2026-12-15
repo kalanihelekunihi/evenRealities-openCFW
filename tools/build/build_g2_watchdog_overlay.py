@@ -1218,6 +1218,30 @@ BLE_HCI_CORE_SETTERS = (
      0x52ACD6, 32, 46, 0x52AE1C, 0x20000028,
      "audio_ble_hci_le_supported_features", 0x4B07),
 )
+BLE_HCI_RESET_SUITE_SOURCE = Path("g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c")
+BLE_HCI_RESET_SUITE = (
+    ("HciResetSequence", 0x52AC6A, 88, 100,
+     ((2, 0, 0x4815, 0x52AE18, 0x20073870),
+      (0x16, 4, 0x4C11, 0x52AE14, 0x20071478),
+      (0x44, 3, 0x4B04, 0x52AE18, 0x20073870)),
+     {"audio_ble_hci_stack_state_20073870": 0x20073870,
+      "audio_ble_hci_controller_state_20071478": 0x20071478,
+      "WsfMsgDeq": 0x4BF9EC, "WsfMsgFree": 0x4BF9B0,
+      "audio_ble_hci_tx_ready": 0x52A79E,
+      "hciCoreResetStart": 0x569B4A}),
+    ("hciClearCmdQueue", 0x52B664, 28, 30,
+     ((2, 0, 0x4806, 0x52B6B0, 0x20073AA0),
+      (0x0E, 3, 0x4B04, 0x52B6B4, 0x20073A90)),
+     {"audio_ble_hci_cmd_state_20073a90": 0x20073A90,
+      "WsfMsgDeq": 0x4BF9EC, "WsfMsgFree": 0x4BF9B0}),
+    ("HciResetCmd", 0x52B682, 40, 44,
+     ((8, 3, 0x4B07, 0x52B6B8, 0x20073870),),
+     {"audio_ble_hci_stack_state_20073870": 0x20073870,
+      "hciClearCmdQueue": 0x52B664,
+      "hciCmdAlloc": 0x52AE38, "hciCmdSend": 0x52AE5E}),
+    ("hciCoreResetStart", 0x569B4A, 12, 12, (),
+     {"HciResetCmd": 0x52B682, "HciVscUpdateBDAddress": 0x4B4D08}),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1379,7 +1403,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_timer_start_stop: bool = False,
           with_ble_wsf_timer_remove: bool = False,
           with_ble_wsf_timer_insert: bool = False,
-          with_ble_hci_core_setters: bool = False) -> None:
+          with_ble_hci_core_setters: bool = False,
+          with_ble_hci_reset_suite: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1674,6 +1699,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF timer insert requires the preceding remove overlay")
     if with_ble_hci_core_setters and not with_ble_wsf_timer_insert:
         raise ValueError("BLE HCI core setters require the preceding timer insert overlay")
+    if with_ble_hci_reset_suite and not with_ble_hci_core_setters:
+        raise ValueError("BLE HCI reset suite requires the preceding core setter overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -9031,6 +9058,77 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": compile_command,
                     "link_command": link_command,
                 })
+        ble_hci_reset_suite_receipts = []
+        if with_ble_hci_reset_suite:
+            obj_reset = stage / "ble-hci-reset-suite.o"
+            reset_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                "-fno-optimize-sibling-calls", "-ffunction-sections",
+                "-fdata-sections", "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_RESET_SUITE_SOURCE), "-o", str(obj_reset)]
+            with (stage / "ble-hci-reset-suite-compile.log").open("w") as log:
+                subprocess.run(reset_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for symbol, address, size, stock_span, literal_loads, bindings in BLE_HCI_RESET_SUITE:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_span <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"BLE HCI {symbol} is not stock-backed")
+                link_dir = stage / f"ble-hci-{symbol}-linked"
+                link_dir.mkdir()
+                script = link_dir / "layout.ld"
+                script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                                  f"{{ *(.text.{symbol}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                elf = link_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(elf),
+                                str(obj_reset),
+                                *[f"--defsym={key}=0x{value:x}" for key, value in
+                                  sorted(bindings.items())]]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                output_file = link_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={output_file}", str(elf)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                linked = output_file.read_bytes()
+                expected_size = size + 4 * len({item[3] for item in literal_loads})
+                if len(linked) != expected_size:
+                    raise ValueError(f"BLE HCI {symbol} compiled size changed")
+                body = bytearray(linked[:size])
+                for instruction_offset, register, original_opcode, pool, expected in literal_loads:
+                    if struct.unpack_from("<H", body, instruction_offset)[0] != original_opcode:
+                        raise ValueError(f"BLE HCI {symbol} literal load changed")
+                    pool_offset = WRAPPER_SIZE + pool - LOAD_ADDRESS
+                    for payload in (stock, image):
+                        if struct.unpack_from("<I", payload, pool_offset)[0] != expected:
+                            raise ValueError(f"BLE HCI {symbol} stock pool changed")
+                    pc = (address + instruction_offset + 4) & ~3
+                    displacement = pool - pc
+                    if displacement < 0 or displacement > 1020 or displacement % 4:
+                        raise ValueError(f"BLE HCI {symbol} literal out of range")
+                    struct.pack_into("<H", body, instruction_offset,
+                                     0x4800 | register << 8 | displacement // 4)
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                (stage / f"ble-hci-{symbol}-provider.bin").write_bytes(body)
+                ble_hci_reset_suite_receipts.append({
+                    "symbol": symbol, "source": str(BLE_HCI_RESET_SUITE_SOURCE),
+                    "source_sha256": digest((ROOT / BLE_HCI_RESET_SUITE_SOURCE).read_bytes()),
+                    "address": hex(address), "bytes": size,
+                    "stock_span_bytes": stock_span,
+                    "stock_sha256": digest(stock[offset:offset + stock_span]),
+                    "source_region_sha256": digest(body),
+                    "shared_literal_pool": sorted({hex(item[3]) for item in literal_loads}),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": reset_compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -9221,6 +9319,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_timer_remove_provider": ble_wsf_timer_remove_receipt,
             "ble_wsf_timer_insert_provider": ble_wsf_timer_insert_receipt,
             "ble_hci_core_setter_providers": ble_hci_core_setter_receipts,
+            "ble_hci_reset_suite_providers": ble_hci_reset_suite_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -9531,6 +9630,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF timer list insertion")
     parser.add_argument("--with-ble-hci-core-setters", action="store_true",
                         help="also replace BLE HCI core receive limit and feature setters")
+    parser.add_argument("--with-ble-hci-reset-suite", action="store_true",
+                        help="also replace BLE HCI reset sequence and command helpers")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -9600,4 +9701,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_dispatcher, args.with_ble_wsf_timer_interval,
           args.with_ble_wsf_timer_ticks, args.with_ble_wsf_timer_init,
           args.with_ble_wsf_timer_start_stop, args.with_ble_wsf_timer_remove,
-          args.with_ble_wsf_timer_insert, args.with_ble_hci_core_setters)
+          args.with_ble_wsf_timer_insert, args.with_ble_hci_core_setters,
+          args.with_ble_hci_reset_suite)
