@@ -144,3 +144,26 @@ void HciLeReadWhiteListSizeCmd(void)
     uint8_t *p = hciCmdAlloc(0x200fu, 0u);
     if (p != 0) hciCmdSend(p);
 }
+
+void HciLeLtkReqNegReplCmd(uint16_t handle)
+{
+    uint8_t *p = hciCmdAlloc(0x201bu, 2u);
+
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        hciCmdSend(p);
+    }
+}
+
+void HciLeLtkReqReplCmd(uint16_t handle, const uint8_t *key)
+{
+    uint8_t *p = hciCmdAlloc(0x201au, 18u);
+
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        memcpy(p + 5u, key, 16u);
+        hciCmdSend(p);
+    }
+}
