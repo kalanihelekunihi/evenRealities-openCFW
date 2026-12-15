@@ -1,0 +1,139 @@
+{
+  "schema": "g2-ble-hci-cmd-recv-cmpl-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "c1a83da5ebe02ae940264f79e5725e9267f20fea14d53b34a44c3dd3937e1ccd",
+  "provider": {
+    "symbol": "hciCmdRecvCmpl",
+    "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+    "source_sha256": "c1a83da5ebe02ae940264f79e5725e9267f20fea14d53b34a44c3dd3937e1ccd",
+    "address": "0x52aef8",
+    "bytes": 24,
+    "stock_span_bytes": 24,
+    "stock_sha256": "a00e10594b5032c6013380af3530b2c856cca2d9c306376558d986b023f005b5",
+    "source_region_sha256": "2146d4aa09e3196b7823ca04a67737e3f302b437d9c455a2a8678cf3956b834b",
+    "shared_literal_pool": "0x52b6b4",
+    "stock_bindings": {
+      "audio_ble_hci_cmd_state_20073a90": "0x20073a90",
+      "WsfTimerStop": "0x52a4d2",
+      "hciCmdSend": "0x52ae5e"
+    },
+    "compile_command": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O1",
+      "-fno-optimize-sibling-calls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-asynchronous-unwind-tables",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zwxw41ru/ble-hci-cmd-recv-cmpl.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zwxw41ru/ble-hci-cmd-recv-cmpl-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zwxw41ru/ble-hci-cmd-recv-cmpl-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-zwxw41ru/ble-hci-cmd-recv-cmpl.o",
+      "--defsym=audio_ble_hci_cmd_state_20073a90=0x20073a90",
+      "--defsym=WsfTimerStop=0x52a4d2",
+      "--defsym=hciCmdSend=0x52ae5e"
+    ]
+  },
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-cmd-recv-cmpl/overlay-report.json",
+  "tracked_overlay_report_sha256": "20230a2299e56182661e3714751462b61ec1ca4c9f52d6834d221476b295f265",
+  "direct_simulator": {
+    "0": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-cmd-recv-cmpl-0-prior.log",
+        "sha256": "37e42b1df538ec53816637e4444cff03b95e92e5057a3856e9fe025e2412355e",
+        "events": [
+          "('HCI_RECV_TIMER_STOP', 537344656)",
+          "('HCI_RECV_SEND', 0)",
+          "('HCI_RECV_RETURN', 1)"
+        ]
+      },
+      "candidate": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-cmd-recv-cmpl-0-candidate.log",
+        "sha256": "493ae7bb62a4988b5678c8f4d77641c05523c8c920996a3f5073b333f808c9cb",
+        "events": [
+          "('HCI_RECV_TIMER_STOP', 537344656)",
+          "('HCI_RECV_SEND', 0)",
+          "('HCI_RECV_RETURN', 1)"
+        ]
+      }
+    },
+    "255": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-cmd-recv-cmpl-255-prior.log",
+        "sha256": "26c52f9ce6a85886f81439429e42a2c9d555e9ad5e5bc53c48ad0e8c54bb8db3",
+        "events": [
+          "('HCI_RECV_TIMER_STOP', 537344656)",
+          "('HCI_RECV_SEND', 0)",
+          "('HCI_RECV_RETURN', 1)"
+        ]
+      },
+      "candidate": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-cmd-recv-cmpl-255-candidate.log",
+        "sha256": "2547b9a3fc2d87654de79200c04afd88fcc9f4807559e292a9a76e1d4ba230ee",
+        "events": [
+          "('HCI_RECV_TIMER_STOP', 537344656)",
+          "('HCI_RECV_SEND', 0)",
+          "('HCI_RECV_RETURN', 1)"
+        ]
+      }
+    }
+  },
+  "four_second_boot": {
+    "fixture": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-cmd-recv-cmpl-tracked-display.resc",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-cmd-recv-cmpl-tracked-display-4s.log",
+    "log_sha256": "d32150b78761e0b0effb2d09ad1a1dd62ffca7427ce2465726b05607383e30e9",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_hashes": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_status": "0x020CE005",
+    "fatal": false
+  },
+  "regression": {
+    "prior_mainapp_sha256": "8165f2582494c075ae931eef0b07f564a6ec681a40c2b5ec2f5c467a673f9301",
+    "candidate_mainapp_sha256": "fcdc8f4fab23ec5f59ea754b5709051a3196946b6a6cca8b937b5ae4540e483b",
+    "changed_mainapp_bytes": 3,
+    "changed_only_in_provider_body": true,
+    "tracked_equals_tested_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4907, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-cmd-recv-cmpl-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "7dbf5a3b48a04eab0f5cce742c0f48e7afde8c9861370a28fb945aa06c13c4bd",
+    "full_source_report": "pass: seven G2 and three R1 payloads; zero compile failures and duplicate strong symbols",
+    "full_source_report_path": "build/sources-hci-cmd-recv-cmpl-20261215/report.json",
+    "full_source_report_sha256": "25a8d021ac2cff3ff49551884ac280ce318ab4dede16471f89e368e6415ddf48"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 16944,
+    "apollo_main_binary_pull_through_bytes": 2852582,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The retained shared HCI state literal is value-checked before the C call body is relocated.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

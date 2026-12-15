@@ -1249,6 +1249,9 @@ BLE_HCI_CMD_INIT_STOCK_SIZE = 32
 BLE_HCI_CMD_INIT_STATE_ADDRESS = 0x20073A90
 BLE_HCI_CMD_TIMEOUT_ADDRESS = 0x52AEE6
 BLE_HCI_CMD_TIMEOUT_STOCK_SIZE = 18
+BLE_HCI_CMD_RECV_CMPL_ADDRESS = 0x52AEF8
+BLE_HCI_CMD_RECV_CMPL_STOCK_SIZE = 24
+BLE_HCI_CMD_RECV_CMPL_POOL = 0x52B6B4
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1412,7 +1415,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_timer_insert: bool = False,
           with_ble_hci_core_setters: bool = False,
           with_ble_hci_reset_suite: bool = False,
-          with_ble_hci_cmd_init: bool = False) -> None:
+          with_ble_hci_cmd_init: bool = False,
+          with_ble_hci_cmd_recv_cmpl: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1711,6 +1715,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI reset suite requires the preceding core setter overlay")
     if with_ble_hci_cmd_init and not with_ble_hci_reset_suite:
         raise ValueError("BLE HCI command init requires the preceding reset suite overlay")
+    if with_ble_hci_cmd_recv_cmpl and not with_ble_hci_cmd_init:
+        raise ValueError("BLE HCI command completion requires the preceding command init overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -9255,6 +9261,90 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": cmd_init_compile_command,
                 "link_command": timeout_link_command,
             }
+        ble_hci_cmd_recv_cmpl_receipt = None
+        if with_ble_hci_cmd_recv_cmpl:
+            address = BLE_HCI_CMD_RECV_CMPL_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_HCI_CMD_RECV_CMPL_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE HCI command completion is not stock-backed")
+            obj_recv = stage / "ble-hci-cmd-recv-cmpl.o"
+            recv_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-O1",
+                "-fno-optimize-sibling-calls", "-ffunction-sections", "-fdata-sections",
+                "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_CMD_INIT_SOURCE), "-o", str(obj_recv),
+            ]
+            with (stage / "ble-hci-cmd-recv-cmpl-compile.log").open("w") as log:
+                subprocess.run(recv_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            recv_link_dir = stage / "ble-hci-cmd-recv-cmpl-linked"
+            recv_link_dir.mkdir()
+            recv_script = recv_link_dir / "layout.ld"
+            # Link two bytes after the real entry: removing the compiler's
+            # local literal adds a four-byte shared-pool load at the entry.
+            recv_script.write_text(
+                f"SECTIONS {{ .provider 0x{address + 2:x} : SUBALIGN(2) "
+                "{ *(.text.hciCmdRecvCmpl) } /DISCARD/ : { *(*) } }\n")
+            recv_elf = recv_link_dir / "provider.elf"
+            recv_bindings = {
+                "audio_ble_hci_cmd_state_20073a90": BLE_HCI_CMD_INIT_STATE_ADDRESS,
+                "WsfTimerStop": 0x52A4D2,
+                "hciCmdSend": 0x52AE5E,
+            }
+            recv_link_command = [
+                "arm-none-eabi-ld", "-T", str(recv_script), "-o", str(recv_elf),
+                str(obj_recv),
+                *(f"--defsym={symbol}=0x{value:x}"
+                  for symbol, value in recv_bindings.items()),
+            ]
+            with (recv_link_dir / "link.log").open("w") as log:
+                subprocess.run(recv_link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            recv_output = recv_link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={recv_output}", str(recv_elf)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            recv_linked = recv_output.read_bytes()
+            if (len(recv_linked) != 28 or
+                    struct.unpack_from("<HHH", recv_linked, 0) !=
+                    (0xB510, 0x4C05, 0x4620) or
+                    struct.unpack_from("<H", recv_linked, 20)[0] != 0xBD10):
+                raise ValueError("BLE HCI command completion compiled layout changed")
+            pool = BLE_HCI_CMD_RECV_CMPL_POOL
+            pool_offset = WRAPPER_SIZE + pool - LOAD_ADDRESS
+            for payload in (stock, image):
+                if struct.unpack_from("<I", payload, pool_offset)[0] != BLE_HCI_CMD_INIT_STATE_ADDRESS:
+                    raise ValueError("BLE HCI command completion shared literal changed")
+            pc = (address + 2 + 4) & ~3
+            displacement = pool - pc
+            if displacement < 0 or displacement > 4095:
+                raise ValueError("BLE HCI command completion literal out of range")
+            recv_body = (recv_linked[:2] +
+                         struct.pack("<HH", 0xF8DF, (4 << 12) | displacement) +
+                         recv_linked[4:22])
+            if len(recv_body) != BLE_HCI_CMD_RECV_CMPL_STOCK_SIZE:
+                raise ValueError("BLE HCI command completion exceeds stock span")
+            image[offset:offset + len(recv_body)] = recv_body
+            providers.append((offset, len(recv_body)))
+            (stage / "ble-hci-cmd-recv-cmpl-provider.bin").write_bytes(recv_body)
+            ble_hci_cmd_recv_cmpl_receipt = {
+                "symbol": "hciCmdRecvCmpl", "source": str(BLE_HCI_CMD_INIT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_HCI_CMD_INIT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(recv_body),
+                "stock_span_bytes": BLE_HCI_CMD_RECV_CMPL_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(recv_body)]),
+                "source_region_sha256": digest(recv_body),
+                "shared_literal_pool": hex(pool),
+                "stock_bindings": {key: hex(value) for key, value in recv_bindings.items()},
+                "compile_command": recv_compile_command,
+                "link_command": recv_link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -9448,6 +9538,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_reset_suite_providers": ble_hci_reset_suite_receipts,
             "ble_hci_cmd_init_provider": ble_hci_cmd_init_receipt,
             "ble_hci_cmd_timeout_provider": ble_hci_cmd_timeout_receipt,
+            "ble_hci_cmd_recv_cmpl_provider": ble_hci_cmd_recv_cmpl_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -9762,6 +9853,8 @@ if __name__ == "__main__":
                         help="also replace BLE HCI reset sequence and command helpers")
     parser.add_argument("--with-ble-hci-cmd-init", action="store_true",
                         help="also replace BLE HCI command initialization and timeout")
+    parser.add_argument("--with-ble-hci-cmd-recv-cmpl", action="store_true",
+                        help="also replace BLE HCI command completion")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -9832,4 +9925,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_timer_ticks, args.with_ble_wsf_timer_init,
           args.with_ble_wsf_timer_start_stop, args.with_ble_wsf_timer_remove,
           args.with_ble_wsf_timer_insert, args.with_ble_hci_core_setters,
-          args.with_ble_hci_reset_suite, args.with_ble_hci_cmd_init)
+          args.with_ble_hci_reset_suite, args.with_ble_hci_cmd_init,
+          args.with_ble_hci_cmd_recv_cmpl)

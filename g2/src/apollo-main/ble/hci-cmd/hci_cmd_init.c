@@ -25,3 +25,16 @@ void hciCmdTimeout(void)
     HciDrvRadioBoot(0u);
     DmDevReset();
 }
+
+extern void WsfTimerStop(void *timer);
+extern void hciCmdSend(void *message);
+
+void hciCmdRecvCmpl(uint8_t numCmdPkts)
+{
+    (void)numCmdPkts;
+    uint8_t *cmd = audio_ble_hci_cmd_state_20073a90;
+
+    WsfTimerStop(cmd);
+    cmd[0x1au] = 1u;
+    hciCmdSend(0);
+}
