@@ -34645,6 +34645,14 @@
    "origin": "reconstructed 2026-10-21 from 2.2.6.10 pseudocode + disassembly"
   },
   {
+   "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-2",
+   "role": "candidate",
+   "origin": "reconstructed from locked 2.2.6.10 hciCmdInit and hciCmdTimeout"
+  },
+  {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
@@ -45747,6 +45755,14 @@
     [
      "void hciCmdSend(uint8_t *pData)\n{",
      "#if 0 /* opencfw G2: keep - hciCmdSend is provided by the product/hand copy, not this pinned body */\nvoid hciCmdSend(uint8_t *pData)\n{"
+    ],
+    [
+     "  hciCmdCb.cmdTimer.handlerId = hciCb.handlerId;\n}",
+     "  hciCmdCb.cmdTimer.handlerId = hciCb.handlerId;\n}\n#endif /* opencfw G2: end of excluded hciCmdInit */"
+    ],
+    [
+     "void hciCmdInit(void)\n{",
+     "#if 0 /* opencfw G2: keep - hciCmdInit is provided by the product/hand copy, not this pinned body */\nvoid hciCmdInit(void)\n{"
     ],
     [
      "\n{\n  HCI_TRACE_INFO0(\"hciCmdTimeout\");\n}",

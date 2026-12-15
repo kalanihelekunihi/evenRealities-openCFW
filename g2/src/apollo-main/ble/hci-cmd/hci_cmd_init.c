@@ -1,0 +1,27 @@
+#include <stdint.h>
+
+extern uint8_t audio_ble_hci_cmd_state_20073a90[];
+
+void hciCmdInit(void)
+{
+    uint8_t *cmd = audio_ble_hci_cmd_state_20073a90;
+
+    *(uint32_t *)(void *)(cmd + 0x10u) = 0u;
+    *(uint32_t *)(void *)(cmd + 0x14u) = 0u;
+    cmd[0x1au] = 1u;
+    cmd[0x0au] = 1u;
+    /* Locked 2.2.6.10 layout: the HCI handler ID is 0x200 bytes
+       before command state, at 0x20073890. */
+    cmd[0x0cu] = *(volatile uint8_t *)(uintptr_t)((uintptr_t)cmd - 0x200u);
+}
+
+extern void HciDrvRadioShutdown(void);
+extern void HciDrvRadioBoot(uint8_t mode);
+extern void DmDevReset(void);
+
+void hciCmdTimeout(void)
+{
+    HciDrvRadioShutdown();
+    HciDrvRadioBoot(0u);
+    DmDevReset();
+}
