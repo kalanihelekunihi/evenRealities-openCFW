@@ -1087,6 +1087,17 @@ BLE_WSF_OS_INIT_BINDINGS = {
     "audio_wsf_event_group": 0x20074EF0,
     "audio_wsf_task_state": 0x20073230,
 }
+BLE_WSF_SET_EVENT_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_driver_children.c")
+BLE_WSF_SET_EVENT_SYMBOL = "audio_ble_wsf_set_event_body"
+BLE_WSF_SET_EVENT_ADDRESS = 0x52B91E
+BLE_WSF_SET_EVENT_CODE_SIZE = 50
+BLE_WSF_SET_EVENT_STOCK_SIZE = 64
+BLE_WSF_SET_EVENT_BINDINGS = {
+    "audio_wsf_cs_enter": 0x52B8A4,
+    "audio_wsf_cs_exit": 0x52B8B6,
+    "audio_wsf_set_os_event": 0x52B8D8,
+    "audio_wsf_task_state": 0x20073230,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1238,7 +1249,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_task_msg_queue: bool = False,
           with_ble_wsf_task_set_ready: bool = False,
           with_ble_wsf_os_event: bool = False,
-          with_ble_wsf_os_init: bool = False) -> None:
+          with_ble_wsf_os_init: bool = False,
+          with_ble_wsf_set_event: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1513,6 +1525,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF OS event requires the preceding task ready overlay")
     if with_ble_wsf_os_init and not with_ble_wsf_os_event:
         raise ValueError("BLE WSF OS init requires the preceding event overlay")
+    if with_ble_wsf_set_event and not with_ble_wsf_os_init:
+        raise ValueError("BLE WSF set event requires the preceding OS init overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -8068,6 +8082,89 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": init_compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_set_event_receipt = None
+        if with_ble_wsf_set_event:
+            address = BLE_WSF_SET_EVENT_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_SET_EVENT_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF set event is not stock-backed")
+            pool_offset = WRAPPER_SIZE + 0x52BAC4 - LOAD_ADDRESS
+            for payload in (stock, image):
+                if struct.unpack_from("<I", payload, pool_offset)[0] != 0x20073230:
+                    raise ValueError("BLE WSF set event task-state literal changed")
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_SET_EVENT_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("BLE WSF set event source unit changed")
+            obj_set = stage / "ble-wsf-set-event.o"
+            set_compile_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                                   "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                   "-std=c11", "-ffreestanding", "-fno-builtin", "-Os",
+                                   "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                                   "-c", str(ROOT / BLE_WSF_SET_EVENT_SOURCE), "-o", str(obj_set)]
+            with (stage / "ble-wsf-set-event-compile.log").open("w") as log:
+                subprocess.run(set_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_set)
+                       if item["symbol"] == BLE_WSF_SET_EVENT_SYMBOL]
+            if len(matches) != 1:
+                raise ValueError("BLE WSF set event source symbol changed")
+            candidate = matches[0]
+            if (candidate["size"] != 56 or candidate["content_ranges"] != [
+                    {"start": 0, "end": 52, "kind": "code"},
+                    {"start": 52, "end": 56, "kind": "data"}] or
+                    set(candidate["relocation_symbols"]) !=
+                    set(BLE_WSF_SET_EVENT_BINDINGS)):
+                raise ValueError("BLE WSF set event source layout changed")
+            link_dir = stage / "ble-wsf-set-event-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .provider 0x52b91e : SUBALIGN(2) "
+                "{ *(.text.audio_ble_wsf_set_event_body) } /DISCARD/ : { *(*) } }\n")
+            elf = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(elf),
+                            str(obj_set),
+                            *[f"--defsym={name}=0x{value:x}" for name, value in
+                              sorted(BLE_WSF_SET_EVENT_BINDINGS.items())]]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            linked = [item for item in functions(elf)
+                      if item["symbol"] == BLE_WSF_SET_EVENT_SYMBOL]
+            if (len(linked) != 1 or linked[0]["address"] != address or
+                    linked[0]["size"] != 56 or linked[0]["relocations"] or
+                    linked[0]["data"][16:18] != b"\x08\x4c" or
+                    linked[0]["data"][48:50] != b"\x70\xbd"):
+                raise ValueError("BLE WSF set event linked layout changed")
+            body = bytearray(linked[0]["data"][:BLE_WSF_SET_EVENT_CODE_SIZE])
+            pc = (address + 16 + 4) & ~3
+            displacement = 0x52BAC4 - pc
+            if displacement < 0 or displacement > 1020 or displacement % 4:
+                raise ValueError("BLE WSF set event literal out of range")
+            body[16:18] = struct.pack("<H", 0x4C00 | (displacement // 4))
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "ble-wsf-set-event-provider.bin").write_bytes(body)
+            ble_wsf_set_event_receipt = {
+                "symbol": BLE_WSF_SET_EVENT_SYMBOL,
+                "stock_symbol": "WsfSetEvent",
+                "source": str(BLE_WSF_SET_EVENT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_SET_EVENT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(body),
+                "stock_span_bytes": BLE_WSF_SET_EVENT_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_SET_EVENT_STOCK_SIZE]),
+                "source_region_sha256": digest(body),
+                "shared_literal_pool": "0x52bac4",
+                "stock_bindings": {key: hex(value) for key, value in
+                                   BLE_WSF_SET_EVENT_BINDINGS.items()},
+                "compile_command": set_compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -8248,6 +8345,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_task_set_ready_provider": ble_wsf_task_set_ready_receipt,
             "ble_wsf_os_event_provider": ble_wsf_os_event_receipt,
             "ble_wsf_os_init_provider": ble_wsf_os_init_receipt,
+            "ble_wsf_set_event_provider": ble_wsf_set_event_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8538,6 +8636,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF OS event wake path")
     parser.add_argument("--with-ble-wsf-os-init", action="store_true",
                         help="also replace BLE WSF OS task-state initialization")
+    parser.add_argument("--with-ble-wsf-set-event", action="store_true",
+                        help="also replace BLE WSF handler-event setter")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8602,4 +8702,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_msg_deq_peek, args.with_ble_wsf_os_ready,
           args.with_ble_wsf_task_lock, args.with_ble_wsf_cs,
           args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready,
-          args.with_ble_wsf_os_event, args.with_ble_wsf_os_init)
+          args.with_ble_wsf_os_event, args.with_ble_wsf_os_init,
+          args.with_ble_wsf_set_event)
