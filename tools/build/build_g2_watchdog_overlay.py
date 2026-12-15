@@ -1262,6 +1262,12 @@ BLE_HCI_CMD_SEND_ADDRESS = 0x52AE5E
 BLE_HCI_CMD_SEND_LINK_ADDRESS = BLE_HCI_CMD_SEND_ADDRESS + 2
 BLE_HCI_CMD_SEND_CODE_SIZE = 102
 BLE_HCI_CMD_SEND_STOCK_SIZE = 104
+BLE_HCI_READ_P256_ADDRESS = 0x52B1F4
+BLE_HCI_READ_P256_CODE_SIZE = 20
+BLE_HCI_READ_P256_STOCK_SIZE = 26
+BLE_HCI_READ_MAX_DATA_LEN_ADDRESS = 0x52B24C
+BLE_HCI_READ_MAX_DATA_LEN_CODE_SIZE = 20
+BLE_HCI_READ_MAX_DATA_LEN_STOCK_SIZE = 26
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1429,7 +1435,9 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_cmd_recv_cmpl: bool = False,
           with_ble_hci_cmd_alloc: bool = False,
           with_ble_hci_disconnect: bool = False,
-          with_ble_hci_cmd_send: bool = False) -> None:
+          with_ble_hci_cmd_send: bool = False,
+          with_ble_hci_read_p256: bool = False,
+          with_ble_hci_read_max_data_len: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1736,6 +1744,10 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI disconnect requires the preceding command allocator overlay")
     if with_ble_hci_cmd_send and not with_ble_hci_disconnect:
         raise ValueError("BLE HCI command send requires the preceding disconnect overlay")
+    if with_ble_hci_read_p256 and not with_ble_hci_cmd_send:
+        raise ValueError("BLE HCI P256 read requires the preceding command send overlay")
+    if with_ble_hci_read_max_data_len and not with_ble_hci_read_p256:
+        raise ValueError("BLE HCI maximum data length read requires the preceding P256 read overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -9563,6 +9575,136 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": send_compile_command,
                 "link_command": send_link_command,
             }
+        ble_hci_read_p256_receipt = None
+        if with_ble_hci_read_p256:
+            address = BLE_HCI_READ_P256_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_HCI_READ_P256_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE HCI P256 read is not stock-backed")
+            obj_p256 = stage / "ble-hci-read-p256.o"
+            p256_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                "-fno-optimize-sibling-calls", "-ffunction-sections", "-fdata-sections",
+                "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_CMD_INIT_SOURCE), "-o", str(obj_p256),
+            ]
+            with (stage / "ble-hci-read-p256-compile.log").open("w") as log:
+                subprocess.run(p256_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            p256_link_dir = stage / "ble-hci-read-p256-linked"
+            p256_link_dir.mkdir()
+            p256_script = p256_link_dir / "layout.ld"
+            p256_script.write_text(
+                f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                "{ *(.text.HciLeReadLocalP256PubKey) } /DISCARD/ : { *(*) } }\n")
+            p256_elf = p256_link_dir / "provider.elf"
+            p256_bindings = {
+                "hciCmdAlloc": BLE_HCI_CMD_ALLOC_ADDRESS,
+                "hciCmdSend": BLE_HCI_CMD_SEND_ADDRESS,
+            }
+            p256_link_command = [
+                "arm-none-eabi-ld", "-T", str(p256_script),
+                "-o", str(p256_elf), str(obj_p256),
+                *(f"--defsym={symbol}=0x{value:x}"
+                  for symbol, value in p256_bindings.items()),
+            ]
+            with (p256_link_dir / "link.log").open("w") as log:
+                subprocess.run(p256_link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            p256_output = p256_link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={p256_output}", str(p256_elf)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            p256_body = p256_output.read_bytes()
+            if (len(p256_body) != BLE_HCI_READ_P256_CODE_SIZE or
+                    struct.unpack_from("<H", p256_body, 0)[0] != 0xB508 or
+                    struct.unpack_from("<H", p256_body, len(p256_body) - 2)[0] != 0xBD08):
+                raise ValueError("BLE HCI P256 read compiled layout changed")
+            image[offset:offset + len(p256_body)] = p256_body
+            providers.append((offset, len(p256_body)))
+            (stage / "ble-hci-read-p256-provider.bin").write_bytes(p256_body)
+            ble_hci_read_p256_receipt = {
+                "symbol": "HciLeReadLocalP256PubKey", "source": str(BLE_HCI_CMD_INIT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_HCI_CMD_INIT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(p256_body),
+                "stock_span_bytes": BLE_HCI_READ_P256_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_HCI_READ_P256_STOCK_SIZE]),
+                "source_region_sha256": digest(p256_body),
+                "stock_bindings": {key: hex(value) for key, value in p256_bindings.items()},
+                "compile_command": p256_compile_command,
+                "link_command": p256_link_command,
+            }
+        ble_hci_read_max_data_len_receipt = None
+        if with_ble_hci_read_max_data_len:
+            address = BLE_HCI_READ_MAX_DATA_LEN_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_HCI_READ_MAX_DATA_LEN_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE HCI maximum data length read is not stock-backed")
+            obj_max_data_len = stage / "ble-hci-read-max_data_len.o"
+            max_data_len_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                "-fno-optimize-sibling-calls", "-ffunction-sections", "-fdata-sections",
+                "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_CMD_INIT_SOURCE), "-o", str(obj_max_data_len),
+            ]
+            with (stage / "ble-hci-read-max_data_len-compile.log").open("w") as log:
+                subprocess.run(max_data_len_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            max_data_len_link_dir = stage / "ble-hci-read-max_data_len-linked"
+            max_data_len_link_dir.mkdir()
+            max_data_len_script = max_data_len_link_dir / "layout.ld"
+            max_data_len_script.write_text(
+                f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                "{ *(.text.HciLeReadMaxDataLen) } /DISCARD/ : { *(*) } }\n")
+            max_data_len_elf = max_data_len_link_dir / "provider.elf"
+            max_data_len_bindings = {
+                "hciCmdAlloc": BLE_HCI_CMD_ALLOC_ADDRESS,
+                "hciCmdSend": BLE_HCI_CMD_SEND_ADDRESS,
+            }
+            max_data_len_link_command = [
+                "arm-none-eabi-ld", "-T", str(max_data_len_script),
+                "-o", str(max_data_len_elf), str(obj_max_data_len),
+                *(f"--defsym={symbol}=0x{value:x}"
+                  for symbol, value in max_data_len_bindings.items()),
+            ]
+            with (max_data_len_link_dir / "link.log").open("w") as log:
+                subprocess.run(max_data_len_link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            max_data_len_output = max_data_len_link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={max_data_len_output}", str(max_data_len_elf)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            max_data_len_body = max_data_len_output.read_bytes()
+            if (len(max_data_len_body) != BLE_HCI_READ_MAX_DATA_LEN_CODE_SIZE or
+                    struct.unpack_from("<H", max_data_len_body, 0)[0] != 0xB508 or
+                    struct.unpack_from("<H", max_data_len_body, len(max_data_len_body) - 2)[0] != 0xBD08):
+                raise ValueError("BLE HCI maximum data length read compiled layout changed")
+            image[offset:offset + len(max_data_len_body)] = max_data_len_body
+            providers.append((offset, len(max_data_len_body)))
+            (stage / "ble-hci-read-max_data_len-provider.bin").write_bytes(max_data_len_body)
+            ble_hci_read_max_data_len_receipt = {
+                "symbol": "HciLeReadMaxDataLen", "source": str(BLE_HCI_CMD_INIT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_HCI_CMD_INIT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(max_data_len_body),
+                "stock_span_bytes": BLE_HCI_READ_MAX_DATA_LEN_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_HCI_READ_MAX_DATA_LEN_STOCK_SIZE]),
+                "source_region_sha256": digest(max_data_len_body),
+                "stock_bindings": {key: hex(value) for key, value in max_data_len_bindings.items()},
+                "compile_command": max_data_len_compile_command,
+                "link_command": max_data_len_link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -9760,6 +9902,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_cmd_alloc_provider": ble_hci_cmd_alloc_receipt,
             "ble_hci_disconnect_provider": ble_hci_disconnect_receipt,
             "ble_hci_cmd_send_provider": ble_hci_cmd_send_receipt,
+            "ble_hci_read_p256_provider": ble_hci_read_p256_receipt,
+            "ble_hci_read_max_data_len_provider": ble_hci_read_max_data_len_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -10082,6 +10226,10 @@ if __name__ == "__main__":
                         help="also replace BLE HCI disconnect command")
     parser.add_argument("--with-ble-hci-cmd-send", action="store_true",
                         help="also replace BLE HCI command queue send")
+    parser.add_argument("--with-ble-hci-read-p256", action="store_true",
+                        help="also replace BLE HCI local P256 public key read command")
+    parser.add_argument("--with-ble-hci-read-max-data-len", action="store_true",
+                        help="also replace BLE HCI maximum data length read command")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -10154,4 +10302,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_timer_insert, args.with_ble_hci_core_setters,
           args.with_ble_hci_reset_suite, args.with_ble_hci_cmd_init,
           args.with_ble_hci_cmd_recv_cmpl, args.with_ble_hci_cmd_alloc,
-          args.with_ble_hci_disconnect, args.with_ble_hci_cmd_send)
+          args.with_ble_hci_disconnect, args.with_ble_hci_cmd_send,
+          args.with_ble_hci_read_p256, args.with_ble_hci_read_max_data_len)

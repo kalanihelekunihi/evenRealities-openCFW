@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, and send"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, and LE read commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45779,6 +45779,22 @@
     [
      "void hciCmdTimeout(wsfMsgHdr_t *pMsg)\n{",
      "#if 0 /* opencfw G2: keep - hciCmdTimeout is provided by the product/hand copy, not this pinned body */\nvoid hciCmdTimeout(wsfMsgHdr_t *pMsg)\n{"
+    ],
+    [
+     "HCI_LEN_LE_READ_LOCAL_P256_PUB_KEY)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_READ_LOCAL_P256_PUB_KEY)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeReadLocalP256PubKey */"
+    ],
+    [
+     "void HciLeReadLocalP256PubKey(void)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeReadLocalP256PubKey is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadLocalP256PubKey(void)\n{"
+    ],
+    [
+     "HCI_LEN_LE_READ_MAX_DATA_LEN)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_READ_MAX_DATA_LEN)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeReadMaxDataLen */"
+    ],
+    [
+     "void HciLeReadMaxDataLen(void)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeReadMaxDataLen is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadMaxDataLen(void)\n{"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

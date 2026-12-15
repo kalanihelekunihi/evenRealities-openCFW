@@ -86,3 +86,17 @@ void HciDisconnectCmd(uint16_t handle, uint8_t reason)
         hciCmdSend(p);
     }
 }
+
+void HciLeReadLocalP256PubKey(void)
+{
+    uint8_t *p = hciCmdAlloc(0x2025u, 0u);
+
+    if (p != 0) hciCmdSend(p);
+}
+
+void HciLeReadMaxDataLen(void)
+{
+    uint8_t *p = hciCmdAlloc(0x202fu, 0u);
+
+    if (p != 0) hciCmdSend(p);
+}
