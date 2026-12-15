@@ -994,6 +994,10 @@ BLE_WSF_MSG_ENQ_SYMBOL = "WsfMsgEnq"
 BLE_WSF_MSG_ENQ_ADDRESS = 0x4BF9DE
 BLE_WSF_MSG_ENQ_SIZE = 12
 BLE_WSF_MSG_ENQ_BINDINGS = {"WsfQueueEnq": 0x538C24}
+BLE_WSF_MSG_DEQ_PEEK_FUNCTIONS = (
+    ("WsfMsgDeq", 0x4BF9EC, 18, 20, {"WsfQueueDeq": 0x538C4A}),
+    ("WsfMsgPeek", 0x4BFA00, 12, 14, {}),
+)
 BLE_WSF_QUEUE_SOURCE = Path("third-party/upstream/cordio/wsf/sources/targets/baremetal/wsf_queue.c")
 BLE_WSF_QUEUE_GENERATED = "cordio/wsf/sources/port/freertos/wsf_queue.c"
 BLE_WSF_QUEUE_ENQ_SYMBOL = "WsfQueueEnq"
@@ -1173,7 +1177,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_queue_insert: bool = False,
           with_ble_wsf_queue_remove: bool = False,
           with_ble_wsf_queue_count: bool = False,
-          with_ble_wsf_os_next: bool = False) -> None:
+          with_ble_wsf_os_next: bool = False,
+          with_ble_wsf_msg_deq_peek: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1432,6 +1437,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF queue count requires the preceding queue remove overlay")
     if with_ble_wsf_os_next and not with_ble_wsf_queue_count:
         raise ValueError("BLE WSF OS next handler requires the preceding queue count overlay")
+    if with_ble_wsf_msg_deq_peek and not with_ble_wsf_os_next:
+        raise ValueError("BLE WSF message dequeue and peek require the preceding OS handler overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7455,6 +7462,71 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": next_compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_msg_deq_peek_receipts = []
+        if with_ble_wsf_msg_deq_peek:
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            generated = [item for item in manifest["generated"]
+                         if item["output"] == BLE_WSF_MSG_GENERATED]
+            if len(generated) != 1 or generated[0]["from"] != str(BLE_WSF_MSG_SOURCE):
+                raise ValueError("BLE WSF message source recipe changed")
+            source_text = (ROOT / BLE_WSF_MSG_SOURCE).read_text()
+            for old, new in generated[0]["replace"]:
+                if source_text.count(old) != 1:
+                    raise ValueError("BLE WSF message source replacement changed")
+                source_text = source_text.replace(old, new, 1)
+            source = stage / "ble-wsf-msg-deq-peek.c"
+            source.write_text(source_text)
+            units = [item for item in manifest["units"]
+                     if item["source"] == "{gen}/" + BLE_WSF_MSG_GENERATED]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("BLE WSF message source unit changed")
+            profile = [flag.replace("{root}", str(ROOT))
+                       for flag in manifest["profiles"][units[0]["profile"]]
+                       if not flag.startswith("--target=")]
+            obj_msg = stage / "ble-wsf-msg-deq-peek.o"
+            msg_compile_command = ["arm-none-eabi-gcc", *profile, *units[0]["flags"],
+                                   "-Os", "-c", str(source), "-o", str(obj_msg)]
+            with (stage / "ble-wsf-msg-deq-peek-compile.log").open("w") as log:
+                subprocess.run(msg_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for symbol, address, size, stock_span, bindings in BLE_WSF_MSG_DEQ_PEEK_FUNCTIONS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_span <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"BLE WSF {symbol} is not stock-backed")
+                matches = [item for item in functions(obj_msg)
+                           if item["symbol"] == symbol]
+                if len(matches) != 1 or matches[0]["size"] != size:
+                    raise ValueError(f"BLE WSF {symbol} is not bounded")
+                if matches[0]["content_ranges"] != [
+                        {"start": 0, "end": size, "kind": "code"}]:
+                    raise ValueError(f"BLE WSF {symbol} layout changed")
+                if set(matches[0]["relocation_symbols"]) != set(bindings):
+                    raise ValueError(f"BLE WSF {symbol} bindings changed")
+                body, link_command = link_function(
+                    obj_msg, matches[0], address, bindings,
+                    stage / f"ble-wsf-msg-{symbol}-linked")
+                if len(body) != size:
+                    raise ValueError(f"BLE WSF {symbol} body changed size")
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"ble-wsf-msg-{symbol}-provider.bin").write_bytes(body)
+                ble_wsf_msg_deq_peek_receipts.append({
+                    "symbol": symbol,
+                    "source": str(BLE_WSF_MSG_SOURCE),
+                    "source_sha256": digest((ROOT / BLE_WSF_MSG_SOURCE).read_bytes()),
+                    "generated_sha256": digest(source_text.encode()),
+                    "address": hex(address),
+                    "bytes": size,
+                    "stock_span_bytes": stock_span,
+                    "stock_sha256": digest(stock[offset:offset + stock_span]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": msg_compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -7627,6 +7699,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_queue_remove_provider": ble_wsf_queue_remove_receipt,
             "ble_wsf_queue_count_provider": ble_wsf_queue_count_receipt,
             "ble_wsf_os_next_provider": ble_wsf_os_next_receipt,
+            "ble_wsf_msg_deq_peek_providers": ble_wsf_msg_deq_peek_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -7901,6 +7974,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF queue count")
     parser.add_argument("--with-ble-wsf-os-next", action="store_true",
                         help="also replace BLE WSF next handler registration")
+    parser.add_argument("--with-ble-wsf-msg-deq-peek", action="store_true",
+                        help="also replace BLE WSF message dequeue and peek")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -7961,4 +8036,5 @@ if __name__ == "__main__":
           args.with_ble_wsf_msg_enq, args.with_ble_wsf_queue_enq,
           args.with_ble_wsf_queue_deq, args.with_ble_wsf_queue_push,
           args.with_ble_wsf_queue_insert, args.with_ble_wsf_queue_remove,
-          args.with_ble_wsf_queue_count, args.with_ble_wsf_os_next)
+          args.with_ble_wsf_queue_count, args.with_ble_wsf_os_next,
+          args.with_ble_wsf_msg_deq_peek)
