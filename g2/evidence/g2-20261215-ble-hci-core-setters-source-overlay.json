@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "milestone": "2.2.6.10 HciSetMaxRxAclLen and HciSetLeSupFeat C source providers",
+  "status": "simulator_verified_hybrid_candidate",
+  "providers": [
+    {
+      "symbol": "HciSetMaxRxAclLen",
+      "source": "g2/src/apollo-main/ble/ble-stack/display_ble_stack_handler_init.c",
+      "source_sha256": "2d966a16740a6ca3f7a1a87bf30d657393646a68b473c5c36212af412c7d2359",
+      "address": "0x52acce",
+      "bytes": 8,
+      "stock_span_bytes": 8,
+      "stock_sha256": "21d1de569a9b1bda5341450737d61e07949b8c93a331a96d7806be79cdfcc80f",
+      "source_region_sha256": "6c93cfd314f4113fdb8c68592970634e00aed68a8ee9b9fe0a1d0dc9ad45beb7",
+      "shared_literal_pool": "0x52ae14",
+      "stock_bindings": {
+        "audio_ble_hci_state": "0x20071478"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-Os",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-stack/display_ble_stack_handler_init.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetMaxRxAclLen.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetMaxRxAclLen-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetMaxRxAclLen-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetMaxRxAclLen.o",
+        "--defsym=audio_ble_hci_state=0x20071478"
+      ]
+    },
+    {
+      "symbol": "HciSetLeSupFeat",
+      "source": "g2/src/apollo-main/ble/ble-conn/display_ble_conn_hci_sc_init.c",
+      "source_sha256": "33238b5d2e69a175bb4112f65ad94657137dd054ac6471ee0265f39179f3b81f",
+      "address": "0x52acd6",
+      "bytes": 32,
+      "stock_span_bytes": 46,
+      "stock_sha256": "be98f0018698166455caa744abed6292a0d67aad8f1d9d64fa44805a88784d41",
+      "source_region_sha256": "e6014917a5f88c964fac6a2f0cc0549c9b69154f878cba24949e4d75d36837ff",
+      "shared_literal_pool": "0x52ae1c",
+      "stock_bindings": {
+        "audio_ble_hci_le_supported_features": "0x20000028"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-Os",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-conn/display_ble_conn_hci_sc_init.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetLeSupFeat.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetLeSupFeat-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetLeSupFeat-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-6icz6y3q/ble-hci-HciSetLeSupFeat.o",
+        "--defsym=audio_ble_hci_le_supported_features=0x20000028"
+      ]
+    }
+  ],
+  "direct_simulator": {
+    "maxrx": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-maxrx-prior.log",
+        "sha256": "a97e0b321cfd38bcddacfe34709aad4a5dd4b30b1ead185061fbd734aff1cba9",
+        "first_return": "('HCI_SET_RETURN', 4294906420L, 2779096485L, 1515870810)"
+      },
+      "fixed-candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-maxrx-fixed-candidate.log",
+        "sha256": "343b4ee7d83feecdb5670712f118994a33e7300a58cdc3ee8277a29ac53a38ac",
+        "first_return": "('HCI_SET_RETURN', 4294906420L, 2779096485L, 1515870810)"
+      }
+    },
+    "enable": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-enable-prior.log",
+        "sha256": "24457d149a72a1ec6b3f23332119893b165cc42546a5949f383d9325593efb39",
+        "first_return": "('HCI_SET_RETURN', 4294967295L, 2947526575L, 4210752250L)"
+      },
+      "fixed-candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-enable-fixed-candidate.log",
+        "sha256": "ddafb59e13313bc29ee2b459dc42b3dde7ac921e64812179b0b63cbb5668c4f7",
+        "first_return": "('HCI_SET_RETURN', 4294967295L, 2947526575L, 4210752250L)"
+      }
+    },
+    "disable": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-disable-prior.log",
+        "sha256": "7bd92e51568d73b58f10bc973bf2eb342fb4329245579b5009d50ff3364e84e2",
+        "first_return": "('HCI_SET_RETURN', 4294967295L, 2694881440L, 168430090)"
+      },
+      "fixed-candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-disable-fixed-candidate.log",
+        "sha256": "67c5e13eda01543b336c1f630b2a776946f91fbfd6c0834bbfbb28fccafff2eb",
+        "first_return": "('HCI_SET_RETURN', 4294967295L, 2694881440L, 168430090)"
+      }
+    },
+    "truncate": {
+      "prior": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-truncate-prior.log",
+        "sha256": "abfee80153801b6b1faf25516d6c3fda22cb633960b7e689169b313482223321",
+        "first_return": "('HCI_SET_RETURN', 4294967295L, 2694881440L, 168430090)"
+      },
+      "fixed-candidate": {
+        "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-truncate-fixed-candidate.log",
+        "sha256": "0c509a65ea60ff0c1007c5297260447de643f2bb9e4b6bfcc9c6a8007255b3bd",
+        "first_return": "('HCI_SET_RETURN', 4294967295L, 2694881440L, 168430090)"
+      }
+    }
+  },
+  "four_second_boot": {
+    "ble-wsf-timer-insert-tracked-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-insert-tracked-boot-4s.log",
+      "sha256": "e21659d51de2cdef2ed92f3924e08952a8efdd1154877414251f423c71b6472d",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "hci-core-setters-fixed-boot-4s.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-fixed-boot-4s.log",
+      "sha256": "f263f202146a74c0d39ee087d0313e675924bb0502d3c586adf9360466049eb1",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "ble-wsf-timer-insert-tracked-boot-4s-rerun.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-wsf-timer-insert-tracked-boot-4s-rerun.log",
+      "sha256": "0f7ac08b358b5f6466f64194199e0847d32028bc20fa8388ecad023860de48ce",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "hci-core-setters-tracked-boot-4s-rerun.log": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-tracked-boot-4s-rerun.log",
+      "sha256": "9f534eaa0f271eb5e2365aa4a3390e3d3ba630783efd6fac27dd0786c314430f",
+      "hci_packets": 56,
+      "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    }
+  },
+  "simulator_run_variance": {
+    "initial_tracked_run": {
+      "path": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-core-setters-tracked-boot-4s.log",
+      "sha256": "6ad1c849f99ef0202a4e7e2da12f21021c65ac920ec7fa0042d99b6058b15744",
+      "hci_packets": 58,
+      "hci_sequence_sha256": "dc5dadf49f087c43d92461f6901f874054626e636393ab6df87e549c89d11e45",
+      "display_frame_hashes": [
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      "watchdog_status": true,
+      "fatal": false
+    },
+    "resolution": "repeat prior and candidate runs both returned identical ordered 56 HCI packets, two display frames, and watchdog status"
+  },
+  "regression": {
+    "prior_mainapp_sha256": "0632c30fa1d1739aeffd6a77a65fa43e599c82e050f2b5bcb619745c56ac89a4",
+    "candidate_mainapp_sha256": "5ddeecc52c28245e4cd00ce85798ba630686f165a8f6edfb4467961af5b07628",
+    "changed_mainapp_bytes": 32,
+    "changed_only_in_provider_bodies": true,
+    "tracked_equals_tested_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": true,
+    "sources_check": "pass: G2 4906, R1 1449 units",
+    "g2_core_test": "pass: expected skips 4+1+1+1 (offline npm)",
+    "full_source_report": "build/sources-hci-core-setters-20261215/report.json",
+    "full_source_report_sha256": "f26e25b7c424ebce887e04653ea3292adbc4b549e759e87d8e5d72b8b488f32b",
+    "full_source_build": "pass: seven G2 and three R1 payloads, zero compile failures and duplicate strong symbols"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 16704,
+    "apollo_main_binary_pull_through_bytes": 2852822,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The feature setter C definition was corrected to mask its 32-bit ABI argument to eight bits, matching stock for 256.",
+    "Fourteen trailing stock bytes after HciSetLeSupFeat are unreachable; shared HCI RAM pointer literals remain stock-backed and byte checked.",
+    "The image remains hybrid; G1 incomplete and no release tag.",
+    "No physical device was used."
+  ]
+}

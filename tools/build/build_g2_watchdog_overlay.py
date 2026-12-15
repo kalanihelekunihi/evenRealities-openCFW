@@ -1211,6 +1211,13 @@ BLE_WSF_TIMER_INSERT_SOURCE = Path("g2/src/apollo-main/ble/ble-wsf/display_ble_w
 BLE_WSF_TIMER_INSERT_ADDRESS = 0x52A424
 BLE_WSF_TIMER_INSERT_CODE_SIZE = 64
 BLE_WSF_TIMER_INSERT_STOCK_SIZE = 68
+BLE_HCI_CORE_SETTERS = (
+    ("HciSetMaxRxAclLen", Path("g2/src/apollo-main/ble/ble-stack/display_ble_stack_handler_init.c"),
+     0x52ACCE, 8, 8, 0x52AE14, 0x20071478, "audio_ble_hci_state", 0x4B01),
+    ("HciSetLeSupFeat", Path("g2/src/apollo-main/ble/ble-conn/display_ble_conn_hci_sc_init.c"),
+     0x52ACD6, 32, 46, 0x52AE1C, 0x20000028,
+     "audio_ble_hci_le_supported_features", 0x4B07),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1371,7 +1378,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_timer_init: bool = False,
           with_ble_wsf_timer_start_stop: bool = False,
           with_ble_wsf_timer_remove: bool = False,
-          with_ble_wsf_timer_insert: bool = False) -> None:
+          with_ble_wsf_timer_insert: bool = False,
+          with_ble_hci_core_setters: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1664,6 +1672,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF timer remove requires the preceding start/stop overlay")
     if with_ble_wsf_timer_insert and not with_ble_wsf_timer_remove:
         raise ValueError("BLE WSF timer insert requires the preceding remove overlay")
+    if with_ble_hci_core_setters and not with_ble_wsf_timer_insert:
+        raise ValueError("BLE HCI core setters require the preceding timer insert overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -8956,6 +8966,71 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": insert_compile_command,
                 "link_command": link_command,
             }
+        ble_hci_core_setter_receipts = []
+        if with_ble_hci_core_setters:
+            for symbol, source, address, size, stock_span, pool, expected, binding, original_opcode in BLE_HCI_CORE_SETTERS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_span <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"BLE HCI {symbol} is not stock-backed")
+                obj = stage / f"ble-hci-{symbol}.o"
+                compile_command = [
+                    "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                    "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                    "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                    "-ffunction-sections", "-fdata-sections",
+                    "-fno-asynchronous-unwind-tables",
+                    "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                    str(ROOT / source), "-o", str(obj)]
+                with (stage / f"ble-hci-{symbol}-compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                link_dir = stage / f"ble-hci-{symbol}-linked"
+                link_dir.mkdir()
+                script = link_dir / "layout.ld"
+                script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                                  f"{{ *(.text.{symbol}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                elf = link_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(elf),
+                                str(obj), f"--defsym={binding}=0x{expected:x}"]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                output_file = link_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={output_file}", str(elf)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                linked = output_file.read_bytes()
+                if len(linked) != size + 4:
+                    raise ValueError(f"BLE HCI {symbol} compiled size changed")
+                body = bytearray(linked[:size])
+                if struct.unpack_from("<H", body, 0)[0] != original_opcode:
+                    raise ValueError(f"BLE HCI {symbol} literal load changed")
+                pool_offset = WRAPPER_SIZE + pool - LOAD_ADDRESS
+                for payload in (stock, image):
+                    if struct.unpack_from("<I", payload, pool_offset)[0] != expected:
+                        raise ValueError(f"BLE HCI {symbol} stock pool changed")
+                displacement = pool - ((address + 4) & ~3)
+                if displacement < 0 or displacement > 1020 or displacement % 4:
+                    raise ValueError(f"BLE HCI {symbol} literal out of range")
+                struct.pack_into("<H", body, 0, 0x4B00 | displacement // 4)
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                (stage / f"ble-hci-{symbol}-provider.bin").write_bytes(body)
+                ble_hci_core_setter_receipts.append({
+                    "symbol": symbol, "source": str(source),
+                    "source_sha256": digest((ROOT / source).read_bytes()),
+                    "address": hex(address), "bytes": size,
+                    "stock_span_bytes": stock_span,
+                    "stock_sha256": digest(stock[offset:offset + stock_span]),
+                    "source_region_sha256": digest(body),
+                    "shared_literal_pool": hex(pool),
+                    "stock_bindings": {binding: hex(expected)},
+                    "compile_command": compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -9145,6 +9220,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_timer_start_stop_providers": ble_wsf_timer_start_stop_receipts,
             "ble_wsf_timer_remove_provider": ble_wsf_timer_remove_receipt,
             "ble_wsf_timer_insert_provider": ble_wsf_timer_insert_receipt,
+            "ble_hci_core_setter_providers": ble_hci_core_setter_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -9453,6 +9529,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF timer list removal")
     parser.add_argument("--with-ble-wsf-timer-insert", action="store_true",
                         help="also replace BLE WSF timer list insertion")
+    parser.add_argument("--with-ble-hci-core-setters", action="store_true",
+                        help="also replace BLE HCI core receive limit and feature setters")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -9522,4 +9600,4 @@ if __name__ == "__main__":
           args.with_ble_wsf_dispatcher, args.with_ble_wsf_timer_interval,
           args.with_ble_wsf_timer_ticks, args.with_ble_wsf_timer_init,
           args.with_ble_wsf_timer_start_stop, args.with_ble_wsf_timer_remove,
-          args.with_ble_wsf_timer_insert)
+          args.with_ble_wsf_timer_insert, args.with_ble_hci_core_setters)

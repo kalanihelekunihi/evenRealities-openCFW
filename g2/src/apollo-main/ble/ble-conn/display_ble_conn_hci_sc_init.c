@@ -19,8 +19,8 @@ extern void audio_wsf_timer_remove(void *); /* native wsfTimerRemove 0x52a3fc */
 static void put(uint8_t *base,uint32_t offset,const void *value) {
     *(const void **)(void *)(base+offset)=value;
 }
-void HciSetLeSupFeat(uint32_t lo,uint32_t hi,uint8_t enable) { /* 0x52acd6 */
-    if(enable==0u) {
+void HciSetLeSupFeat(uint32_t lo,uint32_t hi,uint32_t enable) { /* 0x52acd6 */
+    if((uint8_t)enable==0u) {
         audio_ble_hci_le_supported_features[0]&=~lo;
         audio_ble_hci_le_supported_features[1]&=~hi;
     } else {
