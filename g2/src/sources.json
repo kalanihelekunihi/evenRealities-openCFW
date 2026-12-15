@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, and LTK response commands"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, and remote feature commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45859,6 +45859,14 @@
     [
      "void HciLeLtkReqReplCmd(uint16_t handle, uint8_t *pKey)\n{",
      "#if 0 /* opencfw G2: keep - HciLeLtkReqReplCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeLtkReqReplCmd(uint16_t handle, uint8_t *pKey)\n{"
+    ],
+    [
+     "HCI_LEN_LE_READ_REMOTE_FEAT)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_READ_REMOTE_FEAT)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeReadRemoteFeatCmd */"
+    ],
+    [
+     "void HciLeReadRemoteFeatCmd(uint16_t handle)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeReadRemoteFeatCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadRemoteFeatCmd(uint16_t handle)\n{"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

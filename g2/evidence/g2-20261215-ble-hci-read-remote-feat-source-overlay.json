@@ -1,0 +1,134 @@
+{
+  "schema": "g2-ble-hci-read-remote-feat-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "e90464728660b96642cecb4cfc3bc5abee5035c92a54b20cb5e45402b58c4d45",
+  "provider": {
+    "symbol": "HciLeReadRemoteFeatCmd",
+    "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+    "source_sha256": "e90464728660b96642cecb4cfc3bc5abee5035c92a54b20cb5e45402b58c4d45",
+    "address": "0x52b352",
+    "bytes": 28,
+    "stock_span_bytes": 42,
+    "stock_sha256": "300e15320722abffdd4ac5eb879567c8754a29c75e4506fcf0bee21b1d163524",
+    "source_region_sha256": "0f9c34a408051af54d072a0509bb48202a79fd46b68515f6f37dbb8367a02fbe",
+    "stock_bindings": {
+      "hciCmdAlloc": "0x52ae38",
+      "hciCmdSend": "0x52ae5e"
+    },
+    "compile_command": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-Os",
+      "-fno-optimize-sibling-calls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-asynchronous-unwind-tables",
+      "-I",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-pl_t8cdm/ble-hci-read-remote-feat.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-pl_t8cdm/ble-hci-read-remote-feat-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-pl_t8cdm/ble-hci-read-remote-feat-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-pl_t8cdm/ble-hci-read-remote-feat.o",
+      "--defsym=hciCmdAlloc=0x52ae38",
+      "--defsym=hciCmdSend=0x52ae5e"
+    ]
+  },
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-read-remote-feat/overlay-report.json",
+  "tracked_overlay_report_sha256": "752d3b2a61c0cceb2311e4ec4bc413705326a7d8169be26e9d9d1947d1798b49",
+  "direct_simulator": {
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-remote-feat-null-prior.log",
+        "sha256": "a21ad1e0fcf90cba1f48884f74a0f4e5d55f23ca88120aa6ca8c42d49fc2f646",
+        "events": [
+          "('HCI_REMOTE_FEAT_ALLOC', 8214, 2)",
+          "('HCI_REMOTE_FEAT_RETURN', [238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-remote-feat-null-tracked.log",
+        "sha256": "443d2c36adaadf483283c57ebf3f96d5acc736caa2656c6d5047564ed12d4529",
+        "events": [
+          "('HCI_REMOTE_FEAT_ALLOC', 8214, 2)",
+          "('HCI_REMOTE_FEAT_RETURN', [238, 238])"
+        ]
+      }
+    },
+    "success": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-remote-feat-success-prior.log",
+        "sha256": "d181fdeab21ca56fb9dd542a27bf9a52b46b697b99d05fbd059726bbbe906ecb",
+        "events": [
+          "('HCI_REMOTE_FEAT_ALLOC', 8214, 2)",
+          "('HCI_REMOTE_FEAT_SEND', 537362176, [52, 18])",
+          "('HCI_REMOTE_FEAT_RETURN', [52, 18])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-remote-feat-success-tracked.log",
+        "sha256": "d6e5b291a9f4c3636cf8d8893edb9ac48b0d2d4a80ccae8da8c47835a3e0a407",
+        "events": [
+          "('HCI_REMOTE_FEAT_ALLOC', 8214, 2)",
+          "('HCI_REMOTE_FEAT_SEND', 537362176, [52, 18])",
+          "('HCI_REMOTE_FEAT_RETURN', [52, 18])"
+        ]
+      }
+    }
+  },
+  "four_second_boot": {
+    "fixture": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-remote-feat-tracked-display.resc",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-remote-feat-tracked-display-4s.log",
+    "log_sha256": "2f5bfa3f700b0cd0a0a796c7008617deaa489fb17ecb2227018212cdd7f16cb8",
+    "hci_packets": 56,
+    "hci_sequence_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_hashes": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_status": "0x020CE005",
+    "fatal": false
+  },
+  "regression": {
+    "prior_mainapp_sha256": "9b289b423f3c41f3adfa0f5aa4589694d3778c3982579729e5701653afe5fd22",
+    "candidate_mainapp_sha256": "81e4d760afaf8d69d6f612592e4435364dd1adbc40278895b68481ddf90c5607",
+    "changed_mainapp_bytes": 18,
+    "changed_only_in_crc_and_provider_body": true,
+    "tracked_provider_equal_tested_scratch": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-read-remote-feat-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "5cb9c9b8695e6108c6ae33804a1e5e0b6dc8bf08880724e4d8cfc6d5b1ebab16",
+    "full_source_report": "build/sources-hci-read-remote-feat-20261215/report.json",
+    "full_source_report_sha256": "42bc9a3e05d749eb2853e9c497a0250c4e1887449cc1f226271a696c43281bbb",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, zero known failures or duplicate strong symbols; manifests unchanged; current source hash"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 17394,
+    "apollo_main_binary_pull_through_bytes": 2852132,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Fourteen trailing stock bytes remain present and unreachable through the remote feature entry.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

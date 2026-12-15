@@ -167,3 +167,14 @@ void HciLeLtkReqReplCmd(uint16_t handle, const uint8_t *key)
         hciCmdSend(p);
     }
 }
+
+void HciLeReadRemoteFeatCmd(uint16_t handle)
+{
+    uint8_t *p = hciCmdAlloc(0x2016u, 2u);
+
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        hciCmdSend(p);
+    }
+}
