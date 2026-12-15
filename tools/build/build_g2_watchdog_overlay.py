@@ -1126,6 +1126,16 @@ BLE_WSF_DISPATCHER_BINDINGS = {
     "audio_wsf_task_state": 0x20073230,
     "audio_wsf_event_group": 0x20074EF0,
 }
+BLE_WSF_TIMER_INTERVAL_SOURCE = Path("g2/src/apollo-main/rtos/wsf-timer-gaps/wsf_timer_update.c")
+BLE_WSF_TIMER_INTERVAL_POOL = 0x52A614
+BLE_WSF_TIMER_INTERVAL_FUNCTIONS = (
+    ("WsfTimerUpdate", 0x52A4E6, 50, 52, 10,
+     {"WsfTaskLock": 0x52B8C8, "WsfTaskUnlock": 0x52B8D0,
+      "WsfTaskSetReady": 0x52B95E, "audio_wsf_timer_list": 0x200741B0}),
+    ("WsfTimerNextExpiration", 0x52A51A, 34, 40, 8,
+     {"WsfTaskLock": 0x52B8C8, "WsfTaskUnlock": 0x52B8D0,
+      "audio_wsf_timer_list": 0x200741B0}),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1280,7 +1290,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_os_init: bool = False,
           with_ble_wsf_set_event: bool = False,
           with_ble_wsf_timer_expired: bool = False,
-          with_ble_wsf_dispatcher: bool = False) -> None:
+          with_ble_wsf_dispatcher: bool = False,
+          with_ble_wsf_timer_interval: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1561,6 +1572,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF expired timer requires the preceding set event overlay")
     if with_ble_wsf_dispatcher and not with_ble_wsf_timer_expired:
         raise ValueError("BLE WSF dispatcher requires the preceding expired timer overlay")
+    if with_ble_wsf_timer_interval and not with_ble_wsf_dispatcher:
+        raise ValueError("BLE WSF timer interval requires the preceding dispatcher overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -8339,6 +8352,95 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": dispatcher_compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_timer_interval_receipts = []
+        if with_ble_wsf_timer_interval:
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_TIMER_INTERVAL_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-2":
+                raise ValueError("BLE WSF timer interval source unit changed")
+            pool_offset = WRAPPER_SIZE + BLE_WSF_TIMER_INTERVAL_POOL - LOAD_ADDRESS
+            for payload in (stock, image):
+                if struct.unpack_from("<I", payload, pool_offset)[0] != 0x200741B0:
+                    raise ValueError("BLE WSF timer interval list literal changed")
+            obj_interval = stage / "ble-wsf-timer-interval.o"
+            interval_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fno-builtin", "-Os", "-ffunction-sections",
+                "-fdata-sections", "-fshort-enums", "-include",
+                str(ROOT / "g2/src/apollo-main/include/g2_fw_version.h"),
+                "-c", str(ROOT / BLE_WSF_TIMER_INTERVAL_SOURCE),
+                "-o", str(obj_interval)]
+            with (stage / "ble-wsf-timer-interval-compile.log").open("w") as log:
+                subprocess.run(interval_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for symbol, address, size, stock_span, literal_offset, bindings in BLE_WSF_TIMER_INTERVAL_FUNCTIONS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_span <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"BLE WSF {symbol} is not stock-backed")
+                matches = [item for item in functions(obj_interval)
+                           if item["symbol"] == symbol]
+                if len(matches) != 1:
+                    raise ValueError(f"BLE WSF {symbol} source symbol changed")
+                candidate = matches[0]
+                expected_object_size = 56 if symbol == "WsfTimerUpdate" else 40
+                if (candidate["size"] != expected_object_size or
+                        candidate["content_ranges"] != [
+                            {"start": 0, "end": size + 2, "kind": "code"},
+                            {"start": size + 2, "end": expected_object_size,
+                             "kind": "data"}] or
+                        set(candidate["relocation_symbols"]) != set(bindings)):
+                    raise ValueError(f"BLE WSF {symbol} source layout changed")
+                link_dir = stage / f"ble-wsf-{symbol}-linked"
+                link_dir.mkdir()
+                script = link_dir / "layout.ld"
+                script.write_text(
+                    f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                    f"{{ *(.text.{symbol}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                elf = link_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(elf),
+                                str(obj_interval),
+                                *[f"--defsym={name}=0x{value:x}" for name, value in
+                                  sorted(bindings.items())]]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                linked = [item for item in functions(elf)
+                          if item["symbol"] == symbol]
+                literal_opcode = b"\x0a\x4b" if symbol == "WsfTimerUpdate" else b"\x06\x4b"
+                if (len(linked) != 1 or linked[0]["address"] != address or
+                        linked[0]["size"] != expected_object_size or
+                        linked[0]["relocations"] or
+                        linked[0]["data"][literal_offset:literal_offset + 2] !=
+                        literal_opcode):
+                    raise ValueError(f"BLE WSF {symbol} linked layout changed")
+                body = bytearray(linked[0]["data"][:size])
+                pc = (address + literal_offset + 4) & ~3
+                displacement = BLE_WSF_TIMER_INTERVAL_POOL - pc
+                if displacement < 0 or displacement > 1020 or displacement % 4:
+                    raise ValueError(f"BLE WSF {symbol} literal out of range")
+                body[literal_offset:literal_offset + 2] = struct.pack(
+                    "<H", 0x4B00 | (displacement // 4))
+                image[offset:offset + size] = body
+                providers.append((offset, size))
+                (stage / f"ble-wsf-{symbol}-provider.bin").write_bytes(body)
+                ble_wsf_timer_interval_receipts.append({
+                    "symbol": symbol,
+                    "source": str(BLE_WSF_TIMER_INTERVAL_SOURCE),
+                    "source_sha256": digest((ROOT / BLE_WSF_TIMER_INTERVAL_SOURCE).read_bytes()),
+                    "address": hex(address), "bytes": size,
+                    "stock_span_bytes": stock_span,
+                    "stock_sha256": digest(stock[offset:offset + stock_span]),
+                    "source_region_sha256": digest(body),
+                    "shared_literal_pool": hex(BLE_WSF_TIMER_INTERVAL_POOL),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": interval_compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -8522,6 +8624,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_set_event_provider": ble_wsf_set_event_receipt,
             "ble_wsf_timer_expired_provider": ble_wsf_timer_expired_receipt,
             "ble_wsf_dispatcher_provider": ble_wsf_dispatcher_receipt,
+            "ble_wsf_timer_interval_providers": ble_wsf_timer_interval_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8818,6 +8921,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF expired-timer service")
     parser.add_argument("--with-ble-wsf-dispatcher", action="store_true",
                         help="also replace BLE WSF OS dispatcher")
+    parser.add_argument("--with-ble-wsf-timer-interval", action="store_true",
+                        help="also replace BLE WSF timer update and next expiration")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8884,4 +8989,4 @@ if __name__ == "__main__":
           args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready,
           args.with_ble_wsf_os_event, args.with_ble_wsf_os_init,
           args.with_ble_wsf_set_event, args.with_ble_wsf_timer_expired,
-          args.with_ble_wsf_dispatcher)
+          args.with_ble_wsf_dispatcher, args.with_ble_wsf_timer_interval)
