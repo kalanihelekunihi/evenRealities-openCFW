@@ -1076,6 +1076,17 @@ BLE_WSF_OS_EVENT_BINDINGS = {
     "audio_wsf_event_group": 0x20074EF0,
     "g2_wsf_nvic_icsr": 0xE000ED04,
 }
+BLE_WSF_OS_INIT_SOURCE = Path("g2/src/apollo-main/ble/wsf-os/display_wsf_os_init.c")
+BLE_WSF_OS_INIT_SYMBOL = "audio_wsf_os_initialize"
+BLE_WSF_OS_INIT_ADDRESS = 0x52B9B2
+BLE_WSF_OS_INIT_CODE_SIZE = 26
+BLE_WSF_OS_INIT_STOCK_SIZE = 30
+BLE_WSF_OS_INIT_BINDINGS = {
+    "audio_uart_buffer_zero": 0x43C0E4,
+    "audio_uart_event_dynamic_create": 0x47EBD8,
+    "audio_wsf_event_group": 0x20074EF0,
+    "audio_wsf_task_state": 0x20073230,
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1226,7 +1237,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_wsf_cs: bool = False,
           with_ble_wsf_task_msg_queue: bool = False,
           with_ble_wsf_task_set_ready: bool = False,
-          with_ble_wsf_os_event: bool = False) -> None:
+          with_ble_wsf_os_event: bool = False,
+          with_ble_wsf_os_init: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1499,6 +1511,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE WSF task ready requires the preceding message queue overlay")
     if with_ble_wsf_os_event and not with_ble_wsf_task_set_ready:
         raise ValueError("BLE WSF OS event requires the preceding task ready overlay")
+    if with_ble_wsf_os_init and not with_ble_wsf_os_event:
+        raise ValueError("BLE WSF OS init requires the preceding event overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -7966,6 +7980,94 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": event_compile_command,
                 "link_command": link_command,
             }
+        ble_wsf_os_init_receipt = None
+        if with_ble_wsf_os_init:
+            address = BLE_WSF_OS_INIT_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_WSF_OS_INIT_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE WSF OS init is not stock-backed")
+            for pool, value in ((0x52BABC, 0x20074EF0), (0x52BAC4, 0x20073230)):
+                pool_offset = WRAPPER_SIZE + pool - LOAD_ADDRESS
+                for payload in (stock, image):
+                    if struct.unpack_from("<I", payload, pool_offset)[0] != value:
+                        raise ValueError("BLE WSF OS init shared literal changed")
+            manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [item for item in manifest["units"]
+                     if item["source"] == str(BLE_WSF_OS_INIT_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("BLE WSF OS init source unit changed")
+            obj_init = stage / "ble-wsf-os-init.o"
+            init_compile_command = ["arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve",
+                                    "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
+                                    "-std=c11", "-ffreestanding", "-fno-builtin", "-Os",
+                                    "-ffunction-sections", "-fdata-sections", "-fshort-enums",
+                                    "-c", str(ROOT / BLE_WSF_OS_INIT_SOURCE), "-o", str(obj_init)]
+            with (stage / "ble-wsf-os-init-compile.log").open("w") as log:
+                subprocess.run(init_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            matches = [item for item in functions(obj_init)
+                       if item["symbol"] == BLE_WSF_OS_INIT_SYMBOL]
+            if len(matches) != 1:
+                raise ValueError("BLE WSF OS init source symbol changed")
+            candidate = matches[0]
+            if (candidate["size"] != 36 or candidate["content_ranges"] != [
+                    {"start": 0, "end": 28, "kind": "code"},
+                    {"start": 28, "end": 36, "kind": "data"}] or
+                    set(candidate["relocation_symbols"]) !=
+                    set(BLE_WSF_OS_INIT_BINDINGS)):
+                raise ValueError("BLE WSF OS init source layout changed")
+            link_dir = stage / "ble-wsf-os-init-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .provider 0x52b9b2 : SUBALIGN(2) "
+                "{ *(.text.audio_wsf_os_initialize) } /DISCARD/ : { *(*) } }\n")
+            elf = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(elf),
+                            str(obj_init),
+                            *[f"--defsym={name}=0x{value:x}" for name, value in
+                              sorted(BLE_WSF_OS_INIT_BINDINGS.items())]]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            linked = [item for item in functions(elf)
+                      if item["symbol"] == BLE_WSF_OS_INIT_SYMBOL]
+            if (len(linked) != 1 or linked[0]["address"] != address or
+                    linked[0]["size"] != 36 or linked[0]["relocations"] or
+                    linked[0]["data"][2:4] != b"\x06\x4c" or
+                    linked[0]["data"][8:10] != b"\x05\x48" or
+                    linked[0]["data"][24:26] != b"\x10\xbd"):
+                raise ValueError("BLE WSF OS init linked layout changed")
+            body = bytearray(linked[0]["data"][:BLE_WSF_OS_INIT_CODE_SIZE])
+            for instruction_offset, pool, register in (
+                    (2, 0x52BABC, 4), (8, 0x52BAC4, 0)):
+                pc = (address + instruction_offset + 4) & ~3
+                displacement = pool - pc
+                if displacement < 0 or displacement > 1020 or displacement % 4:
+                    raise ValueError("BLE WSF OS init literal out of range")
+                body[instruction_offset:instruction_offset + 2] = struct.pack(
+                    "<H", 0x4800 | (register << 8) | (displacement // 4))
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "ble-wsf-os-init-provider.bin").write_bytes(body)
+            ble_wsf_os_init_receipt = {
+                "symbol": BLE_WSF_OS_INIT_SYMBOL,
+                "stock_symbol": "WsfOsInit",
+                "source": str(BLE_WSF_OS_INIT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_WSF_OS_INIT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(body),
+                "stock_span_bytes": BLE_WSF_OS_INIT_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_WSF_OS_INIT_STOCK_SIZE]),
+                "source_region_sha256": digest(body),
+                "shared_literal_pools": ["0x52babc", "0x52bac4"],
+                "stock_bindings": {key: hex(value) for key, value in
+                                   BLE_WSF_OS_INIT_BINDINGS.items()},
+                "compile_command": init_compile_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -8145,6 +8247,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_wsf_task_msg_queue_provider": ble_wsf_task_msg_queue_receipt,
             "ble_wsf_task_set_ready_provider": ble_wsf_task_set_ready_receipt,
             "ble_wsf_os_event_provider": ble_wsf_os_event_receipt,
+            "ble_wsf_os_init_provider": ble_wsf_os_init_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -8433,6 +8536,8 @@ if __name__ == "__main__":
                         help="also replace BLE WSF task ready-bit setter")
     parser.add_argument("--with-ble-wsf-os-event", action="store_true",
                         help="also replace BLE WSF OS event wake path")
+    parser.add_argument("--with-ble-wsf-os-init", action="store_true",
+                        help="also replace BLE WSF OS task-state initialization")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -8497,4 +8602,4 @@ if __name__ == "__main__":
           args.with_ble_wsf_msg_deq_peek, args.with_ble_wsf_os_ready,
           args.with_ble_wsf_task_lock, args.with_ble_wsf_cs,
           args.with_ble_wsf_task_msg_queue, args.with_ble_wsf_task_set_ready,
-          args.with_ble_wsf_os_event)
+          args.with_ble_wsf_os_event, args.with_ble_wsf_os_init)
