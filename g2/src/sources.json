@@ -12537,22 +12537,6 @@
    "origin": "g2/components/audio/uart_thread_source_candidate/display_ble_hci_cis.c"
   },
   {
-   "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_cmd_public.c",
-   "payload": "g2-apollo-main",
-   "toolchain": "clang",
-   "profile": "g2-apollo-main-1",
-   "role": "candidate",
-   "origin": "g2/components/audio/uart_thread_source_candidate/display_ble_hci_cmd_public.c"
-  },
-  {
-   "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_cmd_send.c",
-   "payload": "g2-apollo-main",
-   "toolchain": "clang",
-   "profile": "g2-apollo-main-1",
-   "role": "candidate",
-   "origin": "g2/components/audio/uart_thread_source_candidate/display_ble_hci_cmd_send.c"
-  },
-  {
    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_cmd_transport.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
@@ -34650,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, and disconnect"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, and send"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",

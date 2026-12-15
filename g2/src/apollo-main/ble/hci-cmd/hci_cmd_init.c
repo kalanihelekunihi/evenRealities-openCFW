@@ -40,7 +40,30 @@ void hciCmdTimeout(void)
 }
 
 extern void WsfTimerStop(void *timer);
-extern void hciCmdSend(void *message);
+extern void WsfMsgEnq(void *queue, uint8_t handler_id, void *message);
+extern void *WsfMsgPeek(void *queue, uint8_t *handler_id);
+extern void *WsfMsgDeq(void *queue, uint8_t *handler_id);
+extern void WsfMsgFree(void *message);
+extern void WsfTimerStartSec(void *timer, uint32_t seconds);
+extern uint32_t audio_ble_hci_transport_send_cmd(const void *message);
+
+uint32_t hciCmdSend(uint8_t *pData)
+{
+    uint8_t *cmd = audio_ble_hci_cmd_state_20073a90;
+    uint32_t handler_id;
+
+    if (pData != 0) WsfMsgEnq(cmd + 0x10u, 0u, pData);
+    if (cmd[0x1au] == 0u) return 0u;
+    uint8_t *p = WsfMsgPeek(cmd + 0x10u, (uint8_t *)&handler_id);
+    if (p == 0) return 0u;
+    __builtin_memcpy(cmd + 0x18u, p, 2u);
+    WsfTimerStartSec(cmd, 10u);
+    if (audio_ble_hci_transport_send_cmd(p) != 1u) return 0u;
+    WsfMsgDeq(cmd + 0x10u, (uint8_t *)&handler_id);
+    cmd[0x1au] -= 1u;
+    WsfMsgFree(p);
+    return 1u;
+}
 
 void hciCmdRecvCmpl(uint8_t numCmdPkts)
 {

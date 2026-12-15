@@ -1258,6 +1258,10 @@ BLE_HCI_CMD_ALLOC_STOCK_SIZE = 38
 BLE_HCI_DISCONNECT_ADDRESS = 0x52AF10
 BLE_HCI_DISCONNECT_CODE_SIZE = 32
 BLE_HCI_DISCONNECT_STOCK_SIZE = 48
+BLE_HCI_CMD_SEND_ADDRESS = 0x52AE5E
+BLE_HCI_CMD_SEND_LINK_ADDRESS = BLE_HCI_CMD_SEND_ADDRESS + 2
+BLE_HCI_CMD_SEND_CODE_SIZE = 102
+BLE_HCI_CMD_SEND_STOCK_SIZE = 104
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1424,7 +1428,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_cmd_init: bool = False,
           with_ble_hci_cmd_recv_cmpl: bool = False,
           with_ble_hci_cmd_alloc: bool = False,
-          with_ble_hci_disconnect: bool = False) -> None:
+          with_ble_hci_disconnect: bool = False,
+          with_ble_hci_cmd_send: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1729,6 +1734,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI command allocation requires the preceding completion overlay")
     if with_ble_hci_disconnect and not with_ble_hci_cmd_alloc:
         raise ValueError("BLE HCI disconnect requires the preceding command allocator overlay")
+    if with_ble_hci_cmd_send and not with_ble_hci_disconnect:
+        raise ValueError("BLE HCI command send requires the preceding disconnect overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -9481,6 +9488,81 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": disconnect_compile_command,
                 "link_command": disconnect_link_command,
             }
+        ble_hci_cmd_send_receipt = None
+        if with_ble_hci_cmd_send:
+            address = BLE_HCI_CMD_SEND_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_HCI_CMD_SEND_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE HCI command send is not stock-backed")
+            obj_send = stage / "ble-hci-cmd-send.o"
+            send_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                "-fno-optimize-sibling-calls", "-ffunction-sections", "-fdata-sections",
+                "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_CMD_INIT_SOURCE), "-o", str(obj_send),
+            ]
+            with (stage / "ble-hci-cmd-send-compile.log").open("w") as log:
+                subprocess.run(send_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            send_link_dir = stage / "ble-hci-cmd-send-linked"
+            send_link_dir.mkdir()
+            send_script = send_link_dir / "layout.ld"
+            # The stock entry is 2 mod 4. Link the C function at the next
+            # word boundary and let the two-byte NOP at the stock entry fall
+            # through. This keeps the compiler's PC-relative literals aligned.
+            send_script.write_text(
+                f"SECTIONS {{ .provider 0x{BLE_HCI_CMD_SEND_LINK_ADDRESS:x} : SUBALIGN(2) "
+                "{ *(.text.hciCmdSend) } /DISCARD/ : { *(*) } }\n")
+            send_elf = send_link_dir / "provider.elf"
+            send_bindings = {
+                "audio_ble_hci_cmd_state_20073a90": BLE_HCI_CMD_INIT_STATE_ADDRESS,
+                "WsfMsgEnq": 0x4BF9DE,
+                "WsfMsgPeek": 0x4BFA00,
+                "WsfMsgDeq": 0x4BF9EC,
+                "WsfMsgFree": 0x4BF9B0,
+                "WsfTimerStartSec": 0x52A4B8,
+                "audio_ble_hci_transport_send_cmd": 0x530166,
+            }
+            send_link_command = [
+                "arm-none-eabi-ld", "-T", str(send_script),
+                "-o", str(send_elf), str(obj_send),
+                *(f"--defsym={symbol}=0x{value:x}"
+                  for symbol, value in send_bindings.items()),
+            ]
+            with (send_link_dir / "link.log").open("w") as log:
+                subprocess.run(send_link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            send_output = send_link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={send_output}", str(send_elf)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            linked_send_body = send_output.read_bytes()
+            send_body = b"\x00\xbf" + linked_send_body
+            if (len(send_body) != BLE_HCI_CMD_SEND_CODE_SIZE or
+                    struct.unpack_from("<H", linked_send_body, 0)[0] != 0x4602 or
+                    struct.unpack_from("<H", linked_send_body, 2)[0] != 0xB573):
+                raise ValueError("BLE HCI command send compiled layout changed")
+            image[offset:offset + len(send_body)] = send_body
+            providers.append((offset, len(send_body)))
+            (stage / "ble-hci-cmd-send-provider.bin").write_bytes(send_body)
+            ble_hci_cmd_send_receipt = {
+                "symbol": "hciCmdSend", "source": str(BLE_HCI_CMD_INIT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_HCI_CMD_INIT_SOURCE).read_bytes()),
+                "address": hex(address), "linked_address": hex(BLE_HCI_CMD_SEND_LINK_ADDRESS),
+                "bytes": len(send_body),
+                "stock_span_bytes": BLE_HCI_CMD_SEND_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_HCI_CMD_SEND_STOCK_SIZE]),
+                "source_region_sha256": digest(send_body),
+                "stock_bindings": {key: hex(value) for key, value in send_bindings.items()},
+                "compile_command": send_compile_command,
+                "link_command": send_link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -9677,6 +9759,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_cmd_recv_cmpl_provider": ble_hci_cmd_recv_cmpl_receipt,
             "ble_hci_cmd_alloc_provider": ble_hci_cmd_alloc_receipt,
             "ble_hci_disconnect_provider": ble_hci_disconnect_receipt,
+            "ble_hci_cmd_send_provider": ble_hci_cmd_send_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -9997,6 +10080,8 @@ if __name__ == "__main__":
                         help="also replace BLE HCI command allocation")
     parser.add_argument("--with-ble-hci-disconnect", action="store_true",
                         help="also replace BLE HCI disconnect command")
+    parser.add_argument("--with-ble-hci-cmd-send", action="store_true",
+                        help="also replace BLE HCI command queue send")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -10069,4 +10154,4 @@ if __name__ == "__main__":
           args.with_ble_wsf_timer_insert, args.with_ble_hci_core_setters,
           args.with_ble_hci_reset_suite, args.with_ble_hci_cmd_init,
           args.with_ble_hci_cmd_recv_cmpl, args.with_ble_hci_cmd_alloc,
-          args.with_ble_hci_disconnect)
+          args.with_ble_hci_disconnect, args.with_ble_hci_cmd_send)
