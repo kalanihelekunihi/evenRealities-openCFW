@@ -1285,6 +1285,9 @@ BLE_HCI_LTK_RESPONSES = (
 BLE_HCI_READ_REMOTE_FEAT_ADDRESS = 0x52B352
 BLE_HCI_READ_REMOTE_FEAT_CODE_SIZE = 28
 BLE_HCI_READ_REMOTE_FEAT_STOCK_SIZE = 42
+BLE_HCI_SET_ADV_ENABLE_ADDRESS = 0x52B3B0
+BLE_HCI_SET_ADV_ENABLE_CODE_SIZE = 24
+BLE_HCI_SET_ADV_ENABLE_STOCK_SIZE = 34
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1458,7 +1461,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_le_encrypt: bool = False,
           with_ble_hci_noarg_reads: bool = False,
           with_ble_hci_ltk_responses: bool = False,
-          with_ble_hci_read_remote_feat: bool = False) -> None:
+          with_ble_hci_read_remote_feat: bool = False,
+          with_ble_hci_set_adv_enable: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1777,6 +1781,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI LTK responses require the preceding no-argument read overlay")
     if with_ble_hci_read_remote_feat and not with_ble_hci_ltk_responses:
         raise ValueError("BLE HCI remote feature read requires the preceding LTK response overlay")
+    if with_ble_hci_set_adv_enable and not with_ble_hci_read_remote_feat:
+        raise ValueError("BLE HCI advertising enable requires the preceding remote feature overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -10002,6 +10008,71 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": feat_compile_command,
                 "link_command": feat_link_command,
             }
+        ble_hci_set_adv_enable_receipt = None
+        if with_ble_hci_set_adv_enable:
+            address = BLE_HCI_SET_ADV_ENABLE_ADDRESS
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + BLE_HCI_SET_ADV_ENABLE_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("BLE HCI advertising enable is not stock-backed")
+            obj_adv = stage / "ble-hci-set-adv-enable.o"
+            adv_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                "-fno-optimize-sibling-calls", "-ffunction-sections", "-fdata-sections",
+                "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_CMD_INIT_SOURCE), "-o", str(obj_adv),
+            ]
+            with (stage / "ble-hci-set-adv-enable-compile.log").open("w") as log:
+                subprocess.run(adv_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            adv_link_dir = stage / "ble-hci-set-adv-enable-linked"
+            adv_link_dir.mkdir()
+            adv_script = adv_link_dir / "layout.ld"
+            adv_script.write_text(
+                f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                "{ *(.text.HciLeSetAdvEnableCmd) } /DISCARD/ : { *(*) } }\n")
+            adv_elf = adv_link_dir / "provider.elf"
+            adv_bindings = {
+                "hciCmdAlloc": BLE_HCI_CMD_ALLOC_ADDRESS,
+                "hciCmdSend": BLE_HCI_CMD_SEND_ADDRESS,
+            }
+            adv_link_command = [
+                "arm-none-eabi-ld", "-T", str(adv_script),
+                "-o", str(adv_elf), str(obj_adv),
+                *(f"--defsym={symbol}=0x{value:x}"
+                  for symbol, value in adv_bindings.items()),
+            ]
+            with (adv_link_dir / "link.log").open("w") as log:
+                subprocess.run(adv_link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            adv_output = adv_link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={adv_output}", str(adv_elf)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            adv_body = adv_output.read_bytes()
+            if (len(adv_body) != BLE_HCI_SET_ADV_ENABLE_CODE_SIZE or
+                    struct.unpack_from("<H", adv_body, 0)[0] != 0xB510 or
+                    struct.unpack_from("<H", adv_body, len(adv_body) - 2)[0] != 0xBD10):
+                raise ValueError("BLE HCI advertising enable compiled layout changed")
+            image[offset:offset + len(adv_body)] = adv_body
+            providers.append((offset, len(adv_body)))
+            (stage / "ble-hci-set-adv-enable-provider.bin").write_bytes(adv_body)
+            ble_hci_set_adv_enable_receipt = {
+                "symbol": "HciLeSetAdvEnableCmd", "source": str(BLE_HCI_CMD_INIT_SOURCE),
+                "source_sha256": digest((ROOT / BLE_HCI_CMD_INIT_SOURCE).read_bytes()),
+                "address": hex(address), "bytes": len(adv_body),
+                "stock_span_bytes": BLE_HCI_SET_ADV_ENABLE_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + BLE_HCI_SET_ADV_ENABLE_STOCK_SIZE]),
+                "source_region_sha256": digest(adv_body),
+                "stock_bindings": {key: hex(value) for key, value in adv_bindings.items()},
+                "compile_command": adv_compile_command,
+                "link_command": adv_link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -10205,6 +10276,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_noarg_read_providers": ble_hci_noarg_read_receipts,
             "ble_hci_ltk_response_providers": ble_hci_ltk_response_receipts,
             "ble_hci_read_remote_feat_provider": ble_hci_read_remote_feat_receipt,
+            "ble_hci_set_adv_enable_provider": ble_hci_set_adv_enable_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -10539,6 +10611,8 @@ if __name__ == "__main__":
                         help="also replace two BLE HCI LTK response commands")
     parser.add_argument("--with-ble-hci-read-remote-feat", action="store_true",
                         help="also replace BLE HCI remote feature read command")
+    parser.add_argument("--with-ble-hci-set-adv-enable", action="store_true",
+                        help="also replace BLE HCI advertising enable command")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -10614,4 +10688,5 @@ if __name__ == "__main__":
           args.with_ble_hci_disconnect, args.with_ble_hci_cmd_send,
           args.with_ble_hci_read_p256, args.with_ble_hci_read_max_data_len,
           args.with_ble_hci_le_encrypt, args.with_ble_hci_noarg_reads,
-          args.with_ble_hci_ltk_responses, args.with_ble_hci_read_remote_feat)
+          args.with_ble_hci_ltk_responses, args.with_ble_hci_read_remote_feat,
+          args.with_ble_hci_set_adv_enable)

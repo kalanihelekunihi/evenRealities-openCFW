@@ -178,3 +178,13 @@ void HciLeReadRemoteFeatCmd(uint16_t handle)
         hciCmdSend(p);
     }
 }
+
+void HciLeSetAdvEnableCmd(uint8_t enable)
+{
+    uint8_t *p = hciCmdAlloc(0x200au, 1u);
+
+    if (p != 0) {
+        p[3] = enable;
+        hciCmdSend(p);
+    }
+}

@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, and remote feature commands"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, remote feature, and advertising enable commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45867,6 +45867,14 @@
     [
      "void HciLeReadRemoteFeatCmd(uint16_t handle)\n{",
      "#if 0 /* opencfw G2: keep - HciLeReadRemoteFeatCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeReadRemoteFeatCmd(uint16_t handle)\n{"
+    ],
+    [
+     "HCI_LEN_LE_SET_ADV_ENABLE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, enable);\n    hciCmdSend(pBuf);\n  }\n}",
+     "HCI_LEN_LE_SET_ADV_ENABLE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, enable);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetAdvEnableCmd */"
+    ],
+    [
+     "void HciLeSetAdvEnableCmd(uint8_t enable)\n{",
+     "#if 0 /* opencfw G2: keep - HciLeSetAdvEnableCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetAdvEnableCmd(uint8_t enable)\n{"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"
