@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcProcPrepWriteRsp",
+  "stock_entry": "0x539dcc",
+  "stock_span_bytes": 30,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 28,
+  "builder_flag": "--with-attc-proc-prep-write",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-proc-prep-write/overlay-report.json",
+  "provider_sha256": "71355bf78ebc2014d3c5c56a0a93f1a471af6af26cd3f9d5e40bacb451521952",
+  "tracked_image_matches_direct_candidate": true,
+  "tracked_image_diff_from_previous": "21 changed bytes within the 28-byte prepare write response provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "clear_continuing": "stock and C clear the continuing flag when the pending count is zero, advance value pointer by four, and reduce length by four",
+    "preserve_continuing": "stock and C preserve the continuing flag when the pending count is nonzero and still advance pointer and reduce length",
+    "length_underflow": "stock and C wrap length three to 0xffff after subtracting four",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/proc-prep-write-{clear,preserve,underflow}-{stock,source}.log"
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 20,
+    "group_expanded_hci_sequence_matches_baseline": true,
+    "group_expanded_hci_sha256": "e6c793da668135c13ec3947c71fa0a1086c9e8ba6111e1433ed0cbf9ec236c81",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-prep-write-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-prep-write-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other ATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

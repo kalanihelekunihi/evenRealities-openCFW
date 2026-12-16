@@ -1,4 +1,4 @@
-/* Cordio attcProcErrRsp 0x4b5230 and attcFreePkt 0x531ac0. */
+/* Reconstructed Cordio ATT client handlers. */
 #include <stdint.h>
 
 extern void WsfMsgFree(void *);
@@ -98,4 +98,17 @@ void audio_ble_attc_proc_find_or_read_rsp_4b52c2(uint8_t *ccb, uint32_t payload_
             write16(ccb + 12, next);
         }
     }
+}
+
+void audio_ble_attc_proc_prep_write_rsp_539dcc(uint8_t *ccb, uint32_t unused,
+                                               const uint8_t *packet, uint8_t *event)
+{
+    (void)unused; (void)packet;
+    if (ccb[7] == 1 && *(uint16_t *)(ccb + 16) == 0) ccb[7] = 0;
+    uint8_t *value = *(uint8_t **)(event + 4);
+    *(uint8_t **)(event + 4) = value + 4;
+    uint16_t length = (uint16_t)event[8] | ((uint16_t)event[9] << 8);
+    length -= 4;
+    event[8] = (uint8_t)length;
+    event[9] = (uint8_t)(length >> 8);
 }
