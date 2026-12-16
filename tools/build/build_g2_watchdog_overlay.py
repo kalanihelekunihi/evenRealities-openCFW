@@ -1340,6 +1340,9 @@ BLE_SLAVE_FEATURES_SOURCE = Path("g2/src/apollo-main/ble/ble-slave/display_ble_s
 BLE_SLAVE_FEATURES_PROVIDERS = (
     ("slave-set-features", "audio_ble_slave_set_features_52bacc", 0x52BACC, 50, 52, 0xB5F8, 0xBDF8, False),
 )
+BLE_SLAVE_SEC_REQ_PROVIDERS = (
+    ("slave-sec-req", "audio_ble_dm_sec_slave_req_body", 0x52BB00, 32, 32, 0xB538, 0xBD38, False),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1528,7 +1531,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_resolving_controls: bool = False,
           with_ble_hci_vendor_cmd: bool = False,
           with_ble_hci_peer_sca: bool = False,
-          with_ble_slave_features: bool = False) -> None:
+          with_ble_slave_features: bool = False,
+          with_ble_slave_sec_req: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1877,6 +1881,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI peer SCA request requires the preceding vendor command overlay")
     if with_ble_slave_features and not with_ble_hci_peer_sca:
         raise ValueError("BLE slave features require the preceding peer SCA overlay")
+    if with_ble_slave_sec_req and not with_ble_slave_features:
+        raise ValueError("BLE slave security request requires the preceding feature overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -11041,7 +11047,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "link_command": link_command,
                 })
         ble_slave_features_receipts = []
-        if with_ble_slave_features:
+        ble_slave_sec_req_receipts = []
+        if with_ble_slave_features or with_ble_slave_sec_req:
             obj_slave_features = stage / "ble-slave-features.o"
             slave_features_compile_command = [
                 "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
@@ -11055,7 +11062,12 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             with (stage / "ble-slave-features-compile.log").open("w") as log:
                 subprocess.run(slave_features_compile_command, cwd=ROOT, check=True,
                                stdout=log, stderr=subprocess.STDOUT)
-            for name, symbol, address, code_size, stock_size, first, last, uses_memcpy in BLE_SLAVE_FEATURES_PROVIDERS:
+            selected_slave_providers = []
+            if with_ble_slave_features:
+                selected_slave_providers.extend(BLE_SLAVE_FEATURES_PROVIDERS)
+            if with_ble_slave_sec_req:
+                selected_slave_providers.extend(BLE_SLAVE_SEC_REQ_PROVIDERS)
+            for name, symbol, address, code_size, stock_size, first, last, uses_memcpy in selected_slave_providers:
                 offset = WRAPPER_SIZE + address - LOAD_ADDRESS
                 owner = next((region for region in main_accounting["regions"]
                               if region["start"] <= offset and
@@ -11096,7 +11108,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 image[offset:offset + len(body)] = body
                 providers.append((offset, len(body)))
                 (stage / f"ble-hci-classic-{name}-provider.bin").write_bytes(body)
-                ble_slave_features_receipts.append({
+                slave_receipt = {
                     "symbol": symbol, "source": str(BLE_SLAVE_FEATURES_SOURCE),
                     "source_sha256": digest((ROOT / BLE_SLAVE_FEATURES_SOURCE).read_bytes()),
                     "address": hex(address), "bytes": len(body),
@@ -11106,7 +11118,9 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                     "compile_command": slave_features_compile_command,
                     "link_command": link_command,
-                })
+                }
+                (ble_slave_sec_req_receipts if name == "slave-sec-req" else
+                 ble_slave_features_receipts).append(slave_receipt)
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -11325,6 +11339,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_vendor_cmd_providers": ble_hci_vendor_cmd_receipts,
             "ble_hci_peer_sca_providers": ble_hci_peer_sca_receipts,
             "ble_slave_features_providers": ble_slave_features_receipts,
+            "ble_slave_sec_req_providers": ble_slave_sec_req_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -11689,6 +11704,8 @@ if __name__ == "__main__":
                         help="also replace the HCI peer SCA request command")
     parser.add_argument("--with-ble-slave-features", action="store_true",
                         help="also replace the BLE slave feature message constructor")
+    parser.add_argument("--with-ble-slave-sec-req", action="store_true",
+                        help="also replace the BLE slave security request message constructor")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -11772,4 +11789,5 @@ if __name__ == "__main__":
           args.with_ble_hci_event_masks, args.with_ble_hci_auth_timeout,
           args.with_ble_hci_resolving_list,
           args.with_ble_hci_resolving_controls, args.with_ble_hci_vendor_cmd,
-          args.with_ble_hci_peer_sca, args.with_ble_slave_features)
+          args.with_ble_hci_peer_sca, args.with_ble_slave_features,
+          args.with_ble_slave_sec_req)

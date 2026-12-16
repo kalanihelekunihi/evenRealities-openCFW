@@ -1,0 +1,134 @@
+{
+  "schema": "g2-ble-slave-sec-req-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+  "source_sha256": "1e691f569756331ce3859647bd6a3ce99cb0cac59299f6a325b5b20f4d5d8abe",
+  "providers": [
+    {
+      "symbol": "audio_ble_dm_sec_slave_req_body",
+      "source": "g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+      "source_sha256": "1e691f569756331ce3859647bd6a3ce99cb0cac59299f6a325b5b20f4d5d8abe",
+      "address": "0x52bb00",
+      "bytes": 32,
+      "stock_span_bytes": 32,
+      "stock_sha256": "03f00894b62705485ce6b488c58600f9dea84754fa336768c44c64d77e3b28e3",
+      "source_region_sha256": "79d7670ee60b51ce930d8c8369f9aa65c87ad79a041c48eceb1e1002cc0926fa",
+      "stock_bindings": {
+        "WsfMsgAlloc": "0x4bf99e",
+        "SmpDmMsgSend": "0x537bd6"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O1",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-uelh0mf5/ble-slave-features.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-uelh0mf5/ble-hci-classic-slave-sec-req-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-uelh0mf5/ble-hci-classic-slave-sec-req-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-uelh0mf5/ble-slave-features.o",
+        "--defsym=WsfMsgAlloc=0x4bf99e",
+        "--defsym=SmpDmMsgSend=0x537bd6"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-ble-slave-sec-req/overlay-report.json",
+  "tracked_overlay_report_sha256": "19b4d5fe919932145f3549907b089736de54e6118959701796690a6087aad94b",
+  "direct_simulator": {
+    "success": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-slave-req-success-prior.log",
+        "sha256": "28dd2d3d169c3ca4415e1d0bb3412e4b0112c078ebaf9a0434defe060326c1e3",
+        "events_through_first_return": [
+          "('DM_SEC_SLAVE_ALLOC', 6)",
+          "('DM_SEC_SLAVE_SEND', 537362176, [52, 0, 5, 238, 86, 238])",
+          "('DM_SEC_SLAVE_RETURN', [52, 0, 5, 238, 86, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-slave-req-success-tracked.log",
+        "sha256": "2b161d82b31b3adeb5b36deea9c0eed370a72af6fd61c6adb92ed304e96b6a04",
+        "events_through_first_return": [
+          "('DM_SEC_SLAVE_ALLOC', 6)",
+          "('DM_SEC_SLAVE_SEND', 537362176, [52, 0, 5, 238, 86, 238])",
+          "('DM_SEC_SLAVE_RETURN', [52, 0, 5, 238, 86, 238])"
+        ]
+      }
+    },
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-slave-req-null-prior.log",
+        "sha256": "f7a44f27ef9b7d9bbe1f1e3f6703970aef4555f19f8bb454946ef4f64426ec37",
+        "events_through_first_return": [
+          "('DM_SEC_SLAVE_ALLOC', 6)",
+          "('DM_SEC_SLAVE_RETURN', [238, 238, 238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-slave-req-null-tracked.log",
+        "sha256": "def723276ed312bcfac5c79fdc2f9e36ecd1b59f120866279c6b51a337d6af8d",
+        "events_through_first_return": [
+          "('DM_SEC_SLAVE_ALLOC', 6)",
+          "('DM_SEC_SLAVE_RETURN', [238, 238, 238, 238, 238, 238])"
+        ]
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-slave-sec-req-tracked-display-4s-retry.log",
+    "sha256": "afc102ade016dab54f2756bf37dd2111a62fdfbc68e02f43d1ac001f34e91bc5",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "af6808028a5e0a6af6bec26546dbf4d2ebed35a6e89b7fff23639a0e73bd2227",
+    "candidate_mainapp_sha256": "3c48fb77f532933b3fc27573330b1bcbc6d18e43d514c78e2d69219e6d6e2757",
+    "changed_mainapp_bytes": 17,
+    "changed_only_in_crc_and_provider_body": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-ble-slave-sec-req-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "4c0bea131ff9f0bd72cd5d1dbfada1994d9b51a9755ae2b43f4ac81fe1b9da8b",
+    "full_source_report": "build/sources-ble-slave-sec-req-20261215/report.json",
+    "full_source_report_sha256": "ea2632418b4703741dea6d7ce33cc76873adc493564caaf26e74f3684ef39e67",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, no compilation failures or duplicate strong symbols"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18414,
+    "apollo_main_binary_pull_through_bytes": 2851112,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The implementation is the existing consolidated C body, now overlaid at the stock address.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}
