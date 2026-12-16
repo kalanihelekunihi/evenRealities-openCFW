@@ -1,0 +1,50 @@
+{
+  "schema": "g2-atts-ccc-clear-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "{gen}/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "pinned_origin": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "provider": {
+    "symbol": "AttsCccClearTable",
+    "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+    "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+    "generated_sha256": "e4a35476cf26b5130471a8bd22ca018ce46232d413a4dcb6d975349b1062f03d",
+    "address": "0x52c3d0",
+    "bytes": 496,
+    "stock_span_bytes": 546,
+    "stock_sha256": "c3b4201fd806ad6402c2a3aa1ec147b1ee52dc73a721230c174e13003d824487",
+    "source_region_sha256": "47d37cf17ea1ad189e118725c31fc5d473443d77330e6e0d8edfcc785ed7f67f",
+    "stock_bindings": {
+      "attsCccFreeTbl": "0x52be34"
+    }
+  },
+  "hybrid_image": {
+    "payload_sha256": "844984adb6d96d416f651427d2842ed6fb8a6276ac913753af95d04492397589",
+    "bundle_sha256": "753babb3a3ec67d77d11187790f70038c59f4db1a9499853e38a3adf9df2f148",
+    "apollo_main_source_built_bytes": 20282,
+    "apollo_main_binary_pull_through_bytes": 2849244,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "valid_connection": "stock and C match INFO trace, stock attsCccFreeTbl(1) call, and return",
+    "zero_connection": "stock and C match INFO and WARN traces, no free, and return",
+    "out_of_range_connection": "stock and C match INFO and WARN traces, no free, and return",
+    "enabled_trace_branch": "stock and C match trace level and comparator path",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-atts-ccc-clear-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; stock attsCccFreeTbl remains; no source-complete release, tag, physical device, or flashing."
+}
