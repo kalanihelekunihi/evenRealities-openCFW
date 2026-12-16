@@ -229,3 +229,13 @@ void HciLeSetAdvParamCmd(uint16_t interval_min, uint16_t interval_max,
         hciCmdSend(p);
     }
 }
+
+void HciLeSetEventMaskCmd(const uint8_t *mask)
+{
+    uint8_t *p = hciCmdAlloc(0x2001u, 8u);
+
+    if (p != 0) {
+        memcpy(p + 3u, mask, 8u);
+        hciCmdSend(p);
+    }
+}
