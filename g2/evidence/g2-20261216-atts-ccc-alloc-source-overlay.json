@@ -1,0 +1,52 @@
+{
+  "schema": "g2-atts-ccc-alloc-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "{gen}/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "pinned_origin": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "provider": {
+    "symbol": "attsCccAllocTbl",
+    "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+    "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+    "generated_sha256": "e4a35476cf26b5130471a8bd22ca018ce46232d413a4dcb6d975349b1062f03d",
+    "address": "0x52bb8a",
+    "bytes": 306,
+    "stock_span_bytes": 352,
+    "stock_sha256": "4d22cf525363670d976aed495f6846bddc3a6414cf02d5812e41b40b17b8d7ac",
+    "source_region_sha256": "85004119af6357164c5f0783e470430905e046f5a77e65dc2c46fe5852ee42f9",
+    "stock_bindings": {
+      "attsCccCb": "0x20073b00",
+      "WsfBufAlloc": "0x530446"
+    }
+  },
+  "entry_alignment": "two byte Thumb NOP at stock halfword entry 0x52BB8A; C body linked at aligned 0x52BB8C",
+  "hybrid_image": {
+    "payload_sha256": "61a3b2fb6739c16b00b002d17f3ac59bc211c0051449f75c4c4ccbe8c3bef9ed",
+    "bundle_sha256": "4683e4ed8213be7992777e73bb1fddab80455b4e704e8043eaa6ce9b62fdea12",
+    "apollo_main_source_built_bytes": 20872,
+    "apollo_main_binary_pull_through_bytes": 2848654,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "empty_table": "stock and C request four bytes from WsfBufAlloc, store and return the same synthetic pointer",
+    "existing_table": "stock and C return existing pointer without allocation",
+    "invalid_connection": "stock and C match WARN trace and return without allocation",
+    "enabled_trace_branch": "stock and C match comparator results and level 2 diagnostic after alignment correction",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-atts-ccc-alloc-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; stock WsfBufAlloc remains; no source-complete release, tag, physical device, or flashing."
+}
