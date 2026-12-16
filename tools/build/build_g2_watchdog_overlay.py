@@ -1516,6 +1516,10 @@ EVEN_SERVICE_CBACK_ADDRESSES = (0x5361C6, 0x5361DE, 0x5361F6, 0x53620E, 0x536226
 EVEN_SERVICE_GROUP_ADDRESSES = (0x20003BB8, 0x20003B4C, 0x20003B38,
                                 0x20003B24, 0x20003BA4)
 EVEN_SERVICE_BODY_ADDRESS = 0x55BEA8
+SEC_INIT_SOURCE = Path("g2/src/apollo-main/ble/ble-sec/display_ble_sec_cb_storage.c")
+SEC_INIT_ADDRESS = 0x536324
+SEC_INIT_STOCK_SIZE = 42
+SEC_INIT_SOURCE_SIZE = 36
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1731,7 +1735,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_svc_core_car_update: bool = False,
           with_svc_core_add_group: bool = False,
           with_svc_dis_add_group: bool = False,
-          with_even_service_groups: bool = False) -> None:
+          with_even_service_groups: bool = False,
+          with_sec_init: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2134,6 +2139,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("device information group requires the preceding core service group overlay")
     if with_even_service_groups and not with_svc_dis_add_group:
         raise ValueError("product service groups require the preceding device information group overlay")
+    if with_sec_init and not with_even_service_groups:
+        raise ValueError("security initializer requires the preceding product service group overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -13552,6 +13559,75 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "AttsAddGroup": "0x5353ae"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        sec_init_receipt = None
+        if with_sec_init:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == str(SEC_INIT_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("security initializer source ownership changed")
+            link_dir = stage / "sec-init-linked"
+            link_dir.mkdir()
+            source = ROOT / SEC_INIT_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            if flags.count("-O2") != 1:
+                raise ValueError("security initializer optimization profile changed")
+            flags[flags.index("-O2")] = "-Oz"
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags,
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS { .provider 0x536324 : "
+                              "{ *(.text.audio_ble_stack_lower_536324) } "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                            str(obj), "--defsym=audio_ble_stack_state_20072cb8=0x20072cb8",
+                            "--defsym=secHciCback=0x536235",
+                            "--defsym=HciSecRegister=0x5367ea"]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != SEC_INIT_SOURCE_SIZE or \
+                    tuple(struct.unpack_from("<I", body, o)[0] for o in (0x1C, 0x20)) != \
+                    (0x20072CB8, 0x536235):
+                raise ValueError("security initializer linked layout changed")
+            offset = WRAPPER_SIZE + SEC_INIT_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + SEC_INIT_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("security initializer region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("security initializer overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            sec_init_receipt = {
+                "symbol": "SecInit", "source": str(SEC_INIT_SOURCE),
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(SEC_INIT_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": SEC_INIT_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"secCb": "0x20072cb8",
+                                   "secHciCback": "0x536235",
+                                   "HciSecRegister": "0x5367ea"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -13797,6 +13873,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "svc_core_add_group_provider": svc_core_add_group_receipt,
             "svc_dis_add_group_provider": svc_dis_add_group_receipt,
             "even_service_groups_provider": even_service_groups_receipt,
+            "sec_init_provider": sec_init_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -14215,6 +14292,8 @@ if __name__ == "__main__":
                         help="also replace device information group registration from C")
     parser.add_argument("--with-even-service-groups", action="store_true",
                         help="also replace product service group registration from C")
+    parser.add_argument("--with-sec-init", action="store_true",
+                        help="also replace Cordio security initialization from C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -14312,4 +14391,4 @@ if __name__ == "__main__":
           args.with_atts_csf_get_status, args.with_atts_csf_register,
           args.with_svc_core_gatt_cback, args.with_svc_core_car_update,
           args.with_svc_core_add_group, args.with_svc_dis_add_group,
-          args.with_even_service_groups)
+          args.with_even_service_groups, args.with_sec_init)

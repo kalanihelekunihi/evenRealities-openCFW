@@ -1,0 +1,92 @@
+{
+  "schema": "g2-sec-init-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-sec/display_ble_sec_cb_storage.c",
+  "pinned_semantics": "third-party/upstream/cordio/ble-host/sources/sec/common/sec_main.c SecInit",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "symbol": "SecInit",
+    "source": "g2/src/apollo-main/ble/ble-sec/display_ble_sec_cb_storage.c",
+    "source_sha256": "a3a7a0d11a1fe350f531d729d5106bb99072690a2e7af0eff9bbeb586d3b11b2",
+    "address": "0x536324",
+    "bytes": 36,
+    "stock_span_bytes": 42,
+    "stock_sha256": "4ecb3db9ec3dd620308ce04f23d004c637fec01e5ebedc2fbaf4d2988e1c3f76",
+    "provider_sha256": "6d7df9031bc88da0d6561cd7c4f8385a0b293f3f6c716704b9f97012acd28cf5",
+    "stock_bindings": {
+      "secCb": "0x20072cb8",
+      "secHciCback": "0x536235",
+      "HciSecRegister": "0x5367ea"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-Oz",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-sec/display_ble_sec_cb_storage.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-71uno2e7/sec-init-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-71uno2e7/sec-init-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-71uno2e7/sec-init-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-71uno2e7/sec-init-linked/source.o",
+      "--defsym=audio_ble_stack_state_20072cb8=0x20072cb8",
+      "--defsym=secHciCback=0x536235",
+      "--defsym=HciSecRegister=0x5367ea"
+    ]
+  },
+  "placement": "C generated 36 byte initializer at 0x536324 within 42 byte stock span; native secCb BSS and stock HCI callback and registration entry remain bound.",
+  "hybrid_image": {
+    "payload_sha256": "afb8a663684f289e032d321a901202bf4351d690e29b8df9c657fba5dcfb029f",
+    "bundle_sha256": "2463cfb2de8cff66833d2575da46151a66ccb1ddf218f9c81a93f3d3f8ac4516",
+    "apollo_main_source_built_bytes": 22118,
+    "apollo_main_binary_pull_through_bytes": 2847408,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_queue_words_cleared": 6,
+    "direct_token_cleared": true,
+    "registered_callback": "0x536235",
+    "direct_state_matches_stock": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/sec-init-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}

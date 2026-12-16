@@ -14,3 +14,19 @@ _Static_assert(offsetof(struct audio_ble_sec_cb,aes)==0x20u,"AES queue ABI");
 _Static_assert(offsetof(struct audio_ble_sec_cb,token)==0x38u,"token ABI");
 _Static_assert(offsetof(struct audio_ble_sec_cb,callbacks)==0x3cu,"callback ABI");
 _Static_assert(sizeof(struct audio_ble_sec_cb)==0x50u,"secCb extent");
+
+/* Cordio SecInit, stock 0x536324. The native secCb BSS address and callback
+ * entry are supplied by the stock layout until the RAM image is source-built. */
+extern struct audio_ble_sec_cb audio_ble_stack_state_20072cb8;
+extern void secHciCback(void *, void *);
+extern void HciSecRegister(void (*callback)(void *, void *));
+
+void audio_ble_stack_lower_536324(void)
+{
+    struct audio_ble_sec_cb *sec = &audio_ble_stack_state_20072cb8;
+    sec->aes.head = sec->aes.tail = 0;
+    sec->public_key.head = sec->public_key.tail = 0;
+    sec->dh_key.head = sec->dh_key.tail = 0;
+    sec->token = 0;
+    HciSecRegister(secHciCback);
+}
