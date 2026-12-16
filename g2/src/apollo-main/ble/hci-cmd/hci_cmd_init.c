@@ -393,3 +393,31 @@ void HciLeClearResolvingList(void)
         hciCmdSend(p);
     }
 }
+
+void HciLeReadResolvingListSize(void)
+{
+    uint8_t *p = hciCmdAlloc(0x202au, 0u);
+    if (p != 0) {
+        hciCmdSend(p);
+    }
+}
+
+void HciLeSetAddrResolutionEnable(uint8_t enable)
+{
+    uint8_t *p = hciCmdAlloc(0x202du, 1u);
+    if (p != 0) {
+        p[3] = enable;
+        hciCmdSend(p);
+    }
+}
+
+void HciLeSetPrivacyModeCmd(uint8_t addr_type, const uint8_t *address, uint8_t mode)
+{
+    uint8_t *p = hciCmdAlloc(0x204eu, 8u);
+    if (p != 0) {
+        p[3] = addr_type;
+        BdaToBstream(p + 4u, address);
+        p[10] = mode;
+        hciCmdSend(p);
+    }
+}
