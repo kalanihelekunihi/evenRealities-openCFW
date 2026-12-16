@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, remote feature, advertising enable, advertising data, advertising parameter, and LE event mask commands"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, remote feature, advertising enable, advertising data, advertising parameter, LE event mask, random address, and scan enable commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45899,6 +45899,14 @@
     [
      "void HciLeSetEventMaskCmd(uint8_t *pLeEventMask)\n{",
      "#if 0 /* opencfw G2: keep - HciLeSetEventMaskCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetEventMaskCmd(uint8_t *pLeEventMask)\n{"
+    ],
+    [
+     "void HciLeSetRandAddrCmd(uint8_t *pAddr)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_RAND_ADDR, HCI_LEN_LE_SET_RAND_ADDR)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    BDA_TO_BSTREAM(p, pAddr);\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: keep - HciLeSetRandAddrCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetRandAddrCmd(uint8_t *pAddr)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_RAND_ADDR, HCI_LEN_LE_SET_RAND_ADDR)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    BDA_TO_BSTREAM(p, pAddr);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetRandAddrCmd */"
+    ],
+    [
+     "void HciLeSetScanEnableCmd(uint8_t enable, uint8_t filterDup)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_ENABLE, HCI_LEN_LE_SET_SCAN_ENABLE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, enable);\n    UINT8_TO_BSTREAM(p, filterDup);\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: keep - HciLeSetScanEnableCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetScanEnableCmd(uint8_t enable, uint8_t filterDup)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_ENABLE, HCI_LEN_LE_SET_SCAN_ENABLE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, enable);\n    UINT8_TO_BSTREAM(p, filterDup);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetScanEnableCmd */"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

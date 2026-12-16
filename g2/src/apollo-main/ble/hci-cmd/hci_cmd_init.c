@@ -239,3 +239,24 @@ void HciLeSetEventMaskCmd(const uint8_t *mask)
         hciCmdSend(p);
     }
 }
+
+void HciLeSetRandAddrCmd(const uint8_t *address)
+{
+    uint8_t *p = hciCmdAlloc(0x2005u, 6u);
+
+    if (p != 0) {
+        memcpy(p + 3u, address, 6u);
+        hciCmdSend(p);
+    }
+}
+
+void HciLeSetScanEnableCmd(uint8_t enable, uint8_t filter_duplicates)
+{
+    uint8_t *p = hciCmdAlloc(0x200cu, 2u);
+
+    if (p != 0) {
+        p[3] = enable;
+        p[4] = filter_duplicates;
+        hciCmdSend(p);
+    }
+}
