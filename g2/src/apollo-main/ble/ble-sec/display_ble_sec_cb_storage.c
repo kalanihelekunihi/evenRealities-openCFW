@@ -30,3 +30,34 @@ void audio_ble_stack_lower_536324(void)
     sec->token = 0;
     HciSecRegister(secHciCback);
 }
+
+/* Cordio SecAesInit, SecCmacInit and SecEccInit. The callbacks retain their
+ * native Thumb entry addresses while the callback bodies remain stock-backed. */
+extern void SecAesHciCback(void);
+extern void SecCmacHciCback(void);
+extern void SecEccHciCback(void);
+
+static __attribute__((noinline)) void audio_sec_aes_init_53648e_body(void)
+{
+    audio_ble_stack_state_20072cb8.callbacks[0] = SecAesHciCback;
+}
+
+void audio_sec_aes_init_53648e(void)
+{
+    audio_sec_aes_init_53648e_body();
+}
+
+void audio_sec_cmac_init_5366cc(void)
+{
+    audio_ble_stack_state_20072cb8.callbacks[1] = SecCmacHciCback;
+}
+
+static __attribute__((noinline)) void audio_sec_ecc_init_5367ca_body(void)
+{
+    audio_ble_stack_state_20072cb8.callbacks[2] = SecEccHciCback;
+}
+
+void audio_sec_ecc_init_5367ca(void)
+{
+    audio_sec_ecc_init_5367ca_body();
+}

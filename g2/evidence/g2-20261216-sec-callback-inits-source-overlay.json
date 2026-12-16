@@ -1,0 +1,131 @@
+{
+  "schema": "g2-sec-callback-inits-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-sec/display_ble_sec_cb_storage.c",
+  "pinned_semantics": [
+    "third-party/upstream/cordio/ble-host/sources/sec/common/sec_aes.c SecAesInit",
+    "third-party/upstream/cordio/ble-host/sources/sec/common/sec_cmac_hci.c SecCmacInit",
+    "third-party/upstream/cordio/ble-host/sources/sec/common/sec_ecc_hci.c SecEccInit"
+  ],
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "source": "g2/src/apollo-main/ble/ble-sec/display_ble_sec_cb_storage.c",
+    "source_sha256": "eafde552dc16648bf24a70e8ddf9575a62ec4e37aed594164ae5b400bb975d76",
+    "sections": [
+      {
+        "name": "aes_entry",
+        "address": "0x53648e",
+        "bytes": 4,
+        "stock_sha256": "1e4242f9aa72cb2a839d1beabae8527adb4dd1b2d6626eccca4d501717de367c",
+        "provider_sha256": "3bc0634a5128b4a902e7d3a6c3f0672fd2f5c9fd3bfe1d6faad014d81d5444f9"
+      },
+      {
+        "name": "aes_body",
+        "address": "0x536494",
+        "bytes": 16,
+        "stock_sha256": "2310a5b9f07356994611e073c037a16190acbbfe61826253193e0a073450248f",
+        "provider_sha256": "feaa93c1970ebd88f3a8c97a298a5007e4c0a50495c9c5c87915372778b1ca02"
+      },
+      {
+        "name": "cmac",
+        "address": "0x5366cc",
+        "bytes": 16,
+        "stock_sha256": "e98a1c106b07c2c873edf1517d962386b30a6d2e6bef063c4cf7af322721344d",
+        "provider_sha256": "b43e436ff086eaa6e4e73c0e583450f0eb69115a013c5894c9648a8ce00d7258"
+      },
+      {
+        "name": "ecc_entry",
+        "address": "0x5367ca",
+        "bytes": 4,
+        "stock_sha256": "20841f02fe5afda7ee3430797368e9f826a8c91c37551b8abfc9ef1ad4475cac",
+        "provider_sha256": "3bc0634a5128b4a902e7d3a6c3f0672fd2f5c9fd3bfe1d6faad014d81d5444f9"
+      },
+      {
+        "name": "ecc_body",
+        "address": "0x5367d0",
+        "bytes": 16,
+        "stock_sha256": "b6ad9e1b50465c367bb1fd9870dca12eb502d2e7fc446836e661edb7734f9d5d",
+        "provider_sha256": "77b041fdff8dc11d2dbecb060fac63773f6ff94367fe43f655290876bf24b722"
+      }
+    ],
+    "stock_bindings": {
+      "secCb": "0x20072cb8",
+      "SecAesHciCback": "0x536471",
+      "SecCmacHciCback": "0x536621",
+      "SecEccHciCback": "0x5366dd"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-Oz",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-sec/display_ble_sec_cb_storage.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8uktd4kk/sec-callback-inits-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8uktd4kk/sec-callback-inits-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8uktd4kk/sec-callback-inits-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8uktd4kk/sec-callback-inits-linked/source.o",
+      "--defsym=audio_ble_stack_state_20072cb8=0x20072cb8",
+      "--defsym=SecAesHciCback=0x536471",
+      "--defsym=SecCmacHciCback=0x536621",
+      "--defsym=SecEccHciCback=0x5366dd"
+    ]
+  },
+  "placement": "C generated AES and ECC entry branches and aligned bodies within their original stock spans; CMAC C provider fits directly. Native secCb BSS and callback bodies remain stock-backed.",
+  "hybrid_image": {
+    "payload_sha256": "96409b8d88399b15175e77b6229fc58dd634cc744248eaf9e85b8cb7c4ec9867",
+    "bundle_sha256": "ca5d1b7c6cbf0775a17e9b55ea1ecc4f5e957bf57cc1de0a361fff54f3f4861c",
+    "apollo_main_source_built_bytes": 22174,
+    "apollo_main_binary_pull_through_bytes": 2847352,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_callback_slots": [
+      "0x536471",
+      "0x536621",
+      "0x5366dd"
+    ],
+    "direct_state_matches_stock": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/sec-callback-inits-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
