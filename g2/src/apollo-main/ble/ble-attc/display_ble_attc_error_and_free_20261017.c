@@ -188,3 +188,34 @@ void audio_ble_attc_proc_rsp_4b5448(uint8_t *ccb, uint32_t payload_len, const ui
         }
     }
 }
+
+extern uint8_t *attMsgAlloc(uint32_t);
+extern void L2cDataReq(uint16_t, uint16_t, uint16_t, uint8_t *);
+void audio_ble_attc_proc_ind_4b557a(uint8_t *ccb, uint32_t payload_len,
+                                    const uint8_t *packet)
+{
+    if ((uint16_t)payload_len < 3) return;
+    uint8_t *main_ccb = *(uint8_t **)ccb;
+    audio_attc_error_event_t event;
+    event.event = packet[8] >> 1;
+    event.handle = (uint16_t)packet[9] | ((uint16_t)packet[10] << 8);
+    event.value = packet + 11;
+    event.value_length = (uint16_t)(payload_len - 3);
+    event.param = main_ccb[14];
+    event.status = 0;
+    event.continuing = 0;
+    void (*callback)(audio_attc_error_event_t *) = *(void (**)(audio_attc_error_event_t *))(audio_attc_cb_200610ac + 88);
+    if (event.handle && callback) callback(&event);
+    uint8_t *control = main_ccb + (uint32_t)ccb[0x28] * 4 + 2;
+    if (audio_attc_control_2006f904[0x1b4] && event.event == 14) {
+        if (!(*control & 2)) {
+            uint8_t *confirm = attMsgAlloc(9);
+            if (confirm) {
+                confirm[8] = 30;
+                L2cDataReq(4, *(uint16_t *)(main_ccb + 12), 1, confirm);
+            }
+        }
+        return;
+    }
+    *control |= 0x10;
+}
