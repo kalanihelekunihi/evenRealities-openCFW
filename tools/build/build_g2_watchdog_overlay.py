@@ -1600,6 +1600,13 @@ ATTC_SEND_WRITE_ADDRESS = 0x531054
 ATTC_SEND_WRITE_STOCK_SIZE = 52
 ATTC_SEND_WRITE_SOURCE_SIZE = 48
 ATTC_SEND_SIMPLE_ADDRESS = 0x530E30
+ATTC_SEND_SIMPLE_SOURCE = "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_simple_530e30_20261017.c"
+ATTC_SEND_SIMPLE_STOCK_SIZE = 52
+ATTC_SEND_SIMPLE_BODY_ADDRESS = 0x55CA00
+ATTC_SEND_SIMPLE_BODY_SIZE = 56
+ATTC_CONFIG_PTR_ADDRESS = 0x200004B4
+WSF_TIMER_START_SEC_ADDRESS = 0x52A4B8
+ATT_L2C_DATA_REQ_ADDRESS = 0x4B50BA
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1834,7 +1841,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_attc_exec_callback: bool = False,
           with_attc_req_clear: bool = False,
           with_attc_free_pkt: bool = False,
-          with_attc_send_write: bool = False) -> None:
+          with_attc_send_write: bool = False,
+          with_attc_send_simple: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2275,6 +2283,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT packet free requires the preceding request clear")
     if with_attc_send_write and not with_attc_free_pkt:
         raise ValueError("ATT send write requires the preceding packet free overlay")
+    if with_attc_send_simple and not with_attc_send_write:
+        raise ValueError("ATT simple request requires the preceding send write overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -15062,6 +15072,107 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "pending_setter_ownership": "source provider",
                 "compile_command": compile_command, "link_command": link_command,
             }
+        attc_send_simple_receipt = None
+        if with_attc_send_simple:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTC_SEND_SIMPLE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("ATT simple request source ownership changed")
+            link_dir = stage / "attc-send-simple-linked"
+            link_dir.mkdir()
+            source = ROOT / ATTC_SEND_SIMPLE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{ATTC_SEND_SIMPLE_BODY_ADDRESS:x} : "
+                              "{ *(.text.audio_ble_attc_send_simple_530e30) } "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            f"--defsym=audio_ble_att_cfg_ptr_200004b4=0x{ATTC_CONFIG_PTR_ADDRESS:x}",
+                            f"--defsym=WsfTimerStartSec=0x{WSF_TIMER_START_SEC_ADDRESS + 1:x}",
+                            f"--defsym=attL2cDataReq=0x{ATT_L2C_DATA_REQ_ADDRESS + 1:x}",
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != ATTC_SEND_SIMPLE_BODY_SIZE or \
+                    body[:2] != b"\xb0\xb5" or body[-4:] != b"\xb4\x04\x00\x20":
+                raise ValueError("ATT simple request relocated body layout changed")
+            branch_source = link_dir / "branch.s"
+            branch_source.write_text(".syntax unified\n.thumb\n.global attc_send_simple_branch\n"
+                                     ".section .text.branch,\"ax\",%progbits\n"
+                                     "attc_send_simple_branch:\n b.w attcSendSimpleBody\n")
+            branch_obj = link_dir / "branch.o"
+            subprocess.run(["arm-none-eabi-as", "-mcpu=cortex-m55", "-mthumb",
+                            str(branch_source), "-o", str(branch_obj)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            branch_script = link_dir / "branch.ld"
+            branch_script.write_text("SECTIONS { .provider 0x530e30 : "
+                                     "{ *(.text.branch) } /DISCARD/ : { *(*) } }\n")
+            branch_elf = link_dir / "branch.elf"
+            branch_command = ["arm-none-eabi-ld", "-T", str(branch_script),
+                              f"--defsym=attcSendSimpleBody=0x{ATTC_SEND_SIMPLE_BODY_ADDRESS:x}",
+                              "-o", str(branch_elf), str(branch_obj)]
+            with (link_dir / "branch-link.log").open("w") as log:
+                subprocess.run(branch_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            branch_path = link_dir / "branch.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={branch_path}", str(branch_elf)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            branch = branch_path.read_bytes()
+            if branch != b"\x2b\xf0\xe6\xbd":
+                raise ValueError("ATT simple request entry branch changed")
+            parent = next((item for item in iom_radio_config_receipts
+                           if item["symbol"] == "audio_ble_radio_stack_option_55c7e8"), None)
+            if parent is None or \
+                    ATTC_SEND_SIMPLE_BODY_ADDRESS < int(parent["address"], 16) + parent["bytes"] or \
+                    ATTC_SEND_SIMPLE_BODY_ADDRESS + len(body) > \
+                    int(parent["address"], 16) + parent["stock_span_bytes"]:
+                raise ValueError("ATT simple request body lost source-backed radio slack")
+            entry_offset = WRAPPER_SIZE + ATTC_SEND_SIMPLE_ADDRESS - LOAD_ADDRESS
+            body_offset = WRAPPER_SIZE + ATTC_SEND_SIMPLE_BODY_ADDRESS - LOAD_ADDRESS
+            for offset, size in ((entry_offset, len(branch)), (body_offset, len(body))):
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError("ATT simple request placement is not stock-backed")
+                if any(start < offset + size and offset < start + span
+                       for start, span in providers):
+                    raise ValueError("ATT simple request overlaps another provider")
+            image[entry_offset:entry_offset + len(branch)] = branch
+            image[body_offset:body_offset + len(body)] = body
+            providers.extend(((entry_offset, len(branch)), (body_offset, len(body))))
+            attc_send_simple_receipt = {
+                "symbol": "attcSendSimpleReq",
+                "source_symbol": "audio_ble_attc_send_simple_530e30",
+                "source": ATTC_SEND_SIMPLE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(ATTC_SEND_SIMPLE_ADDRESS), "entry_bytes": len(branch),
+                "body_address": hex(ATTC_SEND_SIMPLE_BODY_ADDRESS), "body_bytes": len(body),
+                "stock_span_bytes": ATTC_SEND_SIMPLE_STOCK_SIZE,
+                "stock_sha256": digest(stock[entry_offset:entry_offset + len(branch)]),
+                "branch_sha256": digest(branch), "body_sha256": digest(body),
+                "relocated_into": "source-backed radio stack option slack",
+                "compile_command": compile_command, "link_command": link_command,
+                "branch_command": branch_command,
+            }
+            attc_send_write_receipt["simple_request_ownership"] = "source provider"
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -15326,6 +15437,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "attc_req_clear_provider": attc_req_clear_receipt,
             "attc_free_pkt_provider": attc_free_pkt_receipt,
             "attc_send_write_provider": attc_send_write_receipt,
+            "attc_send_simple_provider": attc_send_simple_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -15782,6 +15894,8 @@ if __name__ == "__main__":
                         help="also replace ATT packet free from maintained C")
     parser.add_argument("--with-attc-send-write", action="store_true",
                         help="also replace ATT send write command from maintained C")
+    parser.add_argument("--with-attc-send-simple", action="store_true",
+                        help="also replace ATT simple request from maintained C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -15888,4 +16002,5 @@ if __name__ == "__main__":
           args.with_hci_le_adv_ext, args.with_attc_pend_write,
           args.with_attc_set_pend_write, args.with_attc_write_callback,
           args.with_attc_exec_callback, args.with_attc_req_clear,
-          args.with_attc_free_pkt, args.with_attc_send_write)
+          args.with_attc_free_pkt, args.with_attc_send_write,
+          args.with_attc_send_simple)

@@ -1,0 +1,100 @@
+{
+  "schema": "g2-attc-send-simple-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_simple_530e30_20261017.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "7c72c08ef9f8d94ad4664b2a18e90e015b32b1b0f2dacf4f71459bbe512302af",
+  "provider": {
+    "symbol": "attcSendSimpleReq",
+    "source_symbol": "audio_ble_attc_send_simple_530e30",
+    "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_simple_530e30_20261017.c",
+    "source_sha256": "10a53845f27a2da1de40869d21278842cddd29f795e31d84a731166578a870b9",
+    "address": "0x530e30",
+    "entry_bytes": 4,
+    "body_address": "0x55ca00",
+    "body_bytes": 56,
+    "stock_span_bytes": 52,
+    "stock_sha256": "13ebf7c1f102c198bde13848bf966000dea7e711d2c36bdaa82da2f9fcda562a",
+    "branch_sha256": "823b3c2242b9b121a1180c154e62b29ea697877ad0f17e87d6605fa99d226141",
+    "body_sha256": "143cf116f9bd64643d3c7be672a57d6ddc30e8c20956a8ead97c6edca0c74a99",
+    "relocated_into": "source-backed radio stack option slack",
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_simple_530e30_20261017.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-0wnus1_9/attc-send-simple-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-0wnus1_9/attc-send-simple-linked/layout.ld",
+      "--defsym=audio_ble_att_cfg_ptr_200004b4=0x200004b4",
+      "--defsym=WsfTimerStartSec=0x52a4b9",
+      "--defsym=attL2cDataReq=0x4b50bb",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-0wnus1_9/attc-send-simple-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-0wnus1_9/attc-send-simple-linked/source.o"
+    ],
+    "branch_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-0wnus1_9/attc-send-simple-linked/branch.ld",
+      "--defsym=attcSendSimpleBody=0x55ca00",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-0wnus1_9/attc-send-simple-linked/branch.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-0wnus1_9/attc-send-simple-linked/branch.o"
+    ]
+  },
+  "placement": "Existing ATT C compiled with -Oz, 56-byte body at 0x55ca00 within source-backed radio option slack and 4-byte branch at stock entry 0x530e30. Source-backed span and overlap guards passed.",
+  "hybrid_image": {
+    "payload_sha256": "9813f6008562d247c28c245ab8e3efaaca858aa3252f54973705e43232a46375",
+    "bundle_sha256": "70e153c65ffd15c013665e53b25b2187458acbb0f0104c98d91e01a6753f8dfa",
+    "apollo_main_source_built_bytes": 22884,
+    "apollo_main_binary_pull_through_bytes": 2846642,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": {
+      "without timer": "clears packet slot and sends L2C args (0x20072000,3,0x1234,0x20073000) like stock",
+      "with timer": "clears packet slot, sets state 0x14, and starts timer at ccb+0x18 for seven seconds like stock"
+    },
+    "tracked_image_matches_direct_candidate": true,
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for unchanged source manifest: all 10 payloads compiled all units, no failed, known-failure, or new-failure units, no duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-exec-callback-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; timer, L2C, and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
