@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcProcFindOrReadRsp",
+  "stock_entry": "0x4b52c2",
+  "stock_span_bytes": 280,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 152,
+  "builder_flag": "--with-attc-proc-find-read",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-proc-find-read/overlay-report.json",
+  "provider_sha256": "f2c1b4f387ba92ff242fb3e5f781c1486255b439c27a017b528434b39618bc3b",
+  "tracked_image_matches_direct_candidate": true,
+  "tracked_image_diff_from_previous": "145 changed bytes within the 152-byte find/read response provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "cases": ["find-valid", "find-zero", "type-valid", "group-valid", "type-truncated", "find-finished", "find-out-of-range", "find-max-handle", "find-multiple", "group-descending"],
+    "result": "stock and C match continuation status, request handle, next start handle, and event status in all ten cases",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/proc-find-read-*-rerun*.log and proc-find-read-{find-finished,find-out-of-range,find-max-handle,find-multiple,group-descending}-{stock,source}.log",
+    "harness_note": "Initial hook used an undefined Renode sysbus name; corrected monitor-read reruns supply the comparison results."
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 20,
+    "group_expanded_hci_sequence_matches_baseline": true,
+    "group_expanded_hci_sha256": "e6c793da668135c13ec3947c71fa0a1086c9e8ba6111e1433ed0cbf9ec236c81",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-find-read-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-find-read-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other ATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

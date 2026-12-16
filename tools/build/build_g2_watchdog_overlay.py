@@ -1649,6 +1649,7 @@ ATTC_PROC_ERR_ADDRESS = 0x4B5230
 ATTC_PROC_ERR_STOCK_SIZE = 74
 ATTC_PROC_ERR_SOURCE_SIZE = 46
 ATTC_PROC_MTU = ("attcProcMtuRsp", "audio_ble_attc_proc_mtu_rsp_4b527a", 0x4B527A, 72, 62)
+ATTC_PROC_FIND_READ = ("attcProcFindOrReadRsp", "audio_ble_attc_proc_find_or_read_rsp_4b52c2", 0x4B52C2, 280, 152)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1891,7 +1892,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_attc_send_req: bool = False,
           with_attc_send_mtu: bool = False,
           with_attc_proc_err: bool = False,
-          with_attc_proc_mtu: bool = False) -> None:
+          with_attc_proc_mtu: bool = False,
+          with_attc_proc_find_read: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2348,6 +2350,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT error response parser requires the preceding MTU request overlay")
     if with_attc_proc_mtu and not with_attc_proc_err:
         raise ValueError("ATT MTU response requires the preceding error response overlay")
+    if with_attc_proc_find_read and not with_attc_proc_mtu:
+        raise ValueError("ATT find/read response requires the preceding MTU response overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -15783,6 +15787,63 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "provider_sha256": digest(body),
                     "compile_command": compile_command, "link_command": link_command,
                 })
+        attc_proc_find_read_receipt = None
+        if with_attc_proc_find_read:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTC_PROC_ERR_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("ATT find/read response source ownership changed")
+            link_dir = stage / "attc-proc-find-read-linked"
+            link_dir.mkdir()
+            source = ROOT / ATTC_PROC_ERR_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size, source_size = ATTC_PROC_FIND_READ
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != source_size:
+                raise ValueError(f"{name} linked layout changed: {len(body)} bytes")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            attc_proc_find_read_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": ATTC_PROC_ERR_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -16055,6 +16116,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "attc_send_mtu_provider": attc_send_mtu_receipt,
             "attc_proc_err_provider": attc_proc_err_receipt,
             "attc_proc_mtu_provider": attc_proc_mtu_receipts[0] if attc_proc_mtu_receipts else None,
+            "attc_proc_find_read_provider": attc_proc_find_read_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -16527,6 +16589,8 @@ if __name__ == "__main__":
                         help="also replace ATT error response parser from maintained C")
     parser.add_argument("--with-attc-proc-mtu", action="store_true",
                         help="also replace ATT MTU response processor from maintained C")
+    parser.add_argument("--with-attc-proc-find-read", action="store_true",
+                        help="also replace ATT find/read response processor from maintained C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -16637,4 +16701,5 @@ if __name__ == "__main__":
           args.with_attc_send_simple, args.with_attc_ccb_by_handle,
           args.with_attc_send_continuing, args.with_attc_send_prepare,
           args.with_attc_send_req, args.with_attc_send_mtu,
-          args.with_attc_proc_err, args.with_attc_proc_mtu)
+          args.with_attc_proc_err, args.with_attc_proc_mtu,
+          args.with_attc_proc_find_read)

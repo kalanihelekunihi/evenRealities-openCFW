@@ -55,3 +55,47 @@ void audio_ble_attc_proc_mtu_rsp_4b527a(uint8_t *ccb, uint32_t unused,
         ? configured : (uint16_t)(HciGetMaxRxAclLen() - 4);
     attSetMtu(*(uint8_t **)ccb, ccb[0x28], peer, local);
 }
+
+static uint16_t read16(const uint8_t *p) { return (uint16_t)p[0] | ((uint16_t)p[1] << 8); }
+static void write16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
+void audio_ble_attc_proc_find_or_read_rsp_4b52c2(uint8_t *ccb, uint32_t payload_len,
+                                                  const uint8_t *packet, uint8_t *event)
+{
+    const uint8_t *cursor = packet + 9;
+    const uint8_t *end = packet + 8 + (uint16_t)payload_len;
+    uint8_t param_len;
+    if (ccb[6] == 2) param_len = *cursor++ == 1 ? 2 : 16;
+    else if (ccb[6] == 4) param_len = (uint8_t)(*cursor++ - 2);
+    else param_len = (uint8_t)(*cursor++ - 4);
+    uint16_t next = read16(ccb + 18);
+    while (cursor < end) {
+        uint16_t handle = read16(cursor);
+        cursor += 2;
+        if (!handle || !next || handle < next || handle > read16(ccb + 20)) {
+            event[3] = 0x73;
+            break;
+        }
+        if (ccb[6] == 8) {
+            uint16_t previous = handle;
+            handle = read16(cursor);
+            cursor += 2;
+            if (!handle || handle < previous || handle < next || handle > read16(ccb + 20)) {
+                event[3] = 0x73;
+                break;
+            }
+        }
+        next = handle == 0xffff ? 0 : (uint16_t)(handle + 1);
+        cursor += param_len;
+        if (cursor > end) {
+            event[3] = 0x73;
+            break;
+        }
+    }
+    if (!event[3] && ccb[7] == 1) {
+        if (!next || next == (uint16_t)(read16(ccb + 20) + 1)) ccb[7] = 0;
+        else {
+            write16(ccb + 18, next);
+            write16(ccb + 12, next);
+        }
+    }
+}
