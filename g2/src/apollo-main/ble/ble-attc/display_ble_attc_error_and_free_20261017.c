@@ -124,7 +124,7 @@ void audio_ble_attc_proc_read_long_rsp_56c454(uint8_t *ccb, uint32_t payload_len
     else *(uint16_t *)(ccb + 18) += *(const uint16_t *)(event + 8);
 }
 
-extern uint8_t audio_attc_cb_200610ac[92];
+extern uint8_t audio_attc_cb_200610ac[100];
 
 void audio_ble_attc_proc_multi_var_ntf_4b53e4(uint8_t *ccb, uint32_t payload_len,
                                               const uint8_t *packet)
@@ -218,4 +218,50 @@ void audio_ble_attc_proc_ind_4b557a(uint8_t *ccb, uint32_t payload_len,
         return;
     }
     *control |= 0x10;
+}
+
+extern void WsfTaskLock(void);
+extern void WsfTaskUnlock(void);
+extern uint8_t *attcCcbByConnId(uint8_t, uint8_t);
+extern void *WsfMsgAlloc(uint32_t);
+extern void WsfMsgSend(uint8_t, void *);
+extern void attcExecCallback(uint8_t, uint8_t, uint16_t, uint8_t);
+
+void audio_ble_attc_send_msg_4b5640(uint32_t conn_id, uint32_t handle,
+                                    uint32_t message_id, uint8_t *packet,
+                                    uint32_t continuing)
+{
+    WsfTaskLock();
+    uint8_t *ccb = attcCcbByConnId((uint8_t)conn_id, 0);
+    uint16_t mtu = 0;
+    uint8_t timed_out = 0;
+    if (ccb) {
+        const uint8_t *main_ccb = *(const uint8_t **)ccb;
+        mtu = *(const uint16_t *)main_ccb;
+        timed_out = (main_ccb[2] & 4) != 0;
+    }
+    WsfTaskUnlock();
+    if (mtu) {
+        if (!timed_out) {
+            uint16_t data_len = 0;
+            if (packet) {
+                if ((uint8_t)message_id != 11) data_len = *(uint16_t *)packet;
+                else if (!(uint8_t)continuing) data_len = (uint16_t)(**(uint16_t **)packet + 5);
+            }
+            if (data_len <= mtu) {
+                uint8_t *msg = WsfMsgAlloc(12);
+                if (msg) {
+                    *(uint16_t *)msg = (uint8_t)conn_id;
+                    msg[2] = (uint8_t)message_id;
+                    msg[3] = (uint8_t)continuing;
+                    *(uint8_t **)(msg + 4) = packet;
+                    *(uint16_t *)(msg + 8) = (uint16_t)handle;
+                    msg[10] = 0;
+                    WsfMsgSend(audio_attc_cb_200610ac[96], msg);
+                    return;
+                }
+            } else attcExecCallback((uint8_t)conn_id, (uint8_t)message_id, (uint16_t)handle, 0x77);
+        } else attcExecCallback((uint8_t)conn_id, (uint8_t)message_id, (uint16_t)handle, 0x71);
+    }
+    if (packet) WsfMsgFree(packet);
 }

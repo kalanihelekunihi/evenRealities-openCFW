@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcSendMsg",
+  "stock_entry": "0x4b5640",
+  "stock_span_bytes": 222,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 188,
+  "builder_flag": "--with-attc-send-msg",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-send-msg/overlay-report.json",
+  "provider_sha256": "d9acd942320c16fc3fcd269ccca0410e15d67fde0ef46d6f2ecfb7c68e7887a1",
+  "tracked_image_diff_from_previous": "175 changed bytes inside the 188-byte send-message provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "no_connection": "stock and tracked C do not allocate or dispatch when no ATT client connection exists",
+    "allocation_failure_without_packet": "stock and tracked C request a 12-byte message and do not dispatch",
+    "timed_out_connection": "stock and tracked C invoke the callback with connection one, message five, handle 0x1234, and status 0x71",
+    "successful_send": "stock and tracked C request 12 bytes, send to handler 0x2a, and write the same connection, message, continuation, packet, handle, and slot fields",
+    "packet_too_large": "stock and tracked C report status 0x77 and free the same packet",
+    "message_11_length_boundary": "stock and tracked C accept the message when the pointed-to length plus five equals the MTU",
+    "message_11_continuation": "stock and tracked C dispatch the continuation with a smaller MTU and preserve the continuation flag",
+    "allocation_failure_with_packet": "stock and tracked C request 12 bytes, do not dispatch, and free the same packet",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/send-msg-*-{stock,tracked-*}.log"
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 20,
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-msg-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-msg-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Direct successful-send tests used controlled allocator and send stubs, and no physical device was used. Other ATT functions and payloads remain stock-backed. No source-complete release or tag."
+}
