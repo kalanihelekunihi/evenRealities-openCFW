@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcProcMtuRsp",
+  "stock_entry": "0x4b527a",
+  "stock_span_bytes": 72,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 62,
+  "builder_flag": "--with-attc-proc-mtu",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-proc-mtu-final/overlay-report.json",
+  "provider_sha256": "f9055e5c0f9c8363c58aa59919ac9558e49163cdde861e32ad2e22e8d769f59f",
+  "tracked_provider_matches_direct_candidate": true,
+  "final_tracked_image_matches_simulator_tested_image": true,
+  "tracked_image_diff_from_previous": "60 changed bytes within the 62-byte MTU response provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "peer_mtu_32": "stock and C call attSetMtu with peer MTU clamped to 247",
+    "peer_mtu_512": "stock and C call attSetMtu with peer MTU 512",
+    "configured_local_mtu": "stock and C call attSetMtu with configured local MTU 0x123 when maximum ACL length is 0x400",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/proc-mtu-direct-{32,512,config}-{stock,source}.log"
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 20,
+    "group_expanded_hci_sequence_matches_baseline": true,
+    "group_expanded_hci_sha256": "e6c793da668135c13ec3947c71fa0a1086c9e8ba6111e1433ed0cbf9ec236c81",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-mtu-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-mtu-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed",
+    "post_build_whitespace_cleanup": "removed one trailing blank line; recompilation with manifest flags produced identical disassembly for all source functions"
+  },
+  "existing_source_ownership": "attcProcReadRsp, attcProcWriteRsp, and attcProcReadMultVarRsp are already source-built in the qualified generated Cordio unit and were not replaced here",
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. attcProcFindOrReadRsp and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
