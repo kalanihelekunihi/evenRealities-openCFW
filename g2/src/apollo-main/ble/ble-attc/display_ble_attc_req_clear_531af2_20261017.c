@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 extern void audio_ble_attc_free_pkt_531ac0(uint8_t *);
-extern void audio_ble_attc_exec_callback_531ad6(uint8_t, uint8_t, uint16_t, uint8_t);
+extern void audio_ble_attc_exec_callback_531ad6(uint32_t, uint32_t, uint32_t, uint32_t);
 
 void audio_ble_attc_req_clear_531af2(uint8_t connection, uint8_t *message,
                                      uint8_t status)

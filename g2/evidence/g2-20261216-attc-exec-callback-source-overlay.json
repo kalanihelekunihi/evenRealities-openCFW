@@ -1,0 +1,100 @@
+{
+  "schema": "g2-attc-exec-callback-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_exec_callback.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "7c72c08ef9f8d94ad4664b2a18e90e015b32b1b0f2dacf4f71459bbe512302af",
+  "provider": {
+    "symbol": "attcExecCallback",
+    "source_symbol": "audio_ble_attc_exec_callback_531ad6",
+    "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_exec_callback.c",
+    "source_sha256": "d4f8abadf16ed8ea5a832d2871d836e408280f3cd42c584df0f26f5acd8dd09c",
+    "address": "0x531ad6",
+    "bytes": 26,
+    "stock_span_bytes": 28,
+    "stock_sha256": "53fb444967ce0a90fefded265e025e540a796cd7d1098011c78aa50eebd17a8f",
+    "provider_sha256": "13b0d37817dd3c85326bfdf2c5d14bc0de9d277268d54bd47a79c5d41cdd40a5",
+    "downstream_address": "0x4b5074",
+    "downstream_ownership": "stock binary pull-through",
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-attc/display_ble_attc_exec_callback.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xz0y1z8v/attc-exec-callback-linked/source.o"
+    ],
+    "align_command": [
+      "arm-none-eabi-objcopy",
+      "--set-section-alignment",
+      ".text.audio_ble_attc_exec_callback_531ad6=2",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xz0y1z8v/attc-exec-callback-linked/source.o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xz0y1z8v/attc-exec-callback-linked/aligned.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xz0y1z8v/attc-exec-callback-linked/layout.ld",
+      "--defsym=audio_ble_att_exec_callback_4b5074=0x4b5075",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xz0y1z8v/attc-exec-callback-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xz0y1z8v/attc-exec-callback-linked/aligned.o"
+    ]
+  },
+  "source_declaration_users": [
+    "g2/src/apollo-main/ble/ble-attc/display_ble_attc_req_clear_531af2_20261017.c",
+    "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_write_cmd_531054_20261017.c",
+    "g2/src/apollo-main/ble/ble-attc/display_ble_attc_write_cmd_callback_20261017.c"
+  ],
+  "placement": "Maintained C compiled with -Oz and linked at 0x531ad6, occupying 26 of 28 stock bytes; downstream attExecCallback at 0x4b5074 remains stock-backed.",
+  "hybrid_image": {
+    "payload_sha256": "afbc6c41b5c81e5064bab9614cbfa65d805e7b23051fb94d9eae8d828cd3f0cf",
+    "bundle_sha256": "fe744b8f48165f1299ed1e53d9ea2aebfc34544edff5dcf8530f769a69e75eb1",
+    "apollo_main_source_built_bytes": 22722,
+    "apollo_main_binary_pull_through_bytes": 2846804,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": {
+      "raw operation 0x101": "no downstream callback like stock",
+      "raw operation 0x102, connection 0x101, handle 0x12345, status 0x103": "downstream register arguments (1,2,0x2345,3) and zero fifth stack argument match stock",
+      "source callback to source dispatcher": "forwards (1,10,0x3344,2) and zero fifth stack argument"
+    },
+    "tracked_image_matches_direct_candidate": true,
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed: all 10 payloads compiled all units; no failed, known-failure, or new-failure units; no duplicate strong symbols; G2 and R1 manifests stable",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-exec-callback-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; downstream ATT callback and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

@@ -2,8 +2,8 @@
  * This image uses one simultaneous pending write command slot. */
 #include <stdint.h>
 
-extern void audio_ble_attc_exec_callback_531ad6(uint8_t, uint8_t,
-                                                  uint16_t, uint8_t);
+extern void audio_ble_attc_exec_callback_531ad6(uint32_t, uint32_t,
+                                                  uint32_t, uint32_t);
 
 void audio_ble_attc_write_cmd_callback_530de6(uint32_t connection_raw,
                                                 void *ccb_arg, uint32_t status_raw)
