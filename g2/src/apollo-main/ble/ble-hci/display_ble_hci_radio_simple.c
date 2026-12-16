@@ -15,8 +15,7 @@ uint32_t audio_ble_hci_radio_detect_52deee(void) {
     audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_detect_log_768ac8,word);
     return audio_ble_hci_radio_detect_word_20074228==0x0301ff04u;
 }
-uint32_t audio_ble_hci_radio_enable_52dd58(void) {
+void audio_ble_hci_radio_enable_52dd58(void) {
     uint32_t mode=0x75u;
     audio_ble_hci_radio_pin_mask_4810b0(0u,1u,&mode);
-    return mode;
 }

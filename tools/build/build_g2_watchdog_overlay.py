@@ -1374,6 +1374,12 @@ ATTS_SIGN_LOOKUP_LITERAL_ADDRESSES = {
     0xA8: 0x78CCE4,  # INFO
     0xAD: 0x52DB9C,  # HCI
 }
+EM9305_INTERRUPT_PROVIDERS = (
+    ("enable", "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_simple.c",
+     "audio_ble_hci_radio_enable_52dd58", 0x52DD58, 1),
+    ("disable", "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c",
+     "audio_ble_hci_radio_disable_52dd6a", 0x52DD6A, 0),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1568,7 +1574,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_atts_ccc_accessors: bool = False,
           with_atts_ccc_enabled: bool = False,
           with_atts_sign_accessors: bool = False,
-          with_atts_sign_lookup: bool = False) -> None:
+          with_atts_sign_lookup: bool = False,
+          with_em9305_interrupts: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1929,6 +1936,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT sign accessors require the preceding CCC security overlay")
     if with_atts_sign_lookup and not with_atts_sign_accessors:
         raise ValueError("ATT sign lookup requires the preceding sign accessor overlay")
+    if with_em9305_interrupts and not with_atts_sign_lookup:
+        raise ValueError("EM9305 interrupts require the preceding ATT sign lookup overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -11401,6 +11410,66 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"attsSignCb": "0x2007335c"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        em9305_interrupt_receipts = []
+        if with_em9305_interrupts:
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            for name, source_name, symbol, address, mode in EM9305_INTERRUPT_PROVIDERS:
+                units = [unit for unit in source_manifest["units"]
+                         if unit["source"] == source_name]
+                if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                    raise ValueError(f"EM9305 {name} source unit changed")
+                source = ROOT / source_name
+                obj = stage / f"em9305-interrupt-{name}.o"
+                flags = [flag.format(root=ROOT) for flag in
+                         source_manifest["profiles"]["g2-apollo-main-1"]]
+                if flags.count("-O2") != 1:
+                    raise ValueError("EM9305 interrupt optimization profile changed")
+                flags[flags.index("-O2")] = "-Oz"
+                compile_command = ["/usr/bin/clang", *flags, "-c", str(source),
+                                   "-o", str(obj)]
+                with (stage / f"em9305-interrupt-{name}-compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                link_dir = stage / f"em9305-interrupt-{name}-linked"
+                link_dir.mkdir()
+                script = link_dir / "layout.ld"
+                script.write_text(
+                    f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                    f"{{ *(.text.{symbol}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                linked = link_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script),
+                                "-o", str(linked), str(obj),
+                                "--defsym=audio_ble_hci_radio_pin_mask_4810b0=0x4810b0"]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                output_bin = link_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={output_bin}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                body = output_bin.read_bytes()
+                if (len(body) != 18 or body[:2] != b"\xe0\xb5" or
+                        body[-2:] != b"\x8c\xbd"):
+                    raise ValueError(f"EM9305 {name} compiled layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + 18 <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"EM9305 {name} is not stock-backed")
+                image[offset:offset + 18] = body
+                providers.append((offset, 18))
+                (stage / f"em9305-interrupt-{name}-provider.bin").write_bytes(body)
+                em9305_interrupt_receipts.append({
+                    "symbol": symbol, "stock_symbol": f"am_devices_em9305_{name}_interrupt",
+                    "source": source_name, "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": 18,
+                    "stock_sha256": digest(stock[offset:offset + 18]),
+                    "source_region_sha256": digest(body),
+                    "gpio_channel": 0, "gpio_mode": mode, "gpio_pin": 117,
+                    "stock_bindings": {"am_hal_gpio_interrupt_control": "0x4810b0"},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -11625,6 +11694,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "atts_ccc_enabled_providers": atts_ccc_enabled_receipts,
             "atts_sign_accessor_providers": atts_sign_accessor_receipts,
             "atts_sign_lookup_provider": atts_sign_lookup_receipt,
+            "em9305_interrupt_providers": em9305_interrupt_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -12001,6 +12071,8 @@ if __name__ == "__main__":
                         help="also replace the ATT signing accessors from G2 C")
     parser.add_argument("--with-atts-sign-lookup", action="store_true",
                         help="also replace the ATT signing connection lookup from pinned Cordio C")
+    parser.add_argument("--with-em9305-interrupts", action="store_true",
+                        help="also replace EM9305 GPIO interrupt helpers from G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -12087,4 +12159,5 @@ if __name__ == "__main__":
           args.with_ble_hci_peer_sca, args.with_ble_slave_features,
           args.with_ble_slave_sec_req, args.with_ble_slave_ltk_rsp,
           args.with_atts_ccc_accessors, args.with_atts_ccc_enabled,
-          args.with_atts_sign_accessors, args.with_atts_sign_lookup)
+          args.with_atts_sign_accessors, args.with_atts_sign_lookup,
+          args.with_em9305_interrupts)

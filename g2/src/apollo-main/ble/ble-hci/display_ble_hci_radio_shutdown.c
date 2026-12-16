@@ -5,7 +5,7 @@ extern volatile uint32_t audio_ble_hci_radio_active; /* live 0x20074638 */
 extern volatile uint32_t audio_ble_hci_radio_pending; /* live 0x2007463c */
 extern volatile uint32_t audio_ble_hci_radio_context_ptr; /* live 0x20074630 */
 extern void WsfTimerStop(void *); /* selected 0x52a4d2 */
-extern uint32_t audio_ble_hci_radio_disable_52dd6a(void);
+extern void audio_ble_hci_radio_disable_52dd6a(void);
 extern void audio_ble_hci_radio_switch_52eece(uint8_t);
 extern void audio_ble_hci_radio_pins_52dd7c(void);
 extern uint32_t audio_ble_hci_radio_reset_52df12(void *);

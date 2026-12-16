@@ -1,0 +1,75 @@
+{
+  "schema": "g2-em9305-interrupt-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_units": [
+    "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_simple.c",
+    "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c"
+  ],
+  "source_sha256": {
+    "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_simple.c": "1c06512963aec5bc356826a3df479cf6e8d3c8915e200dd4b335a5c15ceabad2",
+    "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c": "d00c593bc82b99a7cb6ef2ccd735dd9b4f64ea892b5ed6267309b71704024c3b"
+  },
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "providers": [
+    {
+      "symbol": "audio_ble_hci_radio_enable_52dd58",
+      "stock_symbol": "am_devices_em9305_enable_interrupt",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_simple.c",
+      "source_sha256": "1c06512963aec5bc356826a3df479cf6e8d3c8915e200dd4b335a5c15ceabad2",
+      "address": "0x52dd58",
+      "bytes": 18,
+      "stock_sha256": "aedb4ffba6805e45177f09ff5349fd999e30f76fa040aef376aeeb76c55e8f54",
+      "source_region_sha256": "028500a8eab838b6aadb084c84d822079846ec209dd41ef588579162a1ab1ed8",
+      "gpio_channel": 0,
+      "gpio_mode": 1,
+      "gpio_pin": 117,
+      "stock_bindings": {
+        "am_hal_gpio_interrupt_control": "0x4810b0"
+      }
+    },
+    {
+      "symbol": "audio_ble_hci_radio_disable_52dd6a",
+      "stock_symbol": "am_devices_em9305_disable_interrupt",
+      "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c",
+      "source_sha256": "d00c593bc82b99a7cb6ef2ccd735dd9b4f64ea892b5ed6267309b71704024c3b",
+      "address": "0x52dd6a",
+      "bytes": 18,
+      "stock_sha256": "cf43eac442b7bf5ad96666ee22a31ebcb70eb5e547de39644e18d115abbb681a",
+      "source_region_sha256": "279768413f76285e8dca55f6fc0289adbca3c67245867153b854f4c7d7cdde5a",
+      "gpio_channel": 0,
+      "gpio_mode": 0,
+      "gpio_pin": 117,
+      "stock_bindings": {
+        "am_hal_gpio_interrupt_control": "0x4810b0"
+      }
+    }
+  ],
+  "hybrid_image": {
+    "payload_sha256": "778ad741c29422c64d32022acf5c12eebb0e61d5a20d10b5cd941d1263a0acfd",
+    "bundle_sha256": "89ec98bff264f9b48c78398a5ceb4b1d91ba3e3ac0df2cb5f5bcf01984ae36a4",
+    "apollo_main_source_built_bytes": 18942,
+    "apollo_main_binary_pull_through_bytes": 2850584,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_enable": "channel 0, mode 1, pin 117, same as stock",
+    "direct_disable": "channel 0, mode 0, pin 117, same as stock",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "initial_run_extra_rand_packet": true
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-em9305-interrupt-full-20261215/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
