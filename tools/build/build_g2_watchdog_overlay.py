@@ -1343,6 +1343,9 @@ BLE_SLAVE_FEATURES_PROVIDERS = (
 BLE_SLAVE_SEC_REQ_PROVIDERS = (
     ("slave-sec-req", "audio_ble_dm_sec_slave_req_body", 0x52BB00, 32, 32, 0xB538, 0xBD38, False),
 )
+BLE_SLAVE_LTK_RSP_PROVIDERS = (
+    ("slave-ltk-rsp", "audio_ble_dm_sec_resolve_52bb20", 0x52BB20, 68, 68, 0xE92D, 0x2007, False),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1532,7 +1535,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_vendor_cmd: bool = False,
           with_ble_hci_peer_sca: bool = False,
           with_ble_slave_features: bool = False,
-          with_ble_slave_sec_req: bool = False) -> None:
+          with_ble_slave_sec_req: bool = False,
+          with_ble_slave_ltk_rsp: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1883,6 +1887,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE slave features require the preceding peer SCA overlay")
     if with_ble_slave_sec_req and not with_ble_slave_features:
         raise ValueError("BLE slave security request requires the preceding feature overlay")
+    if with_ble_slave_ltk_rsp and not with_ble_slave_sec_req:
+        raise ValueError("BLE slave LTK response requires the preceding security request overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -11048,7 +11054,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 })
         ble_slave_features_receipts = []
         ble_slave_sec_req_receipts = []
-        if with_ble_slave_features or with_ble_slave_sec_req:
+        ble_slave_ltk_rsp_receipts = []
+        if with_ble_slave_features or with_ble_slave_sec_req or with_ble_slave_ltk_rsp:
             obj_slave_features = stage / "ble-slave-features.o"
             slave_features_compile_command = [
                 "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
@@ -11067,6 +11074,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 selected_slave_providers.extend(BLE_SLAVE_FEATURES_PROVIDERS)
             if with_ble_slave_sec_req:
                 selected_slave_providers.extend(BLE_SLAVE_SEC_REQ_PROVIDERS)
+            if with_ble_slave_ltk_rsp:
+                selected_slave_providers.extend(BLE_SLAVE_LTK_RSP_PROVIDERS)
             for name, symbol, address, code_size, stock_size, first, last, uses_memcpy in selected_slave_providers:
                 offset = WRAPPER_SIZE + address - LOAD_ADDRESS
                 owner = next((region for region in main_accounting["regions"]
@@ -11085,6 +11094,12 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "WsfMsgAlloc": 0x4BF99E,
                     "SmpDmMsgSend": 0x537BD6,
                 }
+                if name == "slave-ltk-rsp":
+                    bindings.update({
+                        "Calc128Cpy": 0x542A44,
+                        "WsfMsgSend": 0x4BF9BA,
+                        "audio_ble_dm_handler_state": 0x20073B78,
+                    })
                 if uses_memcpy:
                     bindings["memcpy"] = 0x439BE4
                 link_command = [
@@ -11119,7 +11134,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": slave_features_compile_command,
                     "link_command": link_command,
                 }
-                (ble_slave_sec_req_receipts if name == "slave-sec-req" else
+                (ble_slave_ltk_rsp_receipts if name == "slave-ltk-rsp" else
+                 ble_slave_sec_req_receipts if name == "slave-sec-req" else
                  ble_slave_features_receipts).append(slave_receipt)
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
@@ -11340,6 +11356,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_peer_sca_providers": ble_hci_peer_sca_receipts,
             "ble_slave_features_providers": ble_slave_features_receipts,
             "ble_slave_sec_req_providers": ble_slave_sec_req_receipts,
+            "ble_slave_ltk_rsp_providers": ble_slave_ltk_rsp_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -11706,6 +11723,8 @@ if __name__ == "__main__":
                         help="also replace the BLE slave feature message constructor")
     parser.add_argument("--with-ble-slave-sec-req", action="store_true",
                         help="also replace the BLE slave security request message constructor")
+    parser.add_argument("--with-ble-slave-ltk-rsp", action="store_true",
+                        help="also replace the BLE slave LTK response message constructor")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -11790,4 +11809,4 @@ if __name__ == "__main__":
           args.with_ble_hci_resolving_list,
           args.with_ble_hci_resolving_controls, args.with_ble_hci_vendor_cmd,
           args.with_ble_hci_peer_sca, args.with_ble_slave_features,
-          args.with_ble_slave_sec_req)
+          args.with_ble_slave_sec_req, args.with_ble_slave_ltk_rsp)

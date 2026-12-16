@@ -1,0 +1,164 @@
+{
+  "schema": "g2-ble-slave-ltk-rsp-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+  "source_sha256": "a07a0ca881a09a6e928d6fa800c63a9675ced0876d7fe3aa038ee7e5fb2d0b11",
+  "providers": [
+    {
+      "symbol": "audio_ble_dm_sec_resolve_52bb20",
+      "source": "g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+      "source_sha256": "a07a0ca881a09a6e928d6fa800c63a9675ced0876d7fe3aa038ee7e5fb2d0b11",
+      "address": "0x52bb20",
+      "bytes": 68,
+      "stock_span_bytes": 68,
+      "stock_sha256": "e88c3007fd0d2e2e1bdcc34d1cd17f56de1ea39b728f593acbe12a96e416dc82",
+      "source_region_sha256": "e9bc262244fbf23fd9a355a5bad1913c1574eb7105cd9e11679f32c2f39078d8",
+      "stock_bindings": {
+        "WsfMsgAlloc": "0x4bf99e",
+        "SmpDmMsgSend": "0x537bd6",
+        "Calc128Cpy": "0x542a44",
+        "WsfMsgSend": "0x4bf9ba",
+        "audio_ble_dm_handler_state": "0x20073b78"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O1",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1hkxjazu/ble-slave-features.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1hkxjazu/ble-hci-classic-slave-ltk-rsp-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1hkxjazu/ble-hci-classic-slave-ltk-rsp-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1hkxjazu/ble-slave-features.o",
+        "--defsym=WsfMsgAlloc=0x4bf99e",
+        "--defsym=SmpDmMsgSend=0x537bd6",
+        "--defsym=Calc128Cpy=0x542a44",
+        "--defsym=WsfMsgSend=0x4bf9ba",
+        "--defsym=audio_ble_dm_handler_state=0x20073b78"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-ble-slave-ltk-rsp/overlay-report.json",
+  "tracked_overlay_report_sha256": "fc8f224b96a5371c66d1b5c2f2de61bc86d44da28e0bc36093b9439ebc0786eb",
+  "direct_simulator": {
+    "key_missing": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-ltk-0-prior.log",
+        "sha256": "df073b1420411cafeda013033ddb73179dfac9bf5d5de6376d9ee445b1800082",
+        "events_through_first_return": [
+          "('DM_LTK_ALLOC', 22)",
+          "('DM_LTK_SEND', 0, 537362176, [52, 0, 41, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 0, 86])",
+          "('DM_LTK_RETURN', [52, 0, 41, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 0, 86])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-ltk-0-tracked.log",
+        "sha256": "015f7c2146cf1e69083d23956a1b3be019c440ccbd79511e19732d9232de0e7c",
+        "events_through_first_return": [
+          "('DM_LTK_ALLOC', 22)",
+          "('DM_LTK_SEND', 0, 537362176, [52, 0, 41, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 0, 86])",
+          "('DM_LTK_RETURN', [52, 0, 41, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 0, 86])"
+        ]
+      }
+    },
+    "key_found": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-ltk-1-prior.log",
+        "sha256": "263534686d9e4f45f3b4ca43a3ef5513bb1aa67fc918fdb14bfb7aad7e9608a5",
+        "events_through_first_return": [
+          "('DM_LTK_ALLOC', 22)",
+          "('DM_LTK_COPY', 537362180, 537362304)",
+          "('DM_LTK_SEND', 0, 537362176, [52, 0, 41, 238, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1, 86])",
+          "('DM_LTK_RETURN', [52, 0, 41, 238, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1, 86])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-ltk-1-tracked.log",
+        "sha256": "95b482fca187808cf4f59bb01b67879fe33a80a467477c5c1db5557337d4c2a4",
+        "events_through_first_return": [
+          "('DM_LTK_ALLOC', 22)",
+          "('DM_LTK_COPY', 537362180, 537362304)",
+          "('DM_LTK_SEND', 0, 537362176, [52, 0, 41, 238, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1, 86])",
+          "('DM_LTK_RETURN', [52, 0, 41, 238, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1, 86])"
+        ]
+      }
+    },
+    "allocation_failure": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-ltk-null-prior.log",
+        "sha256": "ba179380df85cfe823fc8e829aaebe133cf9a9ab3aea08382ea2a39f01d908ab",
+        "events_through_first_return": [
+          "('DM_LTK_ALLOC', 22)",
+          "('DM_LTK_RETURN', [238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-sec-ltk-null-tracked.log",
+        "sha256": "73f24de79142a74cb216a465bb381047600fc6ad9d7ce8410edd69354857a863",
+        "events_through_first_return": [
+          "('DM_LTK_ALLOC', 22)",
+          "('DM_LTK_RETURN', [238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-slave-ltk-rsp-tracked-display-4s.log",
+    "sha256": "232d61bd88df4fb1b128df9af93673fb1ce87542193043315b1c3673b0cf910c",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "3c48fb77f532933b3fc27573330b1bcbc6d18e43d514c78e2d69219e6d6e2757",
+    "candidate_mainapp_sha256": "ee57f4bccb27055742a82d7fb9304c1d7a9f6a7039454a2f13d44455e077ecf6",
+    "changed_mainapp_bytes": 48,
+    "changed_only_in_crc_and_provider_body": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-ble-slave-ltk-rsp-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "0d9847d3f7f38919cd5a3a9f813dd80159e2c90cbc63e3aacfc351fd985e2086",
+    "full_source_report": "build/sources-ble-slave-ltk-rsp-20261215/report.json",
+    "full_source_report_sha256": "534edc9d50aee3988376291a34fc9d3de1a555b7abb0a9a67cddbb2d2c8cb437",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, no compilation failures or duplicate strong symbols"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18482,
+    "apollo_main_binary_pull_through_bytes": 2851044,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The 68 byte provider includes the dmCb address literal at 0x52BB60.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ],
+  "related_source": "g2/src/apollo-main/audio/master-dispatch/slave_resolve.c",
+  "related_source_sha256": "6bc16c38532eed6952ddeba42efc42e4a895cf0c86adeff2d578de39573a26f3"
+}

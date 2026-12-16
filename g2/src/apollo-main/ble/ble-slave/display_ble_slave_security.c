@@ -7,6 +7,9 @@ extern const uint8_t *audio_ble_comm_profile_slot;
 extern uint8_t DmConnSecLevel(uint8_t);
 extern void *WsfMsgAlloc(uint16_t);
 extern void SmpDmMsgSend(void *);
+extern void Calc128Cpy(uint8_t *, const uint8_t *);
+extern void WsfMsgSend(uint8_t, void *);
+extern uint8_t audio_ble_dm_handler_state[]; /* dmCb RAM 0x20073b78 */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
@@ -74,5 +77,21 @@ void audio_ble_slave_set_features_52bacc(uint32_t conn, uint32_t profile,
         p[6] = (uint8_t)(flags & 7u);
         p[7] = (uint8_t)(supported & 7u);
         SmpDmMsgSend(p);
+    }
+}
+
+/* Stock DmSecLtkRsp 0x52BB20: byte 3 and an absent key remain untouched. */
+void audio_ble_dm_sec_resolve_52bb20(uint32_t conn, uint32_t found,
+                                      uint32_t level, const uint8_t *key)
+{
+    uint8_t *p = WsfMsgAlloc(22u);
+    if (p != 0) {
+        *(uint16_t *)(void *)p = (uint8_t)conn;
+        p[2] = 41u;
+        p[20] = (uint8_t)found;
+        p[21] = (uint8_t)level;
+        if ((uint8_t)found != 0u)
+            Calc128Cpy(p + 4u, key);
+        WsfMsgSend(audio_ble_dm_handler_state[12], p);
     }
 }

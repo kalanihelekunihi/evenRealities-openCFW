@@ -2,7 +2,7 @@
 #include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_ble_link_mask_select_47ae78(uint32_t, uint8_t, uint8_t *);
-extern void audio_ble_dm_sec_resolve_52bb20(uint32_t, uint32_t, uint32_t, uint32_t);
+extern void audio_ble_dm_sec_resolve_52bb20(uint32_t, uint32_t, uint32_t, const uint8_t *);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
@@ -51,6 +51,6 @@ void audio_ble_slave_resolve_4b36b2(void *record)
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
         ble_diag_link_peer_set(1u, 1u, DmConnPeerAddr(row[4])); /* 2.2.10.10 0x4c6b78 */
 #endif
-        audio_ble_dm_sec_resolve_52bb20(row[4], 1u, selected, link);
+        audio_ble_dm_sec_resolve_52bb20(row[4], 1u, selected, (const uint8_t *)(uintptr_t)link);
     }
 }
