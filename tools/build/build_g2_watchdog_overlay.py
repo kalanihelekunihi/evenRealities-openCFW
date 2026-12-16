@@ -1531,6 +1531,15 @@ HCI_HANDLER_INIT_SOURCE = "{gen}/cordio/ble-host/sources/stack/hci/hci_main.c"
 HCI_HANDLER_INIT_ADDRESS = 0x5367F8
 HCI_HANDLER_INIT_STOCK_SIZE = 28
 HCI_HANDLER_INIT_SOURCE_SIZE = 22
+HCI_REGISTER_ENTRY_SOURCE = Path("g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c")
+HCI_REGISTER_LAYOUT = (
+    ("evt_entry", 0x5367E4, 4, ".text.g2_hci_evt_register_entry"),
+    ("sec_entry", 0x5367EA, 4, ".text.g2_hci_sec_register_entry"),
+    ("acl_entry", 0x5367F0, 4, ".text.g2_hci_acl_register_entry"),
+    ("evt_body", 0x55C778, 12, ".text.HciEvtRegister"),
+    ("sec_body", 0x55C784, 12, ".text.HciSecRegister"),
+    ("acl_body", 0x55C790, 14, ".text.HciAclRegister"),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1749,7 +1758,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_even_service_groups: bool = False,
           with_sec_init: bool = False,
           with_sec_callback_inits: bool = False,
-          with_hci_handler_init: bool = False) -> None:
+          with_hci_handler_init: bool = False,
+          with_hci_registers: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2158,6 +2168,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("security callback initializers require the preceding security initializer overlay")
     if with_hci_handler_init and not with_sec_callback_inits:
         raise ValueError("HCI handler initialization requires the preceding security callback overlay")
+    if with_hci_registers and not with_hci_handler_init:
+        raise ValueError("HCI callback registration requires the preceding handler overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -13789,6 +13801,87 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"hciCb": "0x20073870", "HciCoreInit": "0x52ac02"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        hci_registers_receipt = None
+        if with_hci_registers:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            entry_units = [unit for unit in source_manifest["units"]
+                           if unit["source"] == str(HCI_REGISTER_ENTRY_SOURCE)]
+            body_units = [unit for unit in source_manifest["units"]
+                          if unit["source"] == HCI_HANDLER_INIT_SOURCE]
+            if len(entry_units) != 1 or entry_units[0]["profile"] != "g2-apollo-main-2" or \
+                    len(body_units) != 1 or body_units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("HCI registration source ownership changed")
+            link_dir = stage / "hci-registers-linked"
+            link_dir.mkdir()
+            gen_dir = link_dir / "gen"
+            source_builder.generate(source_manifest, gen_dir)
+            entry_source = ROOT / HCI_REGISTER_ENTRY_SOURCE
+            body_source = gen_dir / "cordio/ble-host/sources/stack/hci/hci_main.c"
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen_dir)}
+            compile_commands = []
+            objects = []
+            for unit, source, name in ((entry_units[0], entry_source, "entry"),
+                                       (body_units[0], body_source, "body")):
+                flags = source_builder.unit_argv(source_manifest, unit, ctx)
+                obj = link_dir / f"{name}.o"
+                command = ["/usr/bin/clang", *flags,
+                           "-mllvm", "-enable-machine-outliner=never",
+                           "-c", str(source), "-o", str(obj)]
+                with (link_dir / f"{name}-compile.log").open("w") as log:
+                    subprocess.run(command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                compile_commands.append(command)
+                objects.append(obj)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n" + "\n".join(
+                f".{name} 0x{address:x} : {{ *({input_section}) }}"
+                for name, address, _, input_section in HCI_REGISTER_LAYOUT) +
+                "\n/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                            *(str(obj) for obj in objects), "--defsym=hciCb=0x20073870"]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            if HCI_REGISTER_LAYOUT[3][1] < IOM_SERVICE_ADDRESS + IOM_SERVICE_PROVIDER_SIZE or \
+                    HCI_REGISTER_LAYOUT[-1][1] + HCI_REGISTER_LAYOUT[-1][2] > \
+                    IOM_SERVICE_ADDRESS + IOM_SERVICE_STOCK_SPAN:
+                raise ValueError("HCI registration helper tail space changed")
+            entries = []
+            for name, address, expected_size, _ in HCI_REGISTER_LAYOUT:
+                path = link_dir / (name + ".bin")
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{name}={path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = path.read_bytes()
+                if len(body) != expected_size:
+                    raise ValueError(f"HCI registration {name} changed size")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + len(body) <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"HCI registration {name} is not stock-backed")
+                if any(start < offset + len(body) and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"HCI registration {name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                entries.append({"name": name, "address": hex(address), "bytes": len(body),
+                                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                                "provider_sha256": digest(body)})
+            hci_registers_receipt = {
+                "entry_source": str(HCI_REGISTER_ENTRY_SOURCE),
+                "entry_source_sha256": digest(entry_source.read_bytes()),
+                "body_source": HCI_HANDLER_INIT_SOURCE,
+                "body_source_sha256": digest(body_source.read_bytes()),
+                "upstream_source": body_units[0]["origin"],
+                "sections": entries, "stock_bindings": {"hciCb": "0x20073870"},
+                "compile_commands": compile_commands, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -14037,6 +14130,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "sec_init_provider": sec_init_receipt,
             "sec_callback_inits_provider": sec_callback_inits_receipt,
             "hci_handler_init_provider": hci_handler_init_receipt,
+            "hci_registers_provider": hci_registers_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -14461,6 +14555,8 @@ if __name__ == "__main__":
                         help="also replace Cordio AES, CMAC and ECC callback initialization from C")
     parser.add_argument("--with-hci-handler-init", action="store_true",
                         help="also replace Cordio HCI handler initialization from C")
+    parser.add_argument("--with-hci-registers", action="store_true",
+                        help="also replace HCI event, security and ACL registration from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -14559,4 +14655,5 @@ if __name__ == "__main__":
           args.with_svc_core_gatt_cback, args.with_svc_core_car_update,
           args.with_svc_core_add_group, args.with_svc_dis_add_group,
           args.with_even_service_groups, args.with_sec_init,
-          args.with_sec_callback_inits, args.with_hci_handler_init)
+          args.with_sec_callback_inits, args.with_hci_handler_init,
+          args.with_hci_registers)

@@ -54,6 +54,28 @@ extern uint8_t audio_ble_hci_stack_state_20073870[];
 /* hciCmdCb, RAM 0x20073a90: cmdTimer +0x00, cmdQueue +0x10, numCmdPkts +0x1a. */
 extern uint8_t audio_ble_hci_cmd_state_20073a90[];
 
+/* Entry adapters for the three short stock HCI registration slots. The
+ * implementations remain the single pinned Cordio hci_main.c definitions. */
+typedef void (*g2_hci_callback_t)(void);
+extern void HciEvtRegister(g2_hci_callback_t callback);
+extern void HciSecRegister(g2_hci_callback_t callback);
+extern void HciAclRegister(g2_hci_callback_t data, g2_hci_callback_t flow);
+
+void g2_hci_evt_register_entry(g2_hci_callback_t callback)
+{
+    HciEvtRegister(callback);
+}
+
+void g2_hci_sec_register_entry(g2_hci_callback_t callback)
+{
+    HciSecRegister(callback);
+}
+
+void g2_hci_acl_register_entry(g2_hci_callback_t data, g2_hci_callback_t flow)
+{
+    HciAclRegister(data, flow);
+}
+
 extern void *WsfMsgDeq(void *queue, uint8_t *handler_id); /* 0x4bf9ec */
 extern void WsfMsgFree(void *message);                    /* 0x4bf9b0 */
 extern uint8_t *hciCmdAlloc(uint16_t opcode, uint8_t length); /* 0x52ae38 */

@@ -1,0 +1,198 @@
+{
+  "schema": "g2-hci-registers-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "entry_source_unit": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
+  "body_source_unit": "{gen}/cordio/ble-host/sources/stack/hci/hci_main.c",
+  "pinned_semantics": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/hci/hci_main.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "entry_source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
+    "entry_source_sha256": "be38f4cf02feee3bbd379d3fb372dd1214c03adc8e8604e2e663153fba8b4c30",
+    "body_source": "{gen}/cordio/ble-host/sources/stack/hci/hci_main.c",
+    "body_source_sha256": "dd62b409d49a1694c43546d34c263313ea2932b9930fbbea917bd2f0e9a40459",
+    "upstream_source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/hci/hci_main.c",
+    "sections": [
+      {
+        "name": "evt_entry",
+        "address": "0x5367e4",
+        "bytes": 4,
+        "stock_sha256": "aac356567aefbda19fd4eaf279cc99a7fa2e2ceaf03a944adf05c0e95ef5cfbb",
+        "provider_sha256": "97eb02985ecdc6c9f0025e630482482a070c327c21f7e29f09f4b532769ed9a8"
+      },
+      {
+        "name": "sec_entry",
+        "address": "0x5367ea",
+        "bytes": 4,
+        "stock_sha256": "c1dcfe5b7e31e5a79fddf4de02dff68247fa1644f66e5b3c76094deda9849619",
+        "provider_sha256": "11b981457cb5c1b858a7ffd9d9be797b346fe9b9584d3e8d88f214ee043892a7"
+      },
+      {
+        "name": "acl_entry",
+        "address": "0x5367f0",
+        "bytes": 4,
+        "stock_sha256": "ccdb6f461cf54b8c8c5e6c52cc25842e9d747cc70e791cf44e6ae24a49462138",
+        "provider_sha256": "3b2f3ca766d0b9c167a0fe3b4ae3ec170a37867ccbc8ec8b6f710f4630bda5c0"
+      },
+      {
+        "name": "evt_body",
+        "address": "0x55c778",
+        "bytes": 12,
+        "stock_sha256": "964d1c23b4dced48272aae71c0e1c67352059568a27ccff181f7381300a60d20",
+        "provider_sha256": "29de89aa86ee0ea1cb5d2c32a71edcdf334b349f2d2606569e1d0e8752c20424"
+      },
+      {
+        "name": "sec_body",
+        "address": "0x55c784",
+        "bytes": 12,
+        "stock_sha256": "7e479e28d78c0469e62f919b5a94dcb20c4fe36034bdca6f0c67337382d2b804",
+        "provider_sha256": "7a38ad8ab1eb385128bcee2f4d93edb212a15317d2ca25679be4dbfad44a2168"
+      },
+      {
+        "name": "acl_body",
+        "address": "0x55c790",
+        "bytes": 14,
+        "stock_sha256": "a29889b609d8d2d0a23ec7c85e8796fa7b01071d83179f0cf59b5a67a96783f5",
+        "provider_sha256": "062e51ff4fcdb8cca84a4c4ff742a38de39551370d1dea882d459e5afe37cc22"
+      }
+    ],
+    "stock_bindings": {
+      "hciCb": "0x20073870"
+    },
+    "compile_commands": [
+      [
+        "/usr/bin/clang",
+        "-DG2_STOCK_PWRCTRL_ORDER",
+        "-DG2_STOCK_TF_TIMEOUT_ARG",
+        "--target=arm-none-eabi",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-ffp-contract=off",
+        "-std=c11",
+        "-Oz",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-fshort-enums",
+        "-Wno-nonportable-include-path",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+        "-mllvm",
+        "-enable-machine-outliner=never",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8aaok9co/hci-registers-linked/entry.o"
+      ],
+      [
+        "/usr/bin/clang",
+        "-DG2_STOCK_PWRCTRL_ORDER",
+        "-DG2_STOCK_TF_TIMEOUT_ARG",
+        "--target=arm-none-eabi",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-ffp-contract=off",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-inline",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-Wno-unused-function",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/att",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/cfg",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/hci",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/l2c",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/smp",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/sec/common",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/hci/ambiq",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/util",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/port/freertos",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/include/app",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/apps/app",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/gatt",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/services",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/cordio_recovered_config.h",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/wsf_trace_g2.h",
+        "-DATT_NUM_SIMUL_NTF=10",
+        "-fshort-enums",
+        "-DG2_CORDIO_STOCK_FILE=\"D:\\\\01_workspace\\\\s200_ap510b_iar_git\\\\third_party\\\\cordio\\\\ble-host\\\\sources\\\\stack\\\\hci\\\\hci_main.c\"",
+        "-Wno-nonportable-include-path",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+        "-mllvm",
+        "-enable-machine-outliner=never",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8aaok9co/hci-registers-linked/gen/cordio/ble-host/sources/stack/hci/hci_main.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8aaok9co/hci-registers-linked/body.o"
+      ]
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8aaok9co/hci-registers-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8aaok9co/hci-registers-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8aaok9co/hci-registers-linked/entry.o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-8aaok9co/hci-registers-linked/body.o",
+      "--defsym=hciCb=0x20073870"
+    ]
+  },
+  "placement": "Three C generated 4 byte entry branches at the stock HCI callback registration slots; pinned Cordio C bodies in unused tail after source-backed IOM service. hciCb RAM remains bound at its stock address.",
+  "hybrid_image": {
+    "payload_sha256": "c3841e21ba6c72149ef2860a771c7ac480048c37a0d4486ee1659e4a900b9c83",
+    "bundle_sha256": "ffd67121636e982ea259ed3fe16a7abb2bd4df6bf54386dd15bb181c82496c98",
+    "apollo_main_source_built_bytes": 22246,
+    "apollo_main_binary_pull_through_bytes": 2847280,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_callback_slots": [
+      "0x20001001",
+      "0x20002001",
+      "0x20003001",
+      "0x20004001"
+    ],
+    "direct_state_matches_stock": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-registers-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
