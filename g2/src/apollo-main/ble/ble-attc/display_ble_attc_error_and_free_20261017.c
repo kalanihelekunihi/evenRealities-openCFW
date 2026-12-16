@@ -292,3 +292,18 @@ void audio_ble_attc_read_req_4b575a(uint32_t conn_id, uint32_t handle)
         attcSendMsg((uint8_t)conn_id, (uint16_t)handle, 5, packet, 0);
     }
 }
+
+extern void *memcpy(void *, const void *, unsigned long);
+void audio_ble_attc_write_req_4b579c(uint32_t conn_id, uint32_t handle,
+                                      uint32_t value_len, const uint8_t *value)
+{
+    uint8_t *packet = attMsgAlloc((uint16_t)(value_len + 11));
+    if (packet) {
+        *(uint16_t *)packet = (uint16_t)(value_len + 3);
+        packet[8] = 18;
+        packet[9] = (uint8_t)handle;
+        packet[10] = (uint8_t)(handle >> 8);
+        memcpy(packet + 11, value, (uint16_t)value_len);
+        attcSendMsg((uint8_t)conn_id, (uint16_t)handle, 9, packet, 0);
+    }
+}

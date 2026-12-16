@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "AttcWriteReq",
+  "stock_entry": "0x4b579c",
+  "stock_span_bytes": 94,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 74,
+  "builder_flag": "--with-attc-write-req",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-write-req/overlay-report.json",
+  "provider_sha256": "9cbb9038a23dbb589417f81661abe323558bb27256e11dc796b4c4031ccfde67",
+  "tracked_image_diff_from_previous": "60 changed bytes inside the 74-byte write-request provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "three_byte_value": "stock and tracked C request 14 bytes, set packet length six, write opcode 0x12 and handle 0x1234, copy value bytes 0x11 0x22 0x33, and send message nine with the same connection, handle, and packet pointer",
+    "zero_length_value": "stock and tracked C request 11 bytes, set packet length three, write the same opcode and handle, and send message nine",
+    "allocation_failure": "stock and tracked C request 14 bytes and return without sending when allocation returns null",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/write-req-{success,zero,fail}-stock.log and write-req-tracked-{success,zero,fail}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-write-req-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-write-req-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Direct success fixtures used controlled allocator and dispatch stubs. Other ATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
