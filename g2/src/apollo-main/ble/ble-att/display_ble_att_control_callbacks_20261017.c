@@ -4,7 +4,7 @@
 
 extern uint8_t *audio_ble_attc_ccb_by_conn_id_531820(uint8_t, uint8_t);
 extern void audio_ble_attc_ind_confirm_4b5838(uint8_t);
-extern void audio_ble_attc_write_cmd_callback_530de6(uint8_t, void *, uint32_t);
+extern void audio_ble_attc_write_cmd_callback_530de6(uint32_t, void *, uint32_t);
 extern uint8_t *audio_ble_att_registration_lookup(uint8_t, uint8_t);
 extern void audio_ble_atts_ind_ntf_callback_53394c(uint8_t, void *, uint32_t);
 extern uint8_t audio_ble_atts_state[];

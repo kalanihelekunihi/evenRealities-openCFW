@@ -6,7 +6,7 @@ extern uint8_t DmConnRole(uint8_t);
 extern uint16_t audio_ble_hci_max_rx_acl_len_530d4c(void);
 extern void audio_ble_attc_mtu_request(uint8_t, uint16_t);
 extern void audio_ble_attc_req_clear_531af2(uint8_t, uint8_t *, uint8_t);
-extern void audio_ble_attc_write_cmd_callback_530de6(uint8_t, uint8_t *, uint8_t);
+extern void audio_ble_attc_write_cmd_callback_530de6(uint32_t, void *, uint32_t);
 extern void WsfTimerStop(void *);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 0x54789a: the slot loop starts with the inlined attcReqClear connId check (WARN line 610,
