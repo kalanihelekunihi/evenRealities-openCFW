@@ -45967,6 +45967,10 @@
     [
      "void HciLeSetPrivacyModeCmd(uint8_t addrType, uint8_t *pAddr, uint8_t mode)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_PRIVACY_MODE, HCI_LEN_LE_SET_PRIVACY_MODE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, addrType);\n    BDA_TO_BSTREAM(p, pAddr);\n    UINT8_TO_BSTREAM(p, mode);\n    hciCmdSend(pBuf);\n  }\n}",
      "#if 0 /* opencfw G2: HciLeSetPrivacyModeCmd is provided by the product C source */\nvoid HciLeSetPrivacyModeCmd(uint8_t addrType, uint8_t *pAddr, uint8_t mode)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_PRIVACY_MODE, HCI_LEN_LE_SET_PRIVACY_MODE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, addrType);\n    BDA_TO_BSTREAM(p, pAddr);\n    UINT8_TO_BSTREAM(p, mode);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciLeSetPrivacyModeCmd */"
+    ],
+    [
+     "void HciVendorSpecificCmd(uint16_t opcode, uint8_t len, uint8_t *pData)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(opcode, len)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    memcpy(p, pData, len);\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: HciVendorSpecificCmd is provided by the product C source */\nvoid HciVendorSpecificCmd(uint16_t opcode, uint8_t len, uint8_t *pData)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(opcode, len)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    memcpy(p, pData, len);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciVendorSpecificCmd */"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

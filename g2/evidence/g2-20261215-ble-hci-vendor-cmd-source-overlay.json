@@ -1,0 +1,156 @@
+{
+  "schema": "g2-ble-hci-vendor-cmd-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "ecc95888f83853ffabaafa3248150a40086cf134eca9aa80193258a1c1ebede2",
+  "providers": [
+    {
+      "symbol": "HciVendorSpecificCmd",
+      "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "source_sha256": "ecc95888f83853ffabaafa3248150a40086cf134eca9aa80193258a1c1ebede2",
+      "address": "0x52b84c",
+      "bytes": 32,
+      "stock_span_bytes": 46,
+      "stock_sha256": "9fc38d2a829c3289fe58acedc66dac99a2b2095182a46608fadfa2dd9e76bda9",
+      "source_region_sha256": "b28ffff12e86f6ebf3491992c6caaa8223b512ef3302406185dbbaa4772335bc",
+      "stock_bindings": {
+        "hciCmdAlloc": "0x52ae38",
+        "hciCmdSend": "0x52ae5e",
+        "memcpy": "0x439be4"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-Os",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-0ykkvork/ble-hci-vendor-cmd.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-0ykkvork/ble-hci-classic-vendor-specific-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-0ykkvork/ble-hci-classic-vendor-specific-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-0ykkvork/ble-hci-vendor-cmd.o",
+        "--defsym=hciCmdAlloc=0x52ae38",
+        "--defsym=hciCmdSend=0x52ae5e",
+        "--defsym=memcpy=0x439be4"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-vendor-cmd/overlay-report.json",
+  "tracked_overlay_report_sha256": "1031c002e659d0c83498ec6c7fefb9bab5b892860453a2bb941420c441a4103b",
+  "direct_simulator": {
+    "seven": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-vendor-specific-seven-prior.log",
+        "sha256": "94e693c37c79dc5503367811cf0dfb4374964f6058c574687395ed8af644e48a",
+        "events_through_first_return": [
+          "('HCI_VENDOR_ALLOC', 64579, 7)",
+          "('HCI_VENDOR_SEND', 537362176, [32, 33, 34, 35, 36, 37, 38])",
+          "('HCI_VENDOR_RETURN', [32, 33, 34, 35, 36, 37, 38])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-vendor-specific-seven-tracked.log",
+        "sha256": "dd10b19fefe7a55b6841a6f976937723c86e478c55fd2c80fff49c526d27380f",
+        "events_through_first_return": [
+          "('HCI_VENDOR_ALLOC', 64579, 7)",
+          "('HCI_VENDOR_SEND', 537362176, [32, 33, 34, 35, 36, 37, 38])",
+          "('HCI_VENDOR_RETURN', [32, 33, 34, 35, 36, 37, 38])"
+        ]
+      }
+    },
+    "zero": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-vendor-specific-zero-prior.log",
+        "sha256": "4bdeec02153d3ff56602cbf7ea063f1d67f54bef91c6aec707ad7817a808dc0e",
+        "events_through_first_return": [
+          "('HCI_VENDOR_ALLOC', 64579, 0)",
+          "('HCI_VENDOR_SEND', 537362176, [])",
+          "('HCI_VENDOR_RETURN', [])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-vendor-specific-zero-tracked.log",
+        "sha256": "3b78b9816583fa74a90abc3e569efa6352f9c57edaa447a61c58f41fd11733fb",
+        "events_through_first_return": [
+          "('HCI_VENDOR_ALLOC', 64579, 0)",
+          "('HCI_VENDOR_SEND', 537362176, [])",
+          "('HCI_VENDOR_RETURN', [])"
+        ]
+      }
+    },
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-vendor-specific-null-prior.log",
+        "sha256": "7dba7e564e6362f77fca8184022c2c9c27e81b8cb64385bfd8ecc58919ec5d77",
+        "events_through_first_return": [
+          "('HCI_VENDOR_ALLOC', 64579, 7)",
+          "('HCI_VENDOR_RETURN', [238, 238, 238, 238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-vendor-specific-null-tracked.log",
+        "sha256": "94cd9f47bc3fa624ec8b5697609fd41b0fc8f5163208a7bb8312158e1c8c2e4a",
+        "events_through_first_return": [
+          "('HCI_VENDOR_ALLOC', 64579, 7)",
+          "('HCI_VENDOR_RETURN', [238, 238, 238, 238, 238, 238, 238])"
+        ]
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-vendor-cmd-tracked-display-4s.log",
+    "sha256": "763f752f2a7bb352e4ced971cff8407831b2be263cb43b350b2e18319708cf1c",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "773b580a9041e553173447d182a3d269afbeab4f97215f14c053c02d5b7fe46f",
+    "candidate_mainapp_sha256": "f8b089f816dd9673c073fc9261557dec6e8fa3d2b885298b6bb506c05af5ac8c",
+    "changed_mainapp_bytes": 30,
+    "changed_only_in_crc_and_provider_body": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-vendor-cmd-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "bce8e97ab3338c6981d792a4f5037559ad319e011ccbd9a27dabff26f099aaaf",
+    "full_source_report": "build/sources-hci-vendor-cmd-20261215/report.json",
+    "full_source_report_sha256": "2948549196f41f52b35281b9bd422b3f44305d65880f13fbc6f0b170d746cf01",
+    "full_source_status": "pass: all 7 G2 and 3 R1 payloads compiled; no failures or duplicate strong symbols; manifests stable"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18304,
+    "apollo_main_binary_pull_through_bytes": 2851222,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Fourteen trailing stock bytes in the function span remain present and unreachable through its entry.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

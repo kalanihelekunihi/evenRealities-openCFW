@@ -421,3 +421,12 @@ void HciLeSetPrivacyModeCmd(uint8_t addr_type, const uint8_t *address, uint8_t m
         hciCmdSend(p);
     }
 }
+
+void HciVendorSpecificCmd(uint16_t opcode, uint8_t len, const uint8_t *data)
+{
+    uint8_t *p = hciCmdAlloc(opcode, len);
+    if (p != 0) {
+        memcpy(p + 3u, data, len);
+        hciCmdSend(p);
+    }
+}
