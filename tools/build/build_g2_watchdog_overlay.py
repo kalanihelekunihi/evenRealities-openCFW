@@ -1504,6 +1504,11 @@ SVC_CORE_ADD_GROUP_ADDRESS = 0x52DBF0
 SVC_CORE_ADD_GROUP_STOCK_SIZE = 44
 SVC_CORE_ADD_GROUP_BODY_ADDRESS = 0x52C1D8
 SVC_CORE_ADD_GROUP_BODY_SIZE = 64
+SVC_DIS_ADD_GROUP_SOURCE = Path("g2/src/apollo-main/ble/svc-g2c/svc_dis_g2.c")
+SVC_DIS_ADD_GROUP_ADDRESS = 0x53618C
+SVC_DIS_ADD_GROUP_STOCK_SIZE = 48
+SVC_DIS_ADD_GROUP_BODY_ADDRESS = 0x52C8D8
+SVC_DIS_ADD_GROUP_BODY_SIZE = 48
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1717,7 +1722,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_atts_csf_register: bool = False,
           with_svc_core_gatt_cback: bool = False,
           with_svc_core_car_update: bool = False,
-          with_svc_core_add_group: bool = False) -> None:
+          with_svc_core_add_group: bool = False,
+          with_svc_dis_add_group: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2116,6 +2122,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("core central-address update requires the preceding GATT callback overlay")
     if with_svc_core_add_group and not with_svc_core_car_update:
         raise ValueError("core service group requires the preceding central-address update overlay")
+    if with_svc_dis_add_group and not with_svc_core_add_group:
+        raise ValueError("device information group requires the preceding core service group overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -13340,6 +13348,106 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "memcpy": "0x439e90", "AttsAddGroup": "0x5353ae"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        svc_dis_add_group_receipt = None
+        if with_svc_dis_add_group:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == str(SVC_DIS_ADD_GROUP_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("device information group registration source ownership changed")
+            link_dir = stage / "svc-dis-add-group-split-linked"
+            link_dir.mkdir()
+            source = ROOT / SVC_DIS_ADD_GROUP_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            if flags.count("-O2") != 1:
+                raise ValueError("device information group registration optimization profile changed")
+            flags[flags.index("-O2")] = "-Oz"
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-DG2_STOCK_OVERLAY",
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-mllvm", "-arm-global-merge=false",
+                               "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .entry 0x53618c : SUBALIGN(2) "
+                "{ *(.text.SvcDisAddGroup) } "
+                ".body 0x52c8d8 : SUBALIGN(2) "
+                "{ *(.text.SvcDisAddGroupBody) } "
+                ".sn 0x20003ac4 : { *(.data.g2DisValSn) } "
+                ".disgroup 0x20003b10 : { *(.data.svcDisGroup) } "
+                ".otherdata 0x20010000 : { *(.data*) *(.bss*) } "
+                ".rodata 0x700000 : { *(.rodata*) } "
+                "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj),
+                            "--unresolved-symbols=ignore-all",
+                            "--defsym=audio_ble_adv_config_state=0x20003838",
+                            "--defsym=strlen=0x44a43c",
+                            "--defsym=memcpy=0x439be4",
+                            "--defsym=AttsAddGroup=0x5353ae"]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            entry_bin = link_dir / "entry.bin"
+            body_bin = link_dir / "body.bin"
+            for section, path in ((".entry", entry_bin), (".body", body_bin)):
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f"{section}={path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            entry = entry_bin.read_bytes()
+            body = body_bin.read_bytes()
+            if entry != b"\xf6\xf7\xa4\xbb" or len(body) != SVC_DIS_ADD_GROUP_BODY_SIZE:
+                raise ValueError("device information group registration linked layout changed")
+            if (body[:2] != b"\x10\xb5" or
+                    tuple(struct.unpack_from("<I", body, o)[0] for o in (0x24, 0x28, 0x2C)) !=
+                    (0x20003838, 0x20003AC4, 0x20003B10) or
+                    digest(body) != "9af3e3965bab27929b79b614521791c67c74c90b0091e64676c751e0e4351b26"):
+                raise ValueError("device information group registration state binding changed")
+            if (SVC_CORE_CAR_UPDATE_BODY_ADDRESS + SVC_CORE_CAR_UPDATE_BODY_SIZE > SVC_DIS_ADD_GROUP_BODY_ADDRESS or
+                    SVC_DIS_ADD_GROUP_BODY_ADDRESS % 4 != 0 or
+                    SVC_DIS_ADD_GROUP_BODY_ADDRESS + len(body) > ATTS_CSF_HASH_STATUS_ADDRESS + ATTS_CSF_HASH_STATUS_STOCK_SIZE):
+                raise ValueError("ATT CSF status setter tail space changed")
+            entry_offset = WRAPPER_SIZE + SVC_DIS_ADD_GROUP_ADDRESS - LOAD_ADDRESS
+            body_offset = WRAPPER_SIZE + SVC_DIS_ADD_GROUP_BODY_ADDRESS - LOAD_ADDRESS
+            for offset, size in ((entry_offset, SVC_DIS_ADD_GROUP_STOCK_SIZE),
+                                 (body_offset, len(body))):
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError("device information group registration region is not stock-backed")
+            if any(start < entry_offset + len(entry) and entry_offset < start + size or
+                   start < body_offset + len(body) and body_offset < start + size
+                   for start, size in providers):
+                raise ValueError("device information group registration overlaps another provider")
+            image[entry_offset:entry_offset + len(entry)] = entry
+            image[body_offset:body_offset + len(body)] = body
+            providers.extend(((entry_offset, len(entry)), (body_offset, len(body))))
+            (stage / "svc-dis-add-group-entry-provider.bin").write_bytes(entry)
+            (stage / "svc-dis-add-group-body-provider.bin").write_bytes(body)
+            svc_dis_add_group_receipt = {
+                "symbol": "SvcDisAddGroup", "source": str(SVC_DIS_ADD_GROUP_SOURCE),
+                "source_sha256": digest(source.read_bytes()),
+                "entry_address": hex(SVC_DIS_ADD_GROUP_ADDRESS), "entry_bytes": len(entry),
+                "stock_span_bytes": SVC_DIS_ADD_GROUP_STOCK_SIZE,
+                "entry_stock_sha256": digest(stock[entry_offset:entry_offset + SVC_DIS_ADD_GROUP_STOCK_SIZE]),
+                "entry_source_sha256": digest(entry),
+                "body_address": hex(SVC_DIS_ADD_GROUP_BODY_ADDRESS), "body_bytes": len(body),
+                "body_stock_sha256": digest(stock[body_offset:body_offset + len(body)]),
+                "body_source_sha256": digest(body),
+                "stock_bindings": {"audio_ble_adv_config_state": "0x20003838",
+                                   "g2DisValSn": "0x20003ac4", "svcDisGroup": "0x20003b10",
+                                   "strlen": "0x44a43c", "memcpy": "0x439be4",
+                                   "AttsAddGroup": "0x5353ae"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -13583,6 +13691,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "svc_core_gatt_cback_provider": svc_core_gatt_cback_receipt,
             "svc_core_car_update_provider": svc_core_car_update_receipt,
             "svc_core_add_group_provider": svc_core_add_group_receipt,
+            "svc_dis_add_group_provider": svc_dis_add_group_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -13997,6 +14106,8 @@ if __name__ == "__main__":
                         help="also replace core central-address update from pinned Cordio C")
     parser.add_argument("--with-svc-core-add-group", action="store_true",
                         help="also replace core service group registration from pinned Cordio C")
+    parser.add_argument("--with-svc-dis-add-group", action="store_true",
+                        help="also replace device information group registration from C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -14093,4 +14204,4 @@ if __name__ == "__main__":
           args.with_atts_ccc_register, args.with_atts_ccc_table_len,
           args.with_atts_csf_get_status, args.with_atts_csf_register,
           args.with_svc_core_gatt_cback, args.with_svc_core_car_update,
-          args.with_svc_core_add_group)
+          args.with_svc_core_add_group, args.with_svc_dis_add_group)

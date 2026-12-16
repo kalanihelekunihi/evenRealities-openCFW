@@ -4,7 +4,8 @@
  * vendor SvcDisAddGroup.
  *
  * Stock SvcDisAddGroup 0x53618C (headless-decomp 12.1.4, g2c campaign):
- *   src = *(char **)(audio_ble_adv_config_state + 4) + 1;   (RAM 0x20003838)
+ *   src = *(char **)(audio_ble_adv_config_state + 4) + 1;
+ *   state base 0x20003838, pointer slot 0x2000383C.
  *   memcpy((void *)0x20003AC4, src, strlen(src)); AttsAddGroup(&svcDisGroup 0x20003B10).
  * The destination 0x20003AC4 is disValSn (serial number). Stock evidence (wave20):
  * the DIS attribute record at ROM 0x6d277c is {pUuid 0x78f654, pValue 0x20003ac4,
@@ -72,11 +73,18 @@ extern uint8_t audio_ble_adv_config_state[];
 extern size_t strlen(const char *);
 extern void *memcpy(void *, const void *, size_t);
 
-void SvcDisAddGroup(void)
+static __attribute__((noinline)) void SvcDisAddGroupBody(void)
 {
   const char *src = *(char *const *)(void *)(audio_ble_adv_config_state + 4) + 1;
   memcpy(g2DisValSn, src, strlen(src));
+#ifndef G2_STOCK_OVERLAY
   svcDisGroup.pAttr = (attsAttr_t *)g2DisList;
   svcDisGroup.endHandle = (uint16_t)(DIS_START_HDL + 10u);
+#endif
   AttsAddGroup(&svcDisGroup);
+}
+
+void SvcDisAddGroup(void)
+{
+  SvcDisAddGroupBody();
 }
