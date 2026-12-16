@@ -34,11 +34,14 @@ static void g2cAttsRemoveGroupAbsent(uint16_t startHandle) { (void)startHandle; 
 #define CH_APPEAR_UNKNOWN 0x01C0
 #define SvcCoreAddGroup svcCoreAddGroupUpstream
 #define SvcCoreGattCbackRegister SvcCoreGattCbackRegisterBody
+#define SvcCoreGapCentAddrResUpdate SvcCoreGapCentAddrResUpdateBody
 __attribute__((noinline)) void SvcCoreGattCbackRegisterBody(attsReadCback_t readCback,
                                                               attsWriteCback_t writeCback);
+__attribute__((noinline)) void SvcCoreGapCentAddrResUpdateBody(bool_t value);
 #include "svc_core.c"
 #undef SvcCoreAddGroup
 #undef SvcCoreGattCbackRegister
+#undef SvcCoreGapCentAddrResUpdate
 #undef ATT_DEFAULT_PAYLOAD_LEN
 #define ATT_DEFAULT_PAYLOAD_LEN 20
 #undef CH_APPEAR_UNKNOWN
@@ -53,6 +56,11 @@ void SvcCoreGattCbackRegister(attsReadCback_t readCback,
                               attsWriteCback_t writeCback)
 {
   SvcCoreGattCbackRegisterBody(readCback, writeCback);
+}
+
+void SvcCoreGapCentAddrResUpdate(bool_t value)
+{
+  SvcCoreGapCentAddrResUpdateBody(value);
 }
 
 void SvcCoreAddGroup(void)

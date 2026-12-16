@@ -1,0 +1,56 @@
+{
+  "schema": "g2-svc-core-car-update-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/svc-g2c/svc_core_g2.c",
+  "pinned_semantics": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/services/svc_core.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "symbol": "SvcCoreGapCentAddrResUpdate",
+    "source": "g2/src/apollo-main/ble/svc-g2c/svc_core_g2.c",
+    "source_sha256": "d18b42639de23e532bf7cd04df115029c953c6998f081fbe4e015f1595163dc2",
+    "entry_address": "0x52dc24",
+    "entry_bytes": 4,
+    "stock_span_bytes": 6,
+    "entry_stock_sha256": "a4fc0606b231033ca955b1da63c180e45500b82bca64ab8a522a05fd9b449e0e",
+    "entry_source_sha256": "7c74590f88fbf41e0af5192185e72416a88efb30511cde61ab7a3916c9cbc94a",
+    "body_address": "0x52c8cc",
+    "body_bytes": 12,
+    "body_stock_sha256": "e0ef6a2468989ccce0daeb85b23fcf782665423ddf978c01e769289c9b16249a",
+    "body_source_sha256": "2610e0a1db7aa8416e1479ffcf78b0b5ce48b2fcd3db3a55919a5ec49832c6a1",
+    "stock_bindings": {
+      "gapValCar": "0x20075020"
+    }
+  },
+  "placement": "C generated 4 byte tail call at stock entry; C generated 12 byte body in unused tail of source-backed CSF status setter; source BSS linked only to resolve stock RAM byte",
+  "hybrid_image": {
+    "payload_sha256": "1db281dffc86205a6cfcccd5f492a5efec10e3aac9219bd4d9c81a21fe2fef2f",
+    "bundle_sha256": "276bb6c9a594c31c00f58307ca11a345a500b519e7d63cffa310a803e6997bbb",
+    "apollo_main_source_built_bytes": 21816,
+    "apollo_main_binary_pull_through_bytes": 2847710,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_values": [
+      0,
+      1,
+      255
+    ],
+    "direct_state_matches_stock": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-svc-core-car-update-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
