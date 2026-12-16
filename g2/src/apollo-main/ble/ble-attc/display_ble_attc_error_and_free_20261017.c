@@ -307,3 +307,15 @@ void audio_ble_attc_write_req_4b579c(uint32_t conn_id, uint32_t handle,
         attcSendMsg((uint8_t)conn_id, (uint16_t)handle, 9, packet, 0);
     }
 }
+
+void audio_ble_attc_mtu_req_4b57fa(uint32_t conn_id, uint32_t mtu)
+{
+    uint8_t *packet = attMsgAlloc(11);
+    if (packet) {
+        *(uint16_t *)packet = 3;
+        packet[8] = 2;
+        packet[9] = (uint8_t)mtu;
+        packet[10] = (uint8_t)(mtu >> 8);
+        attcSendMsg((uint8_t)conn_id, 0, 1, packet, 0);
+    }
+}

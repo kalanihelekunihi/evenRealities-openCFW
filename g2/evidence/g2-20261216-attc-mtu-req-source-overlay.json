@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "AttcMtuReq",
+  "stock_entry": "0x4b57fa",
+  "stock_span_bytes": 62,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 46,
+  "builder_flag": "--with-attc-mtu-req",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-mtu-req/overlay-report.json",
+  "provider_sha256": "bcfad82bdb375dfbfe85bdc35b9fb5b0b5855aff9651c67ed0e0e75bf1068f8b",
+  "tracked_image_diff_from_previous": "39 changed bytes inside the 46-byte MTU request provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "success": "stock and tracked C request 11 bytes, set packet length three, write exchange-MTU opcode two and MTU 247, then call attcSendMsg with connection one, handle zero, message one, and the same packet pointer",
+    "allocation_failure": "stock and tracked C request 11 bytes and return without sending when allocation returns null",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/mtu-req-{success,fail}-stock.log and mtu-req-tracked-{success,fail}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-mtu-req-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-mtu-req-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The successful allocation fixture used controlled allocation and dispatch stubs. Other ATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
