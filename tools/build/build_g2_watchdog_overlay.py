@@ -1473,6 +1473,10 @@ ATTS_CCC_CBACK_ADDRESS = 0x52BB64
 ATTS_CCC_CBACK_STOCK_SIZE = 38
 ATTS_CCC_CBACK_BODY_ADDRESS = 0x52C394
 ATTS_CCC_CBACK_BODY_SIZE = 40
+ATTS_CCC_REGISTER_ADDRESS = 0x52C224
+ATTS_CCC_REGISTER_STOCK_SIZE = 24
+ATTS_CCC_REGISTER_BODY_ADDRESS = 0x52C5C0
+ATTS_CCC_REGISTER_BODY_SIZE = 32
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1679,7 +1683,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_atts_ccc_main: bool = False,
           with_atts_ccc_read: bool = False,
           with_atts_ccc_write: bool = False,
-          with_atts_ccc_cback: bool = False) -> None:
+          with_atts_ccc_cback: bool = False,
+          with_atts_ccc_register: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2064,6 +2069,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT CCC write value requires the preceding CCC read value overlay")
     if with_atts_ccc_cback and not with_atts_ccc_write:
         raise ValueError("ATT CCC event callback requires the preceding CCC write value overlay")
+    if with_atts_ccc_register and not with_atts_ccc_cback:
+        raise ValueError("ATT CCC register requires the preceding CCC event callback overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -12641,6 +12648,115 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"attsCccCb": "0x20073b00"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        atts_ccc_register_receipt = None
+        if with_atts_ccc_register:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTS_CCC_ACCESSOR_UNIT]
+            generated = [item for item in source_manifest["generated"]
+                         if item["output"] == ATTS_CCC_ACCESSOR_UNIT.removeprefix("{gen}/")]
+            if len(units) != 1 or len(generated) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("ATT CCC register source ownership changed")
+            link_dir = stage / "atts-ccc-register-split-linked"
+            link_dir.mkdir()
+            gen = link_dir / "generated" / "g2"
+            source_builder.generate({"generated": generated}, gen)
+            source = gen / generated[0]["output"]
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            if flags.count("-O2") != 1:
+                raise ValueError("ATT CCC register optimization profile changed")
+            flags[flags.index("-O2")] = "-Oz"
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags,
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            globalized = link_dir / "globalized.o"
+            globalize_command = ["arm-none-eabi-objcopy",
+                                 "--globalize-symbol=attsCccMainCback",
+                                 str(obj), str(globalized)]
+            subprocess.run(globalize_command, cwd=ROOT, check=True,
+                           stdout=subprocess.DEVNULL)
+            weakened = link_dir / "weak.o"
+            weaken_command = ["arm-none-eabi-objcopy",
+                              "--weaken-symbol=attsCccMainCback",
+                              str(globalized), str(weakened)]
+            subprocess.run(weaken_command, cwd=ROOT, check=True,
+                           stdout=subprocess.DEVNULL)
+            script = link_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .entry 0x52c224 : SUBALIGN(2) "
+                "{ *(.text.AttsCccRegister) } "
+                ".body 0x52c5c0 : SUBALIGN(2) "
+                "{ *(.text.AttsCccRegisterBody) } "
+                ".ccc_cb 0x20073b00 : { *(.bss.attsCccCb) } "
+                "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(weakened),
+                            "--defsym=attsCb=0x2006e5f0",
+                            "--defsym=attsCccMainCback=0x52c0ac"]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            entry_bin = link_dir / "entry.bin"
+            body_bin = link_dir / "body.bin"
+            for section, path in ((".entry", entry_bin), (".body", body_bin)):
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f"{section}={path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            entry = entry_bin.read_bytes()
+            body = body_bin.read_bytes()
+            if entry != b"\x00\xf0\xcc\xb9" or len(body) != ATTS_CCC_REGISTER_BODY_SIZE:
+                raise ValueError("ATT CCC register linked layout changed")
+            if (body[:4] != b"\x04\x4b\xd9\x60" or
+                    tuple(struct.unpack_from("<I", body, o)[0] for o in (0x14, 0x18, 0x1C)) !=
+                    (0x20073B00, 0x2006E5F0, 0x52C0AD)):
+                raise ValueError("ATT CCC register state binding changed")
+            if (ATTS_CCC_CLEAR_ADDRESS + 496 != ATTS_CCC_REGISTER_BODY_ADDRESS or
+                    ATTS_CCC_REGISTER_BODY_ADDRESS + len(body) > ATTS_CCC_CLEAR_ADDRESS + ATTS_CCC_CLEAR_STOCK_SIZE):
+                raise ValueError("ATT CCC clearer tail space changed")
+            entry_offset = WRAPPER_SIZE + ATTS_CCC_REGISTER_ADDRESS - LOAD_ADDRESS
+            body_offset = WRAPPER_SIZE + ATTS_CCC_REGISTER_BODY_ADDRESS - LOAD_ADDRESS
+            for offset, size in ((entry_offset, ATTS_CCC_REGISTER_STOCK_SIZE),
+                                 (body_offset, len(body))):
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError("ATT CCC register region is not stock-backed")
+            if any(start < entry_offset + len(entry) and entry_offset < start + size or
+                   start < body_offset + len(body) and body_offset < start + size
+                   for start, size in providers):
+                raise ValueError("ATT CCC register overlaps another provider")
+            image[entry_offset:entry_offset + len(entry)] = entry
+            image[body_offset:body_offset + len(body)] = body
+            providers.extend(((entry_offset, len(entry)), (body_offset, len(body))))
+            (stage / "atts-ccc-register-entry-provider.bin").write_bytes(entry)
+            (stage / "atts-ccc-register-body-provider.bin").write_bytes(body)
+            atts_ccc_register_receipt = {
+                "symbol": "AttsCccRegister", "source": str(units[0]["origin"]),
+                "source_sha256": digest((ROOT / units[0]["origin"]).read_bytes()),
+                "generated_sha256": digest(source.read_bytes()),
+                "entry_address": hex(ATTS_CCC_REGISTER_ADDRESS), "entry_bytes": len(entry),
+                "stock_span_bytes": ATTS_CCC_REGISTER_STOCK_SIZE,
+                "entry_stock_sha256": digest(stock[entry_offset:entry_offset + ATTS_CCC_REGISTER_STOCK_SIZE]),
+                "entry_source_sha256": digest(entry),
+                "body_address": hex(ATTS_CCC_REGISTER_BODY_ADDRESS), "body_bytes": len(body),
+                "body_stock_sha256": digest(stock[body_offset:body_offset + len(body)]),
+                "body_source_sha256": digest(body),
+                "stock_bindings": {"attsCccCb": "0x20073b00",
+                                   "attsCb": "0x2006e5f0",
+                                   "attsCccMainCback": "0x52c0ac"},
+                "compile_command": compile_command,
+                "symbol_commands": [globalize_command, weaken_command],
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -12877,6 +12993,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "atts_ccc_read_provider": atts_ccc_read_receipt,
             "atts_ccc_write_provider": atts_ccc_write_receipt,
             "atts_ccc_cback_provider": atts_ccc_cback_receipt,
+            "atts_ccc_register_provider": atts_ccc_register_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -13277,6 +13394,8 @@ if __name__ == "__main__":
                         help="also replace ATT CCC value writer from pinned Cordio C")
     parser.add_argument("--with-atts-ccc-cback", action="store_true",
                         help="also replace ATT CCC event callback from pinned Cordio C")
+    parser.add_argument("--with-atts-ccc-register", action="store_true",
+                        help="also replace ATT CCC register from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -13369,4 +13488,5 @@ if __name__ == "__main__":
           args.with_atts_ccc_clear, args.with_atts_ccc_free,
           args.with_atts_ccc_alloc, args.with_atts_ccc_get,
           args.with_atts_ccc_main, args.with_atts_ccc_read,
-          args.with_atts_ccc_write, args.with_atts_ccc_cback)
+          args.with_atts_ccc_write, args.with_atts_ccc_cback,
+          args.with_atts_ccc_register)

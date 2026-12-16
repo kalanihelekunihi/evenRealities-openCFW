@@ -45058,6 +45058,10 @@
     [
      "static void attsCccCback(dmConnId_t connId, uint8_t idx, uint16_t handle, uint16_t value)\n{\n  attsCccEvt_t  evt;\n\n  evt.hdr.event = ATTS_CCC_STATE_IND;\n  evt.hdr.param = connId;\n  evt.idx = idx;\n  evt.handle = handle;\n  evt.value = value;\n\n  (*attsCccCb.cback)(&evt);\n}",
      "static void attsCccCbackBody(dmConnId_t connId, uint8_t idx, uint16_t handle, uint16_t value)\n{\n  attsCccEvt_t  evt;\n\n  evt.hdr.event = ATTS_CCC_STATE_IND;\n  evt.hdr.param = connId;\n  evt.idx = idx;\n  evt.handle = handle;\n  evt.value = value;\n\n  (*attsCccCb.cback)(&evt);\n}\n\nstatic void attsCccCback(dmConnId_t connId, uint8_t idx, uint16_t handle, uint16_t value)\n{\n  attsCccCbackBody(connId, idx, handle, value);\n}"
+    ],
+    [
+     "void AttsCccRegister(uint8_t setLen, attsCccSet_t *pSet, attsCccCback_t cback)\n{\n  attsCccCb.setLen = setLen;\n  attsCccCb.pSet = pSet;\n  attsCccCb.cback = cback;\n\n  attsCb.cccCback = attsCccMainCback;\n}",
+     "static void AttsCccRegisterBody(uint8_t setLen, attsCccSet_t *pSet, attsCccCback_t cback)\n{\n  attsCccCb.setLen = setLen;\n  attsCccCb.pSet = pSet;\n  attsCccCb.cback = cback;\n\n  attsCb.cccCback = attsCccMainCback;\n}\n\nvoid AttsCccRegister(uint8_t setLen, attsCccSet_t *pSet, attsCccCback_t cback)\n{\n  AttsCccRegisterBody(setLen, pSet, cback);\n}"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

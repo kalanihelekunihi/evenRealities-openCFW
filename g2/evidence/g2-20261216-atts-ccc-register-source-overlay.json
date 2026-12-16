@@ -1,0 +1,54 @@
+{
+  "schema": "g2-atts-ccc-register-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "{gen}/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "pinned_origin": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "722652bfc3d8c5dc5e288110a8a2c639f6bad0ad4e62a100884a14ad9fb9588a",
+  "provider": {
+    "symbol": "AttsCccRegister",
+    "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+    "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+    "generated_sha256": "5d3fdff8e51ca7d94160501da2b3d5fc8f1b4ab9633f7201b9198ab01ba8e759",
+    "entry_address": "0x52c224",
+    "entry_bytes": 4,
+    "stock_span_bytes": 24,
+    "entry_stock_sha256": "b64330257a598d7e834a85a445c87d19df5aaa219ca468b66ea90e40b924c648",
+    "entry_source_sha256": "f33d786aa2f8082b7927cfbf1637c0ccb33f165fff612e5043926961211c6110",
+    "body_address": "0x52c5c0",
+    "body_bytes": 32,
+    "body_stock_sha256": "cc1c1c1bfc49782896899c0c8af9631b0f79444a865623722df4f584d5e19ed7",
+    "body_source_sha256": "a7f9a7c184043603853321d533f3304e7ce0093e1d91b87b5c54ab7b8e66eb57",
+    "stock_bindings": {
+      "attsCccCb": "0x20073b00",
+      "attsCb": "0x2006e5f0",
+      "attsCccMainCback": "0x52c0ac"
+    }
+  },
+  "placement": "C generated 4 byte tail call at stock entry; C generated 32 byte body in unexecuted tail space of replaced AttsCccClearTable",
+  "hybrid_image": {
+    "payload_sha256": "de7177f27b82f5d0b8f6f55b42cdc9c0342f452c3883cbe69d25ed755991af24",
+    "bundle_sha256": "b5292d0764195e9709272d2d0430ca99ebdcb5c47e50c257cf973b9d6aee2a79",
+    "apollo_main_source_built_bytes": 21736,
+    "apollo_main_binary_pull_through_bytes": 2847790,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_register": "prior stock-backed and tracked C match set pointer, callback pointer, set length, and registered main callback pointer",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-atts-ccc-register-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
