@@ -33,8 +33,12 @@ static void g2cAttsRemoveGroupAbsent(uint16_t startHandle) { (void)startHandle; 
 #undef CH_APPEAR_UNKNOWN
 #define CH_APPEAR_UNKNOWN 0x01C0
 #define SvcCoreAddGroup svcCoreAddGroupUpstream
+#define SvcCoreGattCbackRegister SvcCoreGattCbackRegisterBody
+__attribute__((noinline)) void SvcCoreGattCbackRegisterBody(attsReadCback_t readCback,
+                                                              attsWriteCback_t writeCback);
 #include "svc_core.c"
 #undef SvcCoreAddGroup
+#undef SvcCoreGattCbackRegister
 #undef ATT_DEFAULT_PAYLOAD_LEN
 #define ATT_DEFAULT_PAYLOAD_LEN 20
 #undef CH_APPEAR_UNKNOWN
@@ -44,6 +48,12 @@ static void g2cAttsRemoveGroupAbsent(uint16_t startHandle) { (void)startHandle; 
 extern char *APP_BleNameGet(void);
 extern size_t strlen(const char *);
 extern void *memcpy(void *, const void *, size_t);
+
+void SvcCoreGattCbackRegister(attsReadCback_t readCback,
+                              attsWriteCback_t writeCback)
+{
+  SvcCoreGattCbackRegisterBody(readCback, writeCback);
+}
 
 void SvcCoreAddGroup(void)
 {

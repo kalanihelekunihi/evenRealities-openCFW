@@ -1491,6 +1491,11 @@ ATTS_CSF_REGISTER_ADDRESS = 0x52D4E0
 ATTS_CSF_REGISTER_STOCK_SIZE = 8
 ATTS_CSF_REGISTER_BODY_ADDRESS = 0x52C8B4
 ATTS_CSF_REGISTER_BODY_SIZE = 12
+SVC_CORE_GATT_CBACK_SOURCE = Path("g2/src/apollo-main/ble/svc-g2c/svc_core_g2.c")
+SVC_CORE_GATT_CBACK_ADDRESS = 0x52DC1C
+SVC_CORE_GATT_CBACK_STOCK_SIZE = 8
+SVC_CORE_GATT_CBACK_BODY_ADDRESS = 0x52C8C0
+SVC_CORE_GATT_CBACK_BODY_SIZE = 12
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1701,7 +1706,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_atts_ccc_register: bool = False,
           with_atts_ccc_table_len: bool = False,
           with_atts_csf_get_status: bool = False,
-          with_atts_csf_register: bool = False) -> None:
+          with_atts_csf_register: bool = False,
+          with_svc_core_gatt_cback: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2094,6 +2100,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT CSF status getter requires the preceding CCC table length overlay")
     if with_atts_csf_register and not with_atts_csf_get_status:
         raise ValueError("ATT CSF register requires the preceding status getter overlay")
+    if with_svc_core_gatt_cback and not with_atts_csf_register:
+        raise ValueError("core GATT callback requires the preceding CSF registration overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -13039,6 +13047,94 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"audio_ble_connection_state_table": "0x20073e04"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        svc_core_gatt_cback_receipt = None
+        if with_svc_core_gatt_cback:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == str(SVC_CORE_GATT_CBACK_SOURCE)]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("core GATT callback registration source ownership changed")
+            link_dir = stage / "svc-core-gatt-cback-split-linked"
+            link_dir.mkdir()
+            source = ROOT / SVC_CORE_GATT_CBACK_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            if flags.count("-O2") != 1:
+                raise ValueError("core GATT callback registration optimization profile changed")
+            flags[flags.index("-O2")] = "-Oz"
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags,
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .entry 0x52dc1c : SUBALIGN(2) "
+                "{ *(.text.SvcCoreGattCbackRegister) } "
+                ".body 0x52c8c0 : SUBALIGN(2) "
+                "{ *(.text.SvcCoreGattCbackRegisterBody) } "
+                ".state 0x20003b78 : { *(.data..L_MergedGlobals) } "
+                ".otherdata 0x20010000 : { *(.data*) *(.bss*) } "
+                ".rodata 0x700000 : { *(.rodata*) } "
+                "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj),
+                            "--unresolved-symbols=ignore-all"]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            entry_bin = link_dir / "entry.bin"
+            body_bin = link_dir / "body.bin"
+            for section, path in ((".entry", entry_bin), (".body", body_bin)):
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f"{section}={path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            entry = entry_bin.read_bytes()
+            body = body_bin.read_bytes()
+            if entry != b"\xfe\xf7\x50\xbe" or len(body) != SVC_CORE_GATT_CBACK_BODY_SIZE:
+                raise ValueError("core GATT callback registration linked layout changed")
+            if body[:8] != b"\x01\x4a\x51\x62\x10\x62\x70\x47" or struct.unpack_from("<I", body, 8)[0] != 0x20003B78:
+                raise ValueError("core GATT callback registration state binding changed")
+            if (ATTS_CSF_REGISTER_BODY_ADDRESS + ATTS_CSF_REGISTER_BODY_SIZE > SVC_CORE_GATT_CBACK_BODY_ADDRESS or
+                    SVC_CORE_GATT_CBACK_BODY_ADDRESS % 4 != 0 or
+                    SVC_CORE_GATT_CBACK_BODY_ADDRESS + len(body) > ATTS_CSF_HASH_STATUS_ADDRESS + ATTS_CSF_HASH_STATUS_STOCK_SIZE):
+                raise ValueError("ATT CSF status setter tail space changed")
+            entry_offset = WRAPPER_SIZE + SVC_CORE_GATT_CBACK_ADDRESS - LOAD_ADDRESS
+            body_offset = WRAPPER_SIZE + SVC_CORE_GATT_CBACK_BODY_ADDRESS - LOAD_ADDRESS
+            for offset, size in ((entry_offset, SVC_CORE_GATT_CBACK_STOCK_SIZE),
+                                 (body_offset, len(body))):
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError("core GATT callback registration region is not stock-backed")
+            if any(start < entry_offset + len(entry) and entry_offset < start + size or
+                   start < body_offset + len(body) and body_offset < start + size
+                   for start, size in providers):
+                raise ValueError("core GATT callback registration overlaps another provider")
+            image[entry_offset:entry_offset + len(entry)] = entry
+            image[body_offset:body_offset + len(body)] = body
+            providers.extend(((entry_offset, len(entry)), (body_offset, len(body))))
+            (stage / "svc-core-gatt-cback-entry-provider.bin").write_bytes(entry)
+            (stage / "svc-core-gatt-cback-body-provider.bin").write_bytes(body)
+            svc_core_gatt_cback_receipt = {
+                "symbol": "SvcCoreGattCbackRegister", "source": str(SVC_CORE_GATT_CBACK_SOURCE),
+                "source_sha256": digest(source.read_bytes()),
+                "entry_address": hex(SVC_CORE_GATT_CBACK_ADDRESS), "entry_bytes": len(entry),
+                "stock_span_bytes": SVC_CORE_GATT_CBACK_STOCK_SIZE,
+                "entry_stock_sha256": digest(stock[entry_offset:entry_offset + SVC_CORE_GATT_CBACK_STOCK_SIZE]),
+                "entry_source_sha256": digest(entry),
+                "body_address": hex(SVC_CORE_GATT_CBACK_BODY_ADDRESS), "body_bytes": len(body),
+                "body_stock_sha256": digest(stock[body_offset:body_offset + len(body)]),
+                "body_source_sha256": digest(body),
+                "stock_bindings": {"svcGattGroup": "0x20003b90", "merged_data_base": "0x20003b78"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -13279,6 +13375,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "atts_ccc_table_len_provider": atts_ccc_table_len_receipt,
             "atts_csf_get_status_provider": atts_csf_get_status_receipt,
             "atts_csf_register_provider": atts_csf_register_receipt,
+            "svc_core_gatt_cback_provider": svc_core_gatt_cback_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -13687,6 +13784,8 @@ if __name__ == "__main__":
                         help="also replace ATT CSF hash status getter from C")
     parser.add_argument("--with-atts-csf-register", action="store_true",
                         help="also replace ATT CSF registration from C")
+    parser.add_argument("--with-svc-core-gatt-cback", action="store_true",
+                        help="also replace core GATT callback registration from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -13781,4 +13880,5 @@ if __name__ == "__main__":
           args.with_atts_ccc_main, args.with_atts_ccc_read,
           args.with_atts_ccc_write, args.with_atts_ccc_cback,
           args.with_atts_ccc_register, args.with_atts_ccc_table_len,
-          args.with_atts_csf_get_status, args.with_atts_csf_register)
+          args.with_atts_csf_get_status, args.with_atts_csf_register,
+          args.with_svc_core_gatt_cback)

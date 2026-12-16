@@ -1,0 +1,62 @@
+{
+  "schema": "g2-svc-core-gatt-cback-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/svc-g2c/svc_core_g2.c",
+  "pinned_semantics": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/services/svc_core.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "symbol": "SvcCoreGattCbackRegister",
+    "source": "g2/src/apollo-main/ble/svc-g2c/svc_core_g2.c",
+    "source_sha256": "95ac0e6e34756bba38af264ad4a1644f1cbcd8b16224b0e7c46961c6174049d2",
+    "entry_address": "0x52dc1c",
+    "entry_bytes": 4,
+    "stock_span_bytes": 8,
+    "entry_stock_sha256": "3bc60f9fc9d8e43533b0086d5670fe462a1f193108cc247a62d61b903a171827",
+    "entry_source_sha256": "af063a71f157bc24cc0ba3bd5613bee3a98cb732016a438c77db293822eb5591",
+    "body_address": "0x52c8c0",
+    "body_bytes": 12,
+    "body_stock_sha256": "77a957bbc78c963ac152b8b2d517dd1c45b557ca2be808f4b20c3b50539929ad",
+    "body_source_sha256": "2bbcdc02a64d2867cf59d1682adb49e7418d4f08119056c72d45eefdddbf6a37",
+    "stock_bindings": {
+      "svcGattGroup": "0x20003b90",
+      "merged_data_base": "0x20003b78"
+    }
+  },
+  "placement": "C generated 4 byte tail call at stock entry; C generated 12 byte body in unused tail of source-backed CSF status setter; source merged data linked only to resolve stock RAM group address",
+  "hybrid_image": {
+    "payload_sha256": "ddc346c160c044bf0e42bd540a01a73747854f5f8ac420ff91ff1fd4c594995f",
+    "bundle_sha256": "32d239816afa86a7facf2b89f964265254e47521abdc7f0fa0e278c98eb06633",
+    "apollo_main_source_built_bytes": 21800,
+    "apollo_main_binary_pull_through_bytes": 2847726,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_callback_pairs": [
+      [
+        "0x0",
+        "0x0"
+      ],
+      [
+        "0x509101",
+        "0x509201"
+      ]
+    ],
+    "direct_state_matches_stock": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-svc-core-gatt-cback-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
