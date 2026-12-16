@@ -1,0 +1,105 @@
+{
+  "schema": "g2-attc-ccb-by-handle-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_ccb_by_handle_531a7c_20261017.c",
+  "source_declaration_user": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_data_53119c_20261017.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "7c72c08ef9f8d94ad4664b2a18e90e015b32b1b0f2dacf4f71459bbe512302af",
+  "provider": {
+    "symbol": "attcCcbByHandle",
+    "source_symbol": "audio_ble_attc_ccb_by_handle_531a7c",
+    "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_ccb_by_handle_531a7c_20261017.c",
+    "source_sha256": "2039e1cbf9649042f3a86f6f90fc8c9043cc3d1032ea537c0ed9cab020802bfb",
+    "address": "0x531a7c",
+    "entry_bytes": 4,
+    "body_address": "0x55ca38",
+    "body_bytes": 48,
+    "stock_span_bytes": 46,
+    "stock_sha256": "4a5aebfe81236ef7089dd17eac4980fcbb8033605a8827b09fb6441cbac0d34f",
+    "branch_sha256": "ba1f44be88d556962285ea1cd65a35cc4189b8534afd476bc9412f8cb2aa5188",
+    "body_sha256": "788bced87e07c270fb2aac22ccd99fe190f69e00e59f75fe9e7c9ab5a1abfc34",
+    "connection_lookup_address": "0x4b6e96",
+    "connection_lookup_ownership": "stock binary pull-through",
+    "state_address": "0x2006f904",
+    "relocated_into": "source-backed radio stack option slack",
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-attc/display_ble_attc_ccb_by_handle_531a7c_20261017.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-5oqak396/attc-ccb-by-handle-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-5oqak396/attc-ccb-by-handle-linked/layout.ld",
+      "--defsym=DmConnIdByHandle=0x4b6e97",
+      "--defsym=audio_ble_attc_state=0x2006f904",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-5oqak396/attc-ccb-by-handle-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-5oqak396/attc-ccb-by-handle-linked/source.o"
+    ],
+    "branch_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-5oqak396/attc-ccb-by-handle-linked/branch.ld",
+      "--defsym=attcCcbByHandleBody=0x55ca38",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-5oqak396/attc-ccb-by-handle-linked/branch.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-5oqak396/attc-ccb-by-handle-linked/branch.o"
+    ]
+  },
+  "placement": "Maintained C compiled with -Oz, 48-byte body at 0x55ca38 within source-backed radio option slack and 4-byte branch at stock entry 0x531a7c. Source-backed span and overlap guards passed.",
+  "hybrid_image": {
+    "payload_sha256": "0ec0277c511198db8d10c127ed0a6b7d57a35cb42c6f360c0a765a3f2bd8bc00",
+    "bundle_sha256": "55092d8a8439a826f1291dd4c48e69855dab0f9545bb2a0e7274a745e6d644fc",
+    "apollo_main_source_built_bytes": 22936,
+    "apollo_main_binary_pull_through_bytes": 2846590,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": {
+      "lookup result zero": "returns null like stock",
+      "raw lookup result 0x102, raw slot 0x102": "returns 0x2006f9e0 like stock",
+      "raw handle 0x10034": "passes normalized handle 0x34 to DmConnIdByHandle like stock"
+    },
+    "direct_fixture_note": "Tests enter the function and simulate the DmConnIdByHandle return before comparing pointers.",
+    "tracked_image_matches_direct_candidate": true,
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-ccb-by-handle-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; DmConnIdByHandle and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include "g2_trace_compact.h"
 
-extern uint8_t *audio_ble_attc_ccb_by_handle_531a7c(uint16_t, uint8_t);
+extern uint8_t *audio_ble_attc_ccb_by_handle_531a7c(uint32_t, uint32_t);
 extern void audio_ble_attc_proc_rsp_4b5448(uint8_t *, uint16_t, const uint8_t *);
 extern void audio_ble_attc_proc_ind_4b557a(uint8_t *, uint16_t, const uint8_t *);
 extern void audio_ble_attc_proc_multi_ntf_4b53e4(uint8_t *, uint16_t,
