@@ -110,14 +110,15 @@
     ],
     "direct_state_matches_stock": true,
     "tracked_image_matches_direct_candidate": true,
-    "hci_packets": 56,
-    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
     "display_frames_sha256": [
       "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
       "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
     ],
     "watchdog_register": "0x020CE005",
-    "errors": 0
+    "errors": 0,
+    "boot_fixture_correction": "Earlier 56-packet fixture included the older ATT CCC initializer boot script, so it did not load this provider. Correctly loaded 2.2.6.10 hybrid image produced 20 packets, two expected display frames, watchdog 0x020CE005, and zero errors; contemporary hciCoreRecv stock/control and source images matched this 20-packet trace."
   },
   "validation": {
     "sources_check": "passed, G2 4906 units and R1 1449 units",
