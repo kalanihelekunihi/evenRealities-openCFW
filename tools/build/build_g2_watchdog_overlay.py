@@ -1560,6 +1560,11 @@ HCI_GET_BD_ADDR_ADDRESS = 0x530D30
 HCI_GET_BD_ADDR_STOCK_SIZE = 4
 HCI_GET_BD_ADDR_BODY_ADDRESS = 0x55C9C8
 HCI_GET_BD_ADDR_BODY_SIZE = 12
+HCI_CORE_GETTER_SPECS = (
+    ("HciGetBufSize", 0x530D34, 8, 0x55C9D4, 12, b"\x2b\xf0\x4e\xbe"),
+    ("HciGetLeSupFeat", 0x530D3C, 16, 0x55C9E0, 20, b"\x2b\xf0\x50\xbe"),
+    ("HciGetMaxRxAclLen", 0x530D4C, 8, 0x55C9F4, 12, b"\x2b\xf0\x52\xbe"),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1785,7 +1790,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hci_core_recv: bool = False,
           with_hci_core_handler: bool = False,
           with_hci_handler: bool = False,
-          with_hci_get_bd_addr: bool = False) -> None:
+          with_hci_get_bd_addr: bool = False,
+          with_hci_core_getters: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2208,6 +2214,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HCI dispatch handler requires the preceding core handler overlay")
     if with_hci_get_bd_addr and not with_hci_handler:
         raise ValueError("HCI BD address getter requires the preceding dispatch overlay")
+    if with_hci_core_getters and not with_hci_get_bd_addr:
+        raise ValueError("HCI core getters require the preceding BD address getter")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -14361,6 +14369,111 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command, "link_command": link_command,
                 "branch_command": branch_command,
             }
+        hci_core_getter_receipts = None
+        if with_hci_core_getters:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == HCI_CORE_PS_INIT_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("HCI core getter source ownership changed")
+            link_dir = stage / "hci-core-getters-linked"
+            link_dir.mkdir()
+            gen_dir = link_dir / "gen"
+            source_builder.generate(source_manifest, gen_dir)
+            source = gen_dir / "cordio/ble-host/sources/hci/ambiq/hci_core_ps.c"
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen_dir)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            flags[flags.index("-O2")] = "-Oz"
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags,
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            parent = next((item for item in iom_radio_config_receipts
+                           if item["symbol"] == "audio_ble_radio_stack_option_55c7e8"), None)
+            if parent is None or int(parent["address"], 16) + parent["bytes"] != HCI_GET_BD_ADDR_BODY_ADDRESS:
+                raise ValueError("HCI core getter relocation owner changed")
+            hci_core_getter_receipts = []
+            for symbol, address, stock_size, body_address, body_size, expected_branch in HCI_CORE_GETTER_SPECS:
+                symbol_dir = link_dir / symbol
+                symbol_dir.mkdir()
+                script = symbol_dir / "layout.ld"
+                script.write_text(f"SECTIONS {{ .provider 0x{body_address:x} : "
+                                  f"{{ *(.text.{symbol}) }} "
+                                  "/DISCARD/ : { *(*) } }\n")
+                linked = symbol_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                                str(obj), "--defsym=hciCoreCb=0x20071478"]
+                with (symbol_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                body_path = symbol_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != body_size or body[-4:] != b"\x78\x14\x07\x20":
+                    raise ValueError(f"{symbol} linked body changed")
+                branch_source = symbol_dir / "branch.s"
+                branch_source.write_text(".syntax unified\n.thumb\n.global branch\n"
+                                         ".section .text.branch,\"ax\",%progbits\n"
+                                         f"branch:\n b.w {symbol}Body\n")
+                branch_obj = symbol_dir / "branch.o"
+                subprocess.run(["arm-none-eabi-as", "-mcpu=cortex-m55", "-mthumb",
+                                str(branch_source), "-o", str(branch_obj)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                branch_script = symbol_dir / "branch.ld"
+                branch_script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                                         "{ *(.text.branch) } "
+                                         "/DISCARD/ : { *(*) } }\n")
+                branch_elf = symbol_dir / "branch.elf"
+                branch_command = ["arm-none-eabi-ld", "-T", str(branch_script),
+                                  "-o", str(branch_elf), str(branch_obj),
+                                  f"--defsym={symbol}Body=0x{body_address:x}"]
+                with (symbol_dir / "branch-link.log").open("w") as log:
+                    subprocess.run(branch_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                branch_path = symbol_dir / "branch.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={branch_path}", str(branch_elf)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                branch = branch_path.read_bytes()
+                if branch != expected_branch or len(branch) > stock_size:
+                    raise ValueError(f"{symbol} entry branch changed")
+                if body_address + len(body) > int(parent["address"], 16) + parent["stock_span_bytes"]:
+                    raise ValueError(f"{symbol} body exceeds source-backed slack")
+                entry_offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                body_offset = WRAPPER_SIZE + body_address - LOAD_ADDRESS
+                for offset, size in ((entry_offset, len(branch)), (body_offset, len(body))):
+                    owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= offset and offset + size <= region["end"]), None)
+                    if owner is None or owner["owner"] != "binary-pull-through":
+                        raise ValueError(f"{symbol} region is not stock-backed")
+                    if any(start < offset + size and offset < start + span
+                           for start, span in providers):
+                        raise ValueError(f"{symbol} overlaps another provider")
+                image[entry_offset:entry_offset + len(branch)] = branch
+                image[body_offset:body_offset + len(body)] = body
+                providers.extend(((entry_offset, len(branch)), (body_offset, len(body))))
+                hci_core_getter_receipts.append({
+                    "symbol": symbol, "source": HCI_CORE_PS_INIT_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "upstream_source": units[0]["origin"],
+                    "address": hex(address), "entry_bytes": len(branch),
+                    "body_address": hex(body_address), "body_bytes": len(body),
+                    "stock_span_bytes": stock_size,
+                    "stock_entry_sha256": digest(stock[entry_offset:entry_offset + len(branch)]),
+                    "entry_sha256": digest(branch), "body_sha256": digest(body),
+                    "stock_bindings": {"hciCoreCb": "0x20071478"},
+                    "relocation_owner": parent["symbol"],
+                    "compile_command": compile_command, "link_command": link_command,
+                    "branch_command": branch_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -14616,6 +14729,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hci_core_handler_provider": hci_core_handler_receipt,
             "hci_handler_provider": hci_handler_receipt,
             "hci_get_bd_addr_provider": hci_get_bd_addr_receipt,
+            "hci_core_getter_providers": hci_core_getter_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -15054,6 +15168,8 @@ if __name__ == "__main__":
                         help="also replace HCI dispatch handler from pinned Cordio C")
     parser.add_argument("--with-hci-get-bd-addr", action="store_true",
                         help="also replace HCI BD address getter from pinned Cordio C")
+    parser.add_argument("--with-hci-core-getters", action="store_true",
+                        help="also replace HCI buffer, feature and ACL length getters from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -15156,4 +15272,4 @@ if __name__ == "__main__":
           args.with_hci_registers, args.with_hci_core_ps_init,
           args.with_hci_num_cmpl_pkts, args.with_hci_core_recv,
           args.with_hci_core_handler, args.with_hci_handler,
-          args.with_hci_get_bd_addr)
+          args.with_hci_get_bd_addr, args.with_hci_core_getters)
