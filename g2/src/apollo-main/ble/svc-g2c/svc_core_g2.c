@@ -63,7 +63,7 @@ void SvcCoreGapCentAddrResUpdate(bool_t value)
   SvcCoreGapCentAddrResUpdateBody(value);
 }
 
-void SvcCoreAddGroup(void)
+static __attribute__((noinline)) void SvcCoreAddGroupBody(void)
 {
   gapLenDn = (uint16_t)strlen(APP_BleNameGet());
   memcpy(gapValDn, APP_BleNameGet(), gapLenDn);
@@ -76,4 +76,9 @@ void SvcCoreAddGroup(void)
    * 480-byte WSF pool as in stock. */
   svcGattGroup.endHandle = (uint16_t)(GATT_START_HDL + 7u);
   AttsAddGroup(&svcGattGroup);
+}
+
+void SvcCoreAddGroup(void)
+{
+  SvcCoreAddGroupBody();
 }

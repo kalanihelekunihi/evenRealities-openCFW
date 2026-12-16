@@ -1,0 +1,65 @@
+{
+  "schema": "g2-svc-core-add-group-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/svc-g2c/svc_core_g2.c",
+  "pinned_semantics": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/services/svc_core.c plus G2 device-name refresh",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "symbol": "SvcCoreAddGroup",
+    "source": "g2/src/apollo-main/ble/svc-g2c/svc_core_g2.c",
+    "source_sha256": "e10dfb7ce76defb01b8fd591f7281191d84a18a1c317618f63f5db65bc360062",
+    "entry_address": "0x52dbf0",
+    "entry_bytes": 4,
+    "stock_span_bytes": 44,
+    "entry_stock_sha256": "0044a8b709137ddeaab3eae0545821aa08efdf5ec690dafb1bb1838677030768",
+    "entry_source_sha256": "0327b5789661c93be67eac1c228002e33f4bbf212faff6e262a289cb11fa3327",
+    "body_address": "0x52c1d8",
+    "body_bytes": 64,
+    "body_stock_sha256": "0817afb53e2a2dcc6aa1da09e6783ba8eab46b5cf285b4bf9e6a2578e469fe69",
+    "body_source_sha256": "c6f27eac414a3ad55832d2b7803c4eabf0416af0cbe2844e20ad78fa6de68e27",
+    "stock_bindings": {
+      "gapLenDn": "0x20004532",
+      "gapValDn": "0x20003b60",
+      "svcGapGroup": "0x20003b7c",
+      "svcGattGroup": "0x20003b90",
+      "APP_BleNameGet": "0x46ed08",
+      "strlen": "0x44a43c",
+      "memcpy": "0x439e90",
+      "AttsAddGroup": "0x5353ae"
+    }
+  },
+  "placement": "C generated 4 byte tail call at stock entry; 64 byte C body in unreachable tail of source-backed ATT CCC main callback; data sections linked at recovered stock RAM addresses",
+  "hybrid_image": {
+    "payload_sha256": "0365ce8f6bc6080bfd94c22742f843f4956e2311964fcbd0476b9b28d47aead9",
+    "bundle_sha256": "f194159c987f0f5861e8690c770c08d3a22322c654ca854996f2c82ae1d9c1c0",
+    "apollo_main_source_built_bytes": 21884,
+    "apollo_main_binary_pull_through_bytes": 2847642,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_group_pointers": [
+      "0x20003b7c",
+      "0x20003b90"
+    ],
+    "direct_name": "G2Test",
+    "direct_name_length": 6,
+    "direct_gatt_end_handle": 23,
+    "direct_state_matches_stock_with_initialized_group": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-svc-core-add-group-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
