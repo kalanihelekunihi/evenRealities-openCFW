@@ -123,3 +123,22 @@ void audio_ble_attc_proc_read_long_rsp_56c454(uint8_t *ccb, uint32_t payload_len
     if ((uint16_t)payload_len < mtu) ccb[7] = 0;
     else *(uint16_t *)(ccb + 18) += *(const uint16_t *)(event + 8);
 }
+
+extern uint8_t audio_attc_cb_200610ac[92];
+
+void audio_ble_attc_proc_multi_var_ntf_4b53e4(uint8_t *ccb, uint32_t payload_len,
+                                              const uint8_t *packet)
+{
+    uint8_t *main_ccb = *(uint8_t **)ccb;
+    audio_attc_error_event_t event;
+    event.event = packet[8] >> 1;
+    event.value = packet + 9;
+    event.value_length = (uint16_t)(payload_len - 1);
+    event.param = main_ccb[14];
+    event.status = 0;
+    event.continuing = 0;
+    void (*callback)(audio_attc_error_event_t *) =
+        *(void (**)(audio_attc_error_event_t *))(audio_attc_cb_200610ac + 88);
+    if (callback) callback(&event);
+    main_ccb[(uint32_t)ccb[0x28] * 4 + 2] |= 0x10;
+}

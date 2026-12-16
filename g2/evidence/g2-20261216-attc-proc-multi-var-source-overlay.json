@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcProcMultiVarNtf",
+  "stock_entry": "0x4b53e4",
+  "stock_span_bytes": 100,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 76,
+  "builder_flag": "--with-attc-proc-multi-var",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-proc-multi-var/overlay-report.json",
+  "provider_sha256": "b13a07bee49660aa587c0c92b91488f5db0b2faaa3497f319d85488c73da553b",
+  "tracked_image_matches_direct_candidate": true,
+  "tracked_image_diff_from_previous": "67 changed bytes within the 76-byte notification provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "no_callback": "stock and C set the pending-confirm control bit from 0x05 to 0x15 without invoking a callback",
+    "callback": "stock and C invoke the callback once and then set the pending-confirm bit to 0x15",
+    "event_at_callback": "stock and C provide parameter 3, method 0x0d, zero status, packet value pointer 0x20073009, length four, and zero continuing flag",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/proc-multivar-{no-callback,callback,callback-event-25}-{stock,source}.log"
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 20,
+    "group_expanded_hci_sequence_matches_baseline": true,
+    "group_expanded_hci_sha256": "e6c793da668135c13ec3947c71fa0a1086c9e8ba6111e1433ed0cbf9ec236c81",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-multi-var-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-multi-var-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other ATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
