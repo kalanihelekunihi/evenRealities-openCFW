@@ -1,0 +1,285 @@
+{
+  "schema": "g2-atts-ccc-accessors-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+  "source_manifest_unit": "{gen}/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "providers": [
+    {
+      "symbol": "AttsCccGet",
+      "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+      "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+      "address": "0x52c5f2",
+      "bytes": 20,
+      "stock_span_bytes": 28,
+      "stock_sha256": "25b8a15faf74d8306bbc60e1ca72c649b26cfe001dbd2410332ff91e8d15972d",
+      "source_region_sha256": "dbd16a1a23716f104fdece6f2783adf9a7f28b9f4e3483709502f86eae5f3c62",
+      "stock_dependencies": {
+        "attsCccGetTbl": "0x52bcea",
+        "attsCccCb": "0x20073b00"
+      },
+      "compile_command": [
+        "clang",
+        "-DG2_STOCK_PWRCTRL_ORDER",
+        "-DG2_STOCK_TF_TIMEOUT_ARG",
+        "--target=arm-none-eabi",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-ffp-contract=off",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-inline",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-Wno-unused-function",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/att",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/cfg",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/hci",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/l2c",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/smp",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/sec/common",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/hci/ambiq",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/util",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/port/freertos",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/include/app",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/apps/app",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/gatt",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/services",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/cordio_recovered_config.h",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/wsf_trace_g2.h",
+        "-DATT_NUM_SIMUL_NTF=10",
+        "-fshort-enums",
+        "-DG2_CORDIO_STOCK_FILE=\"D:\\\\01_workspace\\\\s200_ap510b_iar_git\\\\third_party\\\\cordio\\\\ble-host\\\\sources\\\\stack\\\\att\\\\atts_ccc.c\"",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-accessors.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-get-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-get-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-accessors.o"
+      ]
+    },
+    {
+      "symbol": "AttsCccSet",
+      "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+      "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+      "address": "0x52c60e",
+      "bytes": 20,
+      "stock_span_bytes": 26,
+      "stock_sha256": "182404c06676e78506af6872f910fb731c17b1820c041b0613187a3412c502cf",
+      "source_region_sha256": "f7f6375cf9719f009e7ffdb42b5b8e571a71cd118235ce35dd0500ad8a8f1ca4",
+      "stock_dependencies": {
+        "attsCccGetTbl": "0x52bcea",
+        "attsCccCb": "0x20073b00"
+      },
+      "compile_command": [
+        "clang",
+        "-DG2_STOCK_PWRCTRL_ORDER",
+        "-DG2_STOCK_TF_TIMEOUT_ARG",
+        "--target=arm-none-eabi",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-ffp-contract=off",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-inline",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-Wno-unused-function",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/att",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/cfg",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/hci",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/l2c",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/smp",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/sec/common",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/hci/ambiq",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/util",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/port/freertos",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/include/app",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/apps/app",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/include",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/profiles/gatt",
+        "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/services",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/cordio_recovered_config.h",
+        "-include",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/cordio/g2-config/wsf_trace_g2.h",
+        "-DATT_NUM_SIMUL_NTF=10",
+        "-fshort-enums",
+        "-DG2_CORDIO_STOCK_FILE=\"D:\\\\01_workspace\\\\s200_ap510b_iar_git\\\\third_party\\\\cordio\\\\ble-host\\\\sources\\\\stack\\\\att\\\\atts_ccc.c\"",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-accessors.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-set-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-set-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-oadqvdfb/atts-ccc-accessors.o"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-atts-ccc-accessors/overlay-report.json",
+  "tracked_overlay_report_sha256": "f727c4b3abd49e16477842f0a9343dedf7b8f2a39c4f0cb9c0b3c08c5dc0c539",
+  "direct_simulator": {
+    "get": {
+      "valid": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-get-valid-prior.log",
+          "sha256": "5990fb8b21a54e1097abf95970c917e34663dac0efc344cf653a4d41d31fc1ed",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 1541, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-get-valid-tracked.log",
+          "sha256": "b9a20c012628a37140f2039dc0a7e90065b4028ea4e9f24415c212ab36a8cece",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 1541, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        }
+      },
+      "null": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-get-null-prior.log",
+          "sha256": "370935b8a99780f7ed562e4eafceabdc8626143a54e2164c9544f936d1d94f8f",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 0, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-get-null-tracked.log",
+          "sha256": "403e9a63451013961f89c215abb1c6359e70adb32f4caf5d036ecd2fb3691f68",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 0, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        }
+      }
+    },
+    "set": {
+      "valid": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-set-valid-prior.log",
+          "sha256": "9a39f25cd763571d0f49de1c91b1aad7bc62285815462403005886df75b1900c",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 0, [1, 2, 3, 4, 205, 171, 7, 8])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-set-valid-tracked.log",
+          "sha256": "a253cb8178bc04e5f7dad99a5442358acee55f42a84c19625d4440d2bac8e61c",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 537362176, [1, 2, 3, 4, 205, 171, 7, 8])"
+          ]
+        }
+      },
+      "null": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-set-null-prior.log",
+          "sha256": "b650f11b6476786b4fa1f279210e4d6f3413b9465ea6d9990b35155309fc6df0",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 0, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-set-null-tracked.log",
+          "sha256": "4c35b5f83831ad2550726941f63f2618fa67277db3f1cf900211e6c9285472ec",
+          "events_through_first_return": [
+            "('ATTS_GET_TBL', 52)",
+            "('ATTS_RETURN', 0, [1, 2, 3, 4, 5, 6, 7, 8])"
+          ]
+        }
+      }
+    }
+  },
+  "direct_comparison_note": "Get return value and table bytes match. Set is void; its call and table bytes match, while R0 after a successful write is unspecified and differs.",
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-ccc-accessors-tracked-display-4s.log",
+    "sha256": "28509af046b43dbd437a5894833952e14f79e3a258eb7728581bc37dc8c377b5",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "ee57f4bccb27055742a82d7fb9304c1d7a9f6a7039454a2f13d44455e077ecf6",
+    "candidate_mainapp_sha256": "19d382edcf914504e02207172344d36847d6b907624e915a6d38a5a6cea9c8fb",
+    "changed_mainapp_bytes": 36,
+    "changed_only_in_provider_bodies": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-atts-ccc-accessors-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "a9428e03e57b0f73cc4ada8dc3be95c83e6709316c264a22a46c10a11e26a467",
+    "full_source_report": "build/sources-atts-ccc-accessors-20261215/report.json",
+    "pinned_upstream_accessor_sections_match_generated_source_unit": true,
+    "generated_source_unit_object": "build/sources-atts-ccc-accessors-apollo-20261215/g2/g2-apollo-main/generated__cordio__ble-host__sources__stack__att__atts_ccc.c.o",
+    "generated_source_unit_object_sha256": "c6adfc7ddfa4dbfb6edb31d4696c8220c9b490659bb7bee83e7dbbc67cfdedd0",
+    "full_source_report_sha256": "15a9bc760d4d4eca2e27a35e9b73a39854a78d957f2c73230b11c758f009ab75",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, no compilation failures or duplicate strong symbols"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18522,
+    "apollo_main_binary_pull_through_bytes": 2851004,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The providers compile from the pinned upstream Cordio source already represented by the generated Apollo main source unit.",
+    "The stock attsCccGetTbl implementation remains a dependency; the linked source section is used only to bind its address.",
+    "Trailing bytes in both stock spans remain present and unreachable through each function entry.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

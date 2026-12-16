@@ -1346,6 +1346,12 @@ BLE_SLAVE_SEC_REQ_PROVIDERS = (
 BLE_SLAVE_LTK_RSP_PROVIDERS = (
     ("slave-ltk-rsp", "audio_ble_dm_sec_resolve_52bb20", 0x52BB20, 68, 68, 0xE92D, 0x2007, False),
 )
+ATTS_CCC_ACCESSOR_SOURCE = Path("third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c")
+ATTS_CCC_ACCESSOR_UNIT = "{gen}/cordio/ble-host/sources/stack/att/atts_ccc.c"
+ATTS_CCC_ACCESSOR_PROVIDERS = (
+    ("ccc-get", "AttsCccGet", 0x52C5F2, 20, 28, 0xB510, 0xBD10),
+    ("ccc-set", "AttsCccSet", 0x52C60E, 20, 26, 0xB5B0, 0xBDB0),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1536,7 +1542,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_peer_sca: bool = False,
           with_ble_slave_features: bool = False,
           with_ble_slave_sec_req: bool = False,
-          with_ble_slave_ltk_rsp: bool = False) -> None:
+          with_ble_slave_ltk_rsp: bool = False,
+          with_atts_ccc_accessors: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1889,6 +1896,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE slave security request requires the preceding feature overlay")
     if with_ble_slave_ltk_rsp and not with_ble_slave_sec_req:
         raise ValueError("BLE slave LTK response requires the preceding security request overlay")
+    if with_atts_ccc_accessors and not with_ble_slave_ltk_rsp:
+        raise ValueError("ATT CCC accessors require the preceding BLE LTK response overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -11137,6 +11146,72 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 (ble_slave_ltk_rsp_receipts if name == "slave-ltk-rsp" else
                  ble_slave_sec_req_receipts if name == "slave-sec-req" else
                  ble_slave_features_receipts).append(slave_receipt)
+        atts_ccc_accessor_receipts = []
+        if with_atts_ccc_accessors:
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            accessor_units = [unit for unit in source_manifest["units"]
+                              if unit["source"] == ATTS_CCC_ACCESSOR_UNIT]
+            if len(accessor_units) != 1:
+                raise ValueError("Cordio ATT CCC source unit changed")
+            accessor_unit = accessor_units[0]
+            accessor_profile = [flag.replace("{root}", str(ROOT))
+                                for flag in source_manifest["profiles"][accessor_unit["profile"]]]
+            obj_ccc_accessors = stage / "atts-ccc-accessors.o"
+            ccc_compile_command = [
+                "clang", *accessor_profile, *accessor_unit.get("flags", []),
+                "-c", str(ROOT / ATTS_CCC_ACCESSOR_SOURCE),
+                "-o", str(obj_ccc_accessors),
+            ]
+            with (stage / "atts-ccc-accessors-compile.log").open("w") as log:
+                subprocess.run(ccc_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for name, symbol, address, code_size, stock_size, first, last in ATTS_CCC_ACCESSOR_PROVIDERS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"ATT CCC {symbol} is not stock-backed")
+                link_dir = stage / f"atts-{name}-linked"
+                link_dir.mkdir()
+                script = link_dir / "layout.ld"
+                script.write_text(
+                    f"SECTIONS {{ .gettbl 0x52bcea : SUBALIGN(2) "
+                    f"{{ *(.text.attsCccGetTbl) }} "
+                    f".provider 0x{address:x} : SUBALIGN(2) "
+                    f"{{ *(.text.{symbol}) }} "
+                    f".ccc_cb 0x20073b00 : {{ *(.bss.attsCccCb) }} "
+                    f"/DISCARD/ : {{ *(*) }} }}\n")
+                linked = link_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script),
+                                "-o", str(linked), str(obj_ccc_accessors)]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                output_bin = link_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={output_bin}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                body = output_bin.read_bytes()
+                if (len(body) != code_size or
+                        struct.unpack_from("<H", body, 0)[0] != first or
+                        struct.unpack_from("<H", body, len(body) - 2)[0] != last):
+                    raise ValueError(f"ATT CCC {symbol} compiled layout changed")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                (stage / f"atts-{name}-provider.bin").write_bytes(body)
+                atts_ccc_accessor_receipts.append({
+                    "symbol": symbol, "source": str(ATTS_CCC_ACCESSOR_SOURCE),
+                    "source_sha256": digest((ROOT / ATTS_CCC_ACCESSOR_SOURCE).read_bytes()),
+                    "address": hex(address), "bytes": len(body),
+                    "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + stock_size]),
+                    "source_region_sha256": digest(body),
+                    "stock_dependencies": {"attsCccGetTbl": "0x52bcea",
+                                           "attsCccCb": "0x20073b00"},
+                    "compile_command": ccc_compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -11357,6 +11432,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_slave_features_providers": ble_slave_features_receipts,
             "ble_slave_sec_req_providers": ble_slave_sec_req_receipts,
             "ble_slave_ltk_rsp_providers": ble_slave_ltk_rsp_receipts,
+            "atts_ccc_accessor_providers": atts_ccc_accessor_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -11725,6 +11801,8 @@ if __name__ == "__main__":
                         help="also replace the BLE slave security request message constructor")
     parser.add_argument("--with-ble-slave-ltk-rsp", action="store_true",
                         help="also replace the BLE slave LTK response message constructor")
+    parser.add_argument("--with-atts-ccc-accessors", action="store_true",
+                        help="also replace ATT CCC get and set accessors from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -11809,4 +11887,5 @@ if __name__ == "__main__":
           args.with_ble_hci_resolving_list,
           args.with_ble_hci_resolving_controls, args.with_ble_hci_vendor_cmd,
           args.with_ble_hci_peer_sca, args.with_ble_slave_features,
-          args.with_ble_slave_sec_req, args.with_ble_slave_ltk_rsp)
+          args.with_ble_slave_sec_req, args.with_ble_slave_ltk_rsp,
+          args.with_atts_ccc_accessors)
