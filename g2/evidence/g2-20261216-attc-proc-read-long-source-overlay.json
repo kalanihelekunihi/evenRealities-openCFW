@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcProcReadLongRsp",
+  "stock_entry": "0x56c454",
+  "stock_span_bytes": 42,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 42,
+  "provider_optimization": "-Os with the license-free ARM clang toolchain",
+  "builder_flag": "--with-attc-proc-read-long",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-proc-read-long/overlay-report.json",
+  "provider_sha256": "6373e0a8f0df6d60755f66594e57060fbe999ca87908de49a4167a557e95c634",
+  "tracked_image_matches_direct_candidate": true,
+  "tracked_image_diff_from_previous": "36 changed bytes within the 42-byte read long response provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "short_response": "stock and C clear continuing status and preserve offset when payload length is below MTU",
+    "full_response": "stock and C preserve continuing status and advance offset from five to twelve when payload length meets MTU",
+    "inactive_request": "stock and C leave continuing status and offset unchanged when no request is active",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/proc-read-long-{short,full,inactive}-{stock,source}.log"
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 20,
+    "group_expanded_hci_sequence_matches_baseline": true,
+    "group_expanded_hci_sha256": "e6c793da668135c13ec3947c71fa0a1086c9e8ba6111e1433ed0cbf9ec236c81",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-read-long-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-read-long-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other ATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

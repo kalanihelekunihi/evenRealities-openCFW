@@ -112,3 +112,14 @@ void audio_ble_attc_proc_prep_write_rsp_539dcc(uint8_t *ccb, uint32_t unused,
     event[8] = (uint8_t)length;
     event[9] = (uint8_t)(length >> 8);
 }
+
+void audio_ble_attc_proc_read_long_rsp_56c454(uint8_t *ccb, uint32_t payload_len,
+                                              const uint8_t *packet, const uint8_t *event)
+{
+    (void)packet;
+    if (ccb[7] != 1) return;
+    const uint8_t *main_ccb = *(uint8_t **)ccb;
+    const uint16_t mtu = *(const uint16_t *)(main_ccb + (uint32_t)ccb[0x28] * 4);
+    if ((uint16_t)payload_len < mtu) ccb[7] = 0;
+    else *(uint16_t *)(ccb + 18) += *(const uint16_t *)(event + 8);
+}
