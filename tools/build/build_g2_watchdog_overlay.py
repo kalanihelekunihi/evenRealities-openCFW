@@ -1361,6 +1361,19 @@ ATTS_SIGN_ACCESSOR_PROVIDERS = (
     ("set-counter", "AttsSetSignCounter", 0x52DBD6, 12, 14, 0xB510, 0xBD10),
     ("get-counter", "AttsGetSignCounter", 0x52DBE4, 10, 12, 0xB508, 0xBD08),
 )
+ATTS_SIGN_LOOKUP_UNIT = "{gen}/cordio/ble-host/sources/stack/att/atts_sign.c"
+ATTS_SIGN_LOOKUP_ADDRESS = 0x52DA58
+ATTS_SIGN_LOOKUP_STOCK_SIZE = 314
+ATTS_SIGN_LOOKUP_LITERAL_ADDRESSES = {
+    0x00: 0x78CCDC,  # WARN
+    0x05: 0x52DB94,  # ERR in the stock lookup's literal pool
+    0x09: 0x52DB98,  # ATT
+    0x0D: 0x6DCAB4,  # stock source path
+    0x6B: 0x77E2E4,  # function name
+    0x7F: 0x73C6C0,  # invalid connection message
+    0xA8: 0x78CCE4,  # INFO
+    0xAD: 0x52DB9C,  # HCI
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1554,7 +1567,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_slave_ltk_rsp: bool = False,
           with_atts_ccc_accessors: bool = False,
           with_atts_ccc_enabled: bool = False,
-          with_atts_sign_accessors: bool = False) -> None:
+          with_atts_sign_accessors: bool = False,
+          with_atts_sign_lookup: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1913,6 +1927,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT CCC enabled requires the preceding accessor overlay")
     if with_atts_sign_accessors and not with_atts_ccc_enabled:
         raise ValueError("ATT sign accessors require the preceding CCC security overlay")
+    if with_atts_sign_lookup and not with_atts_sign_accessors:
+        raise ValueError("ATT sign lookup requires the preceding sign accessor overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -11303,6 +11319,88 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": sign_compile_command,
                     "link_command": link_command,
                 })
+        atts_sign_lookup_receipt = None
+        if with_atts_sign_lookup:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTS_SIGN_LOOKUP_UNIT]
+            generated = [item for item in source_manifest["generated"]
+                         if item["output"] == ATTS_SIGN_LOOKUP_UNIT.removeprefix("{gen}/")]
+            if len(units) != 1 or len(generated) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("ATT signing lookup source ownership changed")
+            lookup_dir = stage / "atts-sign-lookup"
+            lookup_dir.mkdir()
+            gen = lookup_dir / "generated" / "g2"
+            source_builder.generate({"generated": generated}, gen)
+            source = gen / generated[0]["output"]
+            unit = units[0]
+            ctx = {"root": str(ROOT), "out": str(lookup_dir), "gen": str(gen)}
+            flags = source_builder.unit_argv(source_manifest, unit, ctx)
+            if flags.count("-O2") != 1:
+                raise ValueError("ATT signing lookup optimization profile changed")
+            flags[flags.index("-O2")] = "-Oz"
+            obj = lookup_dir / "atts-sign.o"
+            compile_command = ["/usr/bin/clang", *flags,
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-c", str(source), "-o", str(obj)]
+            with (lookup_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = lookup_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .provider 0x52da58 : SUBALIGN(2) { *(.text.attsSignCcbByConnId) } "
+                ".strings 0x700000 : { *(.rodata.str1.1) } "
+                ".sign_cb 0x2007335c : { *(.bss.attsSignCb) } "
+                "/DISCARD/ : { *(*) } }\n")
+            linked = lookup_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                            str(obj),
+                            "--defsym=audio_ble_hci_vendor_log_enabled_4c9c50=0x4c9c50",
+                            "--defsym=audio_l2c_strncmp=0x44b610",
+                            "--defsym=platform_log_flags=0x43d0ce",
+                            "--defsym=WsfTrace=0x52a63c",
+                            "--defsym=audio_log_extended=0x43d574"]
+            with (lookup_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            output_bin = lookup_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={output_bin}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = bytearray(output_bin.read_bytes())
+            if len(body) != 288 or body[:2] != b"\x1f\xb5":
+                raise ValueError("ATT signing lookup compiled layout changed")
+            literal_offsets = (0x100, 0x104, 0x108, 0x10C, 0x110, 0x114, 0x118, 0x11C)
+            for offset in literal_offsets:
+                pointer = struct.unpack_from("<I", body, offset)[0]
+                rodata_offset = pointer - 0x700000
+                if rodata_offset not in ATTS_SIGN_LOOKUP_LITERAL_ADDRESSES:
+                    raise ValueError(f"ATT signing lookup literal changed: {pointer:#x}")
+                struct.pack_into("<I", body, offset,
+                                 ATTS_SIGN_LOOKUP_LITERAL_ADDRESSES[rodata_offset])
+            offset = WRAPPER_SIZE + ATTS_SIGN_LOOKUP_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + ATTS_SIGN_LOOKUP_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("ATT signing lookup is not stock-backed")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (lookup_dir / "provider-rebased.bin").write_bytes(body)
+            atts_sign_lookup_receipt = {
+                "symbol": "attsSignCcbByConnId", "source": str(unit["origin"]),
+                "source_sha256": digest((ROOT / unit["origin"]).read_bytes()),
+                "generated_sha256": digest(source.read_bytes()),
+                "address": hex(ATTS_SIGN_LOOKUP_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": ATTS_SIGN_LOOKUP_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + ATTS_SIGN_LOOKUP_STOCK_SIZE]),
+                "source_region_sha256": digest(body),
+                "stock_bindings": {"attsSignCb": "0x2007335c"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -11526,6 +11624,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "atts_ccc_accessor_providers": atts_ccc_accessor_receipts,
             "atts_ccc_enabled_providers": atts_ccc_enabled_receipts,
             "atts_sign_accessor_providers": atts_sign_accessor_receipts,
+            "atts_sign_lookup_provider": atts_sign_lookup_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -11900,6 +11999,8 @@ if __name__ == "__main__":
                         help="also replace the ATT CCC security enabled check from Cordio C")
     parser.add_argument("--with-atts-sign-accessors", action="store_true",
                         help="also replace the ATT signing accessors from G2 C")
+    parser.add_argument("--with-atts-sign-lookup", action="store_true",
+                        help="also replace the ATT signing connection lookup from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -11986,4 +12087,4 @@ if __name__ == "__main__":
           args.with_ble_hci_peer_sca, args.with_ble_slave_features,
           args.with_ble_slave_sec_req, args.with_ble_slave_ltk_rsp,
           args.with_atts_ccc_accessors, args.with_atts_ccc_enabled,
-          args.with_atts_sign_accessors)
+          args.with_atts_sign_accessors, args.with_atts_sign_lookup)
