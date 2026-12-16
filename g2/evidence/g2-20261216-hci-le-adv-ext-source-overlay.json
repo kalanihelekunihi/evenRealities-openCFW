@@ -1,0 +1,88 @@
+{
+  "schema": "g2-hci-le-adv-ext-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-hci/hci_le_adv_ext_supported_530d54.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "7c72c08ef9f8d94ad4664b2a18e90e015b32b1b0f2dacf4f71459bbe512302af",
+  "provider": {
+    "symbol": "HciLeAdvExtSupported",
+    "source": "g2/src/apollo-main/ble/ble-hci/hci_le_adv_ext_supported_530d54.c",
+    "source_sha256": "dd233d027d73d4084057f41ad11e7099428af9ab95a216b9faaf25419e662f03",
+    "address": "0x530d54",
+    "bytes": 20,
+    "stock_span_bytes": 20,
+    "stock_sha256": "91e1ec060be265ecd3004b48944fbdb3015514a32d86f3a75374c2fbfb1a7caf",
+    "provider_sha256": "7b318f29839ab56ed6a772709fb617b70b97e0b448e3dcb99fd06d17df4ce203",
+    "stock_bindings": {
+      "hciCoreCb": "0x20071478"
+    },
+    "recovered_field_offset": "0x91",
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-hci/hci_le_adv_ext_supported_530d54.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xetr1ngp/hci-le-adv-ext-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xetr1ngp/hci-le-adv-ext-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xetr1ngp/hci-le-adv-ext-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-xetr1ngp/hci-le-adv-ext-linked/source.o",
+      "--defsym=hciCoreCb=0x20071478"
+    ]
+  },
+  "stock_layout": "HciLeAdvExtSupported reads hciCoreCb+0x91 in stock; the pinned upstream struct places the comparable field at +0x94, so this maintained C uses the recovered stock offset.",
+  "hybrid_image": {
+    "payload_sha256": "11ff989ee54d1a0cd1926b8928f1cc78b2c4899b3921a1629089771ba0d35c98",
+    "bundle_sha256": "5058a5fab832b44fc5d85f7fbfaabdf194e6e66449e90d7d0d1a2f0a99af794b",
+    "apollo_main_source_built_bytes": 22626,
+    "apollo_main_binary_pull_through_bytes": 2846900,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": [
+      "stock +0x91 set, upstream +0x94 clear: returns 1",
+      "stock +0x91 clear, upstream +0x94 set: returns 0"
+    ],
+    "direct_returns_match_stock": true,
+    "tracked_image_matches_direct_candidate": true,
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-le-adv-ext-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}

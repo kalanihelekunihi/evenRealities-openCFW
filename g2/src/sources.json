@@ -13209,6 +13209,14 @@
    "origin": "g2/components/audio/uart_thread_source_candidate/display_ble_hci_vendor_wait_finish.c"
   },
   {
+   "source": "g2/src/apollo-main/ble/ble-hci/hci_le_adv_ext_supported_530d54.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "stock 2.2.6.10 Apollo main HciLeAdvExtSupported at 0x530d54; recovered hciCoreCb field offset 0x91"
+  },
+  {
    "source": "g2/src/apollo-main/ble/ble-l2c/display_ble_l2c_conn_update_request_536ea4_20261017.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

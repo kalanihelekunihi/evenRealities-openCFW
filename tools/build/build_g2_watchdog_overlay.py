@@ -1565,6 +1565,10 @@ HCI_CORE_GETTER_SPECS = (
     ("HciGetLeSupFeat", 0x530D3C, 16, 0x55C9E0, 20, b"\x2b\xf0\x50\xbe"),
     ("HciGetMaxRxAclLen", 0x530D4C, 8, 0x55C9F4, 12, b"\x2b\xf0\x52\xbe"),
 )
+HCI_LE_ADV_EXT_SOURCE = "g2/src/apollo-main/ble/ble-hci/hci_le_adv_ext_supported_530d54.c"
+HCI_LE_ADV_EXT_ADDRESS = 0x530D54
+HCI_LE_ADV_EXT_STOCK_SIZE = 20
+HCI_LE_ADV_EXT_SOURCE_SIZE = 20
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1791,7 +1795,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hci_core_handler: bool = False,
           with_hci_handler: bool = False,
           with_hci_get_bd_addr: bool = False,
-          with_hci_core_getters: bool = False) -> None:
+          with_hci_core_getters: bool = False,
+          with_hci_le_adv_ext: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2216,6 +2221,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HCI BD address getter requires the preceding dispatch overlay")
     if with_hci_core_getters and not with_hci_get_bd_addr:
         raise ValueError("HCI core getters require the preceding BD address getter")
+    if with_hci_le_adv_ext and not with_hci_core_getters:
+        raise ValueError("HCI advertising extension getter requires the preceding core getters")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -14474,6 +14481,66 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": compile_command, "link_command": link_command,
                     "branch_command": branch_command,
                 })
+        hci_le_adv_ext_receipt = None
+        if with_hci_le_adv_ext:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == HCI_LE_ADV_EXT_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("HCI advertising extension source ownership changed")
+            link_dir = stage / "hci-le-adv-ext-linked"
+            link_dir.mkdir()
+            source = ROOT / HCI_LE_ADV_EXT_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS { .provider 0x530d54 : "
+                              "{ *(.text.HciLeAdvExtSupported) } "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                            str(obj), "--defsym=hciCoreCb=0x20071478"]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != HCI_LE_ADV_EXT_SOURCE_SIZE or \
+                    body[8:12] != b"\x90\xf8\x91\x00" or body[-2:] != b"\x70\x47":
+                raise ValueError("HCI advertising extension linked layout changed")
+            offset = WRAPPER_SIZE + HCI_LE_ADV_EXT_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + HCI_LE_ADV_EXT_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("HCI advertising extension region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("HCI advertising extension overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            hci_le_adv_ext_receipt = {
+                "symbol": "HciLeAdvExtSupported", "source": HCI_LE_ADV_EXT_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(HCI_LE_ADV_EXT_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": HCI_LE_ADV_EXT_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"hciCoreCb": "0x20071478"},
+                "recovered_field_offset": "0x91",
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -14730,6 +14797,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hci_handler_provider": hci_handler_receipt,
             "hci_get_bd_addr_provider": hci_get_bd_addr_receipt,
             "hci_core_getter_providers": hci_core_getter_receipts,
+            "hci_le_adv_ext_provider": hci_le_adv_ext_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -15170,6 +15238,8 @@ if __name__ == "__main__":
                         help="also replace HCI BD address getter from pinned Cordio C")
     parser.add_argument("--with-hci-core-getters", action="store_true",
                         help="also replace HCI buffer, feature and ACL length getters from pinned Cordio C")
+    parser.add_argument("--with-hci-le-adv-ext", action="store_true",
+                        help="also replace HCI advertising extension support getter from recovered C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -15272,4 +15342,5 @@ if __name__ == "__main__":
           args.with_hci_registers, args.with_hci_core_ps_init,
           args.with_hci_num_cmpl_pkts, args.with_hci_core_recv,
           args.with_hci_core_handler, args.with_hci_handler,
-          args.with_hci_get_bd_addr, args.with_hci_core_getters)
+          args.with_hci_get_bd_addr, args.with_hci_core_getters,
+          args.with_hci_le_adv_ext)
