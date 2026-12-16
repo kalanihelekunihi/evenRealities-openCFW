@@ -1355,6 +1355,12 @@ ATTS_CCC_ACCESSOR_PROVIDERS = (
 ATTS_CCC_ENABLED_PROVIDERS = (
     ("ccc-enabled", "AttsCccEnabled", 0x52C628, 50, 56, 0xB5B0, 0xBFCC),
 )
+ATTS_SIGN_ACCESSOR_SOURCE = Path("g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c")
+ATTS_SIGN_ACCESSOR_PROVIDERS = (
+    ("set-csrk", "AttsSetCsrk", 0x52DBB8, 24, 30, 0xB570, 0xBD70),
+    ("set-counter", "AttsSetSignCounter", 0x52DBD6, 12, 14, 0xB510, 0xBD10),
+    ("get-counter", "AttsGetSignCounter", 0x52DBE4, 10, 12, 0xB508, 0xBD08),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1547,7 +1553,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_slave_sec_req: bool = False,
           with_ble_slave_ltk_rsp: bool = False,
           with_atts_ccc_accessors: bool = False,
-          with_atts_ccc_enabled: bool = False) -> None:
+          with_atts_ccc_enabled: bool = False,
+          with_atts_sign_accessors: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1904,6 +1911,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT CCC accessors require the preceding BLE LTK response overlay")
     if with_atts_ccc_enabled and not with_atts_ccc_accessors:
         raise ValueError("ATT CCC enabled requires the preceding accessor overlay")
+    if with_atts_sign_accessors and not with_atts_ccc_enabled:
+        raise ValueError("ATT sign accessors require the preceding CCC security overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -11232,6 +11241,68 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 }
                 (atts_ccc_enabled_receipts if name == "ccc-enabled" else
                  atts_ccc_accessor_receipts).append(ccc_receipt)
+        atts_sign_accessor_receipts = []
+        if with_atts_sign_accessors:
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            sign_units = [unit for unit in source_manifest["units"]
+                          if unit["source"] == str(ATTS_SIGN_ACCESSOR_SOURCE)]
+            if len(sign_units) != 1 or sign_units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("ATT sign accessor source unit changed")
+            obj_sign_accessors = stage / "atts-sign-accessors.o"
+            sign_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-O1",
+                "-fno-optimize-sibling-calls", "-ffunction-sections",
+                "-fdata-sections", "-fno-asynchronous-unwind-tables", "-c",
+                str(ROOT / ATTS_SIGN_ACCESSOR_SOURCE), "-o", str(obj_sign_accessors),
+            ]
+            with (stage / "atts-sign-accessors-compile.log").open("w") as log:
+                subprocess.run(sign_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for name, symbol, address, code_size, stock_size, first, last in ATTS_SIGN_ACCESSOR_PROVIDERS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"ATT sign {symbol} is not stock-backed")
+                link_dir = stage / f"atts-sign-{name}-linked"
+                link_dir.mkdir()
+                script = link_dir / "layout.ld"
+                script.write_text(
+                    f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                    f"{{ *(.text.{symbol}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                linked = link_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script),
+                                "-o", str(linked), str(obj_sign_accessors),
+                                "--defsym=attsSignCcbByConnId=0x52da58"]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                output_bin = link_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={output_bin}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                body = output_bin.read_bytes()
+                if (len(body) != code_size or
+                        struct.unpack_from("<H", body, 0)[0] != first or
+                        struct.unpack_from("<H", body, len(body) - 2)[0] != last):
+                    raise ValueError(f"ATT sign {symbol} compiled layout changed")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                (stage / f"atts-sign-{name}-provider.bin").write_bytes(body)
+                atts_sign_accessor_receipts.append({
+                    "symbol": symbol, "source": str(ATTS_SIGN_ACCESSOR_SOURCE),
+                    "source_sha256": digest((ROOT / ATTS_SIGN_ACCESSOR_SOURCE).read_bytes()),
+                    "address": hex(address), "bytes": len(body),
+                    "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + stock_size]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {"attsSignCcbByConnId": "0x52da58"},
+                    "compile_command": sign_compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -11454,6 +11525,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_slave_ltk_rsp_providers": ble_slave_ltk_rsp_receipts,
             "atts_ccc_accessor_providers": atts_ccc_accessor_receipts,
             "atts_ccc_enabled_providers": atts_ccc_enabled_receipts,
+            "atts_sign_accessor_providers": atts_sign_accessor_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -11826,6 +11898,8 @@ if __name__ == "__main__":
                         help="also replace ATT CCC get and set accessors from pinned Cordio C")
     parser.add_argument("--with-atts-ccc-enabled", action="store_true",
                         help="also replace the ATT CCC security enabled check from Cordio C")
+    parser.add_argument("--with-atts-sign-accessors", action="store_true",
+                        help="also replace the ATT signing accessors from G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -11911,4 +11985,5 @@ if __name__ == "__main__":
           args.with_ble_hci_resolving_controls, args.with_ble_hci_vendor_cmd,
           args.with_ble_hci_peer_sca, args.with_ble_slave_features,
           args.with_ble_slave_sec_req, args.with_ble_slave_ltk_rsp,
-          args.with_atts_ccc_accessors, args.with_atts_ccc_enabled)
+          args.with_atts_ccc_accessors, args.with_atts_ccc_enabled,
+          args.with_atts_sign_accessors)

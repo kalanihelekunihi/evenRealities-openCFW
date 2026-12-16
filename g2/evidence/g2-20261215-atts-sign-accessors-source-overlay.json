@@ -1,0 +1,241 @@
+{
+  "schema": "g2-atts-sign-accessors-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+  "source_sha256": "fcd7f98179f1bff17e3625375d0eb8e199f47071e93efd5658d8cba3b0837bbb",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "providers": [
+    {
+      "symbol": "AttsSetCsrk",
+      "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+      "source_sha256": "fcd7f98179f1bff17e3625375d0eb8e199f47071e93efd5658d8cba3b0837bbb",
+      "address": "0x52dbb8",
+      "bytes": 24,
+      "stock_span_bytes": 30,
+      "stock_sha256": "6ef6543f746785df8e7e4d17e9064655f8e806944e0593ef7778e65067c73916",
+      "source_region_sha256": "b3ead0a8b3b0c9f62b5745ea8d5bb6a129c2fe02cad7533f50fb7b9f9348beb5",
+      "stock_bindings": {
+        "attsSignCcbByConnId": "0x52da58"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O1",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-accessors.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-set-csrk-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-set-csrk-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-accessors.o",
+        "--defsym=attsSignCcbByConnId=0x52da58"
+      ]
+    },
+    {
+      "symbol": "AttsSetSignCounter",
+      "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+      "source_sha256": "fcd7f98179f1bff17e3625375d0eb8e199f47071e93efd5658d8cba3b0837bbb",
+      "address": "0x52dbd6",
+      "bytes": 12,
+      "stock_span_bytes": 14,
+      "stock_sha256": "b33b1f78e6c091eeaaf366d5df6791d25b9c5746fbcae44510100fcfa24ebd05",
+      "source_region_sha256": "a7f754b5d0a8be203454624c7bdcf26c49743248406fc94dfafbd7d491f177a6",
+      "stock_bindings": {
+        "attsSignCcbByConnId": "0x52da58"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O1",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-accessors.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-set-counter-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-set-counter-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-accessors.o",
+        "--defsym=attsSignCcbByConnId=0x52da58"
+      ]
+    },
+    {
+      "symbol": "AttsGetSignCounter",
+      "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+      "source_sha256": "fcd7f98179f1bff17e3625375d0eb8e199f47071e93efd5658d8cba3b0837bbb",
+      "address": "0x52dbe4",
+      "bytes": 10,
+      "stock_span_bytes": 12,
+      "stock_sha256": "4730fb7f44b6ff8dc4ad2a1adef0015fa0272f8f77be137f67be238e5af53ff9",
+      "source_region_sha256": "00887c76ead8662d18b86e729c8e70e0343e87a9778f754e5dca15d7692e54ac",
+      "stock_bindings": {
+        "attsSignCcbByConnId": "0x52da58"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O1",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-accessors.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-get-counter-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-get-counter-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-cnxf3d6_/atts-sign-accessors.o",
+        "--defsym=attsSignCcbByConnId=0x52da58"
+      ]
+    }
+  ],
+  "generated_cordio_unit": "{gen}/cordio/ble-host/sources/stack/att/atts_sign.c",
+  "generated_unit_change": "Exclude three duplicate signing accessors and export the existing connection lookup for the consolidated C unit.",
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-atts-sign-accessors/overlay-report.json",
+  "tracked_overlay_report_sha256": "7b72fbb0391f6a9ddf40e4f5ece1bf5dc54d30267e2ef79233833db17e167b54",
+  "direct_simulator": {
+    "set-csrk": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-sign-set-csrk-prior.log",
+        "sha256": "9da2c7182c1adb634aa32ed933efe657e7e749ddd7320459077978f65264ef5b",
+        "events_through_first_return": [
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_RETURN', 537362176, [238, 238, 238, 238, 128, 127, 7, 32, 238, 238, 238, 238, 1, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-sign-set-csrk-tracked.log",
+        "sha256": "19badbe4d81a055132f7dd17fbd9d62e84baeee68376e1add03b4199519e1d02",
+        "events_through_first_return": [
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_RETURN', 537362176, [238, 238, 238, 238, 128, 127, 7, 32, 238, 238, 238, 238, 1, 238, 238, 238])"
+        ]
+      }
+    },
+    "set-counter": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-sign-set-counter-prior.log",
+        "sha256": "7707f2ff80d4619d52d2b312ced249a338e0697d4b993664999be3ebe1a9effb",
+        "events_through_first_return": [
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_RETURN', 537362176, [120, 86, 52, 18, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-sign-set-counter-tracked.log",
+        "sha256": "8da50f7cbdc2319b12e12434040715c27ad0edf1f84915b78f4bd2afbbb1a656",
+        "events_through_first_return": [
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_RETURN', 537362176, [120, 86, 52, 18, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      }
+    },
+    "get-counter": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-sign-get-counter-prior.log",
+        "sha256": "c0c0ab223ed135d1614f3de76a7757c19aa827a135594507a8ee6d8c456081db",
+        "events_through_first_return": [
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_RETURN', 2018915346, [18, 52, 86, 120, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-sign-get-counter-tracked.log",
+        "sha256": "d1b554149011a2cbe9b3d7619e3ac0ae48c14c7eb2919b4db01e7a9247818c99",
+        "events_through_first_return": [
+          "('ATTS_SIGN_CCB', 52)",
+          "('ATTS_SIGN_RETURN', 2018915346, [18, 52, 86, 120, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/atts-sign-accessors-tracked-display-4s.log",
+    "sha256": "1e5d876927a62c215ec99cdfe1ab432851e71b9313bf91914902d7264707021f",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "56dc6aef150a79e5fa1e4ce5e4432ceb298d7152684566a16a3971bfdb0c46bc",
+    "candidate_mainapp_sha256": "cf7e3e5971f792a7e1d0fae7de347bab7147b8c42408faa4805396cbac028fc5",
+    "changed_mainapp_bytes": 39,
+    "changed_only_in_provider_bodies": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4906, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-atts-sign-accessors-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "bde3d4644f1a786e01c492b71157845dedb5ce2c53b380e33a6085ecd53f1534",
+    "apollo_source_status": "pass: 2745 units, no failures or duplicate strong symbols, 24 unresolved",
+    "full_source_report": "build/sources-atts-sign-accessors-20261215/report.json",
+    "single_active_sign_accessor_implementation": "pass: generated Cordio unit exports lookup only; consolidated unit owns all three APIs",
+    "generated_cordio_object_sha256": "60bd63039f4b59138e126f6aeae195bc8ee4f2b0ec413b7fce540daae086bcae",
+    "consolidated_sign_object_sha256": "080505cc04adbbc8a0d9e242f38cacc545afbc1185e23b1e47c7a4a2cbffe1d1",
+    "full_source_report_sha256": "e2dc163f75c8588edd1969214fdffa62e53bf253c1e9cf707178c40df67686f2",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, no compilation failures or duplicate strong symbols"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18618,
+    "apollo_main_binary_pull_through_bytes": 2850908,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "The stock attsSignCcbByConnId remains a binary dependency in the hybrid image.",
+    "Trailing stock bytes remain present in the three function spans and unreachable through their entries.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

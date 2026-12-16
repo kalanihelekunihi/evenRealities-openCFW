@@ -11783,6 +11783,14 @@
    "origin": "g2/components/audio/uart_thread_source_candidate/display_ble_atts_hash_status_set.c"
   },
   {
+   "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_sign_accessors.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "Pinned local-vendor Cordio atts_sign.c and stock 2.2.6.10 ATT signing accessors"
+  },
+  {
    "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_ind_pending_20261017.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
@@ -45056,7 +45064,7 @@
    "replace": [
     [
      "static attsSignCcb_t *attsSignCcbByConnId(dmConnId_t connId)\n{\n  WSF_ASSERT((connId > 0) && (connId <= DM_CONN_MAX));",
-     "static attsSignCcb_t *attsSignCcbByConnId(dmConnId_t connId)\n{\n  if (connId == DM_CONN_ID_NONE)\n  {\n    ATT_TRACE_WARN1(\"Invalid connId in attsSignCbByConnId: %d\", connId);\n    return NULL;\n  }"
+     "attsSignCcb_t *attsSignCcbByConnId(dmConnId_t connId)\n{\n  if (connId == DM_CONN_ID_NONE)\n  {\n    ATT_TRACE_WARN1(\"Invalid connId in attsSignCbByConnId: %d\", connId);\n    return NULL;\n  }"
     ],
     [
      "GNED_WRITE_CMD] = attsProcSignedWrite;\n}",
@@ -45093,6 +45101,18 @@
     [
      "static attsSignCb_t attsSignCb;",
      "attsSignCb_t attsSignCb;"
+    ],
+    [
+     "void AttsSetCsrk(dmConnId_t connId, uint8_t *pCsrk, bool_t authenticated)\n{\n  attsSignCcbByConnId(connId)->pCsrk = pCsrk;\n  attsSignCcbByConnId(connId)->authenticated = authenticated;\n}",
+     "#if 0 /* opencfw G2: AttsSetCsrk supplied by consolidated C unit */\nvoid AttsSetCsrk(dmConnId_t connId, uint8_t *pCsrk, bool_t authenticated)\n{\n  attsSignCcbByConnId(connId)->pCsrk = pCsrk;\n  attsSignCcbByConnId(connId)->authenticated = authenticated;\n}\n#endif"
+    ],
+    [
+     "void AttsSetSignCounter(dmConnId_t connId, uint32_t signCounter)\n{\n  attsSignCcbByConnId(connId)->signCounter = signCounter;\n}",
+     "#if 0 /* opencfw G2: AttsSetSignCounter supplied by consolidated C unit */\nvoid AttsSetSignCounter(dmConnId_t connId, uint32_t signCounter)\n{\n  attsSignCcbByConnId(connId)->signCounter = signCounter;\n}\n#endif"
+    ],
+    [
+     "uint32_t AttsGetSignCounter(dmConnId_t connId)\n{\n  return attsSignCcbByConnId(connId)->signCounter;\n}",
+     "#if 0 /* opencfw G2: AttsGetSignCounter supplied by consolidated C unit */\nuint32_t AttsGetSignCounter(dmConnId_t connId)\n{\n  return attsSignCcbByConnId(connId)->signCounter;\n}\n#endif"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"
