@@ -1,0 +1,86 @@
+{
+  "schema": "g2-attc-free-pkt-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "7c72c08ef9f8d94ad4664b2a18e90e015b32b1b0f2dacf4f71459bbe512302af",
+  "provider": {
+    "symbol": "attcFreePkt",
+    "source_symbol": "audio_ble_attc_free_pkt_531ac0",
+    "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+    "source_sha256": "a72f22ce124b5208b5080ee13bc931372f1d551b6c3e41bd243a3dcf5cc690a2",
+    "address": "0x531ac0",
+    "bytes": 22,
+    "stock_span_bytes": 22,
+    "stock_sha256": "739d07bf0a8969eb5c7edab38f91d349eb9a4666961d867f9e979bc21a0ba34d",
+    "provider_sha256": "70d427ee820ef276350a945b6bf873b56c258de0d7c27a7e97748c1292358488",
+    "downstream_address": "0x4bf9b0",
+    "downstream_ownership": "stock binary pull-through",
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_f2waboh/attc-free-pkt-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_f2waboh/attc-free-pkt-linked/layout.ld",
+      "--defsym=WsfMsgFree=0x4bf9b1",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_f2waboh/attc-free-pkt-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_f2waboh/attc-free-pkt-linked/source.o"
+    ]
+  },
+  "placement": "Existing consolidated ATT C linked at 0x531ac0, occupying all 22 stock bytes; WsfMsgFree at 0x4bf9b0 remains stock-backed.",
+  "hybrid_image": {
+    "payload_sha256": "48eddb41930ffb95fcd0df21c251a9898945c6e8a08e849703c47c21d787aa66",
+    "bundle_sha256": "3b454fa07643539a6a2c9c5e231f6d14ff14f1f20ab1bdbc943c787d541bab6c",
+    "apollo_main_source_built_bytes": 22776,
+    "apollo_main_binary_pull_through_bytes": 2846750,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": {
+      "empty packet slot": "returns without free call and leaves pointer zero like stock",
+      "packet pointer 0x20072000": "calls WsfMsgFree with that pointer, then clears slot after simulated return like stock"
+    },
+    "tracked_image_matches_direct_candidate": true,
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for unchanged source manifest: all 10 payloads compiled all units, no failed, known-failure, or new-failure units, no duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-exec-callback-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; WsfMsgFree and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
