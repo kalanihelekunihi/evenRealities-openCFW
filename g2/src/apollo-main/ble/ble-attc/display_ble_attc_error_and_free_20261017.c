@@ -280,3 +280,15 @@ void audio_ble_attc_find_info_req_4b571e(uint32_t conn_id, uint32_t start_handle
                     (uint8_t)continuing);
     }
 }
+
+void audio_ble_attc_read_req_4b575a(uint32_t conn_id, uint32_t handle)
+{
+    uint8_t *packet = attMsgAlloc(11);
+    if (packet) {
+        *(uint16_t *)packet = 3;
+        packet[8] = 10;
+        packet[9] = (uint8_t)handle;
+        packet[10] = (uint8_t)(handle >> 8);
+        attcSendMsg((uint8_t)conn_id, (uint16_t)handle, 5, packet, 0);
+    }
+}
