@@ -350,3 +350,15 @@ void HciSetEventMaskPage2Cmd(const uint8_t *mask)
         hciCmdSend(p);
     }
 }
+
+void HciWriteAuthPayloadTimeout(uint16_t handle, uint16_t timeout)
+{
+    uint8_t *p = hciCmdAlloc(0x0c7cu, 4u);
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        p[5] = (uint8_t)timeout;
+        p[6] = (uint8_t)(timeout >> 8);
+        hciCmdSend(p);
+    }
+}

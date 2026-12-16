@@ -45939,6 +45939,10 @@
     [
      "void HciSetEventMaskPage2Cmd(uint8_t *pEventMask)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_SET_EVENT_MASK_PAGE2, HCI_LEN_SET_EVENT_MASK_PAGE2)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    memcpy(p, pEventMask, HCI_EVT_MASK_PAGE_2_LEN);\n    hciCmdSend(pBuf);\n  }\n}",
      "#if 0 /* opencfw G2: HciSetEventMaskPage2Cmd is provided by the product C source */\nvoid HciSetEventMaskPage2Cmd(uint8_t *pEventMask)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_SET_EVENT_MASK_PAGE2, HCI_LEN_SET_EVENT_MASK_PAGE2)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    memcpy(p, pEventMask, HCI_EVT_MASK_PAGE_2_LEN);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciSetEventMaskPage2Cmd */"
+    ],
+    [
+     "void HciWriteAuthPayloadTimeout(uint16_t handle, uint16_t timeout)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_WRITE_AUTH_PAYLOAD_TO, HCI_LEN_WRITE_AUTH_PAYLOAD_TO)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    UINT16_TO_BSTREAM(p, timeout);\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: HciWriteAuthPayloadTimeout is provided by the product C source */\nvoid HciWriteAuthPayloadTimeout(uint16_t handle, uint16_t timeout)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_WRITE_AUTH_PAYLOAD_TO, HCI_LEN_WRITE_AUTH_PAYLOAD_TO)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    UINT16_TO_BSTREAM(p, timeout);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciWriteAuthPayloadTimeout */"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

@@ -1,0 +1,134 @@
+{
+  "schema": "g2-ble-hci-auth-timeout-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "71a895b08e7b5577942bd74a327c5393c5870cfcda5e4fb62bfc4dde593c86b4",
+  "providers": [
+    {
+      "symbol": "HciWriteAuthPayloadTimeout",
+      "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "source_sha256": "71a895b08e7b5577942bd74a327c5393c5870cfcda5e4fb62bfc4dde593c86b4",
+      "address": "0x52b70c",
+      "bytes": 36,
+      "stock_span_bytes": 56,
+      "stock_sha256": "b5d795d26a50e884a39cb22df103be572cf50a828402ac48d35de3ec3e20894c",
+      "source_region_sha256": "bbb18c4ffa9882a46c0470f51eb251480dc9f8e14bc93580edddf0fde4963b70",
+      "stock_bindings": {
+        "hciCmdAlloc": "0x52ae38",
+        "hciCmdSend": "0x52ae5e"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-Os",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gxapuk9_/ble-hci-auth-timeout.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gxapuk9_/ble-hci-classic-write-auth-timeout-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gxapuk9_/ble-hci-classic-write-auth-timeout-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-gxapuk9_/ble-hci-auth-timeout.o",
+        "--defsym=hciCmdAlloc=0x52ae38",
+        "--defsym=hciCmdSend=0x52ae5e"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-auth-timeout/overlay-report.json",
+  "tracked_overlay_report_sha256": "1e77d54e76a62d7c8ac706b535c5377e356357da50c95ac0ed488a13b40a8bae",
+  "direct_simulator": {
+    "success": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-write-auth-timeout-success-prior.log",
+        "sha256": "861f77f40bfbda693fbf6357a95392338cc94bba6e96b20a94aa96b80567781d",
+        "events_through_first_return": [
+          "('HCI_AUTH_TO_ALLOC', 3196, 4)",
+          "('HCI_AUTH_TO_SEND', 537362176, [52, 18, 120, 86])",
+          "('HCI_AUTH_TO_RETURN', [52, 18, 120, 86])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-write-auth-timeout-success-tracked.log",
+        "sha256": "ff8b44e7cc766de82e6ddac380da89952f230da49ffb51572c121def1d2103b8",
+        "events_through_first_return": [
+          "('HCI_AUTH_TO_ALLOC', 3196, 4)",
+          "('HCI_AUTH_TO_SEND', 537362176, [52, 18, 120, 86])",
+          "('HCI_AUTH_TO_RETURN', [52, 18, 120, 86])"
+        ]
+      }
+    },
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-write-auth-timeout-null-prior.log",
+        "sha256": "0699c05e0b901a699cb4cfcd33023cb01b3d6d5d0f6a31f82425c03f8eba716b",
+        "events_through_first_return": [
+          "('HCI_AUTH_TO_ALLOC', 3196, 4)",
+          "('HCI_AUTH_TO_RETURN', [238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-write-auth-timeout-null-tracked.log",
+        "sha256": "6fc8d2ff83e4c6c1a9890200334a3e6556a6d0042e5a69efd53f71ad994c40df",
+        "events_through_first_return": [
+          "('HCI_AUTH_TO_ALLOC', 3196, 4)",
+          "('HCI_AUTH_TO_RETURN', [238, 238, 238, 238])"
+        ]
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-auth-timeout-tracked-display-4s.log",
+    "sha256": "6fb643513c9f4a3213215c6822fb7cf24a4fd62ea4aedfbaa469abcf98ce73d1",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "2b6a16d5f3f0e2cb930393851a61de07f39512d868158423f8cd5672a884539d",
+    "candidate_mainapp_sha256": "8953c4efed20757335a2c6a5721f1510385e88f4fc5d3207220456fc2b64e5f1",
+    "changed_mainapp_bytes": 30,
+    "changed_only_in_crc_and_provider_body": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-auth-timeout-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "27b2fb9511aba28fb56eaaa1bc603aae5c2cb84407ebc5af4af09e7575b17a74",
+    "full_source_report": "build/sources-hci-auth-timeout-20261215/report.json",
+    "full_source_report_sha256": "332ac9c097a200207bcbc76859024bd3a461fc74fedf82b75eca48f5dae99b1b",
+    "full_source_status": "pass: all 7 G2 and 3 R1 payloads compiled; no failures or duplicate strong symbols; manifests stable"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18056,
+    "apollo_main_binary_pull_through_bytes": 2851470,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Twenty trailing stock bytes in the function span remain present and unreachable through its entry.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}
