@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcSendPrepWriteReq",
+  "stock_entry": "0x531088",
+  "stock_span_bytes": 188,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_prepare_write_531088_20261017.c",
+  "provider_bytes": 172,
+  "builder_flag": "--with-attc-send-prepare",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-send-prepare/overlay-report.json",
+  "provider_sha256": "11a4b8cd12bc532b4908614cc35309a4a0dc912ce573e985f41c6b7e1f9669e4",
+  "tracked_image_matches_direct_candidate": true,
+  "direct_simulator_comparisons": {
+    "uncopied_request": "stock and C set packet offset to 0x20, advance CCB offset to 0x30, set state to 0x14, and call timer with (0x20071018, 7)",
+    "allocated_copy": "with allocator result simulated as 0x20075000, stock and C copy header and value bytes, advance value pointer to 0x2007603b, set remaining length to 0x15 and CCB offset to 0x5b, call timer with the same args, and call L2C with (0x20072000, 3, 0x40, 0x20075000)",
+    "small_mtu": "stock and C request 12 allocation bytes when MTU is 4 and pending length is 1, preserving signed MTU-minus-five comparison",
+    "allocation_failure": "with null allocator result, stock and C call attcReqClear with (3, 0x20071004, 0x70)"
+  },
+  "tracked_simulator": {
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-prepare-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-prepare-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "apollo_main_binary_pull_through_bytes": 2846282,
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. attMsgAlloc, memcpy, WsfTimerStartSec, attL2cDataReq, and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
