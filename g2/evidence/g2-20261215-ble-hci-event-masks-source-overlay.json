@@ -1,0 +1,226 @@
+{
+  "schema": "g2-ble-hci-event-masks-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "c237273ce0f363182e406e28abd5fc4dbda6ac52d5cc91b87e0c203f7a956a02",
+  "providers": [
+    {
+      "symbol": "HciSetEventMaskCmd",
+      "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "source_sha256": "c237273ce0f363182e406e28abd5fc4dbda6ac52d5cc91b87e0c203f7a956a02",
+      "address": "0x52b6bc",
+      "bytes": 36,
+      "stock_span_bytes": 40,
+      "stock_sha256": "3f444093022eef1cf55d26901a3165bf4a42441d386ac4be6b123ee580b51a2c",
+      "source_region_sha256": "797ea5ac5e5453dd863f13ace96c990d9ddd6b23419b69b6ba4abdf2e830b3b2",
+      "stock_bindings": {
+        "hciCmdAlloc": "0x52ae38",
+        "hciCmdSend": "0x52ae5e",
+        "memcpy": "0x439be4"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-Os",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-event-masks.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-classic-set-event-mask-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-classic-set-event-mask-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-event-masks.o",
+        "--defsym=hciCmdAlloc=0x52ae38",
+        "--defsym=hciCmdSend=0x52ae5e",
+        "--defsym=memcpy=0x439be4"
+      ]
+    },
+    {
+      "symbol": "HciSetEventMaskPage2Cmd",
+      "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "source_sha256": "c237273ce0f363182e406e28abd5fc4dbda6ac52d5cc91b87e0c203f7a956a02",
+      "address": "0x52b6e4",
+      "bytes": 36,
+      "stock_span_bytes": 40,
+      "stock_sha256": "c5f95c0a1b77f1e9af77ed733439b93e33221362eed243867569454a20da011f",
+      "source_region_sha256": "88dde5dfa646baa2288202cc7052065af8549e77a9c20f0248d0731d3d4e07d6",
+      "stock_bindings": {
+        "hciCmdAlloc": "0x52ae38",
+        "hciCmdSend": "0x52ae5e",
+        "memcpy": "0x439be4"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-Os",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-event-masks.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-classic-set-event-mask-page2-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-classic-set-event-mask-page2-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-1ewvghl8/ble-hci-event-masks.o",
+        "--defsym=hciCmdAlloc=0x52ae38",
+        "--defsym=hciCmdSend=0x52ae5e",
+        "--defsym=memcpy=0x439be4"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-event-masks/overlay-report.json",
+  "tracked_overlay_report_sha256": "cb3b7523ab46b95cf9e833d6e26db12b8f32fd9fd59a14c82468512e6371c05c",
+  "direct_simulator": {
+    "hciseteventmaskcmd": {
+      "success": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskcmd-success-prior.log",
+          "sha256": "2108f3699757864262ce6779e4bf73afd10bd09505a554dbcf17506e355b76c9",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3073, 8)",
+            "('HCI_MASK_SEND', 537362176, [48, 49, 50, 51, 52, 53, 54, 55])",
+            "('HCI_MASK_RETURN', [48, 49, 50, 51, 52, 53, 54, 55])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskcmd-success-tracked.log",
+          "sha256": "cbe40d00da57c7d44cafe4be0b72a2406a867df5903682e61453a2693c3f2982",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3073, 8)",
+            "('HCI_MASK_SEND', 537362176, [48, 49, 50, 51, 52, 53, 54, 55])",
+            "('HCI_MASK_RETURN', [48, 49, 50, 51, 52, 53, 54, 55])"
+          ]
+        }
+      },
+      "null": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskcmd-null-prior.log",
+          "sha256": "e10d8dc7c086d90ea6c2c2e22095fe0b2bf8b10ac16e71c647dbb8c4605438ba",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3073, 8)",
+            "('HCI_MASK_RETURN', [238, 238, 238, 238, 238, 238, 238, 238])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskcmd-null-tracked.log",
+          "sha256": "ce1f00a1ef9f87c97b500423271909e490d46481aa9625707d115df389882769",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3073, 8)",
+            "('HCI_MASK_RETURN', [238, 238, 238, 238, 238, 238, 238, 238])"
+          ]
+        }
+      }
+    },
+    "hciseteventmaskpage2cmd": {
+      "success": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskpage2cmd-success-prior.log",
+          "sha256": "809472a7961966e358f8e48a02a8f36f1dae4e01b119450113c4a82646625b41",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3171, 8)",
+            "('HCI_MASK_SEND', 537362176, [48, 49, 50, 51, 52, 53, 54, 55])",
+            "('HCI_MASK_RETURN', [48, 49, 50, 51, 52, 53, 54, 55])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskpage2cmd-success-tracked.log",
+          "sha256": "a5ddf3374fc67696259669b4fdd14f245cd6d0fa39a1ef1a9c580fda42c0af76",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3171, 8)",
+            "('HCI_MASK_SEND', 537362176, [48, 49, 50, 51, 52, 53, 54, 55])",
+            "('HCI_MASK_RETURN', [48, 49, 50, 51, 52, 53, 54, 55])"
+          ]
+        }
+      },
+      "null": {
+        "prior": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskpage2cmd-null-prior.log",
+          "sha256": "26d355d705795e3ad958b3e0d2e2a6a13f9848b5a71a436486f3bd7be3b59983",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3171, 8)",
+            "('HCI_MASK_RETURN', [238, 238, 238, 238, 238, 238, 238, 238])"
+          ]
+        },
+        "tracked": {
+          "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hciseteventmaskpage2cmd-null-tracked.log",
+          "sha256": "4b453b81aff4ce813a55084bb389dae36973bdefed1c1a94cf953612ff4db13e",
+          "events_through_first_return": [
+            "('HCI_MASK_ALLOC', 3171, 8)",
+            "('HCI_MASK_RETURN', [238, 238, 238, 238, 238, 238, 238, 238])"
+          ]
+        }
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-event-masks-tracked-display-4s.log",
+    "sha256": "02c323ddbeca7e74c0a0ab9a25a33102a8c137ec73ecda1b69f7f7745e460b59",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "7925e031a93f79c9cc5204fcb81ed75c469ea85f38fa26c15ba267494e710cf5",
+    "candidate_mainapp_sha256": "2b6a16d5f3f0e2cb930393851a61de07f39512d868158423f8cd5672a884539d",
+    "changed_mainapp_bytes": 52,
+    "changed_only_in_crc_and_provider_bodies": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-event-masks-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "14872e627e098e9a90e560d8b1fe21e23a45da152fed68c52f22a91b00a6995f",
+    "full_source_report": "build/sources-hci-event-masks-20261215/report.json",
+    "full_source_report_sha256": "d820ac4e5b54453e8983778f22310a8ed57ab6d873fac22e530a689cfcaa6c0c",
+    "full_source_status": "pass: all 7 G2 and 3 R1 payloads compiled; no failures or duplicate strong symbols; manifests stable"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18020,
+    "apollo_main_binary_pull_through_bytes": 2851506,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Four trailing stock bytes in each event mask function span remain present and unreachable through the entries.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

@@ -332,3 +332,21 @@ void HciReadRssiCmd(uint16_t handle)
         hciCmdSend(p);
     }
 }
+
+void HciSetEventMaskCmd(const uint8_t *mask)
+{
+    uint8_t *p = hciCmdAlloc(0x0c01u, 8u);
+    if (p != 0) {
+        memcpy(p + 3u, mask, 8u);
+        hciCmdSend(p);
+    }
+}
+
+void HciSetEventMaskPage2Cmd(const uint8_t *mask)
+{
+    uint8_t *p = hciCmdAlloc(0x0c63u, 8u);
+    if (p != 0) {
+        memcpy(p + 3u, mask, 8u);
+        hciCmdSend(p);
+    }
+}
