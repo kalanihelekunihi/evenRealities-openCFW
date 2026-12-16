@@ -1586,6 +1586,11 @@ ATTC_EXEC_CALLBACK_SOURCE = "g2/src/apollo-main/ble/ble-attc/display_ble_attc_ex
 ATTC_EXEC_CALLBACK_STOCK_SIZE = 28
 ATTC_EXEC_CALLBACK_SOURCE_SIZE = 26
 ATT_EXEC_CALLBACK_ADDRESS = 0x4B5074
+ATTC_REQ_CLEAR_SOURCE = "g2/src/apollo-main/ble/ble-attc/display_ble_attc_req_clear_531af2_20261017.c"
+ATTC_REQ_CLEAR_ADDRESS = 0x531AF2
+ATTC_REQ_CLEAR_STOCK_SIZE = 36
+ATTC_REQ_CLEAR_SOURCE_SIZE = 32
+ATTC_FREE_PKT_ADDRESS = 0x531AC0
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1817,7 +1822,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_attc_pend_write: bool = False,
           with_attc_set_pend_write: bool = False,
           with_attc_write_callback: bool = False,
-          with_attc_exec_callback: bool = False) -> None:
+          with_attc_exec_callback: bool = False,
+          with_attc_req_clear: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2252,6 +2258,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT write callback requires the preceding pending write setter")
     if with_attc_exec_callback and not with_attc_write_callback:
         raise ValueError("ATT callback dispatcher requires the preceding write callback")
+    if with_attc_req_clear and not with_attc_exec_callback:
+        raise ValueError("ATT request clear requires the preceding callback dispatcher")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -14836,6 +14844,78 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "link_command": link_command,
             }
             attc_write_callback_receipt["dispatcher_ownership"] = "source provider"
+        attc_req_clear_receipt = None
+        if with_attc_req_clear:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTC_REQ_CLEAR_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("ATT request clear source ownership changed")
+            link_dir = stage / "attc-req-clear-linked"
+            link_dir.mkdir()
+            source = ROOT / ATTC_REQ_CLEAR_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            aligned_obj = link_dir / "aligned.o"
+            align_command = ["arm-none-eabi-objcopy", "--set-section-alignment",
+                             ".text.audio_ble_attc_req_clear_531af2=2",
+                             str(obj), str(aligned_obj)]
+            subprocess.run(align_command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS { .provider 0x531af2 : "
+                              "{ *(.text.audio_ble_attc_req_clear_531af2) } "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            f"--defsym=audio_ble_attc_free_pkt_531ac0=0x{ATTC_FREE_PKT_ADDRESS + 1:x}",
+                            f"--defsym=audio_ble_attc_exec_callback_531ad6=0x{ATTC_EXEC_CALLBACK_ADDRESS + 1:x}",
+                            "-o", str(linked), str(aligned_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != ATTC_REQ_CLEAR_SOURCE_SIZE or \
+                    body[:2] != b"\x70\xb5" or body[-2:] != b"\x70\xbd":
+                raise ValueError("ATT request clear linked layout changed")
+            offset = WRAPPER_SIZE + ATTC_REQ_CLEAR_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + ATTC_REQ_CLEAR_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("ATT request clear region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("ATT request clear overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            attc_req_clear_receipt = {
+                "symbol": "attcReqClear",
+                "source_symbol": "audio_ble_attc_req_clear_531af2",
+                "source": ATTC_REQ_CLEAR_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(ATTC_REQ_CLEAR_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": ATTC_REQ_CLEAR_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "free_packet_address": hex(ATTC_FREE_PKT_ADDRESS),
+                "free_packet_ownership": "stock binary pull-through",
+                "dispatcher_address": hex(ATTC_EXEC_CALLBACK_ADDRESS),
+                "dispatcher_ownership": "source provider",
+                "compile_command": compile_command, "align_command": align_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -15097,6 +15177,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "attc_set_pend_write_provider": attc_set_pend_write_receipt,
             "attc_write_callback_provider": attc_write_callback_receipt,
             "attc_exec_callback_provider": attc_exec_callback_receipt,
+            "attc_req_clear_provider": attc_req_clear_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -15547,6 +15628,8 @@ if __name__ == "__main__":
                         help="also replace ATT write command callback from maintained C")
     parser.add_argument("--with-attc-exec-callback", action="store_true",
                         help="also replace ATT callback dispatcher from maintained C")
+    parser.add_argument("--with-attc-req-clear", action="store_true",
+                        help="also replace ATT request clear from maintained C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -15652,4 +15735,4 @@ if __name__ == "__main__":
           args.with_hci_get_bd_addr, args.with_hci_core_getters,
           args.with_hci_le_adv_ext, args.with_attc_pend_write,
           args.with_attc_set_pend_write, args.with_attc_write_callback,
-          args.with_attc_exec_callback)
+          args.with_attc_exec_callback, args.with_attc_req_clear)
