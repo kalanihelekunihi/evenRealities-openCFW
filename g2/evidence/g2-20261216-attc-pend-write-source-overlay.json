@@ -1,0 +1,85 @@
+{
+  "schema": "g2-attc-pend-write-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_pend_write_cmd_530d74_20261017.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "7c72c08ef9f8d94ad4664b2a18e90e015b32b1b0f2dacf4f71459bbe512302af",
+  "provider": {
+    "symbol": "attcPendWriteCmd",
+    "source_symbol": "audio_ble_attc_pend_write_cmd_530d74",
+    "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_pend_write_cmd_530d74_20261017.c",
+    "source_sha256": "1a2deeff5ac88b2ffa35f811f10103f0d2d75ddeef523f2887318f5c4cbdf4b4",
+    "address": "0x530d74",
+    "bytes": 16,
+    "stock_span_bytes": 74,
+    "stock_sha256": "5eb4d487b8a9e84f519efc24c0443b2ce6e632bc6f510280584baf48ac536d79",
+    "provider_sha256": "3e444bfb44fefb3440b14f6acc93efd39d9ef4f15c6df27494542d70da79cced",
+    "single_pending_handle_offset": "0x2a",
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-attc/display_ble_attc_pend_write_cmd_530d74_20261017.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-yuj7enn2/attc-pend-write-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-yuj7enn2/attc-pend-write-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-yuj7enn2/attc-pend-write-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-yuj7enn2/attc-pend-write-linked/source.o"
+    ]
+  },
+  "placement": "Existing maintained C linked into 16 bytes of the 74 byte stock ATT client pending write slot.",
+  "hybrid_image": {
+    "payload_sha256": "61ae18646fbe8de3d299c96016bcbc6147bc5204f5694176f28b07582c93bb3a",
+    "bundle_sha256": "b82ee129c57ed406e72d3af02b5672b4f100234616bbc59169175b8ac8bc1e03",
+    "apollo_main_source_built_bytes": 22642,
+    "apollo_main_binary_pull_through_bytes": 2846884,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": {
+      "empty pending handle": "returns 0 like stock",
+      "same pending handle": "returns 1 like stock",
+      "different pending handle while occupied": "returns 1 like stock"
+    },
+    "tracked_image_matches_direct_candidate": true,
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed: all 10 payloads compiled all units; no failures, new failures, or duplicate strong symbols; G2 and R1 manifests stable",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-pend-write-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
