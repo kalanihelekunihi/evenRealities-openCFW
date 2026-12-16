@@ -1,0 +1,51 @@
+{
+  "schema": "g2-atts-ccc-free-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "{gen}/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "pinned_origin": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "provider": {
+    "symbol": "attsCccFreeTbl",
+    "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+    "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+    "generated_sha256": "e4a35476cf26b5130471a8bd22ca018ce46232d413a4dcb6d975349b1062f03d",
+    "address": "0x52be34",
+    "bytes": 284,
+    "stock_span_bytes": 346,
+    "stock_sha256": "0de48626cb11cdbc01d5fe39b0821921643ae40dc4165ceeef69f387905a6566",
+    "source_region_sha256": "7c01462a47f283d0de487d00fe91c3b04025a76f446346c5b507d223e7928770",
+    "stock_bindings": {
+      "attsCccCb": "0x20073b00",
+      "WsfBufFree": "0x5304d4"
+    }
+  },
+  "hybrid_image": {
+    "payload_sha256": "4503b8a5fb178d4e028e8797ada36937ca096d648412a5848e2184ab846a1e05",
+    "bundle_sha256": "1f7e84340bd89454362e6afe7dbaa2a9388cace81e1c68189f9c43d1fd07f8d3",
+    "apollo_main_source_built_bytes": 20566,
+    "apollo_main_binary_pull_through_bytes": 2848960,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "empty_table": "stock and C return without freeing or changing the table",
+    "populated_table": "stock and C call WsfBufFree with the same pointer and clear the slot",
+    "invalid_connection": "stock and C match WARN trace and return without freeing",
+    "enabled_trace_branch": "stock and C match comparator results and level 2 diagnostic",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-atts-ccc-free-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; stock WsfBufFree remains; no source-complete release, tag, physical device, or flashing."
+}
