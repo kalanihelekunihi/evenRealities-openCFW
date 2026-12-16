@@ -4,7 +4,6 @@
 
 extern int32_t g2_gpio_hal_write(uint32_t pin, uint32_t mode); /* 0x480fd6 */
 extern uint32_t g2_codec_pin_function(uint32_t pin, uint32_t mode); /* 0x480f0c */
-extern const volatile uint32_t audio_ble_hci_radio_pin_mode; /* ROM 0x78ee48 via 0x52e93c */
 
 extern uint32_t audio_ble_hci_radio_pin_mask_4810b0(uint32_t, uint32_t, uint32_t *);
 void audio_ble_hci_radio_disable_52dd6a(void) {
@@ -18,7 +17,8 @@ void audio_ble_hci_radio_switch_52eece(uint8_t enabled) {
 
 void audio_ble_hci_radio_pins_52dd7c(void) {
     (void)g2_gpio_hal_write(0x5du, 0u);
-    (void)g2_codec_pin_function(0x8au, audio_ble_hci_radio_pin_mode);
+    /* The stock ROM pin-mode word at 0x78ee48 is the fixed value 3. */
+    (void)g2_codec_pin_function(0x8au, 3u);
 }
 
 extern void audio_ble_hci_radio_mask_4c2e30(uint32_t, uint32_t);

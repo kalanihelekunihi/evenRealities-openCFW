@@ -1,0 +1,59 @@
+{
+  "schema": "g2-em9305-disable-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c",
+  "source_sha256": "c72fc91b90003324d0c25a9f18d517c73e1d28a909dc8d3b59cf68088cdd1301",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "provider": {
+    "symbol": "audio_ble_hci_radio_pins_52dd7c",
+    "stock_symbol": "am_devices_em9305_disable",
+    "source": "g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_children.c",
+    "source_sha256": "c72fc91b90003324d0c25a9f18d517c73e1d28a909dc8d3b59cf68088cdd1301",
+    "address": "0x52dd7c",
+    "bytes": 22,
+    "stock_span_bytes": 24,
+    "stock_sha256": "305a68c45e61102444d5ccab1fad6ed41903a05985e2323223acc1c92c92f9bc",
+    "source_region_sha256": "bd72a02ced5df0fb3922e38edac0dc7e2c65b372711475093b80879dc40ad395",
+    "stock_bindings": {
+      "am_hal_gpio_state_write": "0x480fd6",
+      "am_hal_gpio_pinconfig": "0x480f0c",
+      "pin_mode": 3
+    }
+  },
+  "hybrid_image": {
+    "payload_sha256": "df2d1ca5450e17f1a92c0b41e397b1505e0b2372aaae8520dc1ce89c7e9cb7a3",
+    "bundle_sha256": "7426ba10b3814c840f65bd1dc73516f50d72853f76ae871a06c145f9faa3604c",
+    "apollo_main_source_built_bytes": 18964,
+    "apollo_main_binary_pull_through_bytes": 2850562,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_stock_and_source_calls": [
+      [
+        93,
+        0
+      ],
+      [
+        138,
+        3
+      ]
+    ],
+    "direct_return": "matched",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-em9305-disable-full-20261215/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
