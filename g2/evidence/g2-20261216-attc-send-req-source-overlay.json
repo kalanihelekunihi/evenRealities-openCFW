@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcSendReq",
+  "stock_entry": "0x531144",
+  "stock_span_bytes": 16,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_req_531144_20261017.c",
+  "provider_bytes": 16,
+  "handler_table_address": "0x700920",
+  "handler_table_bytes": 68,
+  "builder_flag": "--with-attc-send-req",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-send-req/overlay-report.json",
+  "provider_sha256": "cd81a9ba5c3bf24de3326a7894c6749a052d1b45b70a63283d4b993652632e0b",
+  "handler_table_sha256": "63b7a30278fdb4c9cdab55b9a5f40bc8d24fad6fd114d014a8e38dc391f8ad0a",
+  "handler_table_matches_stock": true,
+  "tracked_image_matches_direct_candidate": true,
+  "direct_simulator_comparisons": {
+    "mtu_request_1": "stock and C dispatch the same 0x20071000 CCB pointer to 0x530f08",
+    "simple_request_5": "stock and C dispatch the same 0x20071000 CCB pointer to 0x530e30",
+    "prepare_write_11": "stock and C dispatch the same 0x20071000 CCB pointer to 0x531088"
+  },
+  "tracked_simulator": {
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-req-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-req-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "apollo_main_binary_pull_through_bytes": 2846198,
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The MTU handler and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

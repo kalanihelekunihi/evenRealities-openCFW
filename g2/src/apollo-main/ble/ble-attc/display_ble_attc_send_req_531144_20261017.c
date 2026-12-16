@@ -26,7 +26,5 @@ static const audio_attc_send_handler_t handlers[17] = {
 
 void audio_ble_attc_send_req_531144(uint8_t *ccb)
 {
-    const uint8_t request = ccb[6u];
-    if (request < 17u && handlers[request] != 0)
-        handlers[request](ccb);
+    handlers[ccb[6u]](ccb);
 }
