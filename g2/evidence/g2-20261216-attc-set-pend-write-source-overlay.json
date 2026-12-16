@@ -1,0 +1,91 @@
+{
+  "schema": "g2-attc-set-pend-write-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_set_pending_write_530dbe_20261017.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "7c72c08ef9f8d94ad4664b2a18e90e015b32b1b0f2dacf4f71459bbe512302af",
+  "provider": {
+    "symbol": "attcSetPendWriteCmd",
+    "source_symbol": "audio_ble_attc_set_pending_write_530dbe",
+    "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_set_pending_write_530dbe_20261017.c",
+    "source_sha256": "13a254235228adf7a6a5366922604ae4041e62e940f12d0bb1ccaf9a3ba112b5",
+    "address": "0x530dbe",
+    "bytes": 24,
+    "stock_span_bytes": 40,
+    "stock_sha256": "4235758ef9680d484220388f1b73adeac8dd1604e6a5a8fa8efd8ada8356b4b2",
+    "provider_sha256": "b238fd65a172488ee645c2d72a660920bb4fb45fc539601def5b6fc59fe1d447",
+    "single_pending_handle_offset": "0x2a",
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-attc/display_ble_attc_set_pending_write_530dbe_20261017.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-6t8bgunc/attc-set-pend-write-linked/source.o"
+    ],
+    "align_command": [
+      "arm-none-eabi-objcopy",
+      "--set-section-alignment",
+      ".text.audio_ble_attc_set_pending_write_530dbe=2",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-6t8bgunc/attc-set-pend-write-linked/source.o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-6t8bgunc/attc-set-pend-write-linked/aligned.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-6t8bgunc/attc-set-pend-write-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-6t8bgunc/attc-set-pend-write-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-6t8bgunc/attc-set-pend-write-linked/aligned.o"
+    ]
+  },
+  "placement": "Existing maintained C linked at 0x530dbe with 2-byte section alignment, occupying 24 of the 40 stock bytes.",
+  "hybrid_image": {
+    "payload_sha256": "4045fce7d6d6bb0a86e7812c6d22c151bf27d9af9d14d4a87b21211fce905241",
+    "bundle_sha256": "dca1c0f036d4241f764b238da5051e611eb4ceff496d406e91049686888612c7",
+    "apollo_main_source_built_bytes": 22666,
+    "apollo_main_binary_pull_through_bytes": 2846860,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": {
+      "empty pending slot": "request handle 0x1234 stored at ccb+0x2a like stock",
+      "occupied pending slot": "existing handle 0x3344 remains like stock"
+    },
+    "tracked_image_matches_direct_candidate": true,
+    "hci_packets": 20,
+    "hci_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for unchanged source manifest; all 10 payloads compiled all units, no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-pend-write-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}

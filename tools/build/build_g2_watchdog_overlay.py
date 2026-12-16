@@ -1573,6 +1573,10 @@ ATTC_PEND_WRITE_SOURCE = "g2/src/apollo-main/ble/ble-attc/display_ble_attc_pend_
 ATTC_PEND_WRITE_ADDRESS = 0x530D74
 ATTC_PEND_WRITE_STOCK_SIZE = 74
 ATTC_PEND_WRITE_SOURCE_SIZE = 16
+ATTC_SET_PEND_WRITE_SOURCE = "g2/src/apollo-main/ble/ble-attc/display_ble_attc_set_pending_write_530dbe_20261017.c"
+ATTC_SET_PEND_WRITE_ADDRESS = 0x530DBE
+ATTC_SET_PEND_WRITE_STOCK_SIZE = 40
+ATTC_SET_PEND_WRITE_SOURCE_SIZE = 24
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1801,7 +1805,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hci_get_bd_addr: bool = False,
           with_hci_core_getters: bool = False,
           with_hci_le_adv_ext: bool = False,
-          with_attc_pend_write: bool = False) -> None:
+          with_attc_pend_write: bool = False,
+          with_attc_set_pend_write: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2230,6 +2235,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HCI advertising extension getter requires the preceding core getters")
     if with_attc_pend_write and not with_hci_le_adv_ext:
         raise ValueError("ATT pending write helper requires the preceding HCI overlay")
+    if with_attc_set_pend_write and not with_attc_pend_write:
+        raise ValueError("ATT pending write setter requires the preceding pending write helper")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -14608,6 +14615,72 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "single_pending_handle_offset": "0x2a",
                 "compile_command": compile_command, "link_command": link_command,
             }
+        attc_set_pend_write_receipt = None
+        if with_attc_set_pend_write:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTC_SET_PEND_WRITE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("ATT pending write setter source ownership changed")
+            link_dir = stage / "attc-set-pend-write-linked"
+            link_dir.mkdir()
+            source = ROOT / ATTC_SET_PEND_WRITE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            aligned_obj = link_dir / "aligned.o"
+            align_command = ["arm-none-eabi-objcopy", "--set-section-alignment",
+                             ".text.audio_ble_attc_set_pending_write_530dbe=2",
+                             str(obj), str(aligned_obj)]
+            subprocess.run(align_command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS { .provider 0x530dbe : "
+                              "{ *(.text.audio_ble_attc_set_pending_write_530dbe) } "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(aligned_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != ATTC_SET_PEND_WRITE_SOURCE_SIZE or \
+                    body[:4] != b"\x90\xf8\x2a\x10" or body[-2:] != b"\x70\x47":
+                raise ValueError("ATT pending write setter linked layout changed")
+            offset = WRAPPER_SIZE + ATTC_SET_PEND_WRITE_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + ATTC_SET_PEND_WRITE_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("ATT pending write setter region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("ATT pending write setter overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            attc_set_pend_write_receipt = {
+                "symbol": "attcSetPendWriteCmd",
+                "source_symbol": "audio_ble_attc_set_pending_write_530dbe",
+                "source": ATTC_SET_PEND_WRITE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(ATTC_SET_PEND_WRITE_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": ATTC_SET_PEND_WRITE_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "single_pending_handle_offset": "0x2a",
+                "compile_command": compile_command, "align_command": align_command,
+                "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -14866,6 +14939,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hci_core_getter_providers": hci_core_getter_receipts,
             "hci_le_adv_ext_provider": hci_le_adv_ext_receipt,
             "attc_pend_write_provider": attc_pend_write_receipt,
+            "attc_set_pend_write_provider": attc_set_pend_write_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -15310,6 +15384,8 @@ if __name__ == "__main__":
                         help="also replace HCI advertising extension support getter from recovered C")
     parser.add_argument("--with-attc-pend-write", action="store_true",
                         help="also replace ATT pending write command helper from maintained C")
+    parser.add_argument("--with-attc-set-pend-write", action="store_true",
+                        help="also replace ATT pending write setter from maintained C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -15413,4 +15489,5 @@ if __name__ == "__main__":
           args.with_hci_num_cmpl_pkts, args.with_hci_core_recv,
           args.with_hci_core_handler, args.with_hci_handler,
           args.with_hci_get_bd_addr, args.with_hci_core_getters,
-          args.with_hci_le_adv_ext, args.with_attc_pend_write)
+          args.with_hci_le_adv_ext, args.with_attc_pend_write,
+          args.with_attc_set_pend_write)
