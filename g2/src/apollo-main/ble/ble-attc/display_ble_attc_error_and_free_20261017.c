@@ -142,3 +142,49 @@ void audio_ble_attc_proc_multi_var_ntf_4b53e4(uint8_t *ccb, uint32_t payload_len
     if (callback) callback(&event);
     main_ccb[(uint32_t)ccb[0x28] * 4 + 2] |= 0x10;
 }
+
+extern uint8_t audio_attc_control_2006f904[];
+extern void (*const audio_attc_proc_table_700964[])(uint8_t *, uint16_t, const uint8_t *, audio_attc_error_event_t *);
+extern const uint8_t audio_attc_min_len_785270[];
+extern void WsfTimerStop(void *);
+extern void audio_ble_attc_free_pkt_531ac0(uint8_t *);
+extern void audio_ble_attc_send_req_531144(uint8_t *);
+extern void attcSetupReq(uint8_t *, uint8_t *);
+void audio_ble_attc_proc_rsp_4b5448(uint8_t *ccb, uint32_t payload_len, const uint8_t *packet)
+{
+    if (!ccb[6]) return;
+    uint8_t method = packet[8] >> 1;
+    if (method >= 18 || (method && method != ccb[6])) return;
+    WsfTimerStop(ccb + 24);
+    audio_attc_error_event_t event;
+    event.event = method;
+    event.value = packet + 9;
+    event.value_length = (uint16_t)(payload_len - 1);
+    event.handle = *(uint16_t *)(ccb + 12);
+    event.status = 0;
+    if (audio_attc_proc_table_700964[method]) {
+        if ((uint16_t)payload_len < audio_attc_min_len_785270[method]) return;
+        audio_attc_proc_table_700964[method](ccb, (uint16_t)payload_len, packet, &event);
+    }
+    if (!ccb[7] || event.status) {
+        ccb[6] = 0;
+        audio_ble_attc_free_pkt_531ac0(ccb + 4);
+    }
+    void (*callback)(audio_attc_error_event_t *) = *(void (**)(audio_attc_error_event_t *))(audio_attc_cb_200610ac + 88);
+    if (method != 1 && callback) {
+        event.continuing = ccb[7];
+        event.param = *(uint16_t *)(ccb + 4);
+        callback(&event);
+    }
+    uint8_t *main_ccb = *(uint8_t **)ccb;
+    if (!(main_ccb[(uint32_t)ccb[0x28] * 4 + 2] & 2)) {
+        if (*(uint8_t **)(ccb + 8)) audio_ble_attc_send_req_531144(ccb);
+        else if (!ccb[0x28]) {
+            uint8_t *on_deck = audio_attc_control_2006f904 + 0x180 + (uint32_t)ccb[0x29] * 12;
+            if (on_deck[2]) {
+                attcSetupReq(ccb, on_deck);
+                on_deck[2] = 0;
+            }
+        }
+    }
+}
