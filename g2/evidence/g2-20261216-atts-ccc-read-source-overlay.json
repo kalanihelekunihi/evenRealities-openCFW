@@ -1,0 +1,51 @@
+{
+  "schema": "g2-atts-ccc-read-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "{gen}/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "pinned_origin": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "provider": {
+    "symbol": "attsCccReadValue",
+    "source": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ccc.c",
+    "source_sha256": "d13076dd02de256340f0c1d8a963bcc2b6a48cbc7e386f3e4344c6fa66526f00",
+    "generated_sha256": "e4a35476cf26b5130471a8bd22ca018ce46232d413a4dcb6d975349b1062f03d",
+    "address": "0x52bf8e",
+    "bytes": 70,
+    "stock_span_bytes": 98,
+    "stock_sha256": "72848de45bd95e0bad12323e0a642978744ce9917ad06e41d2fcd3fcaade2b2d",
+    "source_region_sha256": "88829dfa55fe58d1021b7dc52eac6c86e183c6b6254a8252c956101143f8d383",
+    "stock_bindings": {
+      "attsCccCb": "0x20073b00",
+      "attsCccGetTbl": "0x52bcea"
+    }
+  },
+  "entry_alignment": "two byte Thumb NOP at stock halfword entry 0x52BF8E; C body linked at aligned 0x52BF90",
+  "hybrid_image": {
+    "payload_sha256": "e59d80424146308dcfa3e843855ee6c053d2e628b60e02d5762450256c3fd581",
+    "bundle_sha256": "d2a357fd02539c10b316d172766858c5bf67c996f7dd8683d2f0f13556e683d2",
+    "apollo_main_source_built_bytes": 21532,
+    "apollo_main_binary_pull_through_bytes": 2847994,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "matching_handle": "stock and C return success and copy 0xBEEF little endian",
+    "missing_handle": "stock and C return status 10",
+    "missing_connection_table": "stock and C return status 17",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-atts-ccc-read-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
