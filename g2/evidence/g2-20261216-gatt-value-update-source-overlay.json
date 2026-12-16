@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "GattValueUpdate",
+  "stock_entry": "0x4b5a1e",
+  "stock_span_bytes": 28,
+  "source": "third-party/upstream/cordio/ble-profiles/sources/profiles/gatt/gatt_main.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 24,
+  "builder_flag": "--with-gatt-value-update",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-gatt-value-update/overlay-report.json",
+  "provider_sha256": "9fec1a969fd177f3713f0d37336ed2718982df7d58c5ff6f2330ea5a9df2cab0",
+  "tracked_image_diff_from_previous": "24 changed bytes inside the 24-byte GATT value update provider; no other mainapp bytes changed",
+  "source_note": "The pinned upstream unit is already in the consolidated manifest. Its generated copy differs only by the GattDiscover exclusion and a public characteristic-list declaration; the linked GattValueUpdate provider bytes are identical from both copies. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "matching_handle": "stock and tracked C call AppDiscServiceChanged with the same event pointer and return zero",
+    "different_handle": "stock and tracked C do not call AppDiscServiceChanged and return 10",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/gatt-value-{match,mismatch}-{stock,tracked}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/gatt-value-update-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/gatt-value-update-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Direct matching-handle fixture stubbed AppDiscServiceChanged after observing its call. Other GATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
