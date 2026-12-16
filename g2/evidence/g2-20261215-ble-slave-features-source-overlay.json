@@ -1,0 +1,135 @@
+{
+  "schema": "g2-ble-slave-features-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+  "source_sha256": "1e691f569756331ce3859647bd6a3ce99cb0cac59299f6a325b5b20f4d5d8abe",
+  "providers": [
+    {
+      "symbol": "audio_ble_slave_set_features_52bacc",
+      "source": "g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+      "source_sha256": "1e691f569756331ce3859647bd6a3ce99cb0cac59299f6a325b5b20f4d5d8abe",
+      "address": "0x52bacc",
+      "bytes": 50,
+      "stock_span_bytes": 52,
+      "stock_sha256": "51d88a9a4c1f5cbefe18ac0aa4d38e370e5d1b0c82bb283fcf930f7b09f1a994",
+      "source_region_sha256": "07e3e26aa8d1e021b7fcf30fe34e2c2b08e805816e5ca573ed53fbb9c7b0fdba",
+      "stock_bindings": {
+        "WsfMsgAlloc": "0x4bf99e",
+        "SmpDmMsgSend": "0x537bd6"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-O1",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/ble-slave/display_ble_slave_security.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qouy76gf/ble-slave-features.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qouy76gf/ble-hci-classic-slave-set-features-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qouy76gf/ble-hci-classic-slave-set-features-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-qouy76gf/ble-slave-features.o",
+        "--defsym=WsfMsgAlloc=0x4bf99e",
+        "--defsym=SmpDmMsgSend=0x537bd6"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-ble-slave-features/overlay-report.json",
+  "tracked_overlay_report_sha256": "08d7318ef499db3cf38cbf0469491523fe7e4855b39fc0e4ce902479bbcab7ca",
+  "direct_simulator": {
+    "success": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-slave-set-features-success-prior.log",
+        "sha256": "c80f870460d08ee59f87b1505235f63ba29fafbfe16ece9c4c302eb28d35b649",
+        "events_through_first_return": [
+          "('BLE_FEATURE_ALLOC', 8)",
+          "('BLE_FEATURE_SEND', 537362176, [52, 0, 2, 238, 86, 120, 5, 1])",
+          "('BLE_FEATURE_RETURN', [52, 0, 2, 238, 86, 120, 5, 1])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-slave-set-features-success-tracked.log",
+        "sha256": "bcb3a026b049bdb9d8d432546cb17cacde0f6b2383efcc0b64cee770222264a6",
+        "events_through_first_return": [
+          "('BLE_FEATURE_ALLOC', 8)",
+          "('BLE_FEATURE_SEND', 537362176, [52, 0, 2, 238, 86, 120, 5, 1])",
+          "('BLE_FEATURE_RETURN', [52, 0, 2, 238, 86, 120, 5, 1])"
+        ]
+      }
+    },
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-slave-set-features-null-prior.log",
+        "sha256": "fabea04c286202528828112c92b39597950801a1169a3b35fd4e936d2a7a55c9",
+        "events_through_first_return": [
+          "('BLE_FEATURE_ALLOC', 8)",
+          "('BLE_FEATURE_RETURN', [238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-slave-set-features-null-tracked.log",
+        "sha256": "bdf64de55f56e5db4dbc8bbcadba681d8fefd88832e2dfe27005fbd984b5e9fd",
+        "events_through_first_return": [
+          "('BLE_FEATURE_ALLOC', 8)",
+          "('BLE_FEATURE_RETURN', [238, 238, 238, 238, 238, 238, 238, 238])"
+        ]
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-slave-features-tracked-display-4s.log",
+    "sha256": "49ff8f3c14e0e1f721d197cdcd67c283cdafc3c36d5f43bfe163d3b33253090f",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "15b93e3ccaf68f1b054bd3ab4ba19cfa7323d8caab68f2e2d8ba373a67e0ee46",
+    "candidate_mainapp_sha256": "af6808028a5e0a6af6bec26546dbf4d2ebed35a6e89b7fff23639a0e73bd2227",
+    "changed_mainapp_bytes": 40,
+    "changed_only_in_crc_and_provider_body": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-ble-slave-features-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "c09925453560849161ab2d37a467123d5178b4e5355a3a1f9d1615dcb87e8d29",
+    "full_source_report": "build/sources-ble-slave-features-20261215/report.json",
+    "full_source_report_sha256": "d6aab43bb224dbc33e360850b8f447b6a631acc89cca10ebb56d8cc3e32e015a",
+    "full_source_status": "pass: 7 G2 and 3 R1 payloads, no compilation failures or duplicate strong symbols"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 18382,
+    "apollo_main_binary_pull_through_bytes": 2851144,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Two trailing stock bytes in the function span remain present and unreachable through its entry.",
+    "The provider requires -O1 to fit the stock 52 byte span with this license free compiler.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}

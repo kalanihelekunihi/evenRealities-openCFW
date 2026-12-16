@@ -59,3 +59,20 @@ void audio_ble_slave_security_request(uint8_t id)
         (void)compressed_log_output(0x10400000u,message_short,message_short,id);
     audio_ble_slave_security_apply(id);
 }
+
+/* Stock 2.2.6.10 message at 0x52bacc. Byte 3 is left as allocated. */
+void audio_ble_slave_set_features_52bacc(uint32_t conn, uint32_t profile,
+                                          uint32_t mode, uint32_t flags,
+                                          uint32_t supported)
+{
+    uint8_t *p = WsfMsgAlloc(8u);
+    if (p != 0) {
+        *(uint16_t *)(void *)p = (uint8_t)conn;
+        p[2] = 2u;
+        p[4] = (uint8_t)profile;
+        p[5] = (uint8_t)mode;
+        p[6] = (uint8_t)(flags & 7u);
+        p[7] = (uint8_t)(supported & 7u);
+        SmpDmMsgSend(p);
+    }
+}
