@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcSendMtuReq",
+  "stock_entry": "0x530f08",
+  "stock_span_bytes": 332,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_mtu_530f08_20261017.c",
+  "provider_bytes": 212,
+  "literal_provider_bytes": 149,
+  "builder_flag": "--with-attc-send-mtu",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-send-mtu/overlay-report.json",
+  "provider_sha256": "aec89a5924a5d808ef7026627f00547dc1a5900988dfbec137805bb70c150694",
+  "literal_sections_match_stock": true,
+  "tracked_image_matches_direct_candidate": true,
+  "direct_simulator_comparisons": {
+    "free_request_slot": "stock and C set the control bit and call attcSendSimpleReq with CCB 0x20071000",
+    "occupied_request_slot": "stock and C call attcFreePkt with 0x20071004 and clear the request opcode",
+    "warning_trace": "with vendor logging disabled, stock and C call the WSF trace with the same WARN and MTU req discarded string pointers",
+    "vendor_logging": "with vendor logging and output flag 2 enabled, stock and C make the same two string comparisons and call the extended logger with level 2 and the same ATT pointer before the first return"
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 21,
+    "baseline_hci_log_entries": 20,
+    "hci_log_grouping_note": "Renode grouped three 01182000 repeats in one baseline log entry, but grouped two repeats and printed the next separately in this run.",
+    "group_expanded_hci_sequence_matches_baseline": true,
+    "group_expanded_hci_sha256": "e6c793da668135c13ec3947c71fa0a1086c9e8ba6111e1433ed0cbf9ec236c81",
+    "repeat_hci_log_entries": 20,
+    "repeat_hci_log_sha256": "60af0f18e1b4d66b8c7f13dc8fca8e32ebf9e6c12879364950206b287676e7ef",
+    "repeat_log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-mtu-tracked-display-repeat-4s.log",
+    "baseline_log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-req-tracked-display-4s.log",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-mtu-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, unchanged source manifests, all 10 payloads compiled with no failed units or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-req-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "apollo_main_binary_pull_through_bytes": 2845837,
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The logging helpers and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

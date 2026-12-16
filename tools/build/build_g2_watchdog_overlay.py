@@ -1631,6 +1631,19 @@ ATTC_SEND_REQ_SOURCE_SIZE = 16
 ATTC_SEND_REQ_TABLE_ADDRESS = 0x700920
 ATTC_SEND_REQ_TABLE_SIZE = 68
 ATTC_SEND_MTU_ADDRESS = 0x530F08
+ATTC_SEND_MTU_SOURCE = "g2/src/apollo-main/ble/ble-attc/display_ble_attc_send_mtu_530f08_20261017.c"
+ATTC_SEND_MTU_STOCK_SIZE = 332
+ATTC_SEND_MTU_SOURCE_SIZE = 212
+ATTC_SEND_MTU_LITERALS = {
+    "error_tag": (0x531154, 4),
+    "warning_tag": (0x78CC6C, 5),
+    "info_tag": (0x78CC74, 5),
+    "module": (0x531158, 4),
+    "hci_tag": (0x53115C, 4),
+    "message": (0x77E258, 18),
+    "source": (0x6DC814, 94),
+    "function": (0x785200, 15),
+}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1870,7 +1883,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_attc_ccb_by_handle: bool = False,
           with_attc_send_continuing: bool = False,
           with_attc_send_prepare: bool = False,
-          with_attc_send_req: bool = False) -> None:
+          with_attc_send_req: bool = False,
+          with_attc_send_mtu: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2321,6 +2335,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT prepare write requires the preceding continuing request overlay")
     if with_attc_send_req and not with_attc_send_prepare:
         raise ValueError("ATT request dispatch requires the preceding prepare write overlay")
+    if with_attc_send_mtu and not with_attc_send_req:
+        raise ValueError("ATT MTU request requires the preceding request dispatch overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -15534,6 +15550,108 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "other_non_null_handler_ownership": "source providers",
                 "compile_command": compile_command, "link_command": link_command,
             }
+        attc_send_mtu_receipt = None
+        if with_attc_send_mtu:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTC_SEND_MTU_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("ATT MTU request source ownership changed")
+            link_dir = stage / "attc-send-mtu-linked"
+            link_dir.mkdir()
+            source = ROOT / ATTC_SEND_MTU_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            sections = [f".provider 0x{ATTC_SEND_MTU_ADDRESS:x} : "
+                        "{ *(.text.audio_ble_attc_send_mtu_530f08) } "]
+            literal_outputs = {}
+            for name, (address, _) in ATTC_SEND_MTU_LITERALS.items():
+                output_name = {"source": "source_path", "function": "function_name"}.get(name, name)
+                literal_outputs[name] = output_name
+                sections.append(f".{output_name} 0x{address:x} : "
+                                f"{{ *(.rodata.{name}) }} ")
+            script.write_text("SECTIONS { " + "".join(sections) +
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            f"--defsym=audio_ble_attc_send_simple_530e30=0x{ATTC_SEND_SIMPLE_ADDRESS + 1:x}",
+                            f"--defsym=audio_ble_attc_free_pkt_531ac0=0x{ATTC_FREE_PKT_ADDRESS + 1:x}",
+                            "--defsym=audio_ble_hci_vendor_log_enabled_4c9c50=0x4c9c51",
+                            "--defsym=audio_ble_hci_vendor_compare_44b610=0x44b611",
+                            "--defsym=audio_log_flags=0x43d0cf",
+                            "--defsym=audio_log_extended=0x43d575",
+                            "--defsym=audio_ble_hci_wsf_trace=0x52a63d",
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            section_paths = {name: link_dir / f"{name}.bin" for name in literal_outputs}
+            dump_command = ["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}"]
+            for name, output_name in literal_outputs.items():
+                dump_command.extend(("--dump-section", f".{output_name}={section_paths[name]}"))
+            subprocess.run([*dump_command, str(linked)], cwd=ROOT, check=True,
+                           stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != ATTC_SEND_MTU_SOURCE_SIZE or \
+                    body[:2] != b"\x1c\xb5" or body[-4:] != b"\x5c\x11\x53\x00":
+                raise ValueError("ATT MTU request linked layout changed")
+            placements = [(ATTC_SEND_MTU_ADDRESS, body)]
+            literal_receipts = []
+            for name, (address, size) in ATTC_SEND_MTU_LITERALS.items():
+                data = section_paths[name].read_bytes()
+                if len(data) != size:
+                    raise ValueError(f"ATT MTU request {name} literal size changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                if data != stock[offset:offset + size]:
+                    raise ValueError(f"ATT MTU request {name} literal differs from stock")
+                placements.append((address, data))
+                literal_receipts.append({"name": name, "address": hex(address),
+                                         "bytes": size, "sha256": digest(data),
+                                         "matches_stock": True})
+            entry_offset = WRAPPER_SIZE + ATTC_SEND_MTU_ADDRESS - LOAD_ADDRESS
+            entry_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= entry_offset and
+                                entry_offset + ATTC_SEND_MTU_STOCK_SIZE <= region["end"]), None)
+            if entry_owner is None or entry_owner["owner"] != "binary-pull-through":
+                raise ValueError("ATT MTU request region is not stock-backed")
+            for address, data in placements:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + len(data) <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError("ATT MTU request placement is not stock-backed")
+                if any(start < offset + len(data) and offset < start + span
+                       for start, span in providers):
+                    raise ValueError("ATT MTU request overlaps another provider")
+            for address, data in placements:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                image[offset:offset + len(data)] = data
+                providers.append((offset, len(data)))
+            attc_send_mtu_receipt = {
+                "symbol": "attcSendMtuReq",
+                "source_symbol": "audio_ble_attc_send_mtu_530f08",
+                "source": ATTC_SEND_MTU_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(ATTC_SEND_MTU_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": ATTC_SEND_MTU_STOCK_SIZE,
+                "stock_sha256": digest(stock[entry_offset:entry_offset + len(body)]),
+                "provider_sha256": digest(body),
+                "literal_providers": literal_receipts,
+                "packet_free_and_simple_request_ownership": "source providers",
+                "logging_helpers_ownership": "stock binary pull-through",
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -15803,6 +15921,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "attc_send_continuing_provider": attc_send_continuing_receipt,
             "attc_send_prepare_provider": attc_send_prepare_receipt,
             "attc_send_req_provider": attc_send_req_receipt,
+            "attc_send_mtu_provider": attc_send_mtu_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -16269,6 +16388,8 @@ if __name__ == "__main__":
                         help="also replace ATT prepare write request from maintained C")
     parser.add_argument("--with-attc-send-req", action="store_true",
                         help="also replace ATT request dispatch and handler table from maintained C")
+    parser.add_argument("--with-attc-send-mtu", action="store_true",
+                        help="also replace ATT MTU request and its literals from maintained C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -16378,4 +16499,4 @@ if __name__ == "__main__":
           args.with_attc_free_pkt, args.with_attc_send_write,
           args.with_attc_send_simple, args.with_attc_ccb_by_handle,
           args.with_attc_send_continuing, args.with_attc_send_prepare,
-          args.with_attc_send_req)
+          args.with_attc_send_req, args.with_attc_send_mtu)
