@@ -430,3 +430,13 @@ void HciVendorSpecificCmd(uint16_t opcode, uint8_t len, const uint8_t *data)
         hciCmdSend(p);
     }
 }
+
+void audio_ble_hci_req_peer_sca_52b87a(uint16_t handle)
+{
+    uint8_t *p = hciCmdAlloc(0x206du, 2u);
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        hciCmdSend(p);
+    }
+}

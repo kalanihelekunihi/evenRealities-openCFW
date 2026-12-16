@@ -1333,6 +1333,9 @@ BLE_HCI_RESOLVING_CONTROL_PROVIDERS = (
 BLE_HCI_VENDOR_CMD_PROVIDERS = (
     ("vendor-specific", "HciVendorSpecificCmd", 0x52B84C, 32, 46, 0xB570, 0xBD70, True),
 )
+BLE_HCI_PEER_SCA_PROVIDERS = (
+    ("req-peer-sca", "audio_ble_hci_req_peer_sca_52b87a", 0x52B87A, 28, 42, 0xB510, 0xBD10, False),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1519,7 +1522,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_hci_auth_timeout: bool = False,
           with_ble_hci_resolving_list: bool = False,
           with_ble_hci_resolving_controls: bool = False,
-          with_ble_hci_vendor_cmd: bool = False) -> None:
+          with_ble_hci_vendor_cmd: bool = False,
+          with_ble_hci_peer_sca: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -1864,6 +1868,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE HCI resolving controls require the preceding resolving list overlay")
     if with_ble_hci_vendor_cmd and not with_ble_hci_resolving_controls:
         raise ValueError("BLE HCI vendor command requires the preceding resolving controls overlay")
+    if with_ble_hci_peer_sca and not with_ble_hci_vendor_cmd:
+        raise ValueError("BLE HCI peer SCA request requires the preceding vendor command overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -10960,6 +10966,73 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": vendor_cmd_compile_command,
                     "link_command": link_command,
                 })
+        ble_hci_peer_sca_receipts = []
+        if with_ble_hci_peer_sca:
+            obj_peer_sca = stage / "ble-hci-peer-sca.o"
+            peer_sca_compile_command = [
+                "arm-none-eabi-gcc", "-mcpu=cortex-m55+nomve", "-mthumb",
+                "-mfpu=fpv5-d16", "-mfloat-abi=hard", "-std=c11",
+                "-ffreestanding", "-fwrapv", "-fno-builtin", "-Os",
+                "-fno-optimize-sibling-calls", "-ffunction-sections", "-fdata-sections",
+                "-fno-asynchronous-unwind-tables",
+                "-I", str(ROOT / "g2/src/apollo-main/include"), "-c",
+                str(ROOT / BLE_HCI_CMD_INIT_SOURCE), "-o", str(obj_peer_sca),
+            ]
+            with (stage / "ble-hci-peer-sca-compile.log").open("w") as log:
+                subprocess.run(peer_sca_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            for name, symbol, address, code_size, stock_size, first, last, uses_memcpy in BLE_HCI_PEER_SCA_PROVIDERS:
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"BLE HCI {symbol} is not stock-backed")
+                link_dir = stage / f"ble-hci-classic-{name}-linked"
+                link_dir.mkdir()
+                script = link_dir / "layout.ld"
+                script.write_text(
+                    f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                    f"{{ *(.text.{symbol}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                linked = link_dir / "provider.elf"
+                bindings = {
+                    "hciCmdAlloc": BLE_HCI_CMD_ALLOC_ADDRESS,
+                    "hciCmdSend": BLE_HCI_CMD_SEND_ADDRESS,
+                }
+                if uses_memcpy:
+                    bindings["memcpy"] = 0x439BE4
+                link_command = [
+                    "arm-none-eabi-ld", "-T", str(script),
+                    "-o", str(linked), str(obj_peer_sca),
+                    *(f"--defsym={key}=0x{value:x}"
+                      for key, value in bindings.items()),
+                ]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                output_bin = link_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={output_bin}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                body = output_bin.read_bytes()
+                if (len(body) != code_size or
+                        struct.unpack_from("<H", body, 0)[0] != first or
+                        struct.unpack_from("<H", body, len(body) - 2)[0] != last):
+                    raise ValueError(f"BLE HCI {symbol} compiled layout changed")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                (stage / f"ble-hci-classic-{name}-provider.bin").write_bytes(body)
+                ble_hci_peer_sca_receipts.append({
+                    "symbol": symbol, "source": str(BLE_HCI_CMD_INIT_SOURCE),
+                    "source_sha256": digest((ROOT / BLE_HCI_CMD_INIT_SOURCE).read_bytes()),
+                    "address": hex(address), "bytes": len(body),
+                    "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + stock_size]),
+                    "source_region_sha256": digest(body),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": peer_sca_compile_command,
+                    "link_command": link_command,
+                })
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -11176,6 +11249,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_hci_resolving_list_providers": ble_hci_resolving_list_receipts,
             "ble_hci_resolving_control_providers": ble_hci_resolving_controls_receipts,
             "ble_hci_vendor_cmd_providers": ble_hci_vendor_cmd_receipts,
+            "ble_hci_peer_sca_providers": ble_hci_peer_sca_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -11536,6 +11610,8 @@ if __name__ == "__main__":
                         help="also replace LE resolving size, enable, and privacy commands")
     parser.add_argument("--with-ble-hci-vendor-cmd", action="store_true",
                         help="also replace the generic HCI vendor command")
+    parser.add_argument("--with-ble-hci-peer-sca", action="store_true",
+                        help="also replace the HCI peer SCA request command")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -11618,4 +11694,5 @@ if __name__ == "__main__":
           args.with_ble_hci_encrypt_classic, args.with_ble_hci_rssi,
           args.with_ble_hci_event_masks, args.with_ble_hci_auth_timeout,
           args.with_ble_hci_resolving_list,
-          args.with_ble_hci_resolving_controls, args.with_ble_hci_vendor_cmd)
+          args.with_ble_hci_resolving_controls, args.with_ble_hci_vendor_cmd,
+          args.with_ble_hci_peer_sca)
