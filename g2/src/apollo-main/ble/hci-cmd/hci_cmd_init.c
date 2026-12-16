@@ -260,3 +260,34 @@ void HciLeSetScanEnableCmd(uint8_t enable, uint8_t filter_duplicates)
         hciCmdSend(p);
     }
 }
+
+void HciLeSetScanParamCmd(uint8_t type, uint16_t interval, uint16_t window,
+                          uint8_t own_address_type, uint8_t filter_policy)
+{
+    uint8_t *p = hciCmdAlloc(0x200bu, 7u);
+
+    if (p != 0) {
+        p[3] = type;
+        p[4] = (uint8_t)interval;
+        p[5] = (uint8_t)(interval >> 8);
+        p[6] = (uint8_t)window;
+        p[7] = (uint8_t)(window >> 8);
+        p[8] = own_address_type;
+        p[9] = filter_policy;
+        hciCmdSend(p);
+    }
+}
+
+void HciLeSetScanRespDataCmd(uint8_t len, const uint8_t *data)
+{
+    uint8_t *p = hciCmdAlloc(0x2009u, 32u);
+
+    if (p != 0) {
+        p[3] = len;
+        memcpy(p + 4u, data, len);
+        for (uint32_t i = len; i < 31u; ++i) {
+            p[4u + i] = 0u;
+        }
+        hciCmdSend(p);
+    }
+}

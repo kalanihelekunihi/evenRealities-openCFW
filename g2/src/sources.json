@@ -34634,7 +34634,7 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-2",
    "role": "candidate",
-   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, remote feature, advertising enable, advertising data, advertising parameter, LE event mask, random address, and scan enable commands"
+   "origin": "reconstructed from locked 2.2.6.10 HCI command allocation, initialization, timeout, completion, disconnect, send, LE read, encrypt, no-argument, LTK response, remote feature, advertising enable, advertising data, advertising parameter, LE event mask, random address, scan enable, scan parameter, and scan response data commands"
   },
   {
    "source": "g2/src/apollo-main/ble/hci-core-reset/hci_core_reset.c",
@@ -45907,6 +45907,14 @@
     [
      "void HciLeSetScanEnableCmd(uint8_t enable, uint8_t filterDup)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_ENABLE, HCI_LEN_LE_SET_SCAN_ENABLE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, enable);\n    UINT8_TO_BSTREAM(p, filterDup);\n    hciCmdSend(pBuf);\n  }\n}",
      "#if 0 /* opencfw G2: keep - HciLeSetScanEnableCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetScanEnableCmd(uint8_t enable, uint8_t filterDup)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_ENABLE, HCI_LEN_LE_SET_SCAN_ENABLE)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, enable);\n    UINT8_TO_BSTREAM(p, filterDup);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetScanEnableCmd */"
+    ],
+    [
+     "void HciLeSetScanParamCmd(uint8_t scanType, uint16_t scanInterval, uint16_t scanWindow,\n                          uint8_t ownAddrType, uint8_t scanFiltPolicy)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_PARAM, HCI_LEN_LE_SET_SCAN_PARAM)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, scanType);\n    UINT16_TO_BSTREAM(p, scanInterval);\n    UINT16_TO_BSTREAM(p, scanWindow);\n    UINT8_TO_BSTREAM(p, ownAddrType);\n    UINT8_TO_BSTREAM(p, scanFiltPolicy);\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: keep - HciLeSetScanParamCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetScanParamCmd(uint8_t scanType, uint16_t scanInterval, uint16_t scanWindow,\n                          uint8_t ownAddrType, uint8_t scanFiltPolicy)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_PARAM, HCI_LEN_LE_SET_SCAN_PARAM)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, scanType);\n    UINT16_TO_BSTREAM(p, scanInterval);\n    UINT16_TO_BSTREAM(p, scanWindow);\n    UINT8_TO_BSTREAM(p, ownAddrType);\n    UINT8_TO_BSTREAM(p, scanFiltPolicy);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetScanParamCmd */"
+    ],
+    [
+     "void HciLeSetScanRespDataCmd(uint8_t len, uint8_t *pData)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_RESP_DATA, HCI_LEN_LE_SET_SCAN_RESP_DATA)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, len);\n    memcpy(p, pData, len);\n    p += len;\n    memset(p, 0, (HCI_SCAN_DATA_LEN - len));\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: keep - HciLeSetScanRespDataCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetScanRespDataCmd(uint8_t len, uint8_t *pData)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_RESP_DATA, HCI_LEN_LE_SET_SCAN_RESP_DATA)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, len);\n    memcpy(p, pData, len);\n    p += len;\n    memset(p, 0, (HCI_SCAN_DATA_LEN - len));\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetScanRespDataCmd */"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"
