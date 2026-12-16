@@ -1550,6 +1550,9 @@ HCI_NUM_CMPL_PKTS_SOURCE_SIZE = 126
 HCI_CORE_RECV_ADDRESS = 0x530C88
 HCI_CORE_RECV_STOCK_SIZE = 42
 HCI_CORE_RECV_SOURCE_SIZE = 34
+HCI_CORE_HANDLER_ADDRESS = 0x530CB2
+HCI_CORE_HANDLER_STOCK_SIZE = 126
+HCI_CORE_HANDLER_SOURCE_SIZE = 118
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1772,7 +1775,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_hci_registers: bool = False,
           with_hci_core_ps_init: bool = False,
           with_hci_num_cmpl_pkts: bool = False,
-          with_hci_core_recv: bool = False) -> None:
+          with_hci_core_recv: bool = False,
+          with_hci_core_handler: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2189,6 +2193,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HCI completed packets requires the preceding core packet initializer")
     if with_hci_core_recv and not with_hci_num_cmpl_pkts:
         raise ValueError("HCI core receive requires the preceding completed-packets overlay")
+    if with_hci_core_handler and not with_hci_core_recv:
+        raise ValueError("HCI core handler requires the preceding receive overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -14097,6 +14103,80 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {name: hex(address) for name, address in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        hci_core_handler_receipt = None
+        if with_hci_core_handler:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == HCI_CORE_PS_INIT_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("HCI core handler source ownership changed")
+            link_dir = stage / "hci-core-handler-linked"
+            link_dir.mkdir()
+            gen_dir = link_dir / "gen"
+            source_builder.generate(source_manifest, gen_dir)
+            source = gen_dir / "cordio/ble-host/sources/hci/ambiq/hci_core_ps.c"
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen_dir)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            flags[flags.index("-O2")] = "-Oz"
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags,
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS { .provider 0x530cb2 : "
+                              "{ *(.text.HciCoreHandler) } "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"hciCb": 0x20073870, "hciCmdTimeout": 0x52AEE6,
+                        "WsfMsgDeq": 0x4BF9EC, "hciEvtProcessMsg": 0x56B390,
+                        "hciCoreResetSequence": 0x569B56,
+                        "hciCoreAclReassembly": 0x52A962,
+                        "WsfMsgFree": 0x4BF9B0}
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                            str(obj), *(f"--defsym={name}=0x{address:x}"
+                                        for name, address in bindings.items())]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = bytearray(path.read_bytes())
+            if len(body) != HCI_CORE_HANDLER_SOURCE_SIZE or body[:4] != b"\x00\x00\x7c\xb5":
+                raise ValueError("HCI core handler linked layout changed")
+            # The section's four-byte alignment inserts an entry halfword.  Keep
+            # the aligned literal pool and execute a Thumb NOP at the entry.
+            body[:2] = b"\x00\xbf"
+            offset = WRAPPER_SIZE + HCI_CORE_HANDLER_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + HCI_CORE_HANDLER_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("HCI core handler region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("HCI core handler overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            hci_core_handler_receipt = {
+                "symbol": "HciCoreHandler", "source": HCI_CORE_PS_INIT_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "upstream_source": units[0]["origin"],
+                "address": hex(HCI_CORE_HANDLER_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": HCI_CORE_HANDLER_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {name: hex(address) for name, address in bindings.items()},
+                "entry_alignment": "Thumb NOP before four-byte-aligned generated body",
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -14349,6 +14429,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "hci_core_ps_init_provider": hci_core_ps_init_receipt,
             "hci_num_cmpl_pkts_provider": hci_num_cmpl_pkts_receipt,
             "hci_core_recv_provider": hci_core_recv_receipt,
+            "hci_core_handler_provider": hci_core_handler_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -14781,6 +14862,8 @@ if __name__ == "__main__":
                         help="also replace HCI number-of-completed-packets handling from pinned Cordio C")
     parser.add_argument("--with-hci-core-recv", action="store_true",
                         help="also replace HCI receive enqueue and event dispatch from pinned Cordio C")
+    parser.add_argument("--with-hci-core-handler", action="store_true",
+                        help="also replace HCI receive handler from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -14881,4 +14964,5 @@ if __name__ == "__main__":
           args.with_even_service_groups, args.with_sec_init,
           args.with_sec_callback_inits, args.with_hci_handler_init,
           args.with_hci_registers, args.with_hci_core_ps_init,
-          args.with_hci_num_cmpl_pkts, args.with_hci_core_recv)
+          args.with_hci_num_cmpl_pkts, args.with_hci_core_recv,
+          args.with_hci_core_handler)
