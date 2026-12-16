@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "AttcFindInfoReq",
+  "stock_entry": "0x4b571e",
+  "stock_span_bytes": 60,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 48,
+  "builder_flag": "--with-attc-find-info-req",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-find-info/overlay-report.json",
+  "provider_sha256": "4842f2ba09b90f26ee241edc8271c54d583f7598bbd0ddc356cee45d006da275",
+  "tracked_image_diff_from_previous": "41 changed bytes inside the 48-byte find-information provider; no other mainapp bytes changed",
+  "direct_simulator_comparisons": {
+    "success": "stock and tracked C request 13 bytes, set packet length five, start and end handles 0x1234 and 0x5678, write opcode four, and call attcSendMsg with connection one, handle 0x1234, message two, and the same packet pointer",
+    "allocation_failure": "stock and tracked C request 13 bytes and return without sending when allocation returns null",
+    "continuation": "the stock disassembly and compiled C both place the low byte of the continuation argument in the fifth call slot; the direct fixture did not read that slot at call time",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/find-info-{success,fail-short}-stock.log and find-info-tracked-{success,fail}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-find-info-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-find-info-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The successful allocation fixture used controlled allocation and dispatch stubs. Other ATT functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

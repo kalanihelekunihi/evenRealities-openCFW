@@ -265,3 +265,18 @@ void audio_ble_attc_send_msg_4b5640(uint32_t conn_id, uint32_t handle,
     }
     if (packet) WsfMsgFree(packet);
 }
+
+extern void attcSendMsg(uint8_t, uint16_t, uint8_t, uint8_t *, uint8_t);
+void audio_ble_attc_find_info_req_4b571e(uint32_t conn_id, uint32_t start_handle,
+                                           uint32_t end_handle, uint32_t continuing)
+{
+    uint8_t *packet = attMsgAlloc(13);
+    if (packet) {
+        *(uint16_t *)packet = 5;
+        *(uint16_t *)(packet + 2) = (uint16_t)start_handle;
+        *(uint16_t *)(packet + 4) = (uint16_t)end_handle;
+        packet[8] = 4;
+        attcSendMsg((uint8_t)conn_id, (uint16_t)start_handle, 2, packet,
+                    (uint8_t)continuing);
+    }
+}
