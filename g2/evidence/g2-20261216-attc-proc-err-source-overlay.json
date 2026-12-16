@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "attcProcErrRsp",
+  "stock_entry": "0x4b5230",
+  "stock_span_bytes": 74,
+  "source": "g2/src/apollo-main/ble/ble-attc/display_ble_attc_error_and_free_20261017.c",
+  "provider_bytes": 46,
+  "builder_flag": "--with-attc-proc-err",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-attc-proc-err/overlay-report.json",
+  "provider_sha256": "389947b52fd3167793dbf08110a6c95264c25f26cb3909b545c20b1c33f8dc0a",
+  "tracked_image_matches_direct_candidate": true,
+  "direct_simulator_comparisons": {
+    "ordinary_opcode_1_zero_status": "stock and C write event 1, status 0x75, handle 0x1234, and zero value length",
+    "skip_handle_opcode_5_nonzero_status": "stock and C write event 5 and status 0x0a, preserve the existing handle, and zero value length",
+    "unaligned_packet": "stock and C read bytes 10 and 11 from packet pointer 0x20073001 and produce handle 0x1234, status 0x75, and zero value length"
+  },
+  "tracked_simulator": {
+    "hci_log_entries": 21,
+    "baseline_hci_log_entries": 20,
+    "hci_log_grouping_note": "Renode grouped repeated 01182000 entries differently in the two runs.",
+    "group_expanded_hci_sequence_matches_baseline": true,
+    "group_expanded_hci_sha256": "e6c793da668135c13ec3947c71fa0a1086c9e8ba6111e1433ed0cbf9ec236c81",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-err-tracked-display-4s.log",
+    "baseline_log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-send-req-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, all 10 payloads compiled with no failed units or duplicate strong symbols; both manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/attc-proc-err-full-sources/report.json",
+    "python_compile": "passed",
+    "diff_check": "passed"
+  },
+  "apollo_main_binary_pull_through_bytes": 2845791,
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other ATT response processors and other functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
