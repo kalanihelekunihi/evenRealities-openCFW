@@ -1477,6 +1477,10 @@ ATTS_CCC_REGISTER_ADDRESS = 0x52C224
 ATTS_CCC_REGISTER_STOCK_SIZE = 24
 ATTS_CCC_REGISTER_BODY_ADDRESS = 0x52C5C0
 ATTS_CCC_REGISTER_BODY_SIZE = 32
+ATTS_CCC_TABLE_LEN_ADDRESS = 0x52C664
+ATTS_CCC_TABLE_LEN_STOCK_SIZE = 6
+ATTS_CCC_TABLE_LEN_BODY_ADDRESS = 0x52C5E0
+ATTS_CCC_TABLE_LEN_BODY_SIZE = 12
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1684,7 +1688,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_atts_ccc_read: bool = False,
           with_atts_ccc_write: bool = False,
           with_atts_ccc_cback: bool = False,
-          with_atts_ccc_register: bool = False) -> None:
+          with_atts_ccc_register: bool = False,
+          with_atts_ccc_table_len: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2071,6 +2076,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("ATT CCC event callback requires the preceding CCC write value overlay")
     if with_atts_ccc_register and not with_atts_ccc_cback:
         raise ValueError("ATT CCC register requires the preceding CCC event callback overlay")
+    if with_atts_ccc_table_len and not with_atts_ccc_register:
+        raise ValueError("ATT CCC table length requires the preceding CCC registration overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -12757,6 +12764,95 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "symbol_commands": [globalize_command, weaken_command],
                 "link_command": link_command,
             }
+        atts_ccc_table_len_receipt = None
+        if with_atts_ccc_table_len:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit["source"] == ATTS_CCC_ACCESSOR_UNIT]
+            generated = [item for item in source_manifest["generated"]
+                         if item["output"] == ATTS_CCC_ACCESSOR_UNIT.removeprefix("{gen}/")]
+            if len(units) != 1 or len(generated) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("ATT CCC table length source ownership changed")
+            link_dir = stage / "atts-ccc-table-len-split-linked"
+            link_dir.mkdir()
+            gen = link_dir / "generated" / "g2"
+            source_builder.generate({"generated": generated}, gen)
+            source = gen / generated[0]["output"]
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            if flags.count("-O2") != 1:
+                raise ValueError("ATT CCC table length optimization profile changed")
+            flags[flags.index("-O2")] = "-Oz"
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags,
+                               "-mllvm", "-enable-machine-outliner=never",
+                               "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text(
+                "SECTIONS { .entry 0x52c664 : SUBALIGN(2) "
+                "{ *(.text.AttsGetCccTableLen) } "
+                ".body 0x52c5e0 : SUBALIGN(2) "
+                "{ *(.text.AttsGetCccTableLenBody) } "
+                ".ccc_cb 0x20073b00 : { *(.bss.attsCccCb) } "
+                "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            entry_bin = link_dir / "entry.bin"
+            body_bin = link_dir / "body.bin"
+            for section, path in ((".entry", entry_bin), (".body", body_bin)):
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f"{section}={path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            entry = entry_bin.read_bytes()
+            body = body_bin.read_bytes()
+            if entry != b"\xff\xf7\xbc\xbf" or len(body) != ATTS_CCC_TABLE_LEN_BODY_SIZE:
+                raise ValueError("ATT CCC table length linked layout changed")
+            if body[:6] != b"\x01\x48\x00\x7d\x70\x47" or struct.unpack_from("<I", body, 8)[0] != 0x20073B00:
+                raise ValueError("ATT CCC table length state binding changed")
+            if (ATTS_CCC_REGISTER_BODY_ADDRESS + ATTS_CCC_REGISTER_BODY_SIZE != ATTS_CCC_TABLE_LEN_BODY_ADDRESS or
+                    ATTS_CCC_TABLE_LEN_BODY_ADDRESS + len(body) > ATTS_CCC_CLEAR_ADDRESS + ATTS_CCC_CLEAR_STOCK_SIZE):
+                raise ValueError("ATT CCC clearer tail space changed")
+            entry_offset = WRAPPER_SIZE + ATTS_CCC_TABLE_LEN_ADDRESS - LOAD_ADDRESS
+            body_offset = WRAPPER_SIZE + ATTS_CCC_TABLE_LEN_BODY_ADDRESS - LOAD_ADDRESS
+            for offset, size in ((entry_offset, ATTS_CCC_TABLE_LEN_STOCK_SIZE),
+                                 (body_offset, len(body))):
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError("ATT CCC table length region is not stock-backed")
+            if any(start < entry_offset + len(entry) and entry_offset < start + size or
+                   start < body_offset + len(body) and body_offset < start + size
+                   for start, size in providers):
+                raise ValueError("ATT CCC table length overlaps another provider")
+            image[entry_offset:entry_offset + len(entry)] = entry
+            image[body_offset:body_offset + len(body)] = body
+            providers.extend(((entry_offset, len(entry)), (body_offset, len(body))))
+            (stage / "atts-ccc-table-len-entry-provider.bin").write_bytes(entry)
+            (stage / "atts-ccc-table-len-body-provider.bin").write_bytes(body)
+            atts_ccc_table_len_receipt = {
+                "symbol": "AttsGetCccTableLen", "source": str(units[0]["origin"]),
+                "source_sha256": digest((ROOT / units[0]["origin"]).read_bytes()),
+                "generated_sha256": digest(source.read_bytes()),
+                "entry_address": hex(ATTS_CCC_TABLE_LEN_ADDRESS), "entry_bytes": len(entry),
+                "stock_span_bytes": ATTS_CCC_TABLE_LEN_STOCK_SIZE,
+                "entry_stock_sha256": digest(stock[entry_offset:entry_offset + ATTS_CCC_TABLE_LEN_STOCK_SIZE]),
+                "entry_source_sha256": digest(entry),
+                "body_address": hex(ATTS_CCC_TABLE_LEN_BODY_ADDRESS), "body_bytes": len(body),
+                "body_stock_sha256": digest(stock[body_offset:body_offset + len(body)]),
+                "body_source_sha256": digest(body),
+                "stock_bindings": {"attsCccCb": "0x20073b00"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -12994,6 +13090,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "atts_ccc_write_provider": atts_ccc_write_receipt,
             "atts_ccc_cback_provider": atts_ccc_cback_receipt,
             "atts_ccc_register_provider": atts_ccc_register_receipt,
+            "atts_ccc_table_len_provider": atts_ccc_table_len_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -13396,6 +13493,8 @@ if __name__ == "__main__":
                         help="also replace ATT CCC event callback from pinned Cordio C")
     parser.add_argument("--with-atts-ccc-register", action="store_true",
                         help="also replace ATT CCC register from pinned Cordio C")
+    parser.add_argument("--with-atts-ccc-table-len", action="store_true",
+                        help="also replace ATT CCC table length from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -13489,4 +13588,4 @@ if __name__ == "__main__":
           args.with_atts_ccc_alloc, args.with_atts_ccc_get,
           args.with_atts_ccc_main, args.with_atts_ccc_read,
           args.with_atts_ccc_write, args.with_atts_ccc_cback,
-          args.with_atts_ccc_register)
+          args.with_atts_ccc_register, args.with_atts_ccc_table_len)

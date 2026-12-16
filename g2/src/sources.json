@@ -45062,6 +45062,10 @@
     [
      "void AttsCccRegister(uint8_t setLen, attsCccSet_t *pSet, attsCccCback_t cback)\n{\n  attsCccCb.setLen = setLen;\n  attsCccCb.pSet = pSet;\n  attsCccCb.cback = cback;\n\n  attsCb.cccCback = attsCccMainCback;\n}",
      "static void AttsCccRegisterBody(uint8_t setLen, attsCccSet_t *pSet, attsCccCback_t cback)\n{\n  attsCccCb.setLen = setLen;\n  attsCccCb.pSet = pSet;\n  attsCccCb.cback = cback;\n\n  attsCb.cccCback = attsCccMainCback;\n}\n\nvoid AttsCccRegister(uint8_t setLen, attsCccSet_t *pSet, attsCccCback_t cback)\n{\n  AttsCccRegisterBody(setLen, pSet, cback);\n}"
+    ],
+    [
+     "uint8_t AttsGetCccTableLen(void)\n{\n  return attsCccCb.setLen;\n}",
+     "static uint8_t AttsGetCccTableLenBody(void)\n{\n  return attsCccCb.setLen;\n}\n\nuint8_t AttsGetCccTableLen(void)\n{\n  return AttsGetCccTableLenBody();\n}"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"
