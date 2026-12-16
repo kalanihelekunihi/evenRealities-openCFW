@@ -18,7 +18,7 @@ static uint32_t compare(const char *a,const char *b,uint32_t n)
 {
     return (uint32_t)audio_ble_hci_vendor_compare_44b610(a,b,n);
 }
-static void diagnostic(const char *message,uint32_t line)
+static __attribute__((always_inline)) inline void diagnostic(const char *message,uint32_t line)
 {
     uint8_t level=0u;
     if (audio_ble_trace_level_cell!=0u && compare(info,error,3u)==0u)level=1u;

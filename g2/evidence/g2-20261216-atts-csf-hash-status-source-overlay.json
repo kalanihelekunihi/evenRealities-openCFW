@@ -1,0 +1,65 @@
+{
+  "schema": "g2-atts-csf-hash-status-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_hash_status_set.c",
+  "source_sha256": "8870ef3a8955f65fdece721fd248206249e929a12c6ffea6bab51deddfb70528",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "e3c0410bcaafec806a81edbb1970f89857a53d8bf6aab399f4b774083a540c11",
+  "provider": {
+    "symbol": "attsCsfSetHashUpdateStatus",
+    "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_hash_status_set.c",
+    "source_sha256": "8870ef3a8955f65fdece721fd248206249e929a12c6ffea6bab51deddfb70528",
+    "address": "0x52c6c0",
+    "bytes": 486,
+    "stock_span_bytes": 596,
+    "stock_sha256": "3e82cdcf8bf6da52ceffe46b07aa79953cdfa886b77e41ba9d438319f4601298",
+    "source_region_sha256": "cc7ad6f2a449b87e1139e54ed976fc1b082104ff99f3d0fbd9bd2680e82a2edf",
+    "stock_rodata": {
+      "complete": "0x75246c",
+      "calculating": "0x769d44",
+      "info": "0x78cc9c",
+      "error": "0x52c91c",
+      "warn": "0x78ca6c",
+      "att": "0x52c920",
+      "path": "0x6dc934",
+      "name": "0x769d28",
+      "hci": "0x52c924"
+    },
+    "stock_bindings": {
+      "attsCsfCb": "0x20073e04",
+      "trace_level": "0x2007502f",
+      "attsCheckPendDbHashReadRsp": "0x534dd8"
+    }
+  },
+  "hybrid_image": {
+    "payload_sha256": "01d8229dd91b4253fb3472c626131f5a74d806bd7f1ab9a20bb6efec3f26b783",
+    "bundle_sha256": "61a20f77d6cac7c2806dd187182c2307266be9f2c7fc9efe31947889359d259d",
+    "apollo_main_source_built_bytes": 19450,
+    "apollo_main_binary_pull_through_bytes": 2850076,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_cases": [
+      "updating 1 from 0",
+      "updating 0 from 1",
+      "updating 1 from 1"
+    ],
+    "trace_disabled": "stock and source match WsfTrace plus hash and awareness state effects",
+    "trace_enabled": "stock and source match three string comparisons, log flags, log level 3, and pending-response check on completion",
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-atts-csf-hash-status-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
