@@ -45,47 +45,79 @@ void svc_efs_cback_register_53620e(void *read_cback, void *write_cback);
 void svc_nus_add_group_53621c(void);
 void svc_nus_cback_register_536226(void *read_cback, void *write_cback);
 
+static __attribute__((noinline)) void g2_add_service_group(uint8_t index)
+{
+  switch (index) {
+    case 0: AttsAddGroup(&svc_ota_group_20003bb8); break;
+    case 1: AttsAddGroup(&svc_eus_group_20003b4c); break;
+    case 2: AttsAddGroup(&svc_ess_group_20003b38); break;
+    case 3: AttsAddGroup(&svc_efs_group_20003b24); break;
+    case 4: AttsAddGroup(&svc_nus_group_20003ba4); break;
+    default: break;
+  }
+}
+
 /* Stock 0x5361BC */
-void svc_ota_add_group_5361bc(void) { AttsAddGroup(&svc_ota_group_20003bb8); }
+void svc_ota_add_group_5361bc(void) { g2_add_service_group(0u); }
 
 /* Stock 0x5361C6 */
-void svc_ota_cback_register_5361c6(void *read_cback, void *write_cback) {
+static __attribute__((noinline)) void svc_ota_cback_register_5361c6_body(void *read_cback, void *write_cback) {
     svc_ota_group_20003bb8.readCback = read_cback;
     svc_ota_group_20003bb8.writeCback = write_cback;
 }
 
+void svc_ota_cback_register_5361c6(void *read_cback, void *write_cback) {
+    svc_ota_cback_register_5361c6_body(read_cback, write_cback);
+}
+
 /* Stock 0x5361D4 */
-void svc_eus_add_group_5361d4(void) { AttsAddGroup(&svc_eus_group_20003b4c); }
+void svc_eus_add_group_5361d4(void) { g2_add_service_group(1u); }
 
 /* Stock 0x5361DE */
-void svc_eus_cback_register_5361de(void *read_cback, void *write_cback) {
+static __attribute__((noinline)) void svc_eus_cback_register_5361de_body(void *read_cback, void *write_cback) {
     svc_eus_group_20003b4c.readCback = read_cback;
     svc_eus_group_20003b4c.writeCback = write_cback;
 }
 
+void svc_eus_cback_register_5361de(void *read_cback, void *write_cback) {
+    svc_eus_cback_register_5361de_body(read_cback, write_cback);
+}
+
 /* Stock 0x5361EC */
-void svc_ess_add_group_5361ec(void) { AttsAddGroup(&svc_ess_group_20003b38); }
+void svc_ess_add_group_5361ec(void) { g2_add_service_group(2u); }
 
 /* Stock 0x5361F6 */
-void svc_ess_cback_register_5361f6(void *read_cback, void *write_cback) {
+static __attribute__((noinline)) void svc_ess_cback_register_5361f6_body(void *read_cback, void *write_cback) {
     svc_ess_group_20003b38.readCback = read_cback;
     svc_ess_group_20003b38.writeCback = write_cback;
 }
 
+void svc_ess_cback_register_5361f6(void *read_cback, void *write_cback) {
+    svc_ess_cback_register_5361f6_body(read_cback, write_cback);
+}
+
 /* Stock 0x536204 */
-void svc_efs_add_group_536204(void) { AttsAddGroup(&svc_efs_group_20003b24); }
+void svc_efs_add_group_536204(void) { g2_add_service_group(3u); }
 
 /* Stock 0x53620E */
-void svc_efs_cback_register_53620e(void *read_cback, void *write_cback) {
+static __attribute__((noinline)) void svc_efs_cback_register_53620e_body(void *read_cback, void *write_cback) {
     svc_efs_group_20003b24.readCback = read_cback;
     svc_efs_group_20003b24.writeCback = write_cback;
 }
 
+void svc_efs_cback_register_53620e(void *read_cback, void *write_cback) {
+    svc_efs_cback_register_53620e_body(read_cback, write_cback);
+}
+
 /* Stock 0x53621C */
-void svc_nus_add_group_53621c(void) { AttsAddGroup(&svc_nus_group_20003ba4); }
+void svc_nus_add_group_53621c(void) { g2_add_service_group(4u); }
 
 /* Stock 0x536226 */
-void svc_nus_cback_register_536226(void *read_cback, void *write_cback) {
+static __attribute__((noinline)) void svc_nus_cback_register_536226_body(void *read_cback, void *write_cback) {
     svc_nus_group_20003ba4.readCback = read_cback;
     svc_nus_group_20003ba4.writeCback = write_cback;
+}
+
+void svc_nus_cback_register_536226(void *read_cback, void *write_cback) {
+    svc_nus_cback_register_536226_body(read_cback, write_cback);
 }

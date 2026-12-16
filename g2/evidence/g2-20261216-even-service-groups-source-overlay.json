@@ -1,0 +1,220 @@
+{
+  "schema": "g2-even-service-groups-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/C2-even-services/svc_even_groups.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "source": "g2/src/apollo-main/ble/C2-even-services/svc_even_groups.c",
+    "source_sha256": "fc7a3950965423f53d53f30158af2a0b62a9f6e1b8403207720b5aab4bc004cd",
+    "sections": [
+      {
+        "section": ".add_ota",
+        "address": "0x5361bc",
+        "bytes": 6,
+        "stock_sha256": "b951ed5c797783de0576540a568fe7045ae27582dd0b3a50de457648bb3010e5",
+        "source_sha256": "4a48d805e9fd2801aefcc36fe8eb5ad9d670c528feb33df5d3fb6827040c9882"
+      },
+      {
+        "section": ".add_eus",
+        "address": "0x5361d4",
+        "bytes": 6,
+        "stock_sha256": "b951ed5c797783de0576540a568fe7045ae27582dd0b3a50de457648bb3010e5",
+        "source_sha256": "128c8e5284bdf134d098de5817ea1665c6b4477d6ba7b1c382cb1a896c97917d"
+      },
+      {
+        "section": ".add_ess",
+        "address": "0x5361ec",
+        "bytes": 6,
+        "stock_sha256": "b951ed5c797783de0576540a568fe7045ae27582dd0b3a50de457648bb3010e5",
+        "source_sha256": "6d929306005b6423d1ee548bac03bcb01d91c035769ff58f1df87a9a3b3b308e"
+      },
+      {
+        "section": ".add_efs",
+        "address": "0x536204",
+        "bytes": 6,
+        "stock_sha256": "b951ed5c797783de0576540a568fe7045ae27582dd0b3a50de457648bb3010e5",
+        "source_sha256": "8a2471cedc592ad74749c763c0ce8afa4ec43b16c38b420bc72e431c65fad354"
+      },
+      {
+        "section": ".add_nus",
+        "address": "0x53621c",
+        "bytes": 6,
+        "stock_sha256": "b951ed5c797783de0576540a568fe7045ae27582dd0b3a50de457648bb3010e5",
+        "source_sha256": "7d2c04e8d2425be185c3cf14f6f3f11ec30f4cd4bf0d7458d7864ca85b35bc5e"
+      },
+      {
+        "section": ".cb_ota",
+        "address": "0x5361c6",
+        "bytes": 4,
+        "stock_sha256": "f2c8d2185f6120e22d8aeaf14901512f57faeae71c71ea33b6e4b4bc76a71d87",
+        "source_sha256": "e54cb22b35af0ec217341c72a28ca13732a295201b8a4a2ed32c4730e18b7bad"
+      },
+      {
+        "section": ".cb_eus",
+        "address": "0x5361de",
+        "bytes": 4,
+        "stock_sha256": "f2c8d2185f6120e22d8aeaf14901512f57faeae71c71ea33b6e4b4bc76a71d87",
+        "source_sha256": "d853fbc24a96776cbd62002644873d83ff55a166da029cf446358da8cca6cfa0"
+      },
+      {
+        "section": ".cb_ess",
+        "address": "0x5361f6",
+        "bytes": 4,
+        "stock_sha256": "f2c8d2185f6120e22d8aeaf14901512f57faeae71c71ea33b6e4b4bc76a71d87",
+        "source_sha256": "f5dca449a70e72fcf996594e8f280f4eef6e99250ffa11b0cf5de70c8f030029"
+      },
+      {
+        "section": ".cb_efs",
+        "address": "0x53620e",
+        "bytes": 4,
+        "stock_sha256": "f2c8d2185f6120e22d8aeaf14901512f57faeae71c71ea33b6e4b4bc76a71d87",
+        "source_sha256": "ad9820599a1cae245f7907a11e59b8ad1bf1209314ae5d170491f94683a4ab24"
+      },
+      {
+        "section": ".cb_nus",
+        "address": "0x536226",
+        "bytes": 4,
+        "stock_sha256": "f2c8d2185f6120e22d8aeaf14901512f57faeae71c71ea33b6e4b4bc76a71d87",
+        "source_sha256": "5cafef9b0265f80663d676cb6315ca5332f19d8ef2b5592bc67876f91f4db8c4"
+      },
+      {
+        "section": ".cbbody_ota",
+        "address": "0x55bea8",
+        "bytes": 12,
+        "stock_sha256": "f5fe7f8f6a38bc80d95689a24bdd2842744c6a9fbd2c5df1228d39d662cee87b",
+        "source_sha256": "0b59d0b64a56e0ea0b4ca99c4b16d54d7d8ecf2335a7d4414570916370b66793"
+      },
+      {
+        "section": ".cbbody_eus",
+        "address": "0x55beb4",
+        "bytes": 12,
+        "stock_sha256": "13912f157973d86661a7f8916b3734ac311f2810f9f9cbf848f03c511f25de78",
+        "source_sha256": "7e05ff237e25cb9596b9a77b76f33568c5aedf4b5bea46dd7b96d06c4a935d53"
+      },
+      {
+        "section": ".cbbody_ess",
+        "address": "0x55bec0",
+        "bytes": 12,
+        "stock_sha256": "58799e97f5125b3c662392292c3f05499f8ade8e8749aebdeb99b7d236735340",
+        "source_sha256": "2e7ca45037e349789422bd8ea65ced647e0786d285505b6ba122f9cf26736fa1"
+      },
+      {
+        "section": ".cbbody_efs",
+        "address": "0x55becc",
+        "bytes": 12,
+        "stock_sha256": "f6c110f44a2265a5e13dedd4b95619f92c4cae52777bb6fd47a662e2f84cc76b",
+        "source_sha256": "72a2b306cc33854924338cddc2f222a487258cf3c33e6d3f011c11fcb5e09115"
+      },
+      {
+        "section": ".cbbody_nus",
+        "address": "0x55bed8",
+        "bytes": 12,
+        "stock_sha256": "8a95c2a9253f7c7ceb1f03f2e8833002ba72e8192e808cd7a81d95797c2845ad",
+        "source_sha256": "32f329ac4bc73217948a1b063759d30b9019b09b945a840c7c88ae31c704b385"
+      },
+      {
+        "section": ".helper",
+        "address": "0x55bee4",
+        "bytes": 16,
+        "stock_sha256": "1cb23d879b3ed8aaa07dea867f2f70dcbf5061e0e3c217fc67cee2a9a61f34af",
+        "source_sha256": "0ede1f6a0c83bfd83b3917e35e7e3d0edad8ebbebeb4f2e4f08677d1a1091d1e"
+      },
+      {
+        "section": ".table",
+        "address": "0x55bef4",
+        "bytes": 20,
+        "stock_sha256": "ead4e8b4400b4bea28175ed7186481fcf4cf00ff53ad37dcabd2c11e0f78876e",
+        "source_sha256": "3691aac64e8b245647ca679ff1e9e346df9a4b4a944576e7cdb019e683831747"
+      }
+    ],
+    "stock_bindings": {
+      "svc_ota_group": "0x20003bb8",
+      "svc_eus_group": "0x20003b4c",
+      "svc_ess_group": "0x20003b38",
+      "svc_efs_group": "0x20003b24",
+      "svc_nus_group": "0x20003ba4",
+      "AttsAddGroup": "0x5353ae"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-Oz",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-mllvm",
+      "-enable-machine-outliner=never",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/C2-even-services/svc_even_groups.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-v9kt5o9z/even-service-groups-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-v9kt5o9z/even-service-groups-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-v9kt5o9z/even-service-groups-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-v9kt5o9z/even-service-groups-linked/source.o",
+      "--defsym=AttsAddGroup=0x5353ae",
+      "--defsym=svc_ota_group_20003bb8=0x20003bb8",
+      "--defsym=svc_eus_group_20003b4c=0x20003b4c",
+      "--defsym=svc_ess_group_20003b38=0x20003b38",
+      "--defsym=svc_efs_group_20003b24=0x20003b24",
+      "--defsym=svc_nus_group_20003ba4=0x20003ba4"
+    ]
+  },
+  "placement": "Ten C generated entry branches; five callback bodies, a shared add group helper and pointer table in the unused stock-backed tail after source-built IOM recovery. Initialized stock attribute groups remain bound at their RAM addresses.",
+  "hybrid_image": {
+    "payload_sha256": "d7057e45557293cb47fae854035014a820cec3f2613e04531a7c855efb26a64e",
+    "bundle_sha256": "caba9917f34d30d8fa3ef3cdde44ed1b9235432689699847a1f56888ade09fea",
+    "apollo_main_source_built_bytes": 22082,
+    "apollo_main_binary_pull_through_bytes": 2847444,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_group_pointers": [
+      "0x20003bb8",
+      "0x20003b4c",
+      "0x20003b38",
+      "0x20003b24",
+      "0x20003ba4"
+    ],
+    "direct_callbacks_per_group": 2,
+    "direct_state_matches_stock": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/even-service-groups-full-sources/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
