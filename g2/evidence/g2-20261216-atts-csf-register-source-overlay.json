@@ -1,0 +1,55 @@
+{
+  "schema": "g2-atts-csf-register-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source_unit": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_csf_register.c",
+  "pinned_semantics": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_csf.c",
+  "manifest": "g2/src/sources.json",
+  "manifest_sha256": "0df49fb13c8ae6c6da731527110f8f5ff069695fd0b76a2c6c8cebb5ef944f56",
+  "provider": {
+    "symbol": "AttsCsfRegister",
+    "source": "g2/src/apollo-main/ble/ble-atts/display_ble_atts_csf_register.c",
+    "source_sha256": "e26eaa633fdbef1811d206e2129e67bea3837bcb2a5fd4d59556540ba06adef4",
+    "entry_address": "0x52d4e0",
+    "entry_bytes": 4,
+    "stock_span_bytes": 8,
+    "entry_stock_sha256": "35fd5f87a5d1760d18de0d80da1d8305e8d922ef8d71e379085c77a016abe77b",
+    "entry_source_sha256": "56c3314f86a16772edd68927cddeee8d21b89c29c0b1571f72a3a4233ccd0a76",
+    "body_address": "0x52c8b4",
+    "body_bytes": 12,
+    "body_stock_sha256": "883ceecbb49628ce32e70f54e9906b41dd77fffc14e5bb3a8ffb170ec4424871",
+    "body_source_sha256": "886b67fd03f1da6d4da65facaf6f41b38136bd342b77bb4541107d3de04bdb53",
+    "stock_bindings": {
+      "audio_ble_connection_state_table": "0x20073e04"
+    }
+  },
+  "placement": "C generated 4 byte tail call at stock entry; C generated 12 byte body after source-backed status getter in unused tail of status setter",
+  "hybrid_image": {
+    "payload_sha256": "d8b56bb890ab4bcfd95992ff73a2689b3bfd61ced2f9f57aca8714d7b5e4731c",
+    "bundle_sha256": "800f4bee4ad71040b6ea1a189db0a8dc9fa4a2cc5c793b072999b5980953fa2c",
+    "apollo_main_source_built_bytes": 21784,
+    "apollo_main_binary_pull_through_bytes": 2847742,
+    "source_completeness_proven": false
+  },
+  "simulator": {
+    "direct_callback_pointers": [
+      "0x0",
+      "0x509101"
+    ],
+    "direct_state_matches_stock": true,
+    "hci_packets": 56,
+    "hci_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4906 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed, ten payloads compiled, zero failures or duplicate strong symbols; manifests unchanged",
+    "full_sources_report": "build/sources-atts-csf-register-full-20261216/report.json"
+  },
+  "limits": "Hybrid 2.2.6.10 simulator image only; no source-complete release, tag, physical device, or flashing."
+}
