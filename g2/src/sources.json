@@ -45927,6 +45927,10 @@
     [
      "void HciReadBufSizeCmd(void)\n{\n  uint8_t *pBuf;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_BUF_SIZE, HCI_LEN_READ_BUF_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
      "#if 0 /* opencfw G2: HciReadBufSizeCmd is provided by the product C source */\nvoid HciReadBufSizeCmd(void)\n{\n  uint8_t *pBuf;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_BUF_SIZE, HCI_LEN_READ_BUF_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciReadBufSizeCmd */"
+    ],
+    [
+     "void HciReadRssiCmd(uint16_t handle)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_RSSI, HCI_LEN_READ_RSSI)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: HciReadRssiCmd is provided by the product C source */\nvoid HciReadRssiCmd(uint16_t handle)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_RSSI, HCI_LEN_READ_RSSI)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciReadRssiCmd */"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

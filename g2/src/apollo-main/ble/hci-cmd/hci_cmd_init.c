@@ -322,3 +322,13 @@ void HciReadBufSizeCmd(void)
         hciCmdSend(p);
     }
 }
+
+void HciReadRssiCmd(uint16_t handle)
+{
+    uint8_t *p = hciCmdAlloc(0x1405u, 2u);
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        hciCmdSend(p);
+    }
+}

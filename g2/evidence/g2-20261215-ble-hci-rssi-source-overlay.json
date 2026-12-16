@@ -1,0 +1,134 @@
+{
+  "schema": "g2-ble-hci-rssi-source-overlay-v1",
+  "locked_release": "2.2.6.10",
+  "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+  "source_sha256": "74a1dda2bc585ce8836e21078d23829b3bddfec8289e8069ca78093bb7acd56e",
+  "providers": [
+    {
+      "symbol": "HciReadRssiCmd",
+      "source": "g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+      "source_sha256": "74a1dda2bc585ce8836e21078d23829b3bddfec8289e8069ca78093bb7acd56e",
+      "address": "0x52b63a",
+      "bytes": 28,
+      "stock_span_bytes": 42,
+      "stock_sha256": "227e630d150ee4ee2ddc06a4aa324441063f5deb2d8503e8e28dea40023c82b2",
+      "source_region_sha256": "311d6421657955efacd8a12956a132c557eb47470b1bbc7602f2e3eee38af7af",
+      "stock_bindings": {
+        "hciCmdAlloc": "0x52ae38",
+        "hciCmdSend": "0x52ae5e"
+      },
+      "compile_command": [
+        "arm-none-eabi-gcc",
+        "-mcpu=cortex-m55+nomve",
+        "-mthumb",
+        "-mfpu=fpv5-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-ffreestanding",
+        "-fwrapv",
+        "-fno-builtin",
+        "-Os",
+        "-fno-optimize-sibling-calls",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-I",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+        "-c",
+        "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ble/hci-cmd/hci_cmd_init.c",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-he_zrz31/ble-hci-rssi.o"
+      ],
+      "link_command": [
+        "arm-none-eabi-ld",
+        "-T",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-he_zrz31/ble-hci-read-rssi-linked/layout.ld",
+        "-o",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-he_zrz31/ble-hci-read-rssi-linked/provider.elf",
+        "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/.g2-watchdog-overlay-he_zrz31/ble-hci-rssi.o",
+        "--defsym=hciCmdAlloc=0x52ae38",
+        "--defsym=hciCmdSend=0x52ae5e"
+      ]
+    }
+  ],
+  "tracked_overlay_report": "build/g2-gpio-pinconfig-probe/tracked-hci-rssi/overlay-report.json",
+  "tracked_overlay_report_sha256": "9fd3643705df98ccb47762c96ec985bde8aa2d4579072710769d53f5568d0b1f",
+  "direct_simulator": {
+    "success": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-rssi-success-prior.log",
+        "sha256": "43bb631529a5354c9d5778aea7e1e22ff4cd508d6a0e669c1246a4b7d6fddee8",
+        "events_through_first_return": [
+          "('HCI_RSSI_ALLOC', 5125, 2)",
+          "('HCI_RSSI_SEND', 537362176, [52, 18])",
+          "('HCI_RSSI_RETURN', [52, 18])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-rssi-success-tracked.log",
+        "sha256": "252ae1a60874d1548a414fe025b8323c059a654618ca8506b4c7d25cd7adda12",
+        "events_through_first_return": [
+          "('HCI_RSSI_ALLOC', 5125, 2)",
+          "('HCI_RSSI_SEND', 537362176, [52, 18])",
+          "('HCI_RSSI_RETURN', [52, 18])"
+        ]
+      }
+    },
+    "null": {
+      "prior": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-rssi-null-prior.log",
+        "sha256": "b2849b27394026c83cbd428a19cf8bd7f66ad01cb93e38a9555eea82ab75ba70",
+        "events_through_first_return": [
+          "('HCI_RSSI_ALLOC', 5125, 2)",
+          "('HCI_RSSI_RETURN', [238, 238])"
+        ]
+      },
+      "tracked": {
+        "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-read-rssi-null-tracked.log",
+        "sha256": "d31b2fe8f1d8cedf315d67ff3d2d344d4b1a05173b413963f5efa96d2c11ed79",
+        "events_through_first_return": [
+          "('HCI_RSSI_ALLOC', 5125, 2)",
+          "('HCI_RSSI_RETURN', [238, 238])"
+        ]
+      }
+    }
+  },
+  "boot_simulator": {
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/hci-rssi-tracked-display-4s.log",
+    "sha256": "ae767f3e054f98b7745be863dc63242b911d0e98b4fe5a77b82d8dc09971b8fd",
+    "hci_packet_count": 56,
+    "hci_packet_order_sha256": "189d45bbbe726af363f922b74a72380bcf5f4f3a619706c54f1f45588a6a3a8c",
+    "display_frame_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_state": "0x020CE005",
+    "errors": 0
+  },
+  "binary_diff": {
+    "prior_mainapp_sha256": "2d9a2537d7a50af901ee96ce50b82bc9c6576e71d8322cf78a1dbc361e604e47",
+    "candidate_mainapp_sha256": "7925e031a93f79c9cc5204fcb81ed75c469ea85f38fa26c15ba267494e710cf5",
+    "changed_mainapp_bytes": 18,
+    "changed_only_in_crc_and_provider_body": true
+  },
+  "verification": {
+    "python_bytecode_compile": "pass",
+    "sources_check": "pass: G2 4905, R1 1449 units",
+    "g2_core_test": "pass: offline npm, expected skips 4+1+1+1",
+    "apollo_source_report": "build/sources-hci-rssi-apollo-20261215/report.json",
+    "apollo_source_report_sha256": "6a1979c659f8a0112ba2d0a3676e5a4bfe3e3ef0549a5d9f556fc09d724759e4",
+    "full_source_report": "build/sources-hci-rssi-20261215/report.json",
+    "full_source_report_sha256": "3783463f9058ebeb33a24dbb8108a5614c38932001f13b103e4cff461cf4765c",
+    "full_source_status": "pass: all 7 G2 and 3 R1 payloads compiled; no failures or duplicate strong symbols; manifests stable"
+  },
+  "ownership": {
+    "apollo_main_source_built_bytes": 17948,
+    "apollo_main_binary_pull_through_bytes": 2851578,
+    "source_completeness_proven": false
+  },
+  "limits": [
+    "Fourteen trailing stock bytes in the RSSI function span remain present and unreachable through its entry.",
+    "The image remains hybrid; no G1 completion or release tag.",
+    "No physical device was used."
+  ]
+}
