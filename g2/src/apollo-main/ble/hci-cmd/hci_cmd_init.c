@@ -362,3 +362,34 @@ void HciWriteAuthPayloadTimeout(uint16_t handle, uint16_t timeout)
         hciCmdSend(p);
     }
 }
+
+void HciLeAddDeviceToResolvingListCmd(uint8_t peer_type, const uint8_t *address,
+                                     const uint8_t *peer_irk, const uint8_t *local_irk)
+{
+    uint8_t *p = hciCmdAlloc(0x2027u, 39u);
+    if (p != 0) {
+        p[3] = peer_type;
+        BdaToBstream(p + 4u, address);
+        memcpy(p + 10u, peer_irk, 16u);
+        memcpy(p + 26u, local_irk, 16u);
+        hciCmdSend(p);
+    }
+}
+
+void HciLeRemoveDeviceFromResolvingList(uint8_t peer_type, const uint8_t *address)
+{
+    uint8_t *p = hciCmdAlloc(0x2028u, 7u);
+    if (p != 0) {
+        p[3] = peer_type;
+        BdaToBstream(p + 4u, address);
+        hciCmdSend(p);
+    }
+}
+
+void HciLeClearResolvingList(void)
+{
+    uint8_t *p = hciCmdAlloc(0x2029u, 0u);
+    if (p != 0) {
+        hciCmdSend(p);
+    }
+}
