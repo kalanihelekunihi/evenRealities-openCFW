@@ -45915,6 +45915,18 @@
     [
      "void HciLeSetScanRespDataCmd(uint8_t len, uint8_t *pData)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_RESP_DATA, HCI_LEN_LE_SET_SCAN_RESP_DATA)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, len);\n    memcpy(p, pData, len);\n    p += len;\n    memset(p, 0, (HCI_SCAN_DATA_LEN - len));\n    hciCmdSend(pBuf);\n  }\n}",
      "#if 0 /* opencfw G2: keep - HciLeSetScanRespDataCmd is provided by the product/hand copy, not this pinned body */\nvoid HciLeSetScanRespDataCmd(uint8_t len, uint8_t *pData)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_SET_SCAN_RESP_DATA, HCI_LEN_LE_SET_SCAN_RESP_DATA)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT8_TO_BSTREAM(p, len);\n    memcpy(p, pData, len);\n    p += len;\n    memset(p, 0, (HCI_SCAN_DATA_LEN - len));\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end of excluded HciLeSetScanRespDataCmd */"
+    ],
+    [
+     "void HciLeStartEncryptionCmd(uint16_t handle, uint8_t *pRand, uint16_t diversifier, uint8_t *pKey)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_START_ENCRYPTION, HCI_LEN_LE_START_ENCRYPTION)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    memcpy(p, pRand, HCI_RAND_LEN);\n    p += HCI_RAND_LEN;\n    UINT16_TO_BSTREAM(p, diversifier);\n    memcpy(p, pKey, HCI_KEY_LEN);\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: HciLeStartEncryptionCmd is provided by the product C source */\nvoid HciLeStartEncryptionCmd(uint16_t handle, uint8_t *pRand, uint16_t diversifier, uint8_t *pKey)\n{\n  uint8_t *pBuf;\n  uint8_t *p;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_LE_START_ENCRYPTION, HCI_LEN_LE_START_ENCRYPTION)) != NULL)\n  {\n    p = pBuf + HCI_CMD_HDR_LEN;\n    UINT16_TO_BSTREAM(p, handle);\n    memcpy(p, pRand, HCI_RAND_LEN);\n    p += HCI_RAND_LEN;\n    UINT16_TO_BSTREAM(p, diversifier);\n    memcpy(p, pKey, HCI_KEY_LEN);\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciLeStartEncryptionCmd */"
+    ],
+    [
+     "void HciReadBdAddrCmd(void)\n{\n  uint8_t *pBuf;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_BD_ADDR, HCI_LEN_READ_BD_ADDR)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: HciReadBdAddrCmd is provided by the product C source */\nvoid HciReadBdAddrCmd(void)\n{\n  uint8_t *pBuf;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_BD_ADDR, HCI_LEN_READ_BD_ADDR)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciReadBdAddrCmd */"
+    ],
+    [
+     "void HciReadBufSizeCmd(void)\n{\n  uint8_t *pBuf;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_BUF_SIZE, HCI_LEN_READ_BUF_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}",
+     "#if 0 /* opencfw G2: HciReadBufSizeCmd is provided by the product C source */\nvoid HciReadBufSizeCmd(void)\n{\n  uint8_t *pBuf;\n\n  if ((pBuf = hciCmdAlloc(HCI_OPCODE_READ_BUF_SIZE, HCI_LEN_READ_BUF_SIZE)) != NULL)\n  {\n    hciCmdSend(pBuf);\n  }\n}\n#endif /* opencfw G2: end excluded HciReadBufSizeCmd */"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"

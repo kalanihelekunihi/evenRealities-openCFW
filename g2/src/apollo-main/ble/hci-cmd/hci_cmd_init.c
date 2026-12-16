@@ -291,3 +291,34 @@ void HciLeSetScanRespDataCmd(uint8_t len, const uint8_t *data)
         hciCmdSend(p);
     }
 }
+
+void HciLeStartEncryptionCmd(uint16_t handle, const uint8_t *rand,
+                             uint16_t diversifier, const uint8_t *key)
+{
+    uint8_t *p = hciCmdAlloc(0x2019u, 28u);
+    if (p != 0) {
+        p[3] = (uint8_t)handle;
+        p[4] = (uint8_t)(handle >> 8);
+        memcpy(p + 5u, rand, 8u);
+        p[13] = (uint8_t)diversifier;
+        p[14] = (uint8_t)(diversifier >> 8);
+        memcpy(p + 15u, key, 16u);
+        hciCmdSend(p);
+    }
+}
+
+void HciReadBdAddrCmd(void)
+{
+    uint8_t *p = hciCmdAlloc(0x1009u, 0u);
+    if (p != 0) {
+        hciCmdSend(p);
+    }
+}
+
+void HciReadBufSizeCmd(void)
+{
+    uint8_t *p = hciCmdAlloc(0x1001u, 0u);
+    if (p != 0) {
+        hciCmdSend(p);
+    }
+}
