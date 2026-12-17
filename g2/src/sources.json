@@ -17858,6 +17858,14 @@
    "origin": "g2/components/audio/uart_thread_source_candidate/terminal_ui_action_notification_exit_5e5442.c"
   },
   {
+   "source": "g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_session_list_close_5ed748.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "split from terminal_ui_action_notification_exit_5e5442.c for stock 2.2.6.10 action 0x5ed748"
+  },
+  {
    "source": "g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_query_notification_activate_5e66d8.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

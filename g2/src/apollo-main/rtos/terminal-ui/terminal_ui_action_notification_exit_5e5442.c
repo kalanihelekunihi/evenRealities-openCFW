@@ -35,11 +35,4 @@ int32_t audio_terminal_ui_action_5e5442(uint32_t old_state,
     return 0;
 }
 
-int32_t audio_terminal_ui_action_5ed748(uint32_t old_state,
-                                         uint32_t event_payload) {
-    (void)old_state;
-    (void)event_payload;
-    audio_terminal_ui_stop_service_a_5eceb2();
-    return audio_terminal_ui_action_5e5442(0x0bu, event_payload);
-}
 #endif /* !2.3.0.24 */

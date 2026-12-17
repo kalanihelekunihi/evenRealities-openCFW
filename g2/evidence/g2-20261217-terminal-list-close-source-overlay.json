@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-list-close/overlay-report.json",
+  "tracked_payload_sha256": "03e9ad78ecb947b9e6731bbedeb169ffc90103764b7e7fb7ce5df3fcb449cede",
+  "tracked_bundle_sha256": "4c57a3b706d2b90e32fe88c95bc5369a6a4075e98e94836bff70a8e53d301428",
+  "provider": {
+    "symbol": "audio_terminal_ui_action_5ed748",
+    "source": "g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_session_list_close_5ed748.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "fda2101bd34c47ffe96e3fb828f1cd83b9efa07990635c800f14dbd683d3cab9",
+    "stock_entry": "0x5ed748",
+    "stock_span_bytes": 16,
+    "provider_bytes": 16,
+    "provider_sha256": "2e191c75d7b4a1cdd67622c319d021a65eeab707bf6358a687ef60696396b320",
+    "stock_bindings": {
+      "audio_terminal_ui_stop_service_a_5eceb2": "0x5eceb2",
+      "audio_terminal_ui_action_5e5442": "0x5e5442"
+    },
+    "builder_flag": "--with-terminal-list-close"
+  },
+  "image_diff_from_previous": "Two changed mainapp bytes at offsets 0x1b5748 and 0x1b5756, both inside the 16-byte stock function span.",
+  "source_note": "The close action is a separate manifest-owned unit. The earlier same-unit candidate let Clang optimize away the required (11, 0) call arguments and passed the event payload. The split GCC -O1 provider preserves the stock stop-then-action call sequence and zero payload.",
+  "direct_simulator_comparison": {
+    "case": "close",
+    "result": "Stock, scratch C, and tracked C call stop then action(11, 0), with matching recorded RAM and zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-close/{stock,fixed,tracked}-close.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-close/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-close/full-sources/report.json",
+    "full_sources_build": "passed; every G2 and R1 payload unit compiled, with zero known failures and zero duplicate strong symbols",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal and payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
