@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-session-focus/overlay-report.json",
+  "tracked_payload_sha256": "bc984b5f0ee27c1ed3efc7774b1307d22ec594905501bad3372c3bdca7becfee",
+  "tracked_bundle_sha256": "9ffb53e98ff4577eb55a527b4da0618f434807c14ae5228f0d26a6850ac13eaa",
+  "image_diff_from_previous": "16 changed mainapp bytes confined to the 48-byte session focus span (offsets 0x1b4bea-0x1b4bf9).",
+  "source_note": "Manifest-owned C interprets the input as signed 16 bit, ignores values below -1, and sends a one based focus value through the existing terminal wrapper. Focused cases inject an identical call recorder into stock and C images; tracked boot uses the unmodified wrapper.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "neg2": "no call",
+      "neg1": "one call with focus 0",
+      "zero": "one call with focus 1",
+      "nine": "one call with focus 10",
+      "truncneg": "one call with focus 0",
+      "trunczero": "one call with focus 1"
+    },
+    "result": "Stock, scratch C, and tracked C call count and focused argument agree in all six cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-focus/{stock,c,tracked}-{neg2,neg1,zero,nine,truncneg,trunczero}.log",
+    "callee_stubs": "The list-focus wrapper records each call count and focus argument in RAM, identically in compared images."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-focus/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal session and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_focus_5ecbea",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_focus_5ecbea.c",
+    "source_sha256": "3da4036b4f63c8a4fa9d76d74cc6d499a8581aa94ba9d97e75d5d3005f93de39",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ecbea",
+    "stock_span_bytes": 48,
+    "provider_bytes": 16,
+    "provider_sha256": "36ad3e5efa8e3ab80bdb3a146355c93359de12131d86170005a5e3c83c8865b2",
+    "stock_bindings": {
+      "audio_terminal_list_focus_5e5490": "0x5e5490"
+    },
+    "builder_flag": "--with-terminal-session-focus"
+  }
+}
