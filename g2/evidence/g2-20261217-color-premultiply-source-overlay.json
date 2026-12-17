@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "audio_uart_ambiq_color_premultiply_4b15b4",
+    "source": "g2/src/apollo-main/graphics/ambiq-buffer-handlers/color_premultiply.c",
+    "source_sha256": "f253d771c3da5e51d20bbc9fbeed63562d37b0137c39b7e3565ac9ed3741491e",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x4b15b4",
+    "stock_span_bytes": 82,
+    "provider_bytes": 50,
+    "provider_sha256": "8c7c3010dd54bed59eb52e5a325087abea3a288c10489e60adda72f5a461a009",
+    "builder_flag": "--with-color-premultiply"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-color-premultiply/overlay-report.json",
+  "tracked_payload_sha256": "f0ff3c0a22b05a88eff4a3b9c142b5098b56096f6a4592200ee934cc44d3eecc",
+  "tracked_bundle_sha256": "48c74d71cfe86e59c36049aa8a36f6f139ff148c957224db859ed9417b2f25e6",
+  "image_diff_from_previous": "49 changed bytes confined to the first 50 bytes of the 82-byte color-premultiply span. The final 32 stock bytes remain unmodified after the provider return. Tracked and scratch images are byte identical.",
+  "source_note": "The premultiplication function compiles from its single manifest-owned C unit with no external bindings. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "zero",
+      "zero alpha with white RGB",
+      "full alpha",
+      "half alpha mixed channels",
+      "low alpha",
+      "127 alpha with white RGB"
+    ],
+    "result": "Stock, scratch C, and tracked C return matching premultiplied colors with zero simulator errors in all six cases.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/color-premultiply-{stock,scratch,tracked}-{0,1,2,3,4,5}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/color-premultiply-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
