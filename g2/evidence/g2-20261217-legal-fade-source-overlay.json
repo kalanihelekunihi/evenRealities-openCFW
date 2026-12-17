@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-legal-fade/overlay-report.json",
+  "tracked_payload_sha256": "9f01b4408f242996348dbece71e9855cb58a084012deebd5332639e64332d487",
+  "tracked_bundle_sha256": "7ef6d72981ac6430472137ead48e10d3453559626508897b63c94a967f600465",
+  "image_diff_from_previous": "Six changed bytes confined to the 12-byte stock callback span. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The stock 2.2.6.10 callback compiles from its single manifest-owned C unit and binds to stock display audio reset 0x441488. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "object 0x20074080, alpha 0x1234ABCD"
+    ],
+    "result": "Stock, scratch C, and tracked C call the audio display reset service with the same object, truncated alpha 0xCD, and selector zero. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-legal-fade/{stock,scratch,tracked}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-legal-fade/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_legal_regulatory_fade_callback_58c12c",
+    "source": "g2/src/apollo-main/drivers/display/legal-regulatory/legal_regulatory_fade_helpers.c",
+    "source_sha256": "fdd62af0fe2008f30dabaccba1a72e03aa00e5101b26c8089b6fbafcbd6ad849",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x58c12c",
+    "stock_span_bytes": 12,
+    "provider_bytes": 8,
+    "provider_sha256": "0fe9f7c4b07d5e19571e7598552e61e91c23b33f69f9721f6a61ae6892ab0afe",
+    "builder_flag": "--with-legal-fade"
+  }
+}
