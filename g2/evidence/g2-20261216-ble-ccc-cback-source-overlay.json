@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "bleCccCback",
+  "stock_entry": "0x4b7532",
+  "stock_span_bytes": 88,
+  "source": "g2/src/apollo-main/ble/app-ble-startup/app_ble_startup.c",
+  "source_sha256": "e5e4fa8f0860d17cd79cdb280f564f8399ac4cc18af8e945dea32224d904b833",
+  "source_manifest_profile": "g2-apollo-main-2",
+  "provider_bytes": 78,
+  "builder_flag": "--with-ble-ccc-cback",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ble-ccc-cback/overlay-report.json",
+  "provider_sha256": "d21b0cf8be60ff742d158a7facaaa6fb67dc4e0c1076c80ec59a95f00b76dd5a",
+  "tracked_image_diff_from_previous": "75 changed bytes within the 78-byte BLE CCC callback provider; no other mainapp bytes changed",
+  "source_note": "Existing reconstructed G2 C is compiled directly at -Oz. The section is aligned to the halfword stock entry, then a guarded Thumb NOP before the final literal preserves PC-relative data access. The full source build report includes the strong bleCccCback definition. Scratch and tracked linked provider bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "cases": ["zero handle", "active bonded connection", "missing pairing record", "inactive connection", "message allocation failure"],
+    "result": "Stock, scratch C, and tracked C match call order, call arguments, and all 10 output message bytes in all five cases.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ble-ccc-cback/{stock,source,tracked}-{no_handle,active,no_record,inactive,no_msg}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-ccc-cback-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for the identical source tree and manifests during the preceding handler milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-upd-msg-handler-full-sources/report.json",
+    "source_unit_in_full_build": true,
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values still match the build report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other BLE and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
