@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "display_driver_set_brightness_46c984",
+  "stock_entry": "0x46c984",
+  "stock_span_bytes": 38,
+  "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_position_setters.c",
+  "source_sha256": "70e11103829d6b3b2d6f4b3250e557a76c770709904aa1a64ebfae3615c5fc49",
+  "source_manifest_profile": "g2-apollo-main-1",
+  "provider_bytes": 38,
+  "builder_flag": "--with-display-brightness",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-display-brightness/overlay-report.json",
+  "provider_sha256": "4c382282e06f33a8fd9a2c0f98feda1a3fa79f58c718188c1716508eb6423990",
+  "tracked_image_diff_from_previous": "13 changed bytes inside the 38-byte setter; no other mainapp bytes changed",
+  "source_note": "The existing C helper is inlined into the stock setter entry. The compiler's local pointer literal is removed and the two-byte load is relocated to the unchanged stock constant pool at 0x46cab4, which contains RAM address 0x2000064c. Executable instructions remain C compiled. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "cases": ["zero brightness", "0x12345678 brightness", "maximum unsigned brightness"],
+    "result": "Stock, scratch C, and tracked C match the prepare and submit call sequence, four register arguments to submit, and stored brightness cell in all three cases. The two stack arguments are confirmed as 0x240 and 0x120 by linked instruction review.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-display-brightness/{stock,source,tracked}-{zero,mid,max}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-brightness-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for all G2 and R1 payloads with no compile failures or duplicate strong symbols; both manifests stable; changed source unit compiled and defines both display setters",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-brightness-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other display and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

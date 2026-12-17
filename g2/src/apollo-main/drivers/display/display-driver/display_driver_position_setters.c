@@ -8,7 +8,7 @@ extern void display_driver_prepare_update_47381e(void);
 extern void display_driver_submit_window_474066(uint32_t,uint32_t,uint32_t,
                                                 uint32_t,uint32_t,uint32_t);
 
-static uint32_t submit_full_window(void) {
+static __attribute__((always_inline)) inline uint32_t submit_full_window(void) {
     display_driver_prepare_update_47381e();
     display_driver_submit_window_474066(0u,0u,0u,0u,0x240u,0x120u);
     return 0u;

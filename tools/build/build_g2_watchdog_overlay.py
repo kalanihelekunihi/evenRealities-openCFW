@@ -1698,6 +1698,9 @@ BLE_DELAYED_START = ("bleDelayedStartCback", "bleDelayedStartCback", 0x4B758A, 6
 BLE_DM_CBACK = ("bleDmCback", "bleDmCback", 0x4B748C, 100, 80)
 BLE_ATT_CBACK = ("bleAttCback", "bleAttCback", 0x4B74F0, 66, 64)
 BLE_CCC_CBACK = ("bleCccCback", "bleCccCback", 0x4B7532, 88, 78)
+DISPLAY_BRIGHTNESS_SOURCE = "g2/src/apollo-main/drivers/display/display-driver/display_driver_position_setters.c"
+DISPLAY_BRIGHTNESS = ("display_driver_set_brightness", "display_driver_set_brightness_46c984", 0x46C984, 38)
+DISPLAY_PROFILE = ("display_driver_set_profile", "display_driver_set_profile_46c9aa", 0x46C9AA, 38)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1979,7 +1982,9 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_delayed_start: bool = False,
           with_ble_dm_cback: bool = False,
           with_ble_att_cback: bool = False,
-          with_ble_ccc_cback: bool = False) -> None:
+          with_ble_ccc_cback: bool = False,
+          with_display_brightness: bool = False,
+          with_display_profile: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2514,6 +2519,10 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE ATT callback overlay requires the preceding DM callback overlay")
     if with_ble_ccc_cback and not with_ble_att_cback:
         raise ValueError("BLE CCC callback overlay requires the preceding ATT callback overlay")
+    if with_display_brightness and not with_ble_ccc_cback:
+        raise ValueError("Display brightness overlay requires the preceding CCC callback overlay")
+    if with_display_profile and not with_display_brightness:
+        raise ValueError("Display profile overlay requires the preceding brightness overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17581,6 +17590,150 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "compile_command": compile_command, "link_command": link_command,
             }
+        display_profile_receipt = None
+        if with_display_profile:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DISPLAY_BRIGHTNESS_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Display profile source ownership changed")
+            link_dir = stage / "display-profile-linked"
+            link_dir.mkdir()
+            source = ROOT / DISPLAY_BRIGHTNESS_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size = DISPLAY_PROFILE
+            aligned_obj = link_dir / "source-align2.o"
+            subprocess.run(["arm-none-eabi-objcopy", "--set-section-alignment",
+                            f".text.{symbol}=2", str(obj), str(aligned_obj)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"display_driver_prepare_update_47381e": 0x47381F,
+                        "display_driver_submit_window_474066": 0x474067,
+                        "audio_settings_display_profile_cell": 0x20000648}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(aligned_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            raw_body = body_path.read_bytes()
+            if (len(raw_body) != stock_size + 6 or raw_body[2:4] != bytes.fromhex("0949") or
+                    raw_body[stock_size:stock_size + 2] != bytes.fromhex("00bf") or
+                    raw_body[stock_size + 2:] != bytes.fromhex("48060020")):
+                raise ValueError(f"{name} linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            pool_offset = WRAPPER_SIZE + 0x46CAB8 - LOAD_ADDRESS
+            if stock[pool_offset:pool_offset + 4] != bytes.fromhex("48060020"):
+                raise ValueError("Display profile stock constant pool changed")
+            body = raw_body[:2] + bytes.fromhex("4249") + raw_body[4:stock_size]
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "display-profile-provider.bin").write_bytes(body)
+            display_profile_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": DISPLAY_BRIGHTNESS_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
+        display_brightness_receipt = None
+        if with_display_brightness:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DISPLAY_BRIGHTNESS_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Display brightness source ownership changed")
+            link_dir = stage / "display-brightness-linked"
+            link_dir.mkdir()
+            source = ROOT / DISPLAY_BRIGHTNESS_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size = DISPLAY_BRIGHTNESS
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"display_driver_prepare_update_47381e": 0x47381F,
+                        "display_driver_submit_window_474066": 0x474067,
+                        "audio_settings_display_brightness_cell": 0x2000064C}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            raw_body = body_path.read_bytes()
+            if (len(raw_body) != stock_size + 6 or raw_body[2:4] != bytes.fromhex("0949") or
+                    raw_body[stock_size:stock_size + 2] != bytes.fromhex("00bf") or
+                    raw_body[stock_size + 2:] != bytes.fromhex("4c060020")):
+                raise ValueError(f"{name} linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            pool_offset = WRAPPER_SIZE + 0x46CAB4 - LOAD_ADDRESS
+            if stock[pool_offset:pool_offset + 4] != bytes.fromhex("4c060020"):
+                raise ValueError("Display brightness stock constant pool changed")
+            body = raw_body[:2] + bytes.fromhex("4b49") + raw_body[4:stock_size]
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "display-brightness-provider.bin").write_bytes(body)
+            display_brightness_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": DISPLAY_BRIGHTNESS_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         ble_ccc_cback_receipt = None
         if with_ble_ccc_cback:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -18830,6 +18983,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ble_dm_cback_provider": ble_dm_cback_receipt,
             "ble_att_cback_provider": ble_att_cback_receipt,
             "ble_ccc_cback_provider": ble_ccc_cback_receipt,
+            "display_brightness_provider": display_brightness_receipt,
+            "display_profile_provider": display_profile_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -19380,6 +19535,10 @@ if __name__ == "__main__":
                         help="also replace BLE ATT event callback from reconstructed G2 C")
     parser.add_argument("--with-ble-ccc-cback", action="store_true",
                         help="also replace BLE CCC event callback from reconstructed G2 C")
+    parser.add_argument("--with-display-brightness", action="store_true",
+                        help="also replace display brightness setter from reconstructed G2 C")
+    parser.add_argument("--with-display-profile", action="store_true",
+                        help="also replace display profile setter from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -19511,4 +19670,5 @@ if __name__ == "__main__":
           args.with_dm_conn_2_hci_handler, args.with_dm_conn_write_auth_to_cmpl,
           args.with_dm_conn_ccb_init, args.with_app_slave_variants,
           args.with_ble_delayed_start, args.with_ble_dm_cback,
-          args.with_ble_att_cback, args.with_ble_ccc_cback)
+          args.with_ble_att_cback, args.with_ble_ccc_cback,
+          args.with_display_brightness, args.with_display_profile)
