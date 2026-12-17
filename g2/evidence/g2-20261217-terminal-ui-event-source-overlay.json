@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-ui-event/overlay-report.json",
+  "tracked_payload_sha256": "0d1e92e2bc9ddcbd8c68aee70c914f50278454a4d6aecd564b29084d18729387",
+  "tracked_bundle_sha256": "f7befc7536bd8105d0148d2b05154e4fd07cc85428cff825514a57ea38625975",
+  "image_diff_from_previous": "Six changed bytes confined to the 12-byte stock terminal notify wrapper span. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The stock 2.2.6.10 terminal UI notify wrapper compiles from its single manifest-owned C unit and binds to the stock protobuf encoder at 0x5CEFFA. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "state 0x1234ABCD, session 0x55667788, overlay 0x1234EF01"
+    ],
+    "result": "Stock, scratch C, and tracked C pass state 0xCD, session 0x55667788, and overlay 0x01 to the encoder. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-ui-event/{stock,scratch,tracked}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-ui-event/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The protobuf encoder and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_ui_event_5e5484",
+    "source": "g2/src/apollo-main/drivers/display/terminal-display/terminal_display_state_notify_5ceffa.c",
+    "source_sha256": "63ba1c2fe21050c66da692d39e87ab13336bedeebdf1db7d442e77b97a2e5306",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5e5484",
+    "stock_span_bytes": 12,
+    "provider_bytes": 8,
+    "provider_sha256": "5640f3929a9cb973f571b1fa775f1a87f2951e8baa72c7b4116f32662e3f8278",
+    "builder_flag": "--with-terminal-ui-event"
+  }
+}
