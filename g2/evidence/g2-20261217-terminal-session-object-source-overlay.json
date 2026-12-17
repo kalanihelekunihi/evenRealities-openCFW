@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-session-object/overlay-report.json",
+  "tracked_payload_sha256": "216c4f9b24807334a655d7c07ce855d38ec02dae3ba4021b1a53f3809061bd2d",
+  "tracked_bundle_sha256": "184d6fe571a5871a5a8b2b371108605053acd3a2a631aead3b0326cd76dabb57",
+  "image_diff_from_previous": "44 changed mainapp bytes confined to the 54-byte session object lookup span (offsets 0x1b4b52-0x1b4b86).",
+  "source_note": "Manifest-owned C returns the special selected object for index -1, validates other signed 16-bit indices through the source-built validity and count functions, and reads the selected row from stock UI state. Clang -Os emits a 54-byte body without a literal pool alignment fault; focused images use the same synthetic session and UI state.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "neg1": "0x11223344",
+      "zero": "0x12345678",
+      "nine": "0xabcdef12",
+      "ten": "0x0",
+      "trunczero": "0x12345678",
+      "truncneg": "0x11223344"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all six cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-object/{stock,cos,tracked}-{neg1,zero,nine,ten,trunczero,truncneg}.log",
+    "callee_stubs": "Session count uses a synthetic active record with count 10. UI state special object and rows 0 and 9 contain distinct sentinels in both compared images."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-object/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal session and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_object_5ecb52",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_select_5ecc1a.c",
+    "source_sha256": "e8aae4f2de4aad64484f428525917d8648bc093b220c4fb8ca2e9e77a3ea4eca",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ecb52",
+    "stock_span_bytes": 54,
+    "provider_bytes": 54,
+    "provider_sha256": "f67e397fa9fed682a3856792fb45b3e2bec5f03d17479d93a02307414ece3ead",
+    "stock_bindings": {
+      "audio_terminal_session_valid_5eca64": "0x5eca64",
+      "audio_terminal_ui_state_base": "0x2006e0d0"
+    },
+    "builder_flag": "--with-terminal-session-object",
+    "compile_optimization": "-Os"
+  }
+}
