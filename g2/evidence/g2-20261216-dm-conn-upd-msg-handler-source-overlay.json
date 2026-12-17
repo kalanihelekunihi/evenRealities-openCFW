@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "dmConnUpdMsgHandler",
+  "stock_entry": "0x4b6a16",
+  "stock_span_bytes": 34,
+  "source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 30,
+  "builder_flag": "--with-dm-conn-upd-msg-handler",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-dm-conn-upd-msg-handler/overlay-report.json",
+  "provider_sha256": "8e32b7db88b243db9972d00c40fd3ed3382a059533471173387602055d284238",
+  "tracked_image_diff_from_previous": "27 changed bytes inside the update message handler provider; no other mainapp bytes changed",
+  "source_note": "The maintained local-vendor Cordio unit is already in the consolidated manifest. Scratch and tracked linked provider bytes match. The baseline already source-builds dmConnSmActNone and dmConnUpdActNone, so those no-op actions were not overlaid. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "missing_connection": "stock, scratch C, and tracked C return without update dispatch",
+    "idle_connection": "stock, scratch C, and tracked C return without update dispatch",
+    "first_connection": "stock, scratch C, and tracked C dispatch CCB 0x200712a4 and message 0x20073000",
+    "second_connection": "stock, scratch C, and tracked C dispatch CCB 0x200712d4 and message 0x20073000",
+    "downstream_handler_note": "Direct probes return from the existing update state machine to observe the message handler in isolation. Boot regression runs unmodified handlers.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/dm-upd-msg/{stock,source,tracked}-{missing,idle,connected,second}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-upd-msg-handler-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-upd-msg-handler-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other DM functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
