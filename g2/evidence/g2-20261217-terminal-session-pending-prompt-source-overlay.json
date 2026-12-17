@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-pending-prompt/overlay-report.json",
+  "tracked_payload_sha256": "29300a4bf1bbb16d3ee484e8be8e30b2222402fa0402da5e8e9badabde83fae1",
+  "tracked_bundle_sha256": "204b43bd3853cb55342e48649ea7364a3557e153db5092a2b5003acd4f2d8a55",
+  "image_diff_from_previous": "92 changed mainapp bytes confined to the 100-byte pending prompt span (offsets 0x1b4e4c-0x1b4eac). The provider occupies 97 bytes; the final three stock bytes remain outside its control flow.",
+  "source_note": "Manifest-owned C stops the service, hides the session root, prepares processing, updates the pending prompt widgets when present, and marks the UI state pending. Clang -Oz linked C and its empty string occupy 97 bytes of the 100-byte stock span.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "all",
+      "null-icon",
+      "null-title",
+      "null-label",
+      "null-hint",
+      "null-message"
+    ],
+    "result": "Stock, scratch C, and tracked C call arguments and final UI state agree in all six cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-pending-prompt/{stock,c,tracked}-{all,null-icon,null-title,null-label,null-hint,null-message}.log",
+    "call_order": "Stock and scratch C both call stop, hide, prepare, icon, image, text, text for the all-present case.",
+    "callee_stubs": "Stock callees stubbed identically to record widget arguments and final pending flag."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-pending-prompt/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Stop-service and other terminal session/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_pending_prompt_5ece4c",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_pending_prompt_5ece4c.c",
+    "source_sha256": "3e858594a138c246dde6fbd4d965d3d1ba33d4209002b3256f1b442ff2ffc2f4",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ece4c",
+    "stock_span_bytes": 100,
+    "provider_bytes": 97,
+    "provider_sha256": "98645a3a387a83de0ce3183c9ca3f48004a551b53ba7ffd7ac0373daf0d6414b",
+    "stock_bindings": {
+      "audio_terminal_ui_stop_service_a_5eceb2": "0x5eceb2",
+      "audio_terminal_session_root_hide_5ed1d6": "0x5ed1d6",
+      "audio_terminal_processing_prepare_5ea30c": "0x5ea30c",
+      "audio_uart_page_43dfa4": "0x43dfa4",
+      "audio_terminal_image_set_5e47fe": "0x5e47fe",
+      "audio_uart_page_49942e": "0x49942e",
+      "audio_terminal_ui_state_base": "0x2006e0d0",
+      "audio_terminal_asset_7733a8": "0x7733a8"
+    },
+    "builder_flag": "--with-terminal-session-pending-prompt"
+  }
+}
