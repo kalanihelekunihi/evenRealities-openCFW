@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-registry/overlay-report.json",
+  "tracked_payload_sha256": "0d15b8cc31d96038f097acdbeace2fdbee016bcca9e04ba65268d7bef620825a",
+  "tracked_bundle_sha256": "61f74d2c3df3a176b67580726554d983a37d383eeddc65166837e9b3f0903845",
+  "provider": {
+    "symbol": "audio_uart_registry_callback_5eeec4",
+    "source": "g2/src/apollo-main/system/log/tracepoint-registry/tracepoint_registry_5eeec4.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "d61f26ccc0e4ddd326afb7c85a821864aa14491ea86d8214e3b4b23c5726b386",
+    "stock_entry": "0x5eeec4",
+    "stock_code_bytes": 230,
+    "overlaid_span_bytes": 248,
+    "provider_bytes": 248,
+    "provider_sha256": "3cf9912fb3e171753c20dcf16e3095e0eafd4730b72a8f8512a71f3fbcca0127",
+    "role_body_matches_previous_provider": true,
+    "stock_bindings": {
+      "audio_uart_device_role_get": "0x45a568",
+      "audio_log_flags": "0x43d0ce",
+      "audio_log_extended": "0x43d574",
+      "compressed_log_output": "0x43ce9e",
+      "audio_tracepoint_handle_ble_data_5ee8bc": "0x5ee8bc",
+      "audio_tracepoint_handle_slave_file_list_5eeb98": "0x5eeb98",
+      "audio_ring_pb_tx_ble_475b14": "0x475b14"
+    },
+    "stock_strings": {
+      "module": {
+        "address": "0x78c764",
+        "bytes": 11,
+        "sha256": "093567184d345db281bc9644e38d36d1111fc2d899239addf7ed16f3a28239aa"
+      },
+      "path": {
+        "address": "0x6f6efc",
+        "bytes": 76,
+        "sha256": "224900d30fab8b9a85c8a355538149491d21c10cb143859c1c2e6906c0ff35ae"
+      },
+      "function": {
+        "address": "0x7502ac",
+        "bytes": 39,
+        "sha256": "005c4e5079bd57560e15c049a23bead19346314a784b673dd840709a1777e3aa"
+      },
+      "event_message": {
+        "address": "0x74595c",
+        "bytes": 43,
+        "sha256": "ba32896f83f6394c9f162733279ea219b75b4881e4594bc6bec0b2369941a3b0"
+      },
+      "event_short": {
+        "address": "0x724ce0",
+        "bytes": 55,
+        "sha256": "11dcccc222068299e7812fa0f719fece29c15f27ce7550b044a2742a4cae0501"
+      },
+      "delete_message": {
+        "address": "0x724d18",
+        "bytes": 53,
+        "sha256": "b04f5c40bcb7fedef4ca46035f7f300c44b101591ba52a9fee5d3cca319f5b34"
+      },
+      "delete_short": {
+        "address": "0x707608",
+        "bytes": 65,
+        "sha256": "e051bf29f0b3ed3f8d88fcdc954449a5dd0c53c1e4526faf731d6f3fac22b8d5"
+      }
+    },
+    "builder_flag": "--with-tracepoint-registry"
+  },
+  "image_diff_from_previous": "240 changed mainapp bytes at offsets 0x1b6ec4-0x1b6fba, within 0x5eeec4-0x5eefbc. The original callback code ends at 0x5eefaa; the final 16 bytes replace adjacent literal-pool words at 0x5eefac-0x5eefbc. The only PC-relative reader of those words was in the previously replaced slave C handler.",
+  "literal_pool_ownership": {
+    "stock_words": [
+      "0x20074ae4",
+      "0x7107e4",
+      "0x78ec2c",
+      "0x72f5d4"
+    ],
+    "stock_pool_start": "0x5eefac",
+    "overlaid_bytes": 16,
+    "pc_relative_reader": "0x5eed04 loads 0x5eefac; this instruction is inside the preceding slave file list provider span",
+    "bounded_disassembly_check": "pool 0x5eefac 0x5eefbc stock words ['0x20074ae4', '0x7107e4', '0x78ec2c', '0x72f5d4'] sole PC-relative reader [('0x5eed04', '0x5eefac')]"
+  },
+  "source_note": "Combined stable audio_log_flags reads for bits 1 and 4 into mask 5 in two log paths. The same source file owns the previously overlaid role helper; the linked role body matches that provider.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "ble",
+      "slave",
+      "forward",
+      "forward-null",
+      "forward-zero",
+      "unknown",
+      "ble-flags1",
+      "ble-flags2",
+      "ble-flags4",
+      "forward-flags1",
+      "forward-flags2",
+      "forward-flags4"
+    ],
+    "result": "Stock, scratch C, and tracked image have identical dispatch and forwarding call order, return and arguments, and compact/extended logging branches in twelve cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-registry/{stock,c,tracked}-{case}[-flags{1,2,4}].log"
+  },
+  "slave_literal_pool_regression": {
+    "cases": [
+      "null",
+      "zero-length",
+      "decode-fail",
+      "ignored",
+      "unready",
+      "merge-empty",
+      "merge-one",
+      "merge-cap",
+      "send-fail",
+      "high-byte-ready"
+    ],
+    "result": "The previously overlaid slave file list handler retains identical call order, return, merged reply fields, and ready word after the registry overlay in ten cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-registry/slave-regression-{case}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-registry/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-registry/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

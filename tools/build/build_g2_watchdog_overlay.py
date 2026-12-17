@@ -2012,6 +2012,29 @@ TRACEPOINT_SLAVE_FILE_LIST_STOCK_STRINGS = {
     "send_ok_message": (".rodata.send_ok_message", 0x72f740),
     "send_ok_short": (".rodata.send_ok_short", 0x710864),
 }
+TRACEPOINT_REGISTRY_SOURCE = "g2/src/apollo-main/system/log/tracepoint-registry/tracepoint_registry_5eeec4.c"
+TRACEPOINT_REGISTRY = ("audio_uart_registry_callback_5eeec4", 0x5EEEC4, 248, 248)
+TRACEPOINT_REGISTRY_CODE_BYTES = 230
+TRACEPOINT_REGISTRY_POOL_START = 0x5EEFAC
+TRACEPOINT_REGISTRY_POOL_WORDS = (0x20074AE4, 0x7107E4, 0x78EC2C, 0x72F5D4)
+TRACEPOINT_REGISTRY_BINDINGS = {
+    "audio_uart_device_role_get": 0x45a568,
+    "audio_log_flags": 0x43d0ce,
+    "audio_log_extended": 0x43d574,
+    "compressed_log_output": 0x43ce9e,
+    "audio_tracepoint_handle_ble_data_5ee8bc": 0x5ee8bc,
+    "audio_tracepoint_handle_slave_file_list_5eeb98": 0x5eeb98,
+    "audio_ring_pb_tx_ble_475b14": 0x475b14,
+}
+TRACEPOINT_REGISTRY_STOCK_STRINGS = {
+    "module": (".rodata.module", 0x78c764),
+    "path": (".rodata.path", 0x6f6efc),
+    "function": (".rodata.function", 0x7502ac),
+    "event_message": (".rodata.event_message", 0x74595c),
+    "event_short": (".rodata.event_short", 0x724ce0),
+    "delete_message": (".rodata.delete_message", 0x724d18),
+    "delete_short": (".rodata.delete_short", 0x707608),
+}
 TRACEPOINT_REQUEST_FILE_NAME_STOCK_STRINGS = {
     "module": (".rodata.module", 0x78c764),
     "path": (".rodata.path", 0x6f6efc),
@@ -2912,7 +2935,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_tracepoint_request_file_name: bool = False,
           with_tracepoint_delete_all_handler: bool = False,
           with_tracepoint_ble_data: bool = False,
-          with_tracepoint_slave_file_list: bool = False) -> None:
+          with_tracepoint_slave_file_list: bool = False,
+          with_tracepoint_registry: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3659,6 +3683,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Tracepoint BLE data handler requires the preceding delete-all handler overlay")
     if with_tracepoint_slave_file_list and not with_tracepoint_ble_data:
         raise ValueError("Tracepoint slave file list requires the preceding BLE data handler overlay")
+    if with_tracepoint_registry and not with_tracepoint_slave_file_list:
+        raise ValueError("Tracepoint registry callback requires the preceding slave file list overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -23506,6 +23532,104 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        tracepoint_registry_receipt = None
+        if with_tracepoint_registry:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TRACEPOINT_REGISTRY_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Tracepoint registry callback source ownership changed")
+            link_dir = stage / "tracepoint-registry-linked"
+            link_dir.mkdir()
+            source = ROOT / TRACEPOINT_REGISTRY_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TRACEPOINT_REGISTRY
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS { .role 0x5edadc : "
+                              "{ *(.text.audio_tracepoint_role_char_5edadc) }\n"
+                              f".provider 0x{address:x} : {{ *(.text.{name}) }}\n"
+                              + "".join(f".rodata_{key} 0x{value:x} : "
+                                        f"{{ *({section}) }}\n"
+                                        for key, (section, value) in TRACEPOINT_REGISTRY_STOCK_STRINGS.items())
+                              + "/DISCARD/ : { *(*) } }\n")
+            bindings = dict(TRACEPOINT_REGISTRY_BINDINGS)
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            string_receipts = {}
+            for key, (_, string_address) in TRACEPOINT_REGISTRY_STOCK_STRINGS.items():
+                string_path = link_dir / f"{key}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".rodata_{key}={string_path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                value = string_path.read_bytes()
+                string_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+                if stock[string_offset:string_offset + len(value)] != value:
+                    raise ValueError(f"Tracepoint registry callback stock string changed: {key}")
+                string_receipts[key] = {"address": hex(string_address),
+                                        "bytes": len(value), "sha256": digest(value)}
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            role_path = link_dir / "role.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".role={role_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            role = role_path.read_bytes()
+            role_offset = WRAPPER_SIZE + 0x5EDADC - LOAD_ADDRESS
+            if len(role) != 18 or image[role_offset:role_offset + len(role)] != role:
+                raise ValueError("Tracepoint registry role helper differs from preceding C provider")
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Tracepoint registry callback linked layout changed")
+            if tracepoint_slave_file_list_receipt is None:
+                raise ValueError("Tracepoint registry requires the C slave file list provider")
+            pool_offset = WRAPPER_SIZE + TRACEPOINT_REGISTRY_POOL_START - LOAD_ADDRESS
+            pool_bytes = struct.pack("<4I", *TRACEPOINT_REGISTRY_POOL_WORDS)
+            if stock[pool_offset:pool_offset + len(pool_bytes)] != pool_bytes:
+                raise ValueError("Tracepoint registry adjacent stock literal pool changed")
+            if address + TRACEPOINT_REGISTRY_CODE_BYTES != TRACEPOINT_REGISTRY_POOL_START - 2:
+                raise ValueError("Tracepoint registry code and literal-pool boundary changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "tracepoint-registry-provider.bin").write_bytes(body)
+            tracepoint_registry_receipt = {
+                "symbol": name, "source": TRACEPOINT_REGISTRY_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_strings": string_receipts,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "role_body_matches_previous_provider": True,
+                "stock_code_bytes": TRACEPOINT_REGISTRY_CODE_BYTES,
+                "adjacent_stock_literal_pool_overlaid_bytes": stock_size - TRACEPOINT_REGISTRY_CODE_BYTES - 2,
+                "adjacent_pool_start": hex(TRACEPOINT_REGISTRY_POOL_START),
+                "adjacent_pool_stock_words": [hex(value) for value in TRACEPOINT_REGISTRY_POOL_WORDS],
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -27285,6 +27409,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "tracepoint_delete_all_handler_provider": tracepoint_delete_all_handler_receipt,
             "tracepoint_ble_data_provider": tracepoint_ble_data_receipt,
             "tracepoint_slave_file_list_provider": tracepoint_slave_file_list_receipt,
+            "tracepoint_registry_provider": tracepoint_registry_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -28047,6 +28172,8 @@ if __name__ == "__main__":
                         help="also replace tracepoint BLE data handler from reconstructed G2 C")
     parser.add_argument("--with-tracepoint-slave-file-list", action="store_true",
                         help="also replace tracepoint slave file list handler from reconstructed G2 C")
+    parser.add_argument("--with-tracepoint-registry", action="store_true",
+                        help="also replace tracepoint registry callback from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -28229,4 +28356,5 @@ if __name__ == "__main__":
           args.with_tracepoint_request_file_name,
           args.with_tracepoint_delete_all_handler,
           args.with_tracepoint_ble_data,
-          args.with_tracepoint_slave_file_list)
+          args.with_tracepoint_slave_file_list,
+          args.with_tracepoint_registry)

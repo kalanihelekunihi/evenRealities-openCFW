@@ -36,8 +36,7 @@ uint32_t audio_uart_registry_callback_5eeec4(uint32_t event,
         audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 548u, 0x21eu),
                            event_message, event, length,
                            audio_tracepoint_role_char_5edadc(), fourth);
-    if ((audio_log_flags() & 1u) != 0u ||
-        (audio_log_flags() & 4u) != 0u)
+    if ((audio_log_flags() & 5u) != 0u)
         (void)compressed_log_output(0x10c00000u, event_short, event_short,
                                     event, length,
                                     audio_tracepoint_role_char_5edadc());
@@ -53,8 +52,7 @@ uint32_t audio_uart_registry_callback_5eeec4(uint32_t event,
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 560u, 0x22au),
                                delete_message, length, result);
-        if ((audio_log_flags() & 1u) != 0u ||
-            (audio_log_flags() & 4u) != 0u)
+        if ((audio_log_flags() & 5u) != 0u)
             (void)compressed_log_output(0x10800000u, delete_short,
                                         delete_short, length, result);
         return result;
