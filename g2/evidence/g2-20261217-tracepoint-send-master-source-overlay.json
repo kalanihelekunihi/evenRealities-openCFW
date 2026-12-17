@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-send-master/overlay-report.json",
+  "tracked_payload_sha256": "9745ca5eccf4b2b8ba18f50b38e5d58965f527127b5f7bb66dada8a41d26e913",
+  "tracked_bundle_sha256": "c5fea9b84783573a7bae4e1e611e7d18e68f2e3f83b414b64a685aaa1e48e034",
+  "provider": {
+    "symbol": "audio_tracepoint_send_to_master_5ee066",
+    "source": "g2/src/apollo-main/system/log/tracepoint-send/tracepoint_send_reply_5edfd8_5ee066.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "5729daa8ec2d85c5b35c1c38ff5c56a2591b07bedd52f337718995201f8bac5a",
+    "stock_entry": "0x5ee066",
+    "stock_span_bytes": 164,
+    "provider_bytes": 158,
+    "provider_sha256": "f7303023066ceda460d224eced6e6da411647c127288f642f39aa78da7afa65c",
+    "stock_ram_buffer": "0x2037b6c0",
+    "builder_flag": "--with-tracepoint-send-master"
+  },
+  "image_diff_from_previous": "150 changed mainapp bytes at offsets 0x1b6066-0x1b6103, all inside the 164-byte stock function span.",
+  "source_note": "The shared manifest-owned phone/master send C compiled with Clang -Oz to a 156-byte peer-send body. A two-byte entry branch places it at a four-byte-aligned address for its PC-relative literals. Six trailing stock bytes remain unreachable after the C return. Eight linked log strings match stock bytes.",
+  "direct_simulator_comparison": {
+    "cases": ["success", "fail"],
+    "result": "Stock, scratch C, and tracked C have the same encoder and peer-transport calls, transport argument values, return, and output state. The private stack address used for the length pointer differs; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-send/{stock,c,tracked}-master-{case}.log",
+    "callee_stubs": "Identical encoder, peer transport, and zero-log-flags stubs exercise success and failure."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-send/tracked-master-6s.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed on the unchanged source tree since phone-send milestone: G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-send/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Eight stock log strings, six trailing bytes in this slot, and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
