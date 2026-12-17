@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-session-valid/overlay-report.json",
+  "tracked_payload_sha256": "4e784bfd1803873ee99f827338fe44f1afb670ab189a993b14abe99982e81eb2",
+  "tracked_bundle_sha256": "0f476a4ecd991c3e9a384db56a612a0351ac10c23f9de65e55bb7eec630ef146",
+  "image_diff_from_previous": "21 changed mainapp bytes confined to the 32-byte session validity span (offsets 0x1b4a67-0x1b4a7b).",
+  "source_note": "Manifest-owned C interprets the requested index as signed 16 bit and compares it with the source-built session count. Focused stock and C images use the same synthetic active-session pointer and a count of 10; tracked boot uses unmodified callee state.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "neg1": "0x0",
+      "zero": "0x1",
+      "nine": "0x1",
+      "ten": "0x0",
+      "trunczero": "0x1",
+      "truncneg": "0x0"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all six cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-valid/{stock,c,tracked}-{neg1,zero,nine,ten,trunczero,truncneg}.log",
+    "callee_stubs": "The session-count function uses a synthetic active-session record with count 10 in each compared image."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-valid/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal session and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_valid_5eca64",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_select_5ecc1a.c",
+    "source_sha256": "e8aae4f2de4aad64484f428525917d8648bc093b220c4fb8ca2e9e77a3ea4eca",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5eca64",
+    "stock_span_bytes": 32,
+    "provider_bytes": 24,
+    "provider_sha256": "80a361f36e68c914430c11312284829ac10ad38f8dfd71ec6e05eda53a5cd7fa",
+    "stock_bindings": {
+      "audio_terminal_session_count_5eca48": "0x5eca48"
+    },
+    "builder_flag": "--with-terminal-session-valid"
+  }
+}
