@@ -38,7 +38,7 @@ void audio_tracepoint_delete_file_5ee488(uint8_t magic,const char *name)
         audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 360u, 0x162u),request,
                            magic,(uint8_t)audio_tracepoint_role_char_5edadc(),
                            name ? name : null_text);
-    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+    if (audio_log_flags() & 5u)
         (void)compressed_log_output(0x0cc00000u,request_short,request_short,
                                     magic,(uint8_t)audio_tracepoint_role_char_5edadc(),
                                     name ? name : null_text);
@@ -47,7 +47,7 @@ void audio_tracepoint_delete_file_5ee488(uint8_t magic,const char *name)
             if (audio_log_flags() & 2u)
                 audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 367u, 0x169u),mapped,
                                    resolved,sequence);
-            if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            if (audio_log_flags() & 5u)
                 (void)compressed_log_output(0x10800000u,mapped_short,mapped_short,
                                             resolved,sequence);
             audio_tracepoint_storage_lock_47e088();
@@ -55,7 +55,7 @@ void audio_tracepoint_delete_file_5ee488(uint8_t magic,const char *name)
             if (audio_log_flags() & 2u)
                 audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 370u, 0x16cu),deleted,
                                    resolved,failed);
-            if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            if (audio_log_flags() & 5u)
                 (void)compressed_log_output(0x0c800000u,deleted_short,deleted_short,
                                             resolved,failed);
         }
@@ -63,7 +63,7 @@ void audio_tracepoint_delete_file_5ee488(uint8_t magic,const char *name)
         if (audio_log_flags() & 2u)
             audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 373u, 0x16fu),invalid,
                                name ? name : null_text);
-        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        if (audio_log_flags() & 5u)
             (void)compressed_log_output(0x08400000u,invalid_short,invalid_short,
                                         name ? name : null_text);
     }

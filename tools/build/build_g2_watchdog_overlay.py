@@ -1885,6 +1885,35 @@ TRACEPOINT_DELETE_ALL_FILES_BINDINGS = {
     "audio_log_extended": 0x43d574,
     "compressed_log_output": 0x43ce9e,
 }
+TRACEPOINT_DELETE_FILE_SOURCE = "g2/src/apollo-main/system/log/tracepoint-delete/tracepoint_delete_file_5ee488.c"
+TRACEPOINT_DELETE_FILE = ("audio_tracepoint_delete_file_5ee488", 0x5EE488, 448, 420)
+TRACEPOINT_DELETE_FILE_BINDINGS = {
+    "audio_log_flags": 0x43d0ce,
+    "audio_log_extended": 0x43d574,
+    "compressed_log_output": 0x43ce9e,
+    "audio_tracepoint_role_char_5edadc": 0x5edadc,
+    "audio_tracepoint_validate_file_name_5ede30": 0x5ede30,
+    "audio_tracepoint_resolve_file_path_5eddf6": 0x5eddf6,
+    "audio_tracepoint_storage_lock_47e088": 0x47e088,
+    "audio_tracepoint_storage_unlink_47498c": 0x47498c,
+    "audio_tracepoint_make_result_message_5ee10a": 0x5ee10a,
+    "audio_tracepoint_reply_result_5ee134": 0x5ee134,
+    "audio_tracepoint_reply_buffer": 0x2037bbc8,
+}
+TRACEPOINT_DELETE_FILE_STOCK_STRINGS = {
+    "module": (".rodata.module", 0x78c764),
+    "path": (".rodata.path", 0x6f6efc),
+    "function": (".rodata.function", 0x766db0),
+    "null_text": (".rodata.null_text", 0x78ec2c),
+    "request": (".rodata.request", 0x72f5d4),
+    "request_short": (".rodata.request_short", 0x710824),
+    "mapped": (".rodata.mapped", 0x750194),
+    "mapped_short": (".rodata.mapped_short", 0x72f608),
+    "deleted": (".rodata.deleted", 0x75bdfc),
+    "deleted_short": (".rodata.deleted_short", 0x73a214),
+    "invalid": (".rodata.invalid", 0x7501bc),
+    "invalid_short": (".rodata.invalid_short", 0x72f63c),
+}
 TRACEPOINT_DELETE_ALL_FILES_STOCK_STRINGS = {
     "directory": (".rodata.directory", 0x78ec14),
     "module": (".rodata.module", 0x78c764),
@@ -2749,7 +2778,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_tracepoint_scan: bool = False,
           with_tracepoint_result_message: bool = False,
           with_tracepoint_reply_result: bool = False,
-          with_tracepoint_delete_all_files: bool = False) -> None:
+          with_tracepoint_delete_all_files: bool = False,
+          with_tracepoint_delete_file: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3486,6 +3516,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Tracepoint reply routing requires the preceding result constructor overlay")
     if with_tracepoint_delete_all_files and not with_tracepoint_reply_result:
         raise ValueError("Tracepoint delete-all requires the preceding reply routing overlay")
+    if with_tracepoint_delete_file and not with_tracepoint_delete_all_files:
+        raise ValueError("Tracepoint delete-file requires the preceding delete-all overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -22940,6 +22972,82 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        tracepoint_delete_file_receipt = None
+        if with_tracepoint_delete_file:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TRACEPOINT_DELETE_FILE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Tracepoint delete-file source ownership changed")
+            link_dir = stage / "tracepoint-delete-file-linked"
+            link_dir.mkdir()
+            source = ROOT / TRACEPOINT_DELETE_FILE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TRACEPOINT_DELETE_FILE
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{name}) }}\n"
+                              + "".join(f".rodata_{key} 0x{value:x} : "
+                                        f"{{ *({section}) }}\n"
+                                        for key, (section, value) in TRACEPOINT_DELETE_FILE_STOCK_STRINGS.items())
+                              + "/DISCARD/ : { *(*) } }\n")
+            bindings = dict(TRACEPOINT_DELETE_FILE_BINDINGS)
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            string_receipts = {}
+            for key, (_, string_address) in TRACEPOINT_DELETE_FILE_STOCK_STRINGS.items():
+                string_path = link_dir / f"{key}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".rodata_{key}={string_path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                value = string_path.read_bytes()
+                string_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+                if stock[string_offset:string_offset + len(value)] != value:
+                    raise ValueError(f"Tracepoint delete-file stock string changed: {key}")
+                string_receipts[key] = {"address": hex(string_address),
+                                        "bytes": len(value), "sha256": digest(value)}
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Tracepoint delete-file linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "tracepoint-delete-file-provider.bin").write_bytes(body)
+            tracepoint_delete_file_receipt = {
+                "symbol": name, "source": TRACEPOINT_DELETE_FILE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_strings": string_receipts,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -26714,6 +26822,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "tracepoint_result_message_provider": tracepoint_result_message_receipt,
             "tracepoint_reply_result_provider": tracepoint_reply_result_receipt,
             "tracepoint_delete_all_files_provider": tracepoint_delete_all_files_receipt,
+            "tracepoint_delete_file_provider": tracepoint_delete_file_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -27466,6 +27575,8 @@ if __name__ == "__main__":
                         help="also replace tracepoint reply routing from reconstructed G2 C")
     parser.add_argument("--with-tracepoint-delete-all-files", action="store_true",
                         help="also replace tracepoint delete-all helper from reconstructed G2 C")
+    parser.add_argument("--with-tracepoint-delete-file", action="store_true",
+                        help="also replace tracepoint delete-file handler from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -27644,4 +27755,4 @@ if __name__ == "__main__":
           args.with_tracepoint_encode, args.with_tracepoint_send_phone,
           args.with_tracepoint_send_master, args.with_tracepoint_scan,
           args.with_tracepoint_result_message, args.with_tracepoint_reply_result,
-          args.with_tracepoint_delete_all_files)
+          args.with_tracepoint_delete_all_files, args.with_tracepoint_delete_file)

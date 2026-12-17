@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-delete-file/overlay-report.json",
+  "tracked_payload_sha256": "96e173e96c41e9bd966503ac1fcfe5910f72062d7511a6215703ee1b6b0842d5",
+  "tracked_bundle_sha256": "9d382d574bb15c57f5b9ead2cf935a9c88dcc4e5bcc0853097fef49c47255255",
+  "provider": {
+    "symbol": "audio_tracepoint_delete_file_5ee488",
+    "source": "g2/src/apollo-main/system/log/tracepoint-delete/tracepoint_delete_file_5ee488.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "7cd87d4ac592c7fb3b7708a424767a554f5e795e95ac78dd24a487badfd4d298",
+    "stock_entry": "0x5ee488",
+    "stock_code_span_bytes": 448,
+    "provider_bytes": 420,
+    "provider_sha256": "f0df44d0f6506b921b2bf7971805e2486bd3151095b4f31a6fca1d086dc60aa9",
+    "stock_bindings": {
+      "audio_log_flags": "0x43d0ce",
+      "audio_log_extended": "0x43d574",
+      "compressed_log_output": "0x43ce9e",
+      "audio_tracepoint_role_char_5edadc": "0x5edadc",
+      "audio_tracepoint_validate_file_name_5ede30": "0x5ede30",
+      "audio_tracepoint_resolve_file_path_5eddf6": "0x5eddf6",
+      "audio_tracepoint_storage_lock_47e088": "0x47e088",
+      "audio_tracepoint_storage_unlink_47498c": "0x47498c",
+      "audio_tracepoint_make_result_message_5ee10a": "0x5ee10a",
+      "audio_tracepoint_reply_result_5ee134": "0x5ee134",
+      "audio_tracepoint_reply_buffer": "0x2037bbc8"
+    },
+    "stock_strings": {
+      "module": {
+        "address": "0x78c764",
+        "bytes": 11,
+        "sha256": "093567184d345db281bc9644e38d36d1111fc2d899239addf7ed16f3a28239aa"
+      },
+      "path": {
+        "address": "0x6f6efc",
+        "bytes": 76,
+        "sha256": "224900d30fab8b9a85c8a355538149491d21c10cb143859c1c2e6906c0ff35ae"
+      },
+      "function": {
+        "address": "0x766db0",
+        "bytes": 30,
+        "sha256": "92200327c17e0307daff10d30d214d040a3210cc69cc187cb1425d53047d646f"
+      },
+      "null_text": {
+        "address": "0x78ec2c",
+        "bytes": 5,
+        "sha256": "97cccb1b1197f11c6edbb0d93975220592ef8faf618c8770a131e4f7dfe567cc"
+      },
+      "request": {
+        "address": "0x72f5d4",
+        "bytes": 51,
+        "sha256": "fe1297e46fa4f3a36f6775a93ce8178bfde7ead45ba7fffadfc76b6bdc981286"
+      },
+      "request_short": {
+        "address": "0x710824",
+        "bytes": 63,
+        "sha256": "ee3573d90fa43b22004027be84694e1106b9b0df29c3507bb7f485a5f671344d"
+      },
+      "mapped": {
+        "address": "0x750194",
+        "bytes": 40,
+        "sha256": "5fa95a0bcd08644cae5aef3b3d46a09011fbc89230bda839f99b8c68206c8e59"
+      },
+      "mapped_short": {
+        "address": "0x72f608",
+        "bytes": 52,
+        "sha256": "4690d57e465924c983b90e87e39e2983af83899bdca9805619e0345b9e2849f4"
+      },
+      "deleted": {
+        "address": "0x75bdfc",
+        "bytes": 36,
+        "sha256": "61877d80336c1d95fddaccf6366c2fa65ae75cab00211d0c8e7c97b39b92f8f0"
+      },
+      "deleted_short": {
+        "address": "0x73a214",
+        "bytes": 48,
+        "sha256": "d9022602db74cffd69854eb7c6bdf0f0ab4d197e6a9c007256d218d128ebb571"
+      },
+      "invalid": {
+        "address": "0x7501bc",
+        "bytes": 40,
+        "sha256": "6a702bf48008559e92748e233ee80672a9921ba9c6d81dbda41eff7008f40bdb"
+      },
+      "invalid_short": {
+        "address": "0x72f63c",
+        "bytes": 52,
+        "sha256": "b9a519893c27e0cae870fb8456139c52eaa99fbd47c64bebff96a59f175bd97d"
+      }
+    },
+    "builder_flag": "--with-tracepoint-delete-file"
+  },
+  "image_diff_from_previous": "404 changed mainapp bytes at offsets 0x1b6488-0x1b662b, all inside the 448-byte stock code span 0x5ee488-0x5ee648. Remaining stock tail bytes are unreachable behind the C return; following stock literals stay intact.",
+  "source_note": "Combined stable audio_log_flags reads for bits 1 and 4 into a read of mask 5 in four log paths. The getter only loads a global byte. Clang -Oz fits a 420-byte body before the stock literal pool.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "invalid null name, flags 0, 1, 2, 4",
+      "resolve failure, flags 0",
+      "successful delete, flags 0, 1, 2",
+      "failed delete, flags 0, 1, 2"
+    ],
+    "result": "Stock, scratch C, and tracked image have identical call order, result-message fields, reply pointer, unlink path marker, and logging branches in all eleven cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-delete-file/{stock,c,tracked}-{case}[-flags{1,2,4}].log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-delete-file/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-delete-file/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
