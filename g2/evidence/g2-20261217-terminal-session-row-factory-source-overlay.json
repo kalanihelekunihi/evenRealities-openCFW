@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-session-row-factory/overlay-report.json",
+  "tracked_payload_sha256": "f7b98931b5365050e9e3455c2bdb0f84a28941dfa2fdd3a0adabc8c5011ef3d3",
+  "tracked_bundle_sha256": "ad16b647cef7b50907e93b8b4ba6c0fe081bd014b21a60e5e30e3036c9a21e4c",
+  "image_diff_from_previous": "201 changed mainapp bytes confined to the 322-byte session row factory span (offsets 0x1b4d06-0x1b4e47).",
+  "source_note": "Manifest-owned C constructs the session row and configures its styles, icon, and labels. License-free GCC -O1 produces a 320-byte C body linked at the next 4-byte aligned address, reached by a 2-byte entry branch within the 322-byte stock span. This is explicit hybrid linkage glue, not source completeness.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "session",
+      "style",
+      "query",
+      "trunc"
+    ],
+    "result": "Stock, scratch C, and tracked C match all 32 callee calls and recorded outputs in each of four cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-row-factory/{stock,c,tracked}-{session,style,query,trunc}.log",
+    "callee_stubs": "Stock function callees stubbed identically to record call order, icon arguments, and row/label outputs."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-row-factory/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Pending prompt and other terminal session/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_row_factory_5ecd06",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_row_factory_5ecd06.c",
+    "source_sha256": "9a901b65c38a8e60579be805391590ef45e43890bf87a94bbd73c90534122860",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ecd06",
+    "stock_span_bytes": 322,
+    "provider_bytes": 322,
+    "c_body_bytes": 320,
+    "entry_branch_bytes": 2,
+    "provider_sha256": "228e0f9069bd1591c08712a4165864d504be90600d94680264c65c56eebd113b",
+    "stock_bindings": {
+      "audio_uart_page_43de82": "0x43de82",
+      "audio_uart_page_43f4c0": "0x43f4c0",
+      "audio_uart_page_48ba78": "0x48ba78",
+      "audio_uart_page_48ba92": "0x48ba92",
+      "audio_uart_page_43dfa4": "0x43dfa4",
+      "audio_uart_page_44129e": "0x44129e",
+      "lv_obj_set_style_border_width": "0x44131c",
+      "audio_uart_page_44132a": "0x44132a",
+      "audio_uart_page_44104c": "0x44104c",
+      "audio_uart_page_4412ec": "0x4412ec",
+      "audio_uart_page_44130c": "0x44130c",
+      "lv_obj_set_style_radius": "0x44146a",
+      "lv_obj_set_style_pad_top": "0x44120e",
+      "lv_obj_set_style_pad_bottom": "0x44121c",
+      "lv_obj_set_style_pad_left": "0x44122a",
+      "lv_obj_set_style_pad_right": "0x441238",
+      "audio_uart_page_441254": "0x441254",
+      "audio_terminal_voice_anim_create_597e90": "0x597e90",
+      "audio_terminal_session_row_icon_5eccc2": "0x5eccc2",
+      "audio_uart_page_44127e": "0x44127e",
+      "audio_uart_page_4413ce": "0x4413ce",
+      "audio_uart_page_499416": "0x499416",
+      "audio_uart_page_49942e": "0x49942e",
+      "audio_uart_page_441180": "0x441180",
+      "audio_uart_page_4411aa": "0x4411aa",
+      "audio_uart_page_layout_499678": "0x499678",
+      "audio_uart_page_44140e": "0x44140e",
+      "audio_uart_page_44143e": "0x44143e",
+      "audio_uart_page_44145a": "0x44145a",
+      "audio_uart_ring_secondary_head_cell": "0x200746dc"
+    },
+    "builder_flag": "--with-terminal-session-row-factory"
+  }
+}

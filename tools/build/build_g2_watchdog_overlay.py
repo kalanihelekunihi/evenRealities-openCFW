@@ -1838,6 +1838,40 @@ TERMINAL_SESSION_ROW_TEXT_SOURCE = "g2/src/apollo-main/app/terminal-session/term
 TERMINAL_SESSION_ROW_TEXT = ("audio_terminal_session_row_text_5ecc74", 0x5ECC74, 78, 72)
 TERMINAL_SESSION_ROW_ICON_SOURCE = "g2/src/apollo-main/app/terminal-session/terminal_session_row_icon_5eccc2.c"
 TERMINAL_SESSION_ROW_ICON = ("audio_terminal_session_row_icon_5eccc2", 0x5ECCC2, 66, 66)
+TERMINAL_SESSION_ROW_FACTORY_SOURCE = "g2/src/apollo-main/app/terminal-session/terminal_session_row_factory_5ecd06.c"
+TERMINAL_SESSION_ROW_FACTORY = ("audio_terminal_session_row_factory_5ecd06", 0x5ECD06, 322, 322)
+TERMINAL_SESSION_ROW_FACTORY_BINDINGS = {
+    "audio_uart_page_43de82": 0X43DE82,
+    "audio_uart_page_43f4c0": 0X43F4C0,
+    "audio_uart_page_48ba78": 0X48BA78,
+    "audio_uart_page_48ba92": 0X48BA92,
+    "audio_uart_page_43dfa4": 0X43DFA4,
+    "audio_uart_page_44129e": 0X44129E,
+    "lv_obj_set_style_border_width": 0X44131C,
+    "audio_uart_page_44132a": 0X44132A,
+    "audio_uart_page_44104c": 0X44104C,
+    "audio_uart_page_4412ec": 0X4412EC,
+    "audio_uart_page_44130c": 0X44130C,
+    "lv_obj_set_style_radius": 0X44146A,
+    "lv_obj_set_style_pad_top": 0X44120E,
+    "lv_obj_set_style_pad_bottom": 0X44121C,
+    "lv_obj_set_style_pad_left": 0X44122A,
+    "lv_obj_set_style_pad_right": 0X441238,
+    "audio_uart_page_441254": 0X441254,
+    "audio_terminal_voice_anim_create_597e90": 0X597E90,
+    "audio_terminal_session_row_icon_5eccc2": 0X5ECCC2,
+    "audio_uart_page_44127e": 0X44127E,
+    "audio_uart_page_4413ce": 0X4413CE,
+    "audio_uart_page_499416": 0X499416,
+    "audio_uart_page_49942e": 0X49942E,
+    "audio_uart_page_441180": 0X441180,
+    "audio_uart_page_4411aa": 0X4411AA,
+    "audio_uart_page_layout_499678": 0X499678,
+    "audio_uart_page_44140e": 0X44140E,
+    "audio_uart_page_44143e": 0X44143E,
+    "audio_uart_page_44145a": 0X44145A,
+    "audio_uart_ring_secondary_head_cell": 0X200746DC,
+}
 TERMINAL_QUERY_LEAVE_BROWSING_SOURCE = "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c"
 TERMINAL_QUERY_LEAVE_BROWSING = ("terminal_ui_query_leave_browsing_5e4d7c", 0x5E4D7C, 92, 78)
 TERMINAL_QUERY_ENTER_BROWSING_SOURCE = "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c"
@@ -2219,7 +2253,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_session_focus: bool = False,
           with_terminal_session_select: bool = False,
           with_terminal_session_row_text: bool = False,
-          with_terminal_session_row_icon: bool = False) -> None:
+          with_terminal_session_row_icon: bool = False,
+          with_terminal_session_row_factory: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2896,6 +2931,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Terminal session row text requires the preceding selection overlay")
     if with_terminal_session_row_icon and not with_terminal_session_row_text:
         raise ValueError("Terminal session row icon requires the preceding row text overlay")
+    if with_terminal_session_row_factory and not with_terminal_session_row_icon:
+        raise ValueError("Terminal session row factory requires the preceding row icon overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -20113,6 +20150,71 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        terminal_session_row_factory_receipt = None
+        if with_terminal_session_row_factory:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TERMINAL_SESSION_ROW_FACTORY_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Terminal session row factory source ownership changed")
+            link_dir = stage / "terminal-session-row-factory-linked"
+            link_dir.mkdir()
+            source = ROOT / TERMINAL_SESSION_ROW_FACTORY_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            gcc_flags = [flag for flag in flags if flag not in
+                         ("--target=arm-none-eabi", "-mcpu=cortex-m55+nomve",
+                          "-Wno-nonportable-include-path")]
+            compile_command = ["arm-none-eabi-gcc", *gcc_flags, "-mcpu=cortex-m55",
+                               "-O1", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TERMINAL_SESSION_ROW_FACTORY
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .entry 0x{address:x} : {{ SHORT(0xe7ff) }} "
+                              f".provider 0x{address + 2:x} : {{ *(.text.{name}) }} "
+                              f"/DISCARD/ : {{ *(*) }} }}\n")
+            linked = link_dir / "provider.elf"
+            bindings = dict(TERMINAL_SESSION_ROW_FACTORY_BINDINGS)
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "-O", "binary",
+                            str(linked), str(body_path)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Terminal session row factory linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "terminal-session-row-factory-provider.bin").write_bytes(body)
+            terminal_session_row_factory_receipt = {
+                "symbol": name, "source": TERMINAL_SESSION_ROW_FACTORY_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "entry_branch_bytes": 2,
+                "c_body_bytes": len(body) - 2,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -23857,6 +23959,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "terminal_session_select_provider": terminal_session_select_receipt,
             "terminal_session_row_text_provider": terminal_session_row_text_receipt,
             "terminal_session_row_icon_provider": terminal_session_row_icon_receipt,
+            "terminal_session_row_factory_provider": terminal_session_row_factory_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -24549,6 +24652,8 @@ if __name__ == "__main__":
                         help="also replace terminal session row text from reconstructed G2 C")
     parser.add_argument("--with-terminal-session-row-icon", action="store_true",
                         help="also replace terminal session row icon from reconstructed G2 C")
+    parser.add_argument("--with-terminal-session-row-factory", action="store_true",
+                        help="also replace terminal session row factory from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -24712,4 +24817,4 @@ if __name__ == "__main__":
           args.with_terminal_session_valid, args.with_terminal_session_object,
           args.with_terminal_session_apply, args.with_terminal_session_focus,
           args.with_terminal_session_select, args.with_terminal_session_row_text,
-          args.with_terminal_session_row_icon)
+          args.with_terminal_session_row_icon, args.with_terminal_session_row_factory)
