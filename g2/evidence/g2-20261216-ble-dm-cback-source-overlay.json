@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "bleDmCback",
+  "stock_entry": "0x4b748c",
+  "stock_span_bytes": 100,
+  "source": "g2/src/apollo-main/ble/app-ble-startup/app_ble_startup.c",
+  "source_sha256": "e5e4fa8f0860d17cd79cdb280f564f8399ac4cc18af8e945dea32224d904b833",
+  "source_manifest_profile": "g2-apollo-main-2",
+  "provider_bytes": 80,
+  "builder_flag": "--with-ble-dm-cback",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ble-dm-cback/overlay-report.json",
+  "provider_sha256": "876db061ff7ab98f29af1496943a23f799b1de15b14a5581c22f370f57fb6712",
+  "tracked_image_diff_from_previous": "77 changed bytes within the 80-byte BLE DM callback provider; no other mainapp bytes changed",
+  "source_note": "Existing reconstructed G2 C is compiled directly at -Oz. The full source build report includes the strong bleDmCback definition. Scratch and tracked linked provider bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "scan report with three advertising-data bytes",
+      "ordinary event",
+      "scan report with message allocation failure"
+    ],
+    "result": "Stock, scratch C, and tracked C match allocation size, send arguments, and all 16 message bytes across the three cases.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ble-dm-cback/{stock,source,tracked}-{scan,other,no_msg}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/ble-dm-cback-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for the identical source tree and manifests during the preceding handler milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-upd-msg-handler-full-sources/report.json",
+    "source_unit_in_full_build": true,
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values still match the build report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other BLE and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
