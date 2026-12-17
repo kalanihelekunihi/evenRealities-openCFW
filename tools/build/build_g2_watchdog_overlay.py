@@ -1854,6 +1854,14 @@ TERMINAL_NEW_SESSION_SUCCESS_SOURCE = "g2/src/apollo-main/app/terminal-ui/termin
 TRACEPOINT_ROLE_CHAR_SOURCE = "g2/src/apollo-main/system/log/tracepoint-registry/tracepoint_registry_5eeec4.c"
 TRACEPOINT_PARSE_SOURCE = "g2/src/apollo-main/system/log/tracepoint-parse/tracepoint_parse_sequence_5edaf0.c"
 TRACEPOINT_FILE_SIZE_SOURCE = "g2/src/apollo-main/storage/tracepoint-file/tracepoint_file_size_5edb68.c"
+TRACEPOINT_FORMAT_FILE_PATH_SOURCE = "g2/src/apollo-main/system/log/tracepoint-format/tracepoint_format_file_path_5edba2.c"
+TRACEPOINT_FORMAT_FILE_PATH = ("audio_tracepoint_format_file_path_5edba2", 0x5EDBA2, 14, 14)
+TRACEPOINT_FORMAT_FILE_PATH_BINDINGS = {
+    "g2_audio_dump_snprintf": 0x44b728,
+}
+TRACEPOINT_FORMAT_FILE_PATH_STOCK_STRINGS = {
+    "format": (".rodata.str1.1", 0x784504),
+}
 TRACEPOINT_FILE_SIZE = ("audio_tracepoint_file_size_5edb68", 0x5EDB68, 58, 56)
 TRACEPOINT_FILE_SIZE_BINDINGS = {
     "audio_file_open": 0x474550,
@@ -2565,7 +2573,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_new_session_success: bool = False,
           with_tracepoint_role_char: bool = False,
           with_tracepoint_parse: bool = False,
-          with_tracepoint_file_size: bool = False) -> None:
+          with_tracepoint_file_size: bool = False,
+          with_tracepoint_format_file_path: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3278,6 +3287,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Tracepoint parser requires the preceding role char overlay")
     if with_tracepoint_file_size and not with_tracepoint_parse:
         raise ValueError("Tracepoint file size requires the preceding parser overlay")
+    if with_tracepoint_format_file_path and not with_tracepoint_file_size:
+        raise ValueError("Tracepoint file path formatter requires the preceding file size overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -21792,6 +21803,88 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        tracepoint_format_file_path_receipt = None
+        if with_tracepoint_format_file_path:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TRACEPOINT_FORMAT_FILE_PATH_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Tracepoint file path formatter source ownership changed")
+            link_dir = stage / "tracepoint-format-file-path-linked"
+            link_dir.mkdir()
+            source = ROOT / TRACEPOINT_FORMAT_FILE_PATH_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-O1", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TRACEPOINT_FORMAT_FILE_PATH
+            # The stock entry is two-byte aligned; reduce the input section's
+            # alignment so ld does not prepend two non-source bytes.
+            aligned_obj = link_dir / "aligned.o"
+            subprocess.run(["arm-none-eabi-objcopy", "--set-section-alignment",
+                            f".text.{name}=2", str(obj), str(aligned_obj)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{name}) }}\n"
+                              + "".join(f".rodata_{key} 0x{value:x} : "
+                                        f"{{ *({section}) }}\n"
+                                        for key, (section, value) in TRACEPOINT_FORMAT_FILE_PATH_STOCK_STRINGS.items())
+                              + "/DISCARD/ : { *(*) } }\n")
+            bindings = dict(TRACEPOINT_FORMAT_FILE_PATH_BINDINGS)
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(aligned_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            string_receipts = {}
+            for key, (_, string_address) in TRACEPOINT_FORMAT_FILE_PATH_STOCK_STRINGS.items():
+                string_path = link_dir / f"{key}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".rodata_{key}={string_path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                value = string_path.read_bytes()
+                string_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+                if stock[string_offset:string_offset + len(value)] != value:
+                    raise ValueError(f"Tracepoint file path formatter stock string changed: {key}")
+                string_receipts[key] = {"address": hex(string_address),
+                                        "bytes": len(value), "sha256": digest(value)}
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Tracepoint file path formatter linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "tracepoint-format-file-path-provider.bin").write_bytes(body)
+            tracepoint_format_file_path_receipt = {
+                "symbol": name, "source": TRACEPOINT_FORMAT_FILE_PATH_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_strings": string_receipts,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -25554,6 +25647,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "tracepoint_role_char_provider": tracepoint_role_char_receipt,
             "tracepoint_parse_provider": tracepoint_parse_receipt,
             "tracepoint_file_size_provider": tracepoint_file_size_receipt,
+            "tracepoint_format_file_path_provider": tracepoint_format_file_path_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -26282,6 +26376,8 @@ if __name__ == "__main__":
                         help="also replace tracepoint filename sequence parser from reconstructed G2 C")
     parser.add_argument("--with-tracepoint-file-size", action="store_true",
                         help="also replace tracepoint file size helper from reconstructed G2 C")
+    parser.add_argument("--with-tracepoint-format-file-path", action="store_true",
+                        help="also replace tracepoint file path formatter from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -26454,4 +26550,4 @@ if __name__ == "__main__":
           args.with_terminal_list_close, args.with_terminal_switch_result,
           args.with_terminal_new_session_failed, args.with_terminal_new_session_success,
           args.with_tracepoint_role_char, args.with_tracepoint_parse,
-          args.with_tracepoint_file_size)
+          args.with_tracepoint_file_size, args.with_tracepoint_format_file_path)

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-format-file-path/overlay-report.json",
+  "tracked_payload_sha256": "7bd58e825bffc6e7372746650d4b8ca0c6086906034d5a6b5e70034024847122",
+  "tracked_bundle_sha256": "35b40272dd63f7d4e5762e33979646a7a5f3a5818310c97c5c77e25ab4ef7e79",
+  "provider": {
+    "symbol": "audio_tracepoint_format_file_path_5edba2",
+    "source": "g2/src/apollo-main/system/log/tracepoint-format/tracepoint_format_file_path_5edba2.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "9c5efdcaff2852d8910e80d90ff2f115c69475b99d2c4aaa905362e9e4399b74",
+    "stock_entry": "0x5edba2",
+    "stock_span_bytes": 14,
+    "provider_bytes": 14,
+    "provider_sha256": "8ad5da5d986d86763107b7dbd15a64e8a1720d6936b9b9e95e5166d1dbec7461",
+    "stock_strings": {"format": "0x784504"},
+    "builder_flag": "--with-tracepoint-format-file-path"
+  },
+  "image_diff_from_previous": "13 changed mainapp bytes at offsets 0x1b5ba2-0x1b5bae, all inside the 14-byte stock function span.",
+  "source_note": "Existing manifest-owned C compiled with Clang -O1 to 14 bytes. The input section alignment was reduced to 2 to fit the stock two-byte-aligned entry. The format string links virtually to identical stock bytes.",
+  "direct_simulator_comparison": {
+    "case": "sequence 5, output capacity 64",
+    "result": "Stock, scratch C, and tracked C all call snprintf with the same buffer, capacity, stock format pointer, and sequence; zero simulator errors. The void function leaves a different undefined r0 after the stub, which its caller does not use.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-format-file-path/{stock,c,tracked}.log",
+    "callee_stub": "Identical snprintf stub records the four arguments."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-format-file-path/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed on the unchanged source tree since switch-result milestone; every G2 and R1 payload unit compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-switch-result/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The stock format string and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
