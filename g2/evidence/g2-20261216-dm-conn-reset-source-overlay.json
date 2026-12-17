@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "dmConnReset",
+  "stock_entry": "0x4b67ec",
+  "stock_span_bytes": 146,
+  "source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "generated_source": "g2/src/sources.json generated cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 140,
+  "builder_flag": "--with-dm-conn-reset",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-dm-conn-reset/overlay-report.json",
+  "provider_sha256": "0b4b2418b5a3768bab61b6d78f336f7c489ac37b55438451b152e624a47c9970",
+  "generated_source_sha256": "b3564d61a4b00360a9a5ffa52cacd0782a41261cb42446f922eebade49dafd72",
+  "stock_defaults_sha256": "05eb3c6f5d8fcf2525762b800755a2aebb5dd6037dd71783666a3085a7a39ef3",
+  "tracked_image_diff_from_previous": "136 changed bytes inside the 140-byte reset provider; no other mainapp bytes changed",
+  "source_note": "The raw vendor source uses the 0x30 scan interval and fails stock reset comparison. The manifest-generated C changes this to the recovered stock 0x60 interval. The generated source hash matches the full source build report, its 12-byte connection defaults match stock, and scratch and tracked linked provider bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "empty_slots": "stock, generated C, and tracked C make no disconnect callback and write identical 48-byte connection defaults and 24-byte DM state windows",
+    "one_active_slot": "stock, generated C, and tracked C each make one disconnect callback and write identical connection defaults, DM state, and 12-byte disconnect event",
+    "downstream_handler_note": "Direct probes return from the existing HCI handler to observe reset in isolation. Boot regression runs unmodified handlers.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-dm-reset/{stock,generated,tracked}-{empty,active-event}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-reset-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for the identical source tree and manifests during the preceding handler milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-upd-msg-handler-full-sources/report.json",
+    "generated_source_matches_full_build": true,
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values still match the build report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other DM functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
