@@ -2047,6 +2047,9 @@ FT_TRUETYPE_STRCMP_ADDRESS = 0x46CACC
 FT_TRUETYPE_ADVANCES = ("tt_get_advances", 0x5EF11E, 158, 146)
 FT_TRUETYPE_HMETRICS = 0x5EF342
 FT_TRUETYPE_VMETRICS = 0x5EF356
+FT_TRUETYPE_SIZE_SELECT = ("tt_size_select", 0x5EF1BC, 64, 60)
+FT_TRUETYPE_SIZE_RESET = 0x5F8F32
+FT_TRUETYPE_SELECT_METRICS = 0x526A9C
 TRACEPOINT_REQUEST_FILE_NAME_STOCK_STRINGS = {
     "module": (".rodata.module", 0x78c764),
     "path": (".rodata.path", 0x6f6efc),
@@ -2950,7 +2953,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_tracepoint_slave_file_list: bool = False,
           with_tracepoint_registry: bool = False,
           with_ft_property_kerning: bool = False,
-          with_ft_advances: bool = False) -> None:
+          with_ft_advances: bool = False,
+          with_ft_size_select: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3703,6 +3707,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType property and kerning providers require the preceding registry overlay")
     if with_ft_advances and not with_ft_property_kerning:
         raise ValueError("FreeType advances provider requires the preceding property and kerning overlay")
+    if with_ft_size_select and not with_ft_advances:
+        raise ValueError("FreeType size selection requires the preceding advances overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -23803,6 +23809,82 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "linked_helper_sections_not_overlaid": True,
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_size_select_receipt = None
+        if with_ft_size_select:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_TRUETYPE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType size selection source ownership changed")
+            link_dir = stage / "ft-size-select-linked"
+            link_dir.mkdir()
+            source = ROOT / FT_TRUETYPE_SOURCE
+            gen = link_dir / "gen"
+            source_builder.generate(source_manifest, gen)
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = FT_TRUETYPE_SIZE_SELECT
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                              f"{{ *(.text.{name}) }}\n"
+                              f".reset 0x{FT_TRUETYPE_SIZE_RESET:x} : SUBALIGN(2) "
+                              "{ *(.text.tt_size_reset) }\n"
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"FT_Select_Metrics": FT_TRUETYPE_SELECT_METRICS,
+                        "__aeabi_memcpy": 0x439BE4,
+                        "FT_MulFix": 0x5246F8,
+                        "FT_DivFix": 0x524754}
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get("tt_size_reset") != FT_TRUETYPE_SIZE_RESET:
+                raise ValueError("FreeType size reset binding changed")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType size selection linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-size-select-provider.bin").write_bytes(body)
+            ft_size_select_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"FT_Select_Metrics": hex(FT_TRUETYPE_SELECT_METRICS),
+                                   "tt_size_reset": hex(FT_TRUETYPE_SIZE_RESET)},
+                "linked_helper_section_not_overlaid": True,
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -27585,6 +27667,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "tracepoint_registry_provider": tracepoint_registry_receipt,
             "ft_property_kerning_providers": ft_property_kerning_receipts,
             "ft_advances_provider": ft_advances_receipt,
+            "ft_size_select_provider": ft_size_select_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -28353,6 +28436,8 @@ if __name__ == "__main__":
                         help="also replace three pinned FreeType property and kerning functions from source")
     parser.add_argument("--with-ft-advances", action="store_true",
                         help="also replace pinned FreeType advance retrieval from source")
+    parser.add_argument("--with-ft-size-select", action="store_true",
+                        help="also replace pinned FreeType size selection from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -28538,4 +28623,5 @@ if __name__ == "__main__":
           args.with_tracepoint_slave_file_list,
           args.with_tracepoint_registry,
           args.with_ft_property_kerning,
-          args.with_ft_advances)
+          args.with_ft_advances,
+          args.with_ft_size_select)
