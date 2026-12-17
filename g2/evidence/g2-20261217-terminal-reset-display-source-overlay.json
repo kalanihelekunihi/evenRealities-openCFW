@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-reset-display/overlay-report.json",
+  "tracked_payload_sha256": "b05a39f889088937e078fa41d5f5e406224bbbe3d5224a13d06030941d2f6003",
+  "tracked_bundle_sha256": "08e4fa9853e78c8f331bdf9344710d6b03782f4feb74b31150bdd386cca54369",
+  "image_diff_from_previous": "48 changed bytes confined to the 50-byte stock terminal reset-display span. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The stock 2.2.6.10 terminal reset-display path compiles from its single manifest-owned C unit and binds to stock LV object call, invalidate, processing prepare, and the stock UI state address. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "null object",
+      "show with nonzero low input byte",
+      "hide with clear hold flag",
+      "hide with hold flag set"
+    ],
+    "result": "Stock, scratch C, and tracked C agree on the object call, invalidate then prepare, or no call for all four cases. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-reset-display/{stock,scratch,tracked}-{null,show,hide,held}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-reset-display/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. LV object functions, UI processing preparation, and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_reset_display_5e4c84",
+    "source": "g2/src/apollo-main/drivers/display/terminal-reset/terminal_reset_mode_display_20261016.c",
+    "source_sha256": "cd34c814a9e685d195eb008538697fb1c9e52b7ccd300576b4f668f02da29bf1",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5e4c84",
+    "stock_span_bytes": 50,
+    "provider_bytes": 48,
+    "provider_sha256": "ce6f69bbabdf2f3e16d606bada16aa8f4b2f09ee2e1e7f1fc1a9b685fe2ca436",
+    "builder_flag": "--with-terminal-reset-display"
+  }
+}
