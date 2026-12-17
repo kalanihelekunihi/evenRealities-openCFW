@@ -13,8 +13,7 @@ _Static_assert(sizeof(struct tracepoint_slave_stream_5eeb98) == 16u,
                "nanopb stream ABI");
 
 extern uint8_t audio_tracepoint_reply_buffer[0x206];
-extern uint8_t audio_tracepoint_local_file_list_ready; /* stock 0x20074ae4: literal 0x5eefac in 0x5eeb98; tail bytes 0x20074ae5.. */
-extern uint8_t audio_tracepoint_file_list_ready_extent_tail_20074ae5[3];
+extern uint32_t audio_tracepoint_file_list_ready_word_20074ae4; /* stock 0x20074ae4 */
 extern const uint8_t audio_tracepoint_message_descriptor[];
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
 extern void audio_uart_pb_stream_init(struct tracepoint_slave_stream_5eeb98 *,
@@ -58,16 +57,10 @@ static void set_half(uint8_t *p, uint32_t at, uint16_t value) {
     p[at+1u] = (uint8_t)(value >> 8u);
 }
 static uint32_t ready_word_is_one(void) {
-    return audio_tracepoint_local_file_list_ready == 1u &&
-           audio_tracepoint_file_list_ready_extent_tail_20074ae5[0] == 0u &&
-           audio_tracepoint_file_list_ready_extent_tail_20074ae5[1] == 0u &&
-           audio_tracepoint_file_list_ready_extent_tail_20074ae5[2] == 0u;
+    return audio_tracepoint_file_list_ready_word_20074ae4 == 1u;
 }
 static void ready_word_clear(void) {
-    audio_tracepoint_local_file_list_ready = 0u;
-    audio_tracepoint_file_list_ready_extent_tail_20074ae5[0] = 0u;
-    audio_tracepoint_file_list_ready_extent_tail_20074ae5[1] = 0u;
-    audio_tracepoint_file_list_ready_extent_tail_20074ae5[2] = 0u;
+    audio_tracepoint_file_list_ready_word_20074ae4 = 0u;
 }
 
 uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
@@ -75,7 +68,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
     if (audio_log_flags() & 2u)
         audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 485u, 0x1dfu),
                            recv_message, length);
-    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+    if ((audio_log_flags() & 5u))
         (void)compressed_log_output(0x10400000u, recv_short, recv_short, length);
     if (data == 0 || length == 0u)
         return UINT32_MAX;
@@ -90,7 +83,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
         if (audio_log_flags() & 2u)
             audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 499u, 0x1edu),
                                decode_message, error);
-        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        if ((audio_log_flags() & 5u))
             (void)compressed_log_output(0x04400000u, decode_short,
                                         decode_short, error);
         return UINT32_MAX;
@@ -101,7 +94,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
         if (audio_log_flags() & 2u)
             audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 506u, 500u),
                                ignored_message, command, which);
-        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        if ((audio_log_flags() & 5u))
             (void)compressed_log_output(0x08800000u, ignored_short,
                                         ignored_short, command, which);
         return 0u;
@@ -110,7 +103,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
         if (audio_log_flags() & 2u)
             audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 511u, 0x1f9u),
                                unready_message);
-        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        if ((audio_log_flags() & 5u))
             (void)compressed_log_output(0x08000000u, unready_short,
                                         unready_short);
         return 0u;
@@ -121,7 +114,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
     if (audio_log_flags() & 2u)
         audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 518u, 0x200u),
                            merge_message, local_count, slave_count);
-    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+    if ((audio_log_flags() & 5u))
         (void)compressed_log_output(0x10800000u, merge_short,
                                     merge_short, local_count, slave_count);
     uint32_t index = local_count;
@@ -133,7 +126,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
         if (audio_log_flags() & 2u)
             audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 527u, 0x209u),
                                file_message, index, destination);
-        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        if ((audio_log_flags() & 5u))
             (void)compressed_log_output(0x10800000u, file_short,
                                         file_short, index, destination);
     }
@@ -143,7 +136,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
         if (audio_log_flags() & 2u)
             audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 535u, 0x211u),
                                send_fail_message);
-        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        if ((audio_log_flags() & 5u))
             (void)compressed_log_output(0x04000000u, send_fail_short,
                                         send_fail_short);
         return result;
@@ -152,7 +145,7 @@ uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *data,
     if (audio_log_flags() & 2u)
         audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 541u, 0x217u),
                            send_ok_message, index);
-    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+    if ((audio_log_flags() & 5u))
         (void)compressed_log_output(0x10400000u, send_ok_short,
                                     send_ok_short, index);
     return 0u;

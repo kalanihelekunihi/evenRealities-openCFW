@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-slave-file-list/overlay-report.json",
+  "tracked_payload_sha256": "653daf66f2b7a91ccb1abae7eab8b444eafc5db32d7c5a901a9d39530248f7dd",
+  "tracked_bundle_sha256": "64a04be81cb9a2e5a269b514ec2befe5ee8e458c9456f2864f619aaf180f5964",
+  "provider": {
+    "symbol": "audio_tracepoint_handle_slave_file_list_5eeb98",
+    "source": "g2/src/apollo-main/system/log/tracepoint-slave/tracepoint_slave_file_list_5eeb98.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "0d183dbf415b667e2f592282e459cd043d75cefdd806d56c4790a7c11a3e4a00",
+    "stock_entry": "0x5eeb98",
+    "stock_code_span_bytes": 794,
+    "provider_bytes": 784,
+    "provider_sha256": "45802f1ed3e7d892db5c3a9bf5a6dc66b1d21aafeaef2cf5b9793ad24f6da022",
+    "stock_bindings": {
+      "audio_tracepoint_reply_buffer": "0x2037bbc8",
+      "audio_tracepoint_file_list_ready_word_20074ae4": "0x20074ae4",
+      "audio_tracepoint_message_descriptor": "0x77cd84",
+      "audio_uart_buffer_zero": "0x43c0e4",
+      "audio_uart_pb_stream_init": "0x48f49c",
+      "audio_uart_checksum_copy": "0x439c04",
+      "audio_uart_pb_decode": "0x490120",
+      "audio_settings_copy_text": "0x44b5a0",
+      "audio_tracepoint_send_to_phone_5edfd8": "0x5edfd8",
+      "audio_log_flags": "0x43d0ce",
+      "audio_log_extended": "0x43d574",
+      "compressed_log_output": "0x43ce9e"
+    },
+    "stock_strings": {
+      "module": {
+        "address": "0x78c764",
+        "bytes": 11,
+        "sha256": "093567184d345db281bc9644e38d36d1111fc2d899239addf7ed16f3a28239aa"
+      },
+      "path": {
+        "address": "0x6f6efc",
+        "bytes": 76,
+        "sha256": "224900d30fab8b9a85c8a355538149491d21c10cb143859c1c2e6906c0ff35ae"
+      },
+      "function": {
+        "address": "0x75be8c",
+        "bytes": 34,
+        "sha256": "1c4a0b8cbcc1549fc020ab67f17150c9be2e017cee3313a2aaee604824b7ad43"
+      },
+      "none": {
+        "address": "0x78ec24",
+        "bytes": 7,
+        "sha256": "c01773d5f1901b518c61db91651da4cb841708763f61b5d6378ade683b93f02b"
+      },
+      "recv_message": {
+        "address": "0x750234",
+        "bytes": 39,
+        "sha256": "a02818b595460f6bd3775bfc97bdbf98ed2d0bc66a1337f4338a573c448c740b"
+      },
+      "recv_short": {
+        "address": "0x72f6a4",
+        "bytes": 51,
+        "sha256": "0b5eb6605c54f8fc4d0c18fec7bce565f0ca112491d10dc71c73211816efa385"
+      },
+      "decode_message": {
+        "address": "0x75025c",
+        "bytes": 40,
+        "sha256": "5a5e84f9b18ddcc305f0b20ca35d080601e05b07019a5ebc3c77d188ac28173e"
+      },
+      "decode_short": {
+        "address": "0x72f6d8",
+        "bytes": 52,
+        "sha256": "4f2dac17acce3324d048c652a9941a1b6a9414d73c99a88b6ee470d2185b3059"
+      },
+      "ignored_message": {
+        "address": "0x7458d8",
+        "bytes": 44,
+        "sha256": "ee8640b13dfaf58c79b6403ad5abac8054d74cffbdfc1c88821237445d00186c"
+      },
+      "ignored_short": {
+        "address": "0x724c70",
+        "bytes": 56,
+        "sha256": "7e5cf9e50e7582544375cdef6a5caed791806a3a0b512aaca5784e4995431e93"
+      },
+      "unready_message": {
+        "address": "0x745904",
+        "bytes": 44,
+        "sha256": "4e6bd336b59faca7b4784ac9d7840d3c922a7c9d10cf4b027ebe52e4339766c2"
+      },
+      "unready_short": {
+        "address": "0x724ca8",
+        "bytes": 56,
+        "sha256": "24a818dda8ae287d7e263e529d4a0a7a5832509c06465d4131fa29d260261f50"
+      },
+      "merge_message": {
+        "address": "0x73a334",
+        "bytes": 45,
+        "sha256": "c1a59a3fcb54ce518b5e69726fe7145375c496be196f3196780315099566583a"
+      },
+      "merge_short": {
+        "address": "0x71a548",
+        "bytes": 57,
+        "sha256": "06c779fbb44484bc4bd8df9173b438f8db0fba0ed411e5a2d57b96731810ae6d"
+      },
+      "file_message": {
+        "address": "0x766e30",
+        "bytes": 29,
+        "sha256": "4b7874f5ea24aa5531595823ed60894c4f66beed3371cc299b20fd5b564e92e4"
+      },
+      "file_short": {
+        "address": "0x745930",
+        "bytes": 41,
+        "sha256": "f7eb84d83e8f23f01c1f37bb8f575fd68d9d045acd61e92dbe1d3e5c0b0c59ae"
+      },
+      "send_fail_message": {
+        "address": "0x750284",
+        "bytes": 40,
+        "sha256": "72958ea44afb5ea1ad85a96a44419a080d70e53130a6e311637a3f2b3b256828"
+      },
+      "send_fail_short": {
+        "address": "0x72f70c",
+        "bytes": 52,
+        "sha256": "b882ef27320f82f86f0218ce73ce97f501f6b5f6b9df3023382a15d94d4e066d"
+      },
+      "send_ok_message": {
+        "address": "0x72f740",
+        "bytes": 50,
+        "sha256": "b15cc24ca5d1210a36fd40201cd240fa418f9aea843dd5ca15eb3a8c7ea9d222"
+      },
+      "send_ok_short": {
+        "address": "0x710864",
+        "bytes": 62,
+        "sha256": "b40b3338648fdea0651599c98694c617f62c837451fa2c000354fdd7ddf73626"
+      }
+    },
+    "builder_flag": "--with-tracepoint-slave-file-list"
+  },
+  "image_diff_from_previous": "748 changed mainapp bytes at offsets 0x1b6b9b-0x1b6ea7, all inside the 794-byte stock code candidate 0x5eeb98-0x5eeeb2. Following stock literals stay intact.",
+  "source_note": "Combined stable audio_log_flags reads for bits 1 and 4 into mask 5. Read and clear the aligned 32-bit ready word at stock RAM 0x20074ae4, preserving its full-word comparison and clear behavior. Clang -Oz fits a 784-byte body.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "null",
+      "zero-length",
+      "decode-fail",
+      "ignored",
+      "unready",
+      "merge-empty",
+      "merge-one",
+      "merge-cap",
+      "send-fail",
+      "high-byte-ready"
+    ],
+    "result": "Stock, scratch C, and tracked image have identical decoder and send call order, return, merged count and name bytes, and ready word in ten cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-slave-file-list/{stock,c,tracked}-{case}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-slave-file-list/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-slave-file-list/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
