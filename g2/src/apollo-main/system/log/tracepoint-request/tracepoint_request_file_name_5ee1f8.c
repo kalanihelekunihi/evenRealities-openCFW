@@ -46,20 +46,20 @@ static void half_at(uint8_t *p,uint32_t offset,uint16_t value) {
 void audio_tracepoint_request_file_name_5ee1f8(uint8_t magic) {
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(3u,module,path,function,0x126u,req,magic,audio_tracepoint_role_char_5edadc());
-    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+    if((audio_log_flags()&5u)!=0u)
         (void)compressed_log_output(0x0c800000u,req_short,req_short,magic,audio_tracepoint_role_char_5edadc());
     audio_tracepoint_reset_pull_478110(G2_FW_SINCE(2, 3, 0, 24, 1u, 0u));
     int32_t prepared=audio_tracepoint_prepare_pull_48ec9e();
     if(prepared!=0) {
         if((audio_log_flags()&2u)!=0u)
             audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 306u, 0x12cu),prep_fail,prepared);
-        if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        if((audio_log_flags()&5u)!=0u)
             (void)compressed_log_output(0x08400000u,prep_fail_short,prep_fail_short,prepared);
     }
     if(audio_tracepoint_scan_files_5edc5a()!=0) {
         if((audio_log_flags()&2u)!=0u)
             audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 311u, 0x131u),scan_fail);
-        if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        if((audio_log_flags()&5u)!=0u)
             (void)compressed_log_output(0x08000000u,scan_fail_short,scan_fail_short);
     }
     audio_uart_buffer_zero(audio_tracepoint_reply_buffer,0x206u,0u);
@@ -77,7 +77,7 @@ void audio_tracepoint_request_file_name_5ee1f8(uint8_t magic) {
         (void)audio_tracepoint_format_list_name_5eddc8(sequence,role,name,0x20u);
         if((audio_log_flags()&2u)!=0u)
             audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 337u, 0x14bu),entry_msg,i,name,sequence,size);
-        if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        if((audio_log_flags()&5u)!=0u)
             (void)compressed_log_output(0x11000000u,entry_short,entry_short,i,name,sequence,size);
     }
     if(audio_uart_device_role_get()==2u) {
@@ -85,14 +85,14 @@ void audio_tracepoint_request_file_name_5ee1f8(uint8_t magic) {
         if(result!=0) {
             if((audio_log_flags()&2u)!=0u)
                 audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 344u, 0x152u),slave_fail,result);
-            if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+            if((audio_log_flags()&5u)!=0u)
                 (void)compressed_log_output(0x04400000u,slave_fail_short,slave_fail_short,result);
         }
     } else {
         audio_tracepoint_local_file_list_ready=1u;
         if((audio_log_flags()&2u)!=0u)
             audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 349u, 0x157u),master_msg,count);
-        if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        if((audio_log_flags()&5u)!=0u)
             (void)compressed_log_output(0x10400000u,master_short,master_short,count);
     }
 }
