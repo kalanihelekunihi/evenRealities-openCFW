@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-interrupt-scroll-selection/overlay-report.json",
+  "tracked_payload_sha256": "a94af9aaed8189a14197ace65be0f1e236aa93f4c2ee1971fc15c1456915fc3f",
+  "tracked_bundle_sha256": "b7260e8f43889839ae2719b5248738fe0acaf075c3f795bc45c4dcbc2f994cbb",
+  "image_diff_from_previous": "8 changed mainapp bytes confined to the 22-byte interrupt-scroll selection span (offsets 0x1aceec-0x1acef3); tracked and scratch images are byte identical.",
+  "source_note": "The manifest-owned C maps scroll-up to yes (0), scroll-down to cancel (1), and other keys to yes (0), matching the stock function.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "up": "0x0",
+      "down": "0x1",
+      "other": "0x0"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all three cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-interrupt-scroll-selection/{stock,scratch,tracked}-{up,down,other}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-interrupt-scroll-selection/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets": 20,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal UI and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "terminal_ui_interrupt_scroll_selection_5e4eec",
+    "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+    "source_sha256": "2508a1a26d8de07c9d7bd01584acd9adac675f09970fbc6d8952f29863d08804",
+    "source_manifest_profile": "g2-apollo-main-2",
+    "stock_entry": "0x5e4eec",
+    "stock_span_bytes": 22,
+    "provider_bytes": 8,
+    "provider_sha256": "6990e63c0b9611a4dcc19ce8ee485ae292683f00a5bcca84999259eec9eafc5b",
+    "builder_flag": "--with-terminal-interrupt-scroll-selection"
+  }
+}
