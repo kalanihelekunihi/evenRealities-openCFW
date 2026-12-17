@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-list-update/overlay-report.json",
+  "tracked_payload_sha256": "88e2755f0b51b5fb61d9008853510c8b7206e588348953bebf86963ed9d84dd1",
+  "tracked_bundle_sha256": "d6ec0d9a8cd1e8895e653395733faa924331a73a289d82acb2ee465cb429572b",
+  "image_diff_from_previous": "301 changed mainapp bytes confined to the 378-byte list update span (offsets 0x1b5318-0x1b544b).",
+  "source_note": "Manifest-owned C updates the session selector, including deferred, clear, keep, and logging paths. Clang -Oz yields a 308-byte C body. Seven source string sections are linked virtually to identical stock string bytes without writing a second copy; long strings share suffixes with prefixed short strings. This remains an explicit hybrid data dependency.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "deferred",
+      "rebuild",
+      "clear",
+      "keep",
+      "log_extended",
+      "log_compressed"
+    ],
+    "result": "Stock, scratch C, and tracked C call order and UI state agree in all six cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-update/{stock,c,tracked}-*.log",
+    "callee_stubs": "Stock callees stubbed identically; call order, return, and UI state observed."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-update/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Stock strings and other terminal/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_ui_action_5ed318",
+    "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_session_list_update_5ed318.c",
+    "source_sha256": "e0f4e80a28383b87fe3e0a2fc369418f55aff56d6c35cd0a8bd4cdd473ddcf01",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ed318",
+    "stock_span_bytes": 378,
+    "provider_bytes": 308,
+    "provider_sha256": "4d2fd4569c987832b6dc4e3499e9d991bb96823e46c4b4f8444305f8075e2425",
+    "stock_strings": {
+      "module": {
+        "address": "0x78c59c",
+        "bytes": 12,
+        "sha256": "fd4a2172119e051ba764f1c3686e3abbbe84ee161464adf0d82695824c6cdaae"
+      },
+      "path": {
+        "address": "0x6f0498",
+        "bytes": 80,
+        "sha256": "15a0c7a99bca3ed2e930f6ab2d70dd5f23ec854db5bc1b06b5081b6fc210bdc7"
+      },
+      "function": {
+        "address": "0x74f6a4",
+        "bytes": 39,
+        "sha256": "eb692a8eb83c363edd5b5254fb620ae4434d299f7ed48d8592b78bffe558ab66"
+      },
+      "deferred": {
+        "address": "0x6e55c5",
+        "bytes": 73,
+        "sha256": "122d1f4121a16a1a982758d15962dcb09bf015a7f2522bcfe940bdcb34c7d9c8"
+      },
+      "deferred_short": {
+        "address": "0x6e55b8",
+        "bytes": 86,
+        "sha256": "2874e734f0dbf98aa95e729c01e90c61eba8ba247096e93a6992d7b586c24483"
+      },
+      "updated": {
+        "address": "0x6fdee1",
+        "bytes": 59,
+        "sha256": "27800989db53b5f0b630b6302982fbebc0666dbcd400c97dab34d0793a080508"
+      },
+      "updated_short": {
+        "address": "0x6fded4",
+        "bytes": 72,
+        "sha256": "46f33252ccad913a11720cfc8c94ec94ebdb81d4852dc8c0cbd4564511c479d2"
+      }
+    },
+    "stock_bindings": {
+      "audio_td_current_session_index_signed": "0x5ecaac",
+      "audio_terminal_ui_stop_service_b_5ec268": "0x5ec268",
+      "audio_terminal_ui_stop_service_c_5ebbc6": "0x5ebbc6",
+      "audio_terminal_ui_stop_service_d_5ec770": "0x5ec770",
+      "audio_terminal_ui_stop_service_e_5ec9c0": "0x5ec9c0",
+      "audio_terminal_reset_mode_5eae2c": "0x5eae2c",
+      "audio_terminal_ui_action_5e57c6": "0x5e57c6",
+      "audio_terminal_session_list_rebuild_5ecef6": "0x5ecef6",
+      "audio_log_flags": "0x43d0ce",
+      "audio_log_extended": "0x43d574",
+      "compressed_log_output": "0x43ce9e",
+      "audio_terminal_ui_state_base": "0x2006e0d0"
+    },
+    "builder_flag": "--with-terminal-list-update"
+  }
+}
