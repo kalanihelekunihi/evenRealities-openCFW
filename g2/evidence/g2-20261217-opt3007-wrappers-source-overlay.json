@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-opt3007-wrappers/overlay-report.json",
+  "tracked_payload_sha256": "26f23b632f508bee235548244db73ed60230f4b4f7c58341bf36ea71a74c5b45",
+  "tracked_bundle_sha256": "0823576be9ad53ed59d5b74f1410f2014562a9df06af630453d8da8dcb24cc83",
+  "image_diff_from_previous": "24 changed bytes confined to the four OPT3007 stock wrapper spans. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "Four stock 2.2.6.10 OPT3007 wrappers compile from one manifest-owned C unit and bind to the stock field-write and register-get services. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "continuous mode write",
+      "100ms conversion write",
+      "manufacturer ID read",
+      "device ID read"
+    ],
+    "result": "Stock, scratch C, and tracked C call the same service with identical field pointer and write value; both ID getters return 0xABCD from the mocked register getter. The two setters are void: incidental R0 after return differs (stock zero, C field pointer) and is outside their return contract. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-opt3007-wrappers/{stock,scratch,tracked}-{mode,conversion,manufacturer,device}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-opt3007-wrappers/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The OPT3007 read/write implementation and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "providers": [
+    {
+      "symbol": "opt3007_mode_continuous_set_58f8cc",
+      "source": "g2/src/apollo-main/drivers/p-10-als-pt/als_pt_opt3007.c",
+      "source_sha256": "9d73d1efab515b159a2e630b5b2a3c48de2978634fe4e75fcbb2a1037dbe8442",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x58f8cc",
+      "stock_span_bytes": 12,
+      "provider_bytes": 8,
+      "provider_sha256": "340ed393402e8bdee9bbad57a42e1862e4619b18ad8d33bd4271a38f24957700",
+      "builder_flag": "--with-opt3007-wrappers"
+    },
+    {
+      "symbol": "opt3007_conversion_100ms_set_58f8d8",
+      "source": "g2/src/apollo-main/drivers/p-10-als-pt/als_pt_opt3007.c",
+      "source_sha256": "9d73d1efab515b159a2e630b5b2a3c48de2978634fe4e75fcbb2a1037dbe8442",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x58f8d8",
+      "stock_span_bytes": 12,
+      "provider_bytes": 8,
+      "provider_sha256": "f84287098731886d99ceffb2d7ab9c4deed298f0573c79fb398d01b30f408647",
+      "builder_flag": "--with-opt3007-wrappers"
+    },
+    {
+      "symbol": "opt3007_manufacturer_id_get_58f922",
+      "source": "g2/src/apollo-main/drivers/p-10-als-pt/als_pt_opt3007.c",
+      "source_sha256": "9d73d1efab515b159a2e630b5b2a3c48de2978634fe4e75fcbb2a1037dbe8442",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x58f922",
+      "stock_span_bytes": 10,
+      "provider_bytes": 6,
+      "provider_sha256": "a6e904c9aa03b382217553ec966dee34179690d6b7c9e96b74752d0d457d53b0",
+      "builder_flag": "--with-opt3007-wrappers"
+    },
+    {
+      "symbol": "opt3007_device_id_get_58f92c",
+      "source": "g2/src/apollo-main/drivers/p-10-als-pt/als_pt_opt3007.c",
+      "source_sha256": "9d73d1efab515b159a2e630b5b2a3c48de2978634fe4e75fcbb2a1037dbe8442",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x58f92c",
+      "stock_span_bytes": 10,
+      "provider_bytes": 6,
+      "provider_sha256": "450d976c64b7d0ba0e2c07663f4bf065b243c47a2c15ecbe7d9f5e9add975749",
+      "builder_flag": "--with-opt3007-wrappers"
+    }
+  ]
+}
