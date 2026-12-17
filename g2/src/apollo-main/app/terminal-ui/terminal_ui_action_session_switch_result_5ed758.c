@@ -1,4 +1,4 @@
-/* Terminal FSM session-switch result, stock 0x5ed758..0x5ed85a. */
+/* Terminal FSM session-switch result, stock 0x5ed758..0x5ed85c. */
 #include <stdint.h>
 #include "g2_fw_version.h"
 
@@ -81,10 +81,13 @@ uint32_t audio_terminal_ui_action_5ed758(uint32_t old_state,uint32_t payload) {
         uint32_t session=audio_terminal_counter_b_get_5973dc();
         uint8_t *active=audio_td_active_session();
         uint32_t status=0u;
-        if (active!=0 && audio_terminal_session_valid_5eca64(selected_index())!=0u) {
-            const uint8_t *record=active+(int32_t)selected_index()*0x90;
-            session=load_word(record+0x9cu);
-            status=record[0x122u];
+        if (active!=0) {
+            int16_t idx=selected_index();
+            if (audio_terminal_session_valid_5eca64(idx)!=0u) {
+                const uint8_t *record=active+(int32_t)idx*0x90;
+                session=load_word(record+0x9cu);
+                status=record[0x122u];
+            }
         }
         audio_terminal_session_switch_event_5ed1ec(session);
         audio_terminal_ui_stop_service_a_5eceb2();
