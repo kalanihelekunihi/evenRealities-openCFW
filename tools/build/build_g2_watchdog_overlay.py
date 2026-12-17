@@ -2035,6 +2035,15 @@ TRACEPOINT_REGISTRY_STOCK_STRINGS = {
     "delete_message": (".rodata.delete_message", 0x724d18),
     "delete_short": (".rodata.delete_short", 0x707608),
 }
+FT_TRUETYPE_SOURCE = "third-party/upstream/freetype/src/truetype/truetype.c"
+FT_TRUETYPE_PROPERTY_KERNING = (
+    ("tt_property_set", 0x5EF0B0, 46, 44, "provider_set"),
+    ("tt_property_get", 0x5EF0DE, 34, 34, "provider_get"),
+    ("tt_get_kerning", 0x5EF100, 30, 26, "provider_kerning"),
+)
+FT_TRUETYPE_PROPERTY_STRING_ADDRESS = 0x784694
+FT_TRUETYPE_PROPERTY_STRING_OFFSET = 0x86
+FT_TRUETYPE_STRCMP_ADDRESS = 0x46CACC
 TRACEPOINT_REQUEST_FILE_NAME_STOCK_STRINGS = {
     "module": (".rodata.module", 0x78c764),
     "path": (".rodata.path", 0x6f6efc),
@@ -2936,7 +2945,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_tracepoint_delete_all_handler: bool = False,
           with_tracepoint_ble_data: bool = False,
           with_tracepoint_slave_file_list: bool = False,
-          with_tracepoint_registry: bool = False) -> None:
+          with_tracepoint_registry: bool = False,
+          with_ft_property_kerning: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3685,6 +3695,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Tracepoint slave file list requires the preceding BLE data handler overlay")
     if with_tracepoint_registry and not with_tracepoint_slave_file_list:
         raise ValueError("Tracepoint registry callback requires the preceding slave file list overlay")
+    if with_ft_property_kerning and not with_tracepoint_registry:
+        raise ValueError("FreeType property and kerning providers require the preceding registry overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -23630,6 +23642,87 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "adjacent_pool_stock_words": [hex(value) for value in TRACEPOINT_REGISTRY_POOL_WORDS],
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_property_kerning_receipts = None
+        if with_ft_property_kerning:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_TRUETYPE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType property and kerning source ownership changed")
+            link_dir = stage / "ft-property-kerning-linked"
+            link_dir.mkdir()
+            source = ROOT / FT_TRUETYPE_SOURCE
+            gen = link_dir / "gen"
+            source_builder.generate(source_manifest, gen)
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            string_address = FT_TRUETYPE_PROPERTY_STRING_ADDRESS
+            string_offset = FT_TRUETYPE_PROPERTY_STRING_OFFSET
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              + "".join(f".{section} 0x{address:x} : "
+                                        f"{{ *(.text.{name}) }}\n"
+                                        for name, address, _, _, section in FT_TRUETYPE_PROPERTY_KERNING)
+                              + f".strings 0x{string_address - string_offset:x} : "
+                                "{ *(.rodata.str1.1) }\n"
+                              + "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            f"--defsym=strcmp=0x{FT_TRUETYPE_STRCMP_ADDRESS:x}",
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            strings_path = link_dir / "strings.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".strings={strings_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            strings = strings_path.read_bytes()
+            property_string = b"interpreter-version\0"
+            string_stock_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+            if (len(strings) != 162 or
+                    strings[string_offset:string_offset + len(property_string)] != property_string or
+                    stock[string_stock_offset:string_stock_offset + len(property_string)] != property_string):
+                raise ValueError("FreeType property stock string or source layout changed")
+            ft_property_kerning_receipts = []
+            for name, address, stock_size, expected_size, section in FT_TRUETYPE_PROPERTY_KERNING:
+                body_path = link_dir / f"{section}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{section}={body_path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"FreeType linked layout changed: {name}")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"{name} region is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"{name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, stock_size))
+                (stage / f"ft-{name}-provider.bin").write_bytes(body)
+                ft_property_kerning_receipts.append({
+                    "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                    "property_string_address": hex(string_address),
+                    "property_string_sha256": digest(property_string),
+                    "strcmp_address": hex(FT_TRUETYPE_STRCMP_ADDRESS),
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -27410,6 +27503,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "tracepoint_ble_data_provider": tracepoint_ble_data_receipt,
             "tracepoint_slave_file_list_provider": tracepoint_slave_file_list_receipt,
             "tracepoint_registry_provider": tracepoint_registry_receipt,
+            "ft_property_kerning_providers": ft_property_kerning_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -28174,6 +28268,8 @@ if __name__ == "__main__":
                         help="also replace tracepoint slave file list handler from reconstructed G2 C")
     parser.add_argument("--with-tracepoint-registry", action="store_true",
                         help="also replace tracepoint registry callback from reconstructed G2 C")
+    parser.add_argument("--with-ft-property-kerning", action="store_true",
+                        help="also replace three pinned FreeType property and kerning functions from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -28357,4 +28453,5 @@ if __name__ == "__main__":
           args.with_tracepoint_delete_all_handler,
           args.with_tracepoint_ble_data,
           args.with_tracepoint_slave_file_list,
-          args.with_tracepoint_registry)
+          args.with_tracepoint_registry,
+          args.with_ft_property_kerning)
