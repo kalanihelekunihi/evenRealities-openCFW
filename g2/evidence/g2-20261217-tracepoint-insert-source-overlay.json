@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-insert/overlay-report.json",
+  "tracked_payload_sha256": "40b781f4e1b3fc0641b08efdc93490b134c885b54a1c9d11567ac3c650eec365",
+  "tracked_bundle_sha256": "d5e045979cc44ae5b76cecd1bc5289c44559a0d0e3b2df98a2c59ac2cb0fe054",
+  "provider": {
+    "symbol": "audio_tracepoint_insert_file_sorted_5edbb0",
+    "source": "g2/src/apollo-main/system/log/tracepoint-insert/tracepoint_insert_file_sorted_5edbb0.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "f65ba934b3c162bdaef3cc87763d40093eb57d1f22fa6e12c63ced014e9365d5",
+    "stock_entry": "0x5edbb0",
+    "stock_span_bytes": 170,
+    "provider_bytes": 164,
+    "provider_sha256": "d1dc93f46cdf48d2c65ecc8b0979bbc2ed1a473b44c5f9e8cf6a044e8a38dd11",
+    "stock_strings": {
+      "module": "0x78c764",
+      "path": "0x6f6efc",
+      "function": "0x766d70",
+      "full": "0x73a0c4",
+      "full_short": "0x71a2f0"
+    },
+    "builder_flag": "--with-tracepoint-insert"
+  },
+  "image_diff_from_previous": "158 changed mainapp bytes at offsets 0x1b5bb2-0x1b5c53, all inside the 170-byte stock function span.",
+  "source_note": "Existing manifest-owned C compiled with Clang -Oz to 164 bytes. Five source strings link virtually to byte-identical stock bytes. Six trailing stock bytes remain in this function slot after the C body and are unreachable after its return.",
+  "direct_simulator_comparison": {
+    "cases": ["empty", "sorted", "full", "full_log"],
+    "result": "Stock, scratch C, and tracked C have identical normalized call, return, and inventory state in all four cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-insert/{stock,c,tracked}-{case}.log",
+    "behavior": "Empty inserts one entry and updates total; sorted inserts between existing entries; full leaves inventory unchanged; full_log takes the same logging calls as stock."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-insert/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed on the unchanged source tree since switch-result milestone; every G2 and R1 payload unit compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-switch-result/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Five stock strings, six trailing bytes in this slot, and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
