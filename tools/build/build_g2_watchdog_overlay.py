@@ -2053,6 +2053,10 @@ FT_TRUETYPE_SELECT_METRICS = 0x526A9C
 FT_TRUETYPE_SIZE_REQUEST = ("tt_size_request", 0x5EF1FC, 132, 132)
 FT_TRUETYPE_REQUEST_METRICS = 0x526B04
 FT_TRUETYPE_MULDIV = 0x524606
+FT_TRUETYPE_SIZE_RESET_PROVIDER = ("tt_size_reset", 0x5F8F32, 266, 260)
+FT_TRUETYPE_MEMCPY = 0x439BE4
+FT_TRUETYPE_MULFIX = 0x5246F8
+FT_TRUETYPE_DIVFIX = 0x524754
 TRACEPOINT_REQUEST_FILE_NAME_STOCK_STRINGS = {
     "module": (".rodata.module", 0x78c764),
     "path": (".rodata.path", 0x6f6efc),
@@ -2958,7 +2962,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_property_kerning: bool = False,
           with_ft_advances: bool = False,
           with_ft_size_select: bool = False,
-          with_ft_size_request: bool = False) -> None:
+          with_ft_size_request: bool = False,
+          with_ft_size_reset: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3715,6 +3720,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType size selection requires the preceding advances overlay")
     if with_ft_size_request and not with_ft_size_select:
         raise ValueError("FreeType size request requires the preceding size selection overlay")
+    if with_ft_size_reset and not with_ft_size_request:
+        raise ValueError("FreeType size reset requires the preceding size request overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -23974,6 +23981,100 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "linked_helper_sections_not_overlaid": True,
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_size_reset_receipt = None
+        if with_ft_size_reset:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_TRUETYPE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType size reset source ownership changed")
+            link_dir = stage / "ft-size-reset-linked"
+            link_dir.mkdir()
+            source = ROOT / FT_TRUETYPE_SOURCE
+            gen = link_dir / "gen"
+            source_builder.generate(source_manifest, gen)
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = FT_TRUETYPE_SIZE_RESET_PROVIDER
+            # The stock entry is 2 mod 4. The C body uses a PC-relative function
+            # pointer literal, so enter it through an assembled 2-byte veneer.
+            source_entry = address + 2
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{source_entry:x} : "
+                              f"{{ *(.text.{name}) }} /DISCARD/ : {{ *(*) }} }}\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"__aeabi_memcpy": FT_TRUETYPE_MEMCPY,
+                        "FT_MulFix": FT_TRUETYPE_MULFIX | 1,
+                        "FT_DivFix": FT_TRUETYPE_DIVFIX}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get(name) != source_entry:
+                raise ValueError("FreeType size reset aligned entry changed")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            source_body = body_path.read_bytes()
+            if len(source_body) != expected_size or int.from_bytes(source_body[0x100:0x104], "little") != FT_TRUETYPE_MULFIX | 1:
+                raise ValueError("FreeType size reset linked layout changed")
+            veneer_source = link_dir / "veneer.s"
+            veneer_source.write_text(".syntax unified\n.thumb\n.global veneer\n"
+                                     "veneer:\n b.n source_entry\nsource_entry:\n")
+            veneer_obj = link_dir / "veneer.o"
+            veneer_bin = link_dir / "veneer.bin"
+            subprocess.run(["arm-none-eabi-as", "-mcpu=cortex-m55", "-mthumb",
+                            "-o", str(veneer_obj), str(veneer_source)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            subprocess.run(["arm-none-eabi-objcopy", "-O", "binary",
+                            str(veneer_obj), str(veneer_bin)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            veneer = veneer_bin.read_bytes()
+            if veneer != b"\xff\xe7":
+                raise ValueError("FreeType size reset veneer changed")
+            body = veneer + source_body
+            if len(body) > stock_size:
+                raise ValueError("FreeType size reset exceeds stock span")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-size-reset-provider.bin").write_bytes(body)
+            ft_size_reset_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "source_entry_address": hex(source_entry),
+                "bytes": len(body), "source_bytes": len(source_body),
+                "entry_veneer_bytes": len(veneer), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"__aeabi_memcpy": hex(FT_TRUETYPE_MEMCPY),
+                                   "FT_MulFix_thumb_pointer": hex(FT_TRUETYPE_MULFIX | 1),
+                                   "FT_DivFix": hex(FT_TRUETYPE_DIVFIX)},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -27758,6 +27859,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_advances_provider": ft_advances_receipt,
             "ft_size_select_provider": ft_size_select_receipt,
             "ft_size_request_provider": ft_size_request_receipt,
+            "ft_size_reset_provider": ft_size_reset_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -28530,6 +28632,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType size selection from source")
     parser.add_argument("--with-ft-size-request", action="store_true",
                         help="also replace pinned FreeType size request from source")
+    parser.add_argument("--with-ft-size-reset", action="store_true",
+                        help="also replace pinned FreeType size reset through an aligned source entry")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -28717,4 +28821,5 @@ if __name__ == "__main__":
           args.with_ft_property_kerning,
           args.with_ft_advances,
           args.with_ft_size_select,
-          args.with_ft_size_request)
+          args.with_ft_size_request,
+          args.with_ft_size_reset)
