@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "audio_uart_ambiq_color_resolve_4b06a8",
+    "source": "g2/src/apollo-main/graphics/ambiq-buffer-handlers/color_resolve.c",
+    "source_sha256": "23f338461c4d63eca43b402621ab7e2663e1fac349bf1fad8859d0856f7aae89",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x4b06a8",
+    "stock_span_bytes": 24,
+    "provider_bytes": 22,
+    "provider_sha256": "a151bfbb2a39b37110407d81f45def975a31a735761f45745ff63b8acc01afe4",
+    "builder_flag": "--with-color-resolve"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-color-resolve/overlay-report.json",
+  "tracked_payload_sha256": "700e327248ab544ec5b88d4395e0be6a0875f8dacc398fa95b5889344f263f22",
+  "tracked_bundle_sha256": "e11ae172f45506c38231a9149ebcd0007a7ba1a331bddccaefbc4610c2019eeb",
+  "image_diff_from_previous": "22 changed bytes confined to the first 22 bytes of the 24-byte color-resolver span. The final two stock bytes remain unmodified. Tracked and scratch images are byte identical.",
+  "source_note": "The resolver compiles from its single manifest-owned C unit. Its neighboring color-pack function at 0x4b15a6 is already source-built in the locked baseline and matches the stock bytes. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "mixed RGB and high alpha bits",
+      "zero",
+      "all color bits with alpha 0x100",
+      "mixed color with alpha 0x7f"
+    ],
+    "result": "Stock, scratch C, and tracked C return matching resolved colors with zero simulator errors in all four cases.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/color-resolve-{stock,scratch,tracked}-{0,1,2,3}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/color-resolve-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
