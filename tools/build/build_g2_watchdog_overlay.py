@@ -1677,6 +1677,8 @@ DM_CONN_2_ACT_AUTH_TO_EXPIRED = ("dmConn2ActAuthToExpired", "dmConn2ActAuthToExp
 DM_CONN_2_ACT_READ_REMOTE_FEATURES_CMPL = ("dmConn2ActReadRemoteFeaturesCmpl", "dmConn2ActReadRemoteFeaturesCmpl", 0x4B6B50, 86, 72)
 DM_CONN_2_ACT_READ_REMOTE_VER_INFO_CMPL = ("dmConn2ActReadRemoteVerInfoCmpl", "dmConn2ActReadRemoteVerInfoCmpl", 0x4B6BAC, 66, 56)
 DM_CONN_RESET = ("dmConnReset", "dmConnReset", 0x4B67EC, 146, 140)
+DM_CONN_SET_SCAN_INTERVAL_HELPER = ("dmConnSetScanInterval", 0x4B6D96, 52, 44)
+DM_CONN_SET_SCAN_INTERVAL_WRAPPER = ("DmConnSetScanInterval", 0x4B6DD4, 18, 4)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1945,7 +1947,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_dm_conn_2_act_auth_to_expired: bool = False,
           with_dm_conn_2_act_read_remote_features_cmpl: bool = False,
           with_dm_conn_2_act_read_remote_ver_info_cmpl: bool = False,
-          with_dm_conn_reset: bool = False) -> None:
+          with_dm_conn_reset: bool = False,
+          with_dm_conn_set_scan_interval: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2454,6 +2457,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("DM remote version action requires the preceding remote features overlay")
     if with_dm_conn_reset and not with_dm_conn_2_act_read_remote_ver_info_cmpl:
         raise ValueError("DM connection reset requires the preceding remote version overlay")
+    if with_dm_conn_set_scan_interval and not with_dm_conn_reset:
+        raise ValueError("DM scan interval overlay requires the preceding connection reset overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17532,6 +17537,87 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "compile_command": compile_command, "link_command": link_command,
             }
+        dm_conn_set_scan_interval_receipt = None
+        if with_dm_conn_set_scan_interval:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("origin") == DM_CONN_BY_ID_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("DM scan interval source ownership changed")
+            link_dir = stage / "dm-conn-set-scan-interval-linked"
+            link_dir.mkdir()
+            source = ROOT / DM_CONN_BY_ID_SOURCE
+            gen = link_dir / "gen"
+            generated = source_builder.generate(source_manifest, gen)
+            generated_unit = next((row for row in generated
+                                   if row["output"] == "cordio/ble-host/sources/stack/dm/dm_conn.c"), None)
+            if generated_unit is None or generated_unit["from"] != DM_CONN_BY_ID_SOURCE:
+                raise ValueError("DM scan interval generated source ownership changed")
+            compiled_source = gen / generated_unit["output"]
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(gen)}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Os", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(compiled_source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            helper_name, helper_address, helper_stock_size, helper_source_size = DM_CONN_SET_SCAN_INTERVAL_HELPER
+            wrapper_name, wrapper_address, wrapper_stock_size, wrapper_source_size = DM_CONN_SET_SCAN_INTERVAL_WRAPPER
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .helper 0x{helper_address:x} : "
+                              f"{{ *(.text.{helper_name}) }} "
+                              f".wrapper 0x{wrapper_address:x} : "
+                              f"{{ *(.text.{wrapper_name}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"WsfTaskLock": 0x52B8C9, "DmInitPhyToIdx": 0x4D2B8B,
+                        "WsfTaskUnlock": 0x52B8D1, "dmConnCb": 0x200712A4}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={symbol}=0x{value:x}" for symbol, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            bodies = {}
+            for label, name, address, stock_size, source_size in (
+                ("helper", helper_name, helper_address, helper_stock_size, helper_source_size),
+                ("wrapper", wrapper_name, wrapper_address, wrapper_stock_size, wrapper_source_size),
+            ):
+                body_path = link_dir / f"{label}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{label}={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != source_size:
+                    raise ValueError(f"{name} linked layout changed: {len(body)} bytes")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and
+                              offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"{name} region is not stock-backed")
+                if any(start < offset + len(body) and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"{name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                bodies[label] = {
+                    "symbol": name, "address": hex(address), "bytes": len(body),
+                    "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                }
+            dm_conn_set_scan_interval_receipt = {
+                "source": DM_CONN_BY_ID_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "generated_source_sha256": generated_unit["sha256"],
+                "helper": bodies["helper"], "wrapper": bodies["wrapper"],
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -17830,6 +17916,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "dm_conn_2_act_read_remote_features_cmpl_provider": dm_conn_2_act_read_remote_features_cmpl_receipt,
             "dm_conn_2_act_read_remote_ver_info_cmpl_provider": dm_conn_2_act_read_remote_ver_info_cmpl_receipt,
             "dm_conn_reset_provider": dm_conn_reset_receipt,
+            "dm_conn_set_scan_interval_provider": dm_conn_set_scan_interval_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -18354,6 +18441,8 @@ if __name__ == "__main__":
                         help="also replace DM remote version action from pinned Cordio C")
     parser.add_argument("--with-dm-conn-reset", action="store_true",
                         help="also replace DM connection reset from generated Cordio C")
+    parser.add_argument("--with-dm-conn-set-scan-interval", action="store_true",
+                        help="also replace DM scan interval helper and wrapper from generated Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -18479,4 +18568,4 @@ if __name__ == "__main__":
           args.with_dm_conn_2_act_auth_to_expired,
           args.with_dm_conn_2_act_read_remote_features_cmpl,
           args.with_dm_conn_2_act_read_remote_ver_info_cmpl,
-          args.with_dm_conn_reset)
+          args.with_dm_conn_reset, args.with_dm_conn_set_scan_interval)
