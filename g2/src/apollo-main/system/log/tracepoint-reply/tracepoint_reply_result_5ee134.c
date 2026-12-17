@@ -24,8 +24,7 @@ void audio_tracepoint_reply_result_5ee134(const uint8_t *reply)
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(4u, module, path, function, 0x11au,
                                master_message, command, result);
-        if ((audio_log_flags() & 1u) != 0u ||
-            (audio_log_flags() & 4u) != 0u)
+        if ((audio_log_flags() & 5u) != 0u)
             (void)compressed_log_output(0x10800000u, master_short,
                                         master_short, command, result);
         (void)audio_tracepoint_send_to_master_5ee066(0xcu, reply);
@@ -33,8 +32,7 @@ void audio_tracepoint_reply_result_5ee134(const uint8_t *reply)
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(4u, module, path, function, 0x11fu,
                                phone_message, command, result);
-        if ((audio_log_flags() & 1u) != 0u ||
-            (audio_log_flags() & 4u) != 0u)
+        if ((audio_log_flags() & 5u) != 0u)
             (void)compressed_log_output(0x10800000u, phone_short,
                                         phone_short, command, result);
         (void)audio_tracepoint_send_to_phone_5edfd8(reply);

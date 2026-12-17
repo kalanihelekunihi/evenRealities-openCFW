@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-reply-result/overlay-report.json",
+  "tracked_payload_sha256": "86aa86b6ab53f0192855866e3d5733877f4bad36aac3c9997e814bee81faab09",
+  "tracked_bundle_sha256": "9b2db2a0bf1cc740eb4c3592fec2f1cba4df011ed642ec555f7611ae25435845",
+  "provider": {
+    "symbol": "audio_tracepoint_reply_result_5ee134",
+    "source": "g2/src/apollo-main/system/log/tracepoint-reply/tracepoint_reply_result_5ee134.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "ec26cda9a3c60c987922e2f868864109dae26e7759b741603ff56dadf9c06b87",
+    "stock_entry": "0x5ee134",
+    "stock_span_bytes": 196,
+    "provider_bytes": 192,
+    "provider_sha256": "b4e9eca578a90a90ea9ad0f59478706fd70429b2b6baea304ef657162ee189b0",
+    "stock_bindings": {
+      "audio_uart_device_role_get": "0x45a568",
+      "audio_log_flags": "0x43d0ce",
+      "audio_log_extended": "0x43d574",
+      "compressed_log_output": "0x43ce9e",
+      "audio_tracepoint_send_to_master_5ee066": "0x5ee066",
+      "audio_tracepoint_send_to_phone_5edfd8": "0x5edfd8"
+    },
+    "stock_strings": {
+      "module": {
+        "address": "0x78c764",
+        "bytes": 11,
+        "sha256": "093567184d345db281bc9644e38d36d1111fc2d899239addf7ed16f3a28239aa"
+      },
+      "path": {
+        "address": "0x6f6efc",
+        "bytes": 76,
+        "sha256": "224900d30fab8b9a85c8a355538149491d21c10cb143859c1c2e6906c0ff35ae"
+      },
+      "function": {
+        "address": "0x77cdb4",
+        "bytes": 24,
+        "sha256": "e72e6d5ac4b5127541f8e97f7d512685d10fb53297503e61a9ad33dc8175ee10"
+      },
+      "master_message": {
+        "address": "0x71a3a4",
+        "bytes": 57,
+        "sha256": "4ff0f9b3cc6a20fad52e7200fa2af8b60d450e56b3f0b412db8fd76a41baee81"
+      },
+      "master_short": {
+        "address": "0x6fe504",
+        "bytes": 69,
+        "sha256": "ca9eaef648e81806768cc78d54aee6715d278dd007aad1a4537308dca10eeb0d"
+      },
+      "phone_message": {
+        "address": "0x72f56c",
+        "bytes": 50,
+        "sha256": "e2f61d9c7e17d97a45afbed64cb32ab9926dd6a5d92d5c59bb5d94511096c352"
+      },
+      "phone_short": {
+        "address": "0x7107a4",
+        "bytes": 62,
+        "sha256": "ff6f1b8cd143c9c787085087cc8f033ebd0862ff5041743a961a873d77512857"
+      }
+    },
+    "builder_flag": "--with-tracepoint-reply-result"
+  },
+  "image_diff_from_previous": "187 changed mainapp bytes at offsets 0x1b6134-0x1b61f3, all inside the 196-byte stock function span.",
+  "source_note": "Combined the two stable audio_log_flags reads for bits 1 and 4 into one read of mask 5. The getter only loads a global byte. Clang -Oz fits 192 bytes.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "master flags 0, 1, 2, 4",
+      "phone flags 0, 1, 2, 4"
+    ],
+    "result": "Stock, scratch C, and tracked image have identical role-selected send calls, reply pointers, log calls, return registers, and recorded arguments in all eight cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-reply-result/{stock,c,tracked}-{role}[-flags{1,2,4}].log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-reply-result/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-reply-result/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
