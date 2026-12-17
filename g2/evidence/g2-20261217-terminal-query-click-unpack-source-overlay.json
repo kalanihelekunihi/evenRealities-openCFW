@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-query-click-unpack/overlay-report.json",
+  "tracked_payload_sha256": "23ea1318f4f7e2177312f995bafedf88b78ae66adda4e81412c25f08347b7f36",
+  "tracked_bundle_sha256": "27b525ba4d3c20fa4917294fd91779feeb8508a0942d96f9d8c2378744624a08",
+  "image_diff_from_previous": "6 changed mainapp bytes confined to the two query-click unpack helper spans (offsets 0x1acd06-0x1acd0d); tracked and scratch images are byte identical.",
+  "source_note": "The two manifest-owned C unpack helpers replace stock-backed output-active and output-mode extraction. The adjacent index helper was already source-built in the baseline.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "active0": "0x0",
+      "active1": "0x1",
+      "mode0": "0x0",
+      "mode1": "0xab"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all four cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-click-unpack/{stock,scratch,tracked}-{active0,active1,mode0,mode1}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-click-unpack/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets": 20,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since query-click pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-click-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal UI and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "providers": [
+    {
+      "symbol": "terminal_ui_query_click_output_active_5e4d04",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "8babf9f4107e48a595298f042cc1ad36aa17d34485fc7493221833800fd4989e",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4d04",
+      "stock_span_bytes": 4,
+      "provider_bytes": 4,
+      "provider_sha256": "af2e0ae5a0f315a13e7e2f9f03d3ef6fa3793da3470c194c5c353b19f58e9c5e",
+      "builder_flag": "--with-terminal-query-click-unpack"
+    },
+    {
+      "symbol": "terminal_ui_query_click_output_mode_5e4d0a",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "8babf9f4107e48a595298f042cc1ad36aa17d34485fc7493221833800fd4989e",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4d0a",
+      "stock_span_bytes": 6,
+      "provider_bytes": 6,
+      "provider_sha256": "9b09b15ca1b30455bd49e6172f286ff19a66a98e010a8dec74a9caad0a868ce7",
+      "builder_flag": "--with-terminal-query-click-unpack"
+    }
+  ]
+}
