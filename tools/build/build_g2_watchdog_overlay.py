@@ -1852,6 +1852,18 @@ TERMINAL_SWITCH_RESULT_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_
 TERMINAL_NEW_SESSION_FAILED_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_new_session_failed_5ed8e0.c"
 TERMINAL_NEW_SESSION_SUCCESS_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_new_session_success_5ed870.c"
 TRACEPOINT_ROLE_CHAR_SOURCE = "g2/src/apollo-main/system/log/tracepoint-registry/tracepoint_registry_5eeec4.c"
+TRACEPOINT_PARSE_SOURCE = "g2/src/apollo-main/system/log/tracepoint-parse/tracepoint_parse_sequence_5edaf0.c"
+TRACEPOINT_PARSE = ("audio_tracepoint_parse_sequence_5edaf0", 0x5EDAF0, 120, 118)
+TRACEPOINT_PARSE_BINDINGS = {
+    "g2_log_candidate_module_length": 0x44a43c,
+    "audio_ble_hci_vendor_compare_44b610": 0x44b610,
+    "audio_uart_font_path_compare": 0x46cacc,
+    "audio_uart_ring_parse_uint_48d874": 0x48d874,
+}
+TRACEPOINT_PARSE_STOCK_STRINGS = {
+    "prefix": (".rodata.str1.1", 0x5eddc4),
+    "extension": (".rodata.extension", 0x78ec0c),
+}
 TRACEPOINT_ROLE_CHAR = ("audio_tracepoint_role_char_5edadc", 0x5EDADC, 20, 18)
 TRACEPOINT_ROLE_CHAR_BINDINGS = {
     "audio_uart_device_role_get": 0x45a568,
@@ -2540,7 +2552,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_switch_result: bool = False,
           with_terminal_new_session_failed: bool = False,
           with_terminal_new_session_success: bool = False,
-          with_tracepoint_role_char: bool = False) -> None:
+          with_tracepoint_role_char: bool = False,
+          with_tracepoint_parse: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3249,6 +3262,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Terminal new session success requires the preceding failure overlay")
     if with_tracepoint_role_char and not with_terminal_new_session_success:
         raise ValueError("Tracepoint role char requires the preceding terminal success overlay")
+    if with_tracepoint_parse and not with_tracepoint_role_char:
+        raise ValueError("Tracepoint parser requires the preceding role char overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -21611,6 +21626,82 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        tracepoint_parse_receipt = None
+        if with_tracepoint_parse:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TRACEPOINT_PARSE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Tracepoint parser source ownership changed")
+            link_dir = stage / "tracepoint-parse-linked"
+            link_dir.mkdir()
+            source = ROOT / TRACEPOINT_PARSE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-O1", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TRACEPOINT_PARSE
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{name}) }}\n"
+                              + "".join(f".rodata_{key} 0x{value:x} : "
+                                        f"{{ *({section}) }}\n"
+                                        for key, (section, value) in TRACEPOINT_PARSE_STOCK_STRINGS.items())
+                              + "/DISCARD/ : { *(*) } }\n")
+            bindings = dict(TRACEPOINT_PARSE_BINDINGS)
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            string_receipts = {}
+            for key, (_, string_address) in TRACEPOINT_PARSE_STOCK_STRINGS.items():
+                string_path = link_dir / f"{key}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".rodata_{key}={string_path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                value = string_path.read_bytes()
+                string_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+                if stock[string_offset:string_offset + len(value)] != value:
+                    raise ValueError(f"Tracepoint parser stock string changed: {key}")
+                string_receipts[key] = {"address": hex(string_address),
+                                        "bytes": len(value), "sha256": digest(value)}
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Tracepoint parser linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "tracepoint-parse-provider.bin").write_bytes(body)
+            tracepoint_parse_receipt = {
+                "symbol": name, "source": TRACEPOINT_PARSE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_strings": string_receipts,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -25371,6 +25462,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "terminal_new_session_failed_provider": terminal_new_session_failed_receipt,
             "terminal_new_session_success_provider": terminal_new_session_success_receipt,
             "tracepoint_role_char_provider": tracepoint_role_char_receipt,
+            "tracepoint_parse_provider": tracepoint_parse_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -26095,6 +26187,8 @@ if __name__ == "__main__":
                         help="also replace terminal new session success action from reconstructed G2 C")
     parser.add_argument("--with-tracepoint-role-char", action="store_true",
                         help="also replace tracepoint role char helper from reconstructed G2 C")
+    parser.add_argument("--with-tracepoint-parse", action="store_true",
+                        help="also replace tracepoint filename sequence parser from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -26266,4 +26360,4 @@ if __name__ == "__main__":
           args.with_terminal_list_scroll, args.with_terminal_list_select,
           args.with_terminal_list_close, args.with_terminal_switch_result,
           args.with_terminal_new_session_failed, args.with_terminal_new_session_success,
-          args.with_tracepoint_role_char)
+          args.with_tracepoint_role_char, args.with_tracepoint_parse)
