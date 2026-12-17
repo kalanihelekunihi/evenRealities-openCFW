@@ -1696,6 +1696,7 @@ APP_SLAVE_VARIANTS = (
 BLE_DELAYED_START_SOURCE = "g2/src/apollo-main/ble/app-ble-startup/app_ble_startup.c"
 BLE_DELAYED_START = ("bleDelayedStartCback", "bleDelayedStartCback", 0x4B758A, 68, 66)
 BLE_DM_CBACK = ("bleDmCback", "bleDmCback", 0x4B748C, 100, 80)
+BLE_ATT_CBACK = ("bleAttCback", "bleAttCback", 0x4B74F0, 66, 64)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1975,7 +1976,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_dm_conn_ccb_init: bool = False,
           with_app_slave_variants: bool = False,
           with_ble_delayed_start: bool = False,
-          with_ble_dm_cback: bool = False) -> None:
+          with_ble_dm_cback: bool = False,
+          with_ble_att_cback: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2506,6 +2508,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("BLE delayed start overlay requires the preceding app-slave variants overlay")
     if with_ble_dm_cback and not with_ble_delayed_start:
         raise ValueError("BLE DM callback overlay requires the preceding delayed start overlay")
+    if with_ble_att_cback and not with_ble_dm_cback:
+        raise ValueError("BLE ATT callback overlay requires the preceding DM callback overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17573,6 +17577,68 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ble_att_cback_receipt = None
+        if with_ble_att_cback:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == BLE_DELAYED_START_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-2":
+                raise ValueError("BLE ATT callback source ownership changed")
+            link_dir = stage / "ble-att-cback-linked"
+            link_dir.mkdir()
+            source = ROOT / BLE_DELAYED_START_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size, source_size = BLE_ATT_CBACK
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"WsfMsgAlloc": 0x4BF99F,
+                        "audio_uart_checksum_copy": 0x439BE5,
+                        "WsfMsgSend": 0x4BF9BB, "audio_ble_comm_state": 0x200727F0}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={symbol}=0x{value:x}" for symbol, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != source_size:
+                raise ValueError(f"{name} linked layout changed: {len(body)} bytes")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ble_att_cback_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": BLE_DELAYED_START_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "compile_command": compile_command, "link_command": link_command,
+            }
         ble_dm_cback_receipt = None
         if with_ble_dm_cback:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -18685,6 +18751,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "app_slave_variants_providers": app_slave_variants_receipts,
             "ble_delayed_start_provider": ble_delayed_start_receipt,
             "ble_dm_cback_provider": ble_dm_cback_receipt,
+            "ble_att_cback_provider": ble_att_cback_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -19231,6 +19298,8 @@ if __name__ == "__main__":
                         help="also replace delayed BLE start callback from reconstructed G2 C")
     parser.add_argument("--with-ble-dm-cback", action="store_true",
                         help="also replace BLE DM event callback from reconstructed G2 C")
+    parser.add_argument("--with-ble-att-cback", action="store_true",
+                        help="also replace BLE ATT event callback from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -19361,4 +19430,5 @@ if __name__ == "__main__":
           args.with_dm_conn_open_accept, args.with_dm_conn_remote_param_req,
           args.with_dm_conn_2_hci_handler, args.with_dm_conn_write_auth_to_cmpl,
           args.with_dm_conn_ccb_init, args.with_app_slave_variants,
-          args.with_ble_delayed_start, args.with_ble_dm_cback)
+          args.with_ble_delayed_start, args.with_ble_dm_cback,
+          args.with_ble_att_cback)
