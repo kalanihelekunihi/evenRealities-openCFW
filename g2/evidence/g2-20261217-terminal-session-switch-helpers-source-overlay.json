@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-switch-helpers/overlay-report.json",
+  "tracked_payload_sha256": "ac9c1d4112331088f5006d31df8e7d0e8542f16b862ed2feae2a734c5ca62686",
+  "tracked_bundle_sha256": "e8b2c706e623844fc654e969c08b0759051623f8da16dd0908719d1a0dba2dde",
+  "image_diff_from_previous": "29 changed mainapp bytes confined to root-hide and switch-event spans (offsets 0x1b51d6-0x1b51f5).",
+  "source_note": "One manifest-owned source unit implements root hiding and the session switch event wrapper. Clang -Oz yields a 20-byte root-hide C body reached by a 2-byte aligned entry branch, and a 10-byte event C body.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "null",
+      "present",
+      "event"
+    ],
+    "result": "Stock, scratch C, and tracked C hide calls and event arguments agree in all three cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-root-hide/{stock,c,tracked}-{null,present,event}.log",
+    "callee_stubs": "Hide and event callees stubbed identically; event arguments recorded in RAM."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-root-hide/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Session list event and other terminal/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "providers": [
+    {
+      "symbol": "audio_terminal_session_root_hide_5ed1d6",
+      "source": "g2/src/apollo-main/app/terminal-session/terminal_session_switch_helpers_20261016.c",
+      "source_sha256": "869247defdb8d717957a78e5acb9e0b529bdc9893931f96d9d080c655e81ece7",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x5ed1d6",
+      "stock_span_bytes": 22,
+      "provider_bytes": 22,
+      "c_body_bytes": 20,
+      "entry_branch_bytes": 2,
+      "provider_sha256": "4732b1473ea22b3bba037f62b77e603f21570c2ec3d67d2780c8cf7c56a2fa7d",
+      "stock_bindings": {
+        "audio_terminal_ui_state_base": "0x2006e0d0",
+        "audio_uart_page_43dfa4": "0x43dfa4",
+        "audio_terminal_ui_event_5e5484": "0x5e5484"
+      },
+      "builder_flag": "--with-terminal-session-switch-helpers"
+    },
+    {
+      "symbol": "audio_terminal_session_switch_event_5ed1ec",
+      "source": "g2/src/apollo-main/app/terminal-session/terminal_session_switch_helpers_20261016.c",
+      "source_sha256": "869247defdb8d717957a78e5acb9e0b529bdc9893931f96d9d080c655e81ece7",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x5ed1ec",
+      "stock_span_bytes": 14,
+      "provider_bytes": 10,
+      "c_body_bytes": 10,
+      "entry_branch_bytes": 0,
+      "provider_sha256": "881e2bc5ef45871dac5eed2083ecb04ad4673febe236d65df8f4c72d51711528",
+      "stock_bindings": {
+        "audio_terminal_ui_state_base": "0x2006e0d0",
+        "audio_uart_page_43dfa4": "0x43dfa4",
+        "audio_terminal_ui_event_5e5484": "0x5e5484"
+      },
+      "builder_flag": "--with-terminal-session-switch-helpers"
+    }
+  ]
+}
