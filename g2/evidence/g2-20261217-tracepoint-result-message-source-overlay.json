@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-result-message/overlay-report.json",
+  "tracked_payload_sha256": "da4b0c06eccb0ca66c89d6a887041e6ff560e8c7b5661e3d55c9728a949bd6ab",
+  "tracked_bundle_sha256": "73a8025e4f25e68b4bd0896d4a0d3a83f0a1488e41ef426be3b7d895ccc0bb14",
+  "provider": {
+    "symbol": "audio_tracepoint_make_result_message_5ee10a",
+    "source": "g2/src/apollo-main/system/log/tracepoint-delete/tracepoint_delete_all_5ee7b4.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "b02d1999eae6e5cbc238756362a3343af2e8a8c64d87e3f1a5e0947cf0b3f288",
+    "stock_entry": "0x5ee10a",
+    "stock_span_bytes": 42,
+    "provider_bytes": 42,
+    "provider_sha256": "ad2a6781a7698d15b490d6081d8ab0c28ee9d7f41e6404f1fb1ffb1d656857c8",
+    "stock_reply_ram": "0x2037bbc8",
+    "builder_flag": "--with-tracepoint-result-message"
+  },
+  "image_diff_from_previous": "40 changed mainapp bytes at offsets 0x1b610a-0x1b6133, all inside the 42-byte stock function span.",
+  "source_note": "Existing manifest-owned C compiled with Clang -Oz to 40 bytes. A two-byte entry branch places the body at a four-byte-aligned address for its PC-relative reply-buffer literal.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "delete",
+      "delete_all"
+    ],
+    "result": "Stock, scratch C, and tracked image have identical zeroing calls, reply-buffer fields, return register, and cleared tail words for delete and delete-all; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-result-message/{stock,c,tracked}-{case}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-result-message/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "hci_host_packets": 20,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed on the unchanged source tree since scan milestone: G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-scan/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
