@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-image-set/overlay-report.json",
+  "tracked_payload_sha256": "d4d3c8ffd2448a48fbc3dfb075df7c0d83c832fb8ac0b2cbc330702cc560cac5",
+  "tracked_bundle_sha256": "5aa8c6e7030c4c32c5d1e10cdbb72cddbba7d5afa1b64a1a51d23e0cd6fddb75",
+  "image_diff_from_previous": "38 changed bytes confined to the 44-byte stock terminal image-set span. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The stock 2.2.6.10 terminal image setter compiles from its single manifest-owned C unit and binds to stock style unlink, display reset, and image assignment. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "null object",
+      "null source",
+      "object 0x20074020 and source 0x20074040"
+    ],
+    "result": "Stock, scratch C, and tracked C agree: either null input makes no call; valid input unlinks, resets, then assigns the image with identical arguments. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-image-set/{stock,scratch,tracked}-{null_object,null_source,valid}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-image-set/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Style unlink, display reset, image assignment, and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_image_set_5e47fe",
+    "source": "g2/src/apollo-main/app/terminal-image/terminal_image_set_5e47fe.c",
+    "source_sha256": "be37eb633130d82c34767bf6cb81c327d2dce3dca0377a5978e211a758194f6d",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5e47fe",
+    "stock_span_bytes": 44,
+    "provider_bytes": 40,
+    "provider_sha256": "6cf7b9a5d485ec5768e93b0e5a60f8235e19282251ba76cc8ee207360dfcfb9e",
+    "builder_flag": "--with-terminal-image-set"
+  }
+}

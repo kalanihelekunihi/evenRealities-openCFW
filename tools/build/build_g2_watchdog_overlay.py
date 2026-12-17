@@ -1802,6 +1802,8 @@ TERMINAL_ELAPSED_REFRESH_SOURCE = "g2/src/apollo-main/app/terminal-elapsed/termi
 TERMINAL_ELAPSED_REFRESH = ("audio_terminal_elapsed_refresh_5e4902", 0x5E4902, 30, 28)
 TERMINAL_UI_THEME_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_theme_5e47cc.c"
 TERMINAL_UI_THEME = ("audio_terminal_ui_theme_5e47cc", 0x5E47CC, 50, 46)
+TERMINAL_IMAGE_SET_SOURCE = "g2/src/apollo-main/app/terminal-image/terminal_image_set_5e47fe.c"
+TERMINAL_IMAGE_SET = ("audio_terminal_image_set_5e47fe", 0x5E47FE, 44, 40)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -2127,7 +2129,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_processing_prepare: bool = False,
           with_terminal_processing_hide: bool = False,
           with_terminal_elapsed_refresh: bool = False,
-          with_terminal_ui_theme: bool = False) -> None:
+          with_terminal_ui_theme: bool = False,
+          with_terminal_image_set: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2750,6 +2753,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Terminal elapsed refresh requires the preceding terminal processing-hide overlay")
     if with_terminal_ui_theme and not with_terminal_elapsed_refresh:
         raise ValueError("Terminal UI theme requires the preceding terminal elapsed-refresh overlay")
+    if with_terminal_image_set and not with_terminal_ui_theme:
+        raise ValueError("Terminal image set requires the preceding terminal UI theme overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -18318,6 +18323,68 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        terminal_image_set_receipt = None
+        if with_terminal_image_set:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TERMINAL_IMAGE_SET_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Terminal image set source ownership changed")
+            link_dir = stage / "terminal-image-set-linked"
+            link_dir.mkdir()
+            source = ROOT / TERMINAL_IMAGE_SET_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TERMINAL_IMAGE_SET
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                              f"{{ *(.text.{name}) }} /DISCARD/ : {{ *(*) }} }}\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"audio_uart_lv_style_unlink_450500": 0x450501,
+                        "audio_uart_display_audio_reset_441488": 0x441489,
+                        "audio_uart_page_498680": 0x498681}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Terminal image set linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "terminal-image-set-provider.bin").write_bytes(body)
+            terminal_image_set_receipt = {
+                "symbol": name, "source": TERMINAL_IMAGE_SET_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -22035,6 +22102,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "terminal_processing_hide_provider": terminal_processing_hide_receipt,
             "terminal_elapsed_refresh_provider": terminal_elapsed_refresh_receipt,
             "terminal_ui_theme_provider": terminal_ui_theme_receipt,
+            "terminal_image_set_provider": terminal_image_set_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -22673,6 +22741,8 @@ if __name__ == "__main__":
                         help="also replace terminal elapsed-label refresh from reconstructed G2 C")
     parser.add_argument("--with-terminal-ui-theme", action="store_true",
                         help="also replace terminal UI theme helper from reconstructed G2 C")
+    parser.add_argument("--with-terminal-image-set", action="store_true",
+                        help="also replace terminal image setter from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -22822,4 +22892,4 @@ if __name__ == "__main__":
           args.with_iar_round, args.with_terminal_ui_event, args.with_terminal_reset_mode,
           args.with_terminal_reset_display, args.with_terminal_processing_prepare,
           args.with_terminal_processing_hide, args.with_terminal_elapsed_refresh,
-          args.with_terminal_ui_theme)
+          args.with_terminal_ui_theme, args.with_terminal_image_set)
