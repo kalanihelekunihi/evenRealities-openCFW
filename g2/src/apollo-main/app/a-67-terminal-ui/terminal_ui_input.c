@@ -339,10 +339,10 @@ uint32_t audio_terminal_confirm_yes_pack_60377e(uint8_t temporary)
 
 /* ---- Agent scroll record: y[15:0] | at_end[31] ----------------------------- */
 
-uint32_t terminal_ui_agent_scroll_pack_5e4f02(uint16_t y, uint8_t at_end)
+uint32_t terminal_ui_agent_scroll_pack_5e4f02(uint32_t y, uint32_t at_end)
 {
-    uint32_t v = y;
-    if (at_end != 0u)
+    uint32_t v = y & 0xffffu;
+    if ((at_end & 0xffu) != 0u)
         v |= 0x80000000u;
     return v;
 }
