@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-confirm-record-helpers/overlay-report.json",
+  "tracked_payload_sha256": "c8432ae73abc71a0fcd12193373cce9147311724dea0ab463889150aeb358c6b",
+  "tracked_bundle_sha256": "139906b535bcdbf078f6dc752b0dd6e8621cded270a022ee9bacbbb43fed9717",
+  "image_diff_from_previous": "19 changed mainapp bytes confined to the three confirm record helper spans (offsets 0x1ace0c-0x1ace2b); tracked and scratch images are byte identical.",
+  "source_note": "The moved extractor, selection extractor, and click packer now run from manifest-owned C. The selection fallback and click packer explicitly mask inputs to 8 bits to match stock register behavior; the Y extractor was already source-built in the baseline.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "moved0": "0x0",
+      "moved1": "0x1",
+      "selection-yes": "0x0",
+      "selection-cancel": "0x1",
+      "selection-content": "0x2",
+      "selection-none": "0xab",
+      "selection-upper": "0xab",
+      "click-low": "0xab",
+      "click-upper": "0xab"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all nine cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-confirm-scroll-unpack/{stock,scratch-updated,tracked}-{moved0,moved1,selection-yes,selection-cancel,selection-content,selection-none,selection-upper,click-low,click-upper}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-confirm-scroll-unpack/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets": 20,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on changed source tree; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-confirm-scroll-unpack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal UI and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "providers": [
+    {
+      "symbol": "terminal_ui_confirm_scroll_moved_5e4e0a",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "55b80fae928704bc57d7cda355950479ea354e0125871e30f124ab7e6b6f8973",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4e0a",
+      "stock_span_bytes": 6,
+      "provider_bytes": 4,
+      "provider_sha256": "af2e0ae5a0f315a13e7e2f9f03d3ef6fa3793da3470c194c5c353b19f58e9c5e",
+      "builder_flag": "--with-terminal-confirm-record-helpers"
+    },
+    {
+      "symbol": "terminal_ui_confirm_scroll_selection_5e4e10",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "55b80fae928704bc57d7cda355950479ea354e0125871e30f124ab7e6b6f8973",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4e10",
+      "stock_span_bytes": 30,
+      "provider_bytes": 28,
+      "provider_sha256": "0381c655c22df04265d055f95ad75bf136ff31ea56091323a5db852dabd1696c",
+      "builder_flag": "--with-terminal-confirm-record-helpers"
+    },
+    {
+      "symbol": "terminal_ui_confirm_click_pack_5e4e2e",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "55b80fae928704bc57d7cda355950479ea354e0125871e30f124ab7e6b6f8973",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4e2e",
+      "stock_span_bytes": 4,
+      "provider_bytes": 4,
+      "provider_sha256": "dd0175750064b59435d9763a100d21415aa1e2b8e5dca9a2ebc58f37ab3c9ed5",
+      "builder_flag": "--with-terminal-confirm-record-helpers"
+    }
+  ]
+}

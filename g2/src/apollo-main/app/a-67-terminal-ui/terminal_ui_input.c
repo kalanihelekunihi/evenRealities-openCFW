@@ -272,7 +272,7 @@ uint32_t terminal_ui_confirm_scroll_pack_5e4dd8(uint32_t y, uint32_t moved, uint
 uint16_t terminal_ui_confirm_scroll_y_5e4e06(uint32_t v) { return (uint16_t)v; }
 uint8_t terminal_ui_confirm_scroll_moved_5e4e0a(uint32_t v) { return (uint8_t)(v >> 31); }
 
-uint8_t terminal_ui_confirm_scroll_selection_5e4e10(uint32_t v, uint8_t current)
+uint32_t terminal_ui_confirm_scroll_selection_5e4e10(uint32_t v, uint32_t current)
 {
     if ((v & 0x10000000u) != 0u)
         return 2u;
@@ -280,10 +280,10 @@ uint8_t terminal_ui_confirm_scroll_selection_5e4e10(uint32_t v, uint8_t current)
         return 1u;
     if ((v & 0x40000000u) != 0u)
         return 0u;
-    return current;
+    return current & 0xffu;
 }
 
-uint8_t terminal_ui_confirm_click_pack_5e4e2e(uint8_t sel) { return sel; }
+uint32_t terminal_ui_confirm_click_pack_5e4e2e(uint32_t sel) { return sel & 0xffu; }
 
 /* Moves the interrupt-confirm focus between content (2), yes (0) and cancel (1). */
 uint32_t terminal_ui_confirm_scroll_result_5e4e32(const g2_terminal_ui_t *ui, int32_t code, int32_t pos)

@@ -1820,6 +1820,12 @@ TERMINAL_QUERY_CLICK_PACK_SOURCE = "g2/src/apollo-main/app/a-67-terminal-ui/term
 TERMINAL_QUERY_CLICK_PACK = ("terminal_ui_query_click_pack_5e4cec", 0x5E4CEC, 20, 16)
 TERMINAL_CONFIRM_SCROLL_PACK_SOURCE = "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c"
 TERMINAL_CONFIRM_SCROLL_PACK = ("terminal_ui_confirm_scroll_pack_5e4dd8", 0x5E4DD8, 46, 46)
+TERMINAL_CONFIRM_RECORD_HELPERS_SOURCE = "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c"
+TERMINAL_CONFIRM_RECORD_HELPERS = (
+    ("terminal_ui_confirm_scroll_moved_5e4e0a", 0x5E4E0A, 6, 4),
+    ("terminal_ui_confirm_scroll_selection_5e4e10", 0x5E4E10, 30, 28),
+    ("terminal_ui_confirm_click_pack_5e4e2e", 0x5E4E2E, 4, 4),
+)
 TERMINAL_QUERY_CLICK_UNPACK_SOURCE = "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c"
 TERMINAL_QUERY_CLICK_UNPACK = (
     ("terminal_ui_query_click_output_active_5e4d04", 0x5E4D04, 4, 4),
@@ -2167,7 +2173,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_query_scroll_unpack: bool = False,
           with_terminal_query_click_pack: bool = False,
           with_terminal_query_click_unpack: bool = False,
-          with_terminal_confirm_scroll_pack: bool = False) -> None:
+          with_terminal_confirm_scroll_pack: bool = False,
+          with_terminal_confirm_record_helpers: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2812,6 +2819,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Terminal query click unpack requires the preceding terminal query-click pack overlay")
     if with_terminal_confirm_scroll_pack and not with_terminal_query_click_unpack:
         raise ValueError("Terminal confirm scroll pack requires the preceding terminal query-click unpack overlay")
+    if with_terminal_confirm_record_helpers and not with_terminal_confirm_scroll_pack:
+        raise ValueError("Terminal confirm record helpers require the preceding terminal confirm-scroll pack overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -19046,6 +19055,66 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        terminal_confirm_record_helpers_receipt = None
+        if with_terminal_confirm_record_helpers:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TERMINAL_CONFIRM_RECORD_HELPERS_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-2":
+                raise ValueError("Terminal confirm record helpers source ownership changed")
+            link_dir = stage / "terminal-confirm-record-helpers-linked"
+            link_dir.mkdir()
+            source = ROOT / TERMINAL_CONFIRM_RECORD_HELPERS_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            terminal_confirm_record_helpers_receipt = []
+            for name, address, stock_size, expected_size in TERMINAL_CONFIRM_RECORD_HELPERS:
+                provider_dir = link_dir / name
+                provider_dir.mkdir()
+                script = provider_dir / "layout.ld"
+                script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                                  f"{{ *(.text.{name}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                linked = provider_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script),
+                                "-o", str(linked), str(obj)]
+                with (provider_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                body_path = provider_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"{name} linked layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"{name} region is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"{name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, stock_size))
+                terminal_confirm_record_helpers_receipt.append({
+                    "symbol": name, "source": TERMINAL_CONFIRM_RECORD_HELPERS_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                    "stock_bindings": {},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -22774,6 +22843,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "terminal_query_click_pack_provider": terminal_query_click_pack_receipt,
             "terminal_query_click_unpack_providers": terminal_query_click_unpack_receipt,
             "terminal_confirm_scroll_pack_provider": terminal_confirm_scroll_pack_receipt,
+            "terminal_confirm_record_helpers_providers": terminal_confirm_record_helpers_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -23434,6 +23504,8 @@ if __name__ == "__main__":
                         help="also replace two stock-backed terminal query click unpack helpers from reconstructed G2 C")
     parser.add_argument("--with-terminal-confirm-scroll-pack", action="store_true",
                         help="also replace terminal confirm scroll packer from reconstructed G2 C")
+    parser.add_argument("--with-terminal-confirm-record-helpers", action="store_true",
+                        help="also replace three stock-backed terminal confirm record helpers from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -23588,4 +23660,5 @@ if __name__ == "__main__":
           args.with_terminal_confirm_scroll_target, args.with_terminal_agent_scroll_target,
           args.with_terminal_query_scroll_target, args.with_terminal_query_scroll_pack,
           args.with_terminal_query_scroll_unpack, args.with_terminal_query_click_pack,
-          args.with_terminal_query_click_unpack, args.with_terminal_confirm_scroll_pack)
+          args.with_terminal_query_click_unpack, args.with_terminal_confirm_scroll_pack,
+          args.with_terminal_confirm_record_helpers)
