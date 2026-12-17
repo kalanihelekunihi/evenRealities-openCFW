@@ -187,14 +187,15 @@ int32_t terminal_ui_query_scroll_target_5e4c56(const g2_terminal_ui_t *ui, int32
 
 /* ---- Query scroll record: y[15:0] | idx[23:16] | browsing[30] | moved[31] -- */
 
-uint32_t terminal_ui_query_scroll_pack_5e4cb6(uint16_t y, uint8_t moved, uint8_t browsing, uint8_t idx)
+uint32_t terminal_ui_query_scroll_pack_5e4cb6(uint32_t y, uint32_t moved,
+                                                 uint32_t browsing, uint32_t idx)
 {
-    uint32_t v = y;
-    if (moved != 0u)
+    uint32_t v = y & 0xffffu;
+    if ((moved & 0xffu) != 0u)
         v |= 0x80000000u;
-    if (browsing != 0u)
+    if ((browsing & 0xffu) != 0u)
         v |= 0x40000000u;
-    return v | ((uint32_t)idx << 16);
+    return v | ((idx & 0xffu) << 16);
 }
 
 uint16_t terminal_ui_query_scroll_y_5e4cd4(uint32_t v) { return (uint16_t)v; }

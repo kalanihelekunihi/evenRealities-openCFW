@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-query-scroll-pack/overlay-report.json",
+  "tracked_payload_sha256": "58eb0eca5eb907c8ef95b0f8bc25a12e92657f1dde2204f7fd918c596a40de3f",
+  "tracked_bundle_sha256": "d73591b2c58ada599d6da79319cd5eac67272072aeee0cb47a6e094b7c90fdcb",
+  "image_diff_from_previous": "27 changed bytes confined to the 30-byte stock terminal query-scroll pack span. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The manifest-owned C packer now explicitly masks Y to 16 bits and the moved, browsing, and index inputs to 8 bits, matching the stock function even when incoming registers contain upper bits.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "plain Y",
+      "moved flag",
+      "browsing flag",
+      "upper-bit truncation"
+    ],
+    "result": "Stock, scratch C, and tracked C return respectively 0x1234, 0x8012ABCD, 0x40FEFFFF, and 0x00FFFFFF. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-scroll-pack/{stock,scratch,tracked}-{plain,moved,browsing,truncate}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-scroll-pack/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on changed source tree; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The adjacent unpackers and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "terminal_ui_query_scroll_pack_5e4cb6",
+    "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+    "source_sha256": "e237bba45f9df0640037584d6cb7219119ecb9de754ee62914acd3d06ab71f3d",
+    "source_manifest_profile": "g2-apollo-main-2",
+    "stock_entry": "0x5e4cb6",
+    "stock_span_bytes": 30,
+    "provider_bytes": 30,
+    "provider_sha256": "f8b8274634bfc278f4cf31fc59222d3f0dd20d461f6eb7f0656dc8afd34d2ada",
+    "builder_flag": "--with-terminal-query-scroll-pack"
+  }
+}
