@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-size-request/overlay-report.json",
+  "tracked_payload_sha256": "9b5b7b777f1eade1e623b996ace37f48fdf43dc309b21120ec8d176a5e266b46",
+  "tracked_bundle_sha256": "6632667230feb5569c1d40111b764f260f438d5052033012aabefeb45baf881b",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "tt_size_request",
+    "address": "0x5ef1fc",
+    "bytes": 132,
+    "stock_span_bytes": 132,
+    "provider_sha256": "95ee4b2a8139e994f55d1842170520daf8d92656a95e07e7fe9cda86804a80b5",
+    "stock_sha256": "bb8977e9fd133b94a9d183931e93f0d1ca055630cc498f65d1adff9148d8cf56",
+    "stock_bindings": {
+      "FT_Request_Metrics": "0x526b04",
+      "FT_MulDiv": "0x524606",
+      "tt_size_select": "0x5ef1bc",
+      "tt_size_reset": "0x5f8f32"
+    },
+    "linked_helper_sections_not_overlaid": true
+  },
+  "builder_flag": "--with-ft-size-request",
+  "image_diff_from_previous": "129 changed mainapp bytes, all within the stock function span 0x5ef1fc-0x5ef280. Other stock-backed bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. Only tt_size_request is copied; linked tt_size_select and tt_size_reset sections are discarded in favor of their existing addresses.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "metrics-only",
+      "scalable",
+      "variation-error",
+      "variation-select",
+      "reset-error"
+    ],
+    "result": "Stock, scratch linked upstream C, combined size functions, and tracked image have identical call order, return values, and size-field writes in five cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-size-request/{stock,c,combined,tracked}-{case}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-size-request/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-size-request/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
