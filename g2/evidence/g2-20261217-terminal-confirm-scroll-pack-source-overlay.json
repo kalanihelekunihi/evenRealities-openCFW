@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-confirm-scroll-pack/overlay-report.json",
+  "tracked_payload_sha256": "afe44b6df5462b994f3517b13d0bac8eeefab9f23b26c971d9a4c6b50022842b",
+  "tracked_bundle_sha256": "05a106bf809f9764aefedff97c3e912ee2c9a58226cb7d24df3d085b7f9b1d24",
+  "image_diff_from_previous": "43 changed mainapp bytes confined to the 46-byte confirm-scroll pack span (offsets 0x1acdd8-0x1ace05); tracked and scratch images are byte identical.",
+  "source_note": "The manifest-owned C packer masks Y to 16 bits and all four destination/scroll flags to 8 bits, matching stock for upper-bit register inputs.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "plain": "0x1234",
+      "moved": "0x80001234",
+      "yes": "0x40000055",
+      "cancel": "0x20000055",
+      "content": "0x10000055",
+      "all": "0xf000ffff",
+      "truncate": "0x1234"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all seven cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-confirm-scroll-pack/{stock,scratch-updated,tracked}-{plain,moved,yes,cancel,content,all,truncate}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-confirm-scroll-pack/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets": 20,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on changed source tree; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-confirm-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The adjacent confirm-scroll unpack helpers and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "terminal_ui_confirm_scroll_pack_5e4dd8",
+    "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+    "source_sha256": "f94a06e2ad525eb12f959915697549a64ec5aa4ec7bfce45b2d0e3bf77f2677e",
+    "source_manifest_profile": "g2-apollo-main-2",
+    "stock_entry": "0x5e4dd8",
+    "stock_span_bytes": 46,
+    "provider_bytes": 46,
+    "provider_sha256": "ba1f82d0d848fa70de156348d08e549c13957a572211cb45d767164952aac82e",
+    "builder_flag": "--with-terminal-confirm-scroll-pack"
+  }
+}

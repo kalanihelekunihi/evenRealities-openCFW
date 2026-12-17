@@ -254,17 +254,17 @@ uint8_t terminal_ui_query_leave_browsing_5e4d7c(const g2_terminal_ui_t *ui, int3
 
 /* ---- Confirm scroll record: y[15:0] | sel0[30] | sel1[29] | sel2[28] | moved[31] */
 
-uint32_t terminal_ui_confirm_scroll_pack_5e4dd8(uint16_t y, uint8_t moved, uint8_t to_yes,
-                                                uint8_t to_cancel, uint8_t to_content)
+uint32_t terminal_ui_confirm_scroll_pack_5e4dd8(uint32_t y, uint32_t moved, uint32_t to_yes,
+                                                uint32_t to_cancel, uint32_t to_content)
 {
-    uint32_t v = y;
-    if (moved != 0u)
+    uint32_t v = y & 0xffffu;
+    if ((moved & 0xffu) != 0u)
         v |= 0x80000000u;
-    if (to_yes != 0u)
+    if ((to_yes & 0xffu) != 0u)
         v |= 0x40000000u;
-    if (to_cancel != 0u)
+    if ((to_cancel & 0xffu) != 0u)
         v |= 0x20000000u;
-    if (to_content != 0u)
+    if ((to_content & 0xffu) != 0u)
         v |= 0x10000000u;
     return v;
 }
