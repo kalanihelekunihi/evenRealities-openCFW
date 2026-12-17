@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "audio_uart_ambiq_scissor_4b1488",
+    "source": "g2/src/apollo-main/graphics/ambiq-clip-change/clip.c",
+    "source_sha256": "331b4bd38266c29448d3db0495da987e423dd3d8bc9b31029879063f08242cbb",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x4b1488",
+    "stock_span_bytes": 66,
+    "provider_bytes": 62,
+    "provider_sha256": "0b9a6a1930777227b5108b792015dd730fe75cb9a2e5d4a59ecc5d43f584cefc",
+    "builder_flag": "--with-scissor"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-scissor/overlay-report.json",
+  "tracked_payload_sha256": "e11c7deea3eb1d39da981e14cdd9cab2f43a3bacfa0b8e6780452bb73c523984",
+  "tracked_bundle_sha256": "ccf5e44603bf3727d5620ace01ca818c35d94b1224fcd8c86f691ae511dea36e",
+  "image_diff_from_previous": "58 changed bytes confined to the first 62 bytes of the 66-byte scissor span. The final four stock bytes remain unmodified. Tracked and scratch images are byte identical.",
+  "source_note": "The scissor wrapper compiles from its existing single manifest-owned C unit. Its child branch binds to authenticated stock service 0x514846; the context-cell load reuses authenticated stock literal 0x4b178c holding 0x20074efc. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "negative x, positive y",
+      "positive x, negative y"
+    ],
+    "result": "Stock, scratch C, and tracked C produce matching 0x110 and 0x114 child writes, preserve identical state fields, and report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/scissor-{stock,scratch,tracked}-{left,top}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/scissor-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
