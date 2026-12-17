@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-query-scroll-unpack/overlay-report.json",
+  "tracked_payload_sha256": "da019d1b5d19193f5c7e34cedd326b3508a3b2d1c8cd3082599d5888aaeb7d01",
+  "tracked_bundle_sha256": "2aec0db0dde8fc7c4db8ba569df291a96c47232078448538fbeb47c2c9e016f3",
+  "image_diff_from_previous": "12 changed mainapp bytes confined to the three helper spans (offsets 0x1accda-0x1acce9); tracked and cumulative scratch images are byte identical.",
+  "source_note": "The manifest-owned C contains four query scroll unpack helpers. The Y helper was already source-built in the baseline; this milestone replaces the three remaining stock-backed helpers.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "moved0": "0x0",
+      "moved1": "0x1",
+      "browsing0": "0x0",
+      "browsing1": "0x1",
+      "index0": "0xab",
+      "index1": "0x12"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all six cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-scroll-unpack/{stock,scratch,tracked}-{moved0,moved1,browsing0,browsing1,index0,index1}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-scroll-unpack/tracked-boot.log",
+    "hci_host_packets": 20,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since query scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Adjacent query click helpers and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "providers": [
+    {
+      "symbol": "terminal_ui_query_scroll_moved_5e4cd8",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "e237bba45f9df0640037584d6cb7219119ecb9de754ee62914acd3d06ab71f3d",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4cd8",
+      "stock_span_bytes": 6,
+      "provider_bytes": 4,
+      "provider_sha256": "af2e0ae5a0f315a13e7e2f9f03d3ef6fa3793da3470c194c5c353b19f58e9c5e",
+      "builder_flag": "--with-terminal-query-scroll-unpack"
+    },
+    {
+      "symbol": "terminal_ui_query_scroll_browsing_5e4cde",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "e237bba45f9df0640037584d6cb7219119ecb9de754ee62914acd3d06ab71f3d",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4cde",
+      "stock_span_bytes": 8,
+      "provider_bytes": 6,
+      "provider_sha256": "6a9b4b6aeab2e8e1c4c0d5bdca39b30e8a8041f8abf7aaa83b2f31dfdf51c1b8",
+      "builder_flag": "--with-terminal-query-scroll-unpack"
+    },
+    {
+      "symbol": "terminal_ui_query_scroll_index_5e4ce6",
+      "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+      "source_sha256": "e237bba45f9df0640037584d6cb7219119ecb9de754ee62914acd3d06ab71f3d",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5e4ce6",
+      "stock_span_bytes": 6,
+      "provider_bytes": 6,
+      "provider_sha256": "51170ee057e3e750222a2a81a981dc3fad0091b8d50deb6618096fec808f931a",
+      "builder_flag": "--with-terminal-query-scroll-unpack"
+    }
+  ]
+}
