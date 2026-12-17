@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-elapsed-refresh/overlay-report.json",
+  "tracked_payload_sha256": "8750eb974b9ba600fb9e602f6ba854292425d138ff9f583ebff087b6fba82628",
+  "tracked_bundle_sha256": "c2a7d74c481c9805be48f4798c0b1ec857ffea7539a6a8ecedea88bef2ec6e11",
+  "image_diff_from_previous": "19 changed bytes confined to the 30-byte stock terminal elapsed-label refresh span. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The stock 2.2.6.10 terminal elapsed-label refresh wrapper compiles from its single manifest-owned C unit and binds to stock record lookup, elapsed query, label render, and label clear. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "record 0x12345678 missing",
+      "record 0x12345678 present with 42 seconds"
+    ],
+    "result": "Stock, scratch C, and tracked C agree: missing clears the label; present renders 42 seconds. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-elapsed-refresh/{stock,scratch,tracked}-{missing,present}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-elapsed-refresh/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Record lookup, elapsed query, label render/clear, and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_elapsed_refresh_5e4902",
+    "source": "g2/src/apollo-main/app/terminal-elapsed/terminal_elapsed_refresh_5e4902.c",
+    "source_sha256": "38dc9ed8ff2dbe463e6ae5ff41e7d858db8104e3a013368f1661a95c6aa58962",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5e4902",
+    "stock_span_bytes": 30,
+    "provider_bytes": 28,
+    "provider_sha256": "3f8ace4434543a7b7083e2cbf1c2901b01ab0283556dde8403ef4ee51236317d",
+    "builder_flag": "--with-terminal-elapsed-refresh"
+  }
+}
