@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-query-leave-browsing/overlay-report.json",
+  "tracked_payload_sha256": "d00e7939fd72a35a2053942bd907d814a189af8f12c49259eaa39f72bae26b44",
+  "tracked_bundle_sha256": "cc7c113883191e4089adddaf873d48438a57d70cb304017c44791f0798031b86",
+  "image_diff_from_previous": "74 changed mainapp bytes confined to the 92-byte query leave-browsing span (offsets 0x1acd7c-0x1acdc9); tracked and scratch images are byte identical.",
+  "source_note": "The manifest-owned C function is linked to stock object-Y, scroll-bottom, and query-hit-count callees. Focused cases inject identical deterministic callee returns into stock and C test images; the tracked boot uses unmodified callees.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "null-ui": "0x0",
+      "null-panel": "0x0",
+      "wrong-key": "0x0",
+      "not-browsing": "0x0",
+      "below-limit": "0x0",
+      "at-limit": "0x1",
+      "hit-one": "0x1",
+      "max-zero": "0x1"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all eight cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-leave-browsing/{stock,scratch,tracked}-{null-ui,null-panel,wrong-key,not-browsing,below-limit,at-limit,hit-one,max-zero}.log",
+    "callee_stubs": "Object Y and scroll bottom return 5 and 3, or 0 and 0 for max-zero; query hit count returns 0 or 1, identically in both compared images."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-leave-browsing/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets": 20,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal UI and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "terminal_ui_query_leave_browsing_5e4d7c",
+    "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+    "source_sha256": "2508a1a26d8de07c9d7bd01584acd9adac675f09970fbc6d8952f29863d08804",
+    "source_manifest_profile": "g2-apollo-main-2",
+    "stock_entry": "0x5e4d7c",
+    "stock_span_bytes": 92,
+    "provider_bytes": 78,
+    "provider_sha256": "1b65a488a44d55cd4f7d51113f8d3f41d83f5ecb4623bb2b1d8e151a5f028177",
+    "stock_bindings": {
+      "audio_uart_lv_obj_y_44e498": "0x44e498",
+      "audio_uart_lv_scroll_bottom_44e4bc": "0x44e4bc",
+      "audio_terminal_query_hit_count_5eb576": "0x5eb576"
+    },
+    "builder_flag": "--with-terminal-query-leave-browsing"
+  }
+}
