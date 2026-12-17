@@ -1702,6 +1702,10 @@ DISPLAY_BRIGHTNESS_SOURCE = "g2/src/apollo-main/drivers/display/display-driver/d
 DISPLAY_BRIGHTNESS = ("display_driver_set_brightness", "display_driver_set_brightness_46c984", 0x46C984, 38)
 DISPLAY_PROFILE = ("display_driver_set_profile", "display_driver_set_profile_46c9aa", 0x46C9AA, 38)
 DISPLAY_OFFSETS = ("display_driver_set_offsets", "display_driver_set_offsets_46c9dc", 0x46C9DC, 56)
+DISPLAY_FB_SYNC_SOURCE = "g2/src/apollo-main/drivers/display/display-driver/display_driver_case3_prelude.c"
+DISPLAY_FB_SYNC = ("disp_mgr_fb_sync_offset_clamped", "display_driver_case3_prelude", 0x46CA14, 90, 82)
+DISPLAY_FB_GETTER_SOURCE = "g2/src/apollo-main/app/service-entry/display_service_entry.c"
+DISPLAY_FB_GETTER = ("sram_top_addr_46ca6e", "audio_uart_display_pixel_format", 0x46CA6E, 4)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1986,7 +1990,9 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ble_ccc_cback: bool = False,
           with_display_brightness: bool = False,
           with_display_profile: bool = False,
-          with_display_offsets: bool = False) -> None:
+          with_display_offsets: bool = False,
+          with_display_fb_sync: bool = False,
+          with_display_fb_getter: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2527,6 +2533,10 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Display profile overlay requires the preceding brightness overlay")
     if with_display_offsets and not with_display_profile:
         raise ValueError("Display offsets overlay requires the preceding profile overlay")
+    if with_display_fb_sync and not with_display_offsets:
+        raise ValueError("Display framebuffer sync overlay requires the preceding offsets overlay")
+    if with_display_fb_getter and not with_display_fb_sync:
+        raise ValueError("Display framebuffer getter overlay requires the preceding sync overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17594,6 +17604,165 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "compile_command": compile_command, "link_command": link_command,
             }
+        display_fb_getter_receipt = None
+        if with_display_fb_getter:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DISPLAY_FB_GETTER_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Display framebuffer getter source ownership changed")
+            link_dir = stage / "display-fb-getter-linked"
+            link_dir.mkdir()
+            source = ROOT / DISPLAY_FB_GETTER_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size = DISPLAY_FB_GETTER
+            aligned_obj = link_dir / "source-align2.o"
+            subprocess.run(["arm-none-eabi-objcopy", "--set-section-alignment",
+                            f".text.{symbol}=2", str(obj), str(aligned_obj)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"g2_stock_ram_20080000": 0x20080000}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(aligned_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            raw_body = body_path.read_bytes()
+            if raw_body != bytes.fromhex("0048704700000820"):
+                raise ValueError(f"{name} linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            pool_offset = WRAPPER_SIZE + 0x46CAC4 - LOAD_ADDRESS
+            if stock[pool_offset:pool_offset + 4] != bytes.fromhex("00000820"):
+                raise ValueError("Display framebuffer base literal changed")
+            body = bytes.fromhex("1548") + raw_body[2:stock_size]
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "display-fb-getter-provider.bin").write_bytes(body)
+            display_fb_getter_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": DISPLAY_FB_GETTER_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
+        display_fb_sync_receipt = None
+        if with_display_fb_sync:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DISPLAY_FB_SYNC_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Display framebuffer sync source ownership changed")
+            link_dir = stage / "display-fb-sync-linked"
+            link_dir.mkdir()
+            source = ROOT / DISPLAY_FB_SYNC_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size, source_size = DISPLAY_FB_SYNC
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"audio_settings_display_brightness_cell": 0x2000064C,
+                        "audio_settings_display_profile_cell": 0x20000648,
+                        "display_driver_horizontal_offset_cell": 0x20000650,
+                        "display_driver_vertical_offset_cell": 0x200744C8,
+                        "display_driver_uled_context": 0x200007B8,
+                        "g2_stock_ram_20080000": 0x20080000,
+                        "display_driver_frame_prepare_46c73c": 0x46C73D}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            raw_body = body_path.read_bytes()
+            literal_values = {
+                0x46CAB4: 0x2000064C, 0x46CAB8: 0x20000648,
+                0x46CABC: 0x20000650, 0x46CAC0: 0x200744C8,
+                0x46CAC4: 0x20080000, 0x46CAC8: 0x200007B8,
+            }
+            if (len(raw_body) != 108 or raw_body[source_size:source_size + 2] != bytes.fromhex("00bf") or
+                    raw_body[source_size + 2:] != bytes.fromhex("b80700205006002048060020c84407204c06002000000820")):
+                raise ValueError(f"{name} linked layout changed")
+            for pool_address, value in literal_values.items():
+                pool_offset = WRAPPER_SIZE + pool_address - LOAD_ADDRESS
+                if stock[pool_offset:pool_offset + 4] != struct.pack("<I", value):
+                    raise ValueError(f"{name} stock literal changed at 0x{pool_address:x}")
+            body = bytearray(raw_body[:source_size])
+            sites = {2: 0x46CAC0, 4: 0x46CAB4, 6: 0x46CABC,
+                     8: 0x46CAB8, 10: 0x46CAC8, 0x46: 0x46CAC4}
+            for site, pool_address in sites.items():
+                pc = (address + site + 4) & ~3
+                delta = pool_address - pc
+                opcode = struct.unpack_from("<H", body, site)[0]
+                if opcode & 0xF800 != 0x4800 or delta < 0 or delta > 1020 or delta % 4:
+                    raise ValueError(f"{name} literal load changed at offset {site}")
+                struct.pack_into("<H", body, site, (opcode & 0xFF00) | (delta // 4))
+            body = bytes(body)
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "display-fb-sync-provider.bin").write_bytes(body)
+            display_fb_sync_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": DISPLAY_FB_SYNC_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         display_offsets_receipt = None
         if with_display_offsets:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -19063,6 +19232,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "display_brightness_provider": display_brightness_receipt,
             "display_profile_provider": display_profile_receipt,
             "display_offsets_provider": display_offsets_receipt,
+            "display_fb_sync_provider": display_fb_sync_receipt,
+            "display_fb_getter_provider": display_fb_getter_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -19619,6 +19790,10 @@ if __name__ == "__main__":
                         help="also replace display profile setter from reconstructed G2 C")
     parser.add_argument("--with-display-offsets", action="store_true",
                         help="also replace display offsets setter from reconstructed G2 C")
+    parser.add_argument("--with-display-fb-sync", action="store_true",
+                        help="also replace display framebuffer sync prelude from reconstructed G2 C")
+    parser.add_argument("--with-display-fb-getter", action="store_true",
+                        help="also replace framebuffer base getter from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -19752,4 +19927,5 @@ if __name__ == "__main__":
           args.with_ble_delayed_start, args.with_ble_dm_cback,
           args.with_ble_att_cback, args.with_ble_ccc_cback,
           args.with_display_brightness, args.with_display_profile,
-          args.with_display_offsets)
+          args.with_display_offsets, args.with_display_fb_sync,
+          args.with_display_fb_getter)

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "providers": [
+    {
+      "symbol": "display_driver_case3_prelude",
+      "stock_entry": "0x46ca14",
+      "stock_span_bytes": 90,
+      "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_case3_prelude.c",
+      "source_sha256": "00250bd4a4d55c60d0b1b75f89b6b837a072da1713488092af6a8939755d28fb",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "provider_bytes": 82,
+      "builder_flag": "--with-display-fb-sync",
+      "provider_sha256": "8b31ee4e2c9884a46fce936773182a7672817b84ab00ea0fe4fbb233d4fc3c69"
+    },
+    {
+      "symbol": "audio_uart_display_pixel_format",
+      "stock_entry": "0x46ca6e",
+      "stock_span_bytes": 4,
+      "source": "g2/src/apollo-main/app/service-entry/display_service_entry.c",
+      "source_sha256": "d4c8b165fb9058c5884cf7f9e5d803a7a307174cb9165aad7d39274a32792533",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "provider_bytes": 4,
+      "builder_flag": "--with-display-fb-getter",
+      "provider_sha256": "1b40464772d13b4764ff9213aaedb7b8194a2ef95503d9147b54030ef16e624b"
+    }
+  ],
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-display-fb-sync/overlay-report.json",
+  "tracked_image_diff_from_previous": "78 changed bytes inside the 82-byte framebuffer sync provider; the four-byte getter provider is identical to stock; no other mainapp bytes changed",
+  "source_note": "Both functions compile from existing reconstructed C. Six source literal loads are relocated to authenticated, unchanged stock constant pool words at 0x46cab4 through 0x46cac8. The getter uses the same 0x46cac4 pool word and compiles to the stock four-byte entry. Scratch and tracked providers match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "cases": ["zero offsets", "odd offsets", "clamped offsets", "wrapping sums", "framebuffer base getter"],
+    "result": "Stock, scratch C, and tracked C match all eight frame-preparation call arguments and the zero return across four cases. The getter returns 0x20080000 in all three images.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-display-fb-sync/{stock,existing,tracked}-{zero,odd,clamp,wrap}.log and getter-{stock,source,tracked}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-fb-sync-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for the identical source tree and manifests during the preceding offsets milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-offsets-cast-full-sources/report.json",
+    "source_units_in_full_build": true,
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values still match the build report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Eight trailing bytes of the stock sync span and other display and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
