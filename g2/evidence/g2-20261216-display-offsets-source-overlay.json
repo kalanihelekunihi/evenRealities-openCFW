@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "display_driver_set_offsets_46c9dc",
+  "stock_entry": "0x46c9dc",
+  "stock_span_bytes": 56,
+  "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_position_setters.c",
+  "source_sha256": "fee1623c3a8ad27abb27ea1aa0c0e0cbccab92e4a09bdd29099d2d32955cfe94",
+  "source_manifest_profile": "g2-apollo-main-1",
+  "provider_bytes": 56,
+  "builder_flag": "--with-display-offsets",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-display-offsets-cast/overlay-report.json",
+  "provider_sha256": "47f03ece4a2d6c815ac04375429b0847514894aa3099bc1821738e613ea7c0b0",
+  "tracked_image_diff_from_previous": "45 changed bytes inside the 56-byte setter; no other mainapp bytes changed",
+  "final_image_identity": "The final tracked-display-offsets-cast/mainapp.bin is byte-identical to the tracked-display-offsets/mainapp.bin used for all direct and four-second simulator runs.",
+  "source_note": "Volatile lvalue writes preserve the stock horizontal-then-vertical write order while keeping the external declarations compatible with the existing RAM definitions. The compiler's local pointer literals are removed, and the two two-byte loads are relocated to the unchanged stock constant pool at 0x46cabc and 0x46cac0. Executable instructions remain C compiled. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "cases": ["zero offsets", "maximum accepted offsets 0x30 and 0x40", "rejected horizontal 0x31", "rejected vertical 0x41"],
+    "result": "Stock, scratch C, and tracked C match prepare/submit call sequence, return value, and both offset RAM cells. Rejected values return 0xffffffff without modifying either cell. Stack arguments to submit are confirmed as 0x240 and 0x120 by linked instruction review.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-display-offsets/{stock,source,tracked}-{zero,valid_max,bad_horizontal,bad_vertical}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-offsets-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for all G2 and R1 payloads with no compile failures or duplicate strong symbols; both manifests stable; changed source unit compiled with the final source hash",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-offsets-cast-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other display and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

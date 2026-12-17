@@ -22,8 +22,10 @@ uint32_t display_driver_set_profile_46c9aa(uint32_t value) {
     return submit_full_window();
 }
 uint32_t display_driver_set_offsets_46c9dc(uint32_t horizontal,uint32_t vertical) {
-    if(horizontal>=0x31u || vertical>=0x41u) return UINT32_MAX;
-    display_driver_horizontal_offset_cell=horizontal;
-    display_driver_vertical_offset_cell=vertical;
-    return submit_full_window();
+    if(horizontal<0x31u && vertical<0x41u) {
+        *(volatile uint32_t *)&display_driver_horizontal_offset_cell=horizontal;
+        *(volatile uint32_t *)&display_driver_vertical_offset_cell=vertical;
+        return submit_full_window();
+    }
+    return UINT32_MAX;
 }
