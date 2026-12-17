@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-list-select/overlay-report.json",
+  "tracked_payload_sha256": "c67d8d7a8877171b5af22a8ef4cb27dcf649f0e875ce67c2fa63b8cfe69efb5e",
+  "tracked_bundle_sha256": "d162b11bd157c4cf36e94f258c5021eca4bc075dbbd8773df5d78af871f0ad34",
+  "image_diff_from_previous": "477 changed mainapp bytes confined to the 586-byte list select span (offsets 0x1b54fa-0x1b56f1).",
+  "source_note": "Manifest-owned C handles current, switch, new, ignored, and invalid session selection. Clang -Oz yields a 506-byte provider including its local pending helper and two-byte prompt string. Eleven source string sections are linked virtually to identical stock bytes without writing another copy; paired log strings share suffixes. This remains a hybrid data dependency.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "current",
+      "switch",
+      "new",
+      "ignored",
+      "invalid",
+      "switch_log",
+      "new_log"
+    ],
+    "result": "Stock, scratch C, and tracked C call order and pending UI state agree in all seven cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-select/{stock,c,tracked}-*.log",
+    "callee_stubs": "Stock callees stubbed identically; call order, return, and pending UI flag observed."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-select/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Stock strings and other terminal/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_ui_action_5ed4f8",
+    "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_session_list_select_5ed4f8.c",
+    "source_sha256": "d307b6d11f8c2d977f1dcb032ce88481a9b8fbad49773bc4dcfee08f40610714",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ed4f8",
+    "stock_span_bytes": 586,
+    "provider_bytes": 506,
+    "provider_sha256": "9959fab81e84a1979a8d9fa5c76ddf4c724c53f2d766ab8288df14e090f262c6",
+    "stock_strings": {
+      "module": {
+        "address": "0x78c59c",
+        "bytes": 12,
+        "sha256": "fd4a2172119e051ba764f1c3686e3abbbe84ee161464adf0d82695824c6cdaae"
+      },
+      "path": {
+        "address": "0x6f0498",
+        "bytes": 80,
+        "sha256": "15a0c7a99bca3ed2e930f6ab2d70dd5f23ec854db5bc1b06b5081b6fc210bdc7"
+      },
+      "function": {
+        "address": "0x74f71c",
+        "bytes": 39,
+        "sha256": "fd724d5557b85986522ddcb9b37b45cb86a0c634cf4125131bfd67abed0937d5"
+      },
+      "current": {
+        "address": "0x72426d",
+        "bytes": 41,
+        "sha256": "0cb045013d396815f9a40e69522c72dad36a6a339dad768b50e67e5ed760f5b5"
+      },
+      "current_short": {
+        "address": "0x724260",
+        "bytes": 54,
+        "sha256": "ed67d268536b7ddb39da5812e9284e76f1b4032808ed773c4ab43cef013f1e96"
+      },
+      "switch_request": {
+        "address": "0x719ce5",
+        "bytes": 45,
+        "sha256": "3d1ea8000d324ff17a9a4ac7e90530acb9df5ebd4967ff1ee145729ead0998ca"
+      },
+      "switch_short": {
+        "address": "0x719cd8",
+        "bytes": 58,
+        "sha256": "8420f06813056d1271c6a22daa1565cfe1872b43ee4a96c1d2588524637514aa"
+      },
+      "new_request": {
+        "address": "0x739861",
+        "bytes": 32,
+        "sha256": "cf24c45a3888361fed97c591ef8d21641bc065dd145437dc41e60870901ce3dd"
+      },
+      "new_short": {
+        "address": "0x739854",
+        "bytes": 45,
+        "sha256": "612dd4b1cf140ecff5d69fbfe4ab2b759ecba82aa670ed189ea4ab7463187d8b"
+      },
+      "ignored": {
+        "address": "0x7242a5",
+        "bytes": 41,
+        "sha256": "470a78e9ef8cb0593b0e9a419cb8a0de5833023f450b2b3037572d98780ae5f9"
+      },
+      "ignored_short": {
+        "address": "0x724298",
+        "bytes": 54,
+        "sha256": "b815b178c5f0dbbe7229f9e2b10b81033fab7fda685b0e31a6b6cd34a2c391dd"
+      }
+    },
+    "stock_bindings": {
+      "audio_log_extended": "0x43d574",
+      "audio_log_flags": "0x43d0ce",
+      "audio_td_active_session": "0x59732a",
+      "audio_td_has_active_session": "0x5973b2",
+      "audio_td_host_counter_get_5973d4": "0x5973d4",
+      "audio_terminal_new_session_request_5cef14": "0x5cef14",
+      "audio_terminal_request_display": "0x5e43d2",
+      "audio_terminal_session_command_5eca3e": "0x5eca3e",
+      "audio_terminal_session_index_i16_5eca44": "0x5eca44",
+      "audio_terminal_session_pending_prompt_5ece4c": "0x5ece4c",
+      "audio_terminal_session_root_hide_5ed1d6": "0x5ed1d6",
+      "audio_terminal_session_switch_event_5ed1ec": "0x5ed1ec",
+      "audio_terminal_session_switch_request_5cee8c": "0x5cee8c",
+      "audio_terminal_session_valid_5eca64": "0x5eca64",
+      "audio_terminal_ui_state_base": "0x2006e0d0",
+      "audio_terminal_ui_stop_service_a_5eceb2": "0x5eceb2",
+      "audio_uart_page_43ded4": "0x43ded4",
+      "compressed_log_output": "0x43ce9e"
+    },
+    "builder_flag": "--with-terminal-list-select"
+  }
+}
