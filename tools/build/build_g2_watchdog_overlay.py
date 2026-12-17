@@ -1767,6 +1767,8 @@ BOUNCE_Y_SOURCE = "g2/src/apollo-main/app/conversate-bounce/conversate_bounce_ph
 BOUNCE_Y = ("audio_conversate_bounce_y_58a3fc", 0x58A3FC, 12, 8)
 BOUNCE_PHASE2_Y_SOURCE = "g2/src/apollo-main/app/conversate-bounce/conversate_bounce_phase2_58a5a4.c"
 BOUNCE_PHASE2_Y = ("audio_conversate_bounce_phase2_y_58a598", 0x58A598, 12, 8)
+TERMINAL_FADE_SOURCE = "g2/src/apollo-main/app/terminal-button/terminal_button_fade_callback_58c138.c"
+TERMINAL_FADE = ("audio_terminal_button_fade_callback_58c230", 0x58C230, 8, 4)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -2079,7 +2081,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_legal_panel: bool = False,
           with_legal_label: bool = False,
           with_bounce_y: bool = False,
-          with_bounce_phase2_y: bool = False) -> None:
+          with_bounce_phase2_y: bool = False,
+          with_terminal_fade: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2676,6 +2679,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Bounce Y requires the preceding legal label overlay")
     if with_bounce_phase2_y and not with_bounce_y:
         raise ValueError("Bounce phase-two Y requires the preceding bounce Y overlay")
+    if with_terminal_fade and not with_bounce_phase2_y:
+        raise ValueError("Terminal fade requires the preceding phase-two bounce Y overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17813,6 +17818,66 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        terminal_fade_receipt = None
+        if with_terminal_fade:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TERMINAL_FADE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Terminal fade source ownership changed")
+            link_dir = stage / "terminal-fade-linked"
+            link_dir.mkdir()
+            source = ROOT / TERMINAL_FADE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TERMINAL_FADE
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                              f"{{ *(.text.{name}) }} /DISCARD/ : {{ *(*) }} }}\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"audio_terminal_button_fade_recursive_58c138": 0x58C139}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Terminal fade linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "terminal-fade-provider.bin").write_bytes(body)
+            terminal_fade_receipt = {
+                "symbol": name, "source": TERMINAL_FADE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         bounce_phase2_y_receipt = None
         if with_bounce_phase2_y:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -21156,6 +21221,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "legal_label_provider": legal_label_receipt,
             "bounce_y_provider": bounce_y_receipt,
             "bounce_phase2_y_provider": bounce_phase2_y_receipt,
+            "terminal_fade_provider": terminal_fade_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -21768,6 +21834,8 @@ if __name__ == "__main__":
                         help="also replace Conversate bounce Y callback from reconstructed G2 C")
     parser.add_argument("--with-bounce-phase2-y", action="store_true",
                         help="also replace Conversate phase-two bounce Y callback from reconstructed G2 C")
+    parser.add_argument("--with-terminal-fade", action="store_true",
+                        help="also replace terminal button fade wrapper from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -21912,4 +21980,4 @@ if __name__ == "__main__":
           args.with_nema_mode, args.with_display_terminate, args.with_display_start,
           args.with_conversate_style, args.with_legal_fade, args.with_legal_zero_style,
           args.with_legal_panel, args.with_legal_label, args.with_bounce_y,
-          args.with_bounce_phase2_y)
+          args.with_bounce_phase2_y, args.with_terminal_fade)
