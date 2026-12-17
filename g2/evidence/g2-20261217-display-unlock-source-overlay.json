@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "display_buffer_unlock",
+    "source_symbol": "display_driver_case3_sync",
+    "source": "g2/src/apollo-main/drivers/display/display-driver/display_buffer_unlock.c",
+    "source_sha256": "b3e905a86723b3f1d3bd460d1733335b32d13c04badfade75178af0b6be39a29",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x47386a",
+    "stock_span_bytes": 62,
+    "provider_bytes": 60,
+    "provider_sha256": "4cdd146f9703197283b33639d7e2d557599625539b24e0c0dbb87e7a2c069861",
+    "builder_flag": "--with-display-unlock"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-display-unlock/overlay-report.json",
+  "tracked_payload_sha256": "f83a52b36e58b632925d41bff915b9bab715545890c21cff8afd0affe3c079bb",
+  "tracked_bundle_sha256": "8c0899b33cdd4678bf1991e66c1008ff05761912b6ca6c3435b8fbf96e00f084",
+  "image_diff_from_previous": "53 changed bytes, all inside the 60-byte unlock provider span",
+  "source_change": "Call the stock xPortIsInsideInterrupt service to choose the ISR or task semaphore path, replacing a direct IPSR read. The source is the existing single manifest-owned implementation. Four compiled literal loads use verified unchanged stock pointer pools.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "null semaphore",
+      "task context",
+      "ISR context"
+    ],
+    "result": "Stock and tracked C choose the same log or semaphore service and pass the same arguments in all three cases, including all five null-path log arguments.",
+    "register_limit": "The function is declared void; stock restores entry r2 into r0 on return, while compiled C leaves the callee value in r0. No consumer of that value has been established; return-register parity is not claimed.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/unlock-{stock,source}-{null,task,isr}.log"
+  },
+  "tracked_simulator": {
+    "hci_sequence_matches_previous": true,
+    "group_expanded_hci_packets": 22,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/unlock-tracked-display-4s-corrected.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed: all G2 and R1 payloads, no compile failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-unlock-full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Two trailing bytes of the stock unlock span and other display and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
