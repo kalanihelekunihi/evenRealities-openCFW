@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "dmConnSmActConnOpened",
+  "stock_entry": "0x4b63d8",
+  "stock_span_bytes": 172,
+  "source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 152,
+  "builder_flag": "--with-dm-conn-sm-act-conn-opened",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-dm-conn-sm-act-conn-opened/overlay-report.json",
+  "provider_sha256": "c4e45ac21e78b4bbe8a04890ce273a0f31f13b48386dfc287045a82024740264",
+  "tracked_image_diff_from_previous": "143 changed bytes inside the 152-byte connection opened provider; no other mainapp bytes changed",
+  "source_note": "The maintained local-vendor Cordio unit is already in the consolidated manifest. Its scratch and tracked linked dmConnSmActConnOpened bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "peripheral_public_address": "stock, scratch C, and tracked C copy peer and RPA data, call HciGetBdAddr for local public address, send CTE open, and dispatch the same open event",
+    "central_random_address_first_connection": "stock, scratch C, and tracked C copy peer and RPA data, use nonzero random local address, send initiation stop and RPA start, then CTE open and callback",
+    "central_random_address_additional_connection": "stock, scratch C, and tracked C count another active connection and skip RPA start",
+    "ccb_fields": "Ten 32-bit words covering the updated connection control block match stock for every direct case",
+    "downstream_handler_note": "Direct probes return from the existing CTE and privacy handlers to observe this state action in isolation. Boot regression runs unmodified handlers.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/dm-opened/{stock,source,tracked}-{peripheral-fields,central-random,central-second}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-sm-act-conn-opened-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-sm-act-conn-opened-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other DM functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

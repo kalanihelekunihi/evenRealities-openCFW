@@ -1668,6 +1668,7 @@ DM_CONN_EXEC_CBACK = ("dmConnExecCback", "dmConnExecCback", 0x4B62EA, 54, 38)
 DM_CONN_SM_ACT_CLOSE = ("dmConnSmActClose", "dmConnSmActClose", 0x4B63CC, 12, 8)
 DM_CONN_SM_ACT_CONN_FAILED = ("dmConnSmActConnFailed", "dmConnSmActConnFailed", 0x4B6488, 70, 64)
 DM_CONN_SM_ACT_CONN_CLOSED = ("dmConnSmActConnClosed", "dmConnSmActConnClosed", 0x4B64CE, 58, 56)
+DM_CONN_SM_ACT_CONN_OPENED = ("dmConnSmActConnOpened", "dmConnSmActConnOpened", 0x4B63D8, 172, 152)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1927,7 +1928,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_dm_conn_exec_cback: bool = False,
           with_dm_conn_sm_act_close: bool = False,
           with_dm_conn_sm_act_conn_failed: bool = False,
-          with_dm_conn_sm_act_conn_closed: bool = False) -> None:
+          with_dm_conn_sm_act_conn_closed: bool = False,
+          with_dm_conn_sm_act_conn_opened: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2418,6 +2420,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("DM connection failure action requires the preceding close action overlay")
     if with_dm_conn_sm_act_conn_closed and not with_dm_conn_sm_act_conn_failed:
         raise ValueError("DM connection closed action requires the preceding failure action overlay")
+    if with_dm_conn_sm_act_conn_opened and not with_dm_conn_sm_act_conn_closed:
+        raise ValueError("DM connection opened action requires the preceding closed action overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -16916,6 +16920,75 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "compile_command": compile_command, "link_command": link_command,
             }
+        dm_conn_sm_act_conn_opened_receipt = None
+        if with_dm_conn_sm_act_conn_opened:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("origin") == DM_CONN_BY_ID_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-70":
+                raise ValueError("DM connection opened action source ownership changed")
+            link_dir = stage / "dm-conn-sm-act-conn-opened-linked"
+            link_dir.mkdir()
+            source = ROOT / DM_CONN_BY_ID_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size, source_size = DM_CONN_SM_ACT_CONN_OPENED
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {
+                "BdaCpy": 0x4D293D,
+                "DmHostAddrType": 0x4D2AA9,
+                "HciGetBdAddr": 0x530D31,
+                "dmDevPassEvtToDevPriv": 0x4B2EA7,
+                "dmConnNum": 0x4B62CB,
+                "dmDevPassEvtToConnCte": 0x4B3009,
+                "dmConnExecCback": 0x4B62EB,
+                "dmCb": 0x20073B78,
+            }
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={symbol}=0x{value:x}" for symbol, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != source_size:
+                raise ValueError(f"{name} linked layout changed: {len(body)} bytes")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            dm_conn_sm_act_conn_opened_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": DM_CONN_BY_ID_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "compile_command": compile_command, "link_command": link_command,
+            }
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -17205,6 +17278,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "dm_conn_sm_act_close_provider": dm_conn_sm_act_close_receipt,
             "dm_conn_sm_act_conn_failed_provider": dm_conn_sm_act_conn_failed_receipt,
             "dm_conn_sm_act_conn_closed_provider": dm_conn_sm_act_conn_closed_receipt,
+            "dm_conn_sm_act_conn_opened_provider": dm_conn_sm_act_conn_opened_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -17711,6 +17785,8 @@ if __name__ == "__main__":
                         help="also replace DM connection failure action from pinned Cordio C")
     parser.add_argument("--with-dm-conn-sm-act-conn-closed", action="store_true",
                         help="also replace DM connection closed action from pinned Cordio C")
+    parser.add_argument("--with-dm-conn-sm-act-conn-opened", action="store_true",
+                        help="also replace DM connection opened action from pinned Cordio C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -17830,4 +17906,4 @@ if __name__ == "__main__":
           args.with_attc_mtu_req, args.with_gatt_value_update,
           args.with_dm_conn_by_id, args.with_dm_conn_exec_cback,
           args.with_dm_conn_sm_act_close, args.with_dm_conn_sm_act_conn_failed,
-          args.with_dm_conn_sm_act_conn_closed)
+          args.with_dm_conn_sm_act_conn_closed, args.with_dm_conn_sm_act_conn_opened)
