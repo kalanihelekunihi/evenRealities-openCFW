@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "dmConn2ActDataLenChange",
+  "stock_entry": "0x4b6ab8",
+  "stock_span_bytes": 66,
+  "source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 52,
+  "builder_flag": "--with-dm-conn-2-act-data-len-change",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-dm-conn-2-act-data-len-change/overlay-report.json",
+  "provider_sha256": "7b62912303d2aed85634bbe1b7329779efcbba935ee45ad776b20db191f137fd",
+  "tracked_image_diff_from_previous": "42 changed bytes inside the 52-byte data length action provider; no other mainapp bytes changed",
+  "source_note": "The maintained local-vendor Cordio unit is already in the consolidated manifest. Scratch and tracked linked provider bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "normal_values": "stock, scratch C, and tracked C pass the same 14-byte event to the application callback: 02 00 41 00 56 34 11 11 22 22 33 33 44 44",
+    "boundary_values": "stock, scratch C, and tracked C pass the same 14-byte event to the application callback: ff 00 41 00 ff ff ff ff 00 00 cd ab 01 80",
+    "callback_note": "Direct probes return from the application callback after capturing its event bytes. The source compiler uses two bytes of stack padding before the callback pointer; the pointed-to event bytes match stock.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-dm-action/{stock,source,tracked}{,-edge}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-2-act-data-len-change-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for the identical source tree and manifests during the preceding handler milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-upd-msg-handler-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values still match the build report; no source file under g2/src, r1/src, or the Cordio DM source directory is newer than the report",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other DM functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
