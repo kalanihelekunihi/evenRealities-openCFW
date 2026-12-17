@@ -1844,6 +1844,18 @@ TERMINAL_SESSION_PENDING_PROMPT_SOURCE = "g2/src/apollo-main/app/terminal-sessio
 TERMINAL_SESSION_PENDING_PROMPT = ("audio_terminal_session_pending_prompt_5ece4c", 0x5ECE4C, 100, 97)
 TERMINAL_SESSION_LIST_REBUILD_SOURCE = "g2/src/apollo-main/app/terminal-session/terminal_session_list_rebuild_5ecef6.c"
 TERMINAL_SESSION_LIST_REBUILD = ("audio_terminal_session_list_rebuild_5ecef6", 0x5ECEF6, 446, 398)
+TERMINAL_SESSION_LIST_NAV_SOURCE = "g2/src/apollo-main/app/x-03-terminal-session/terminal_session_list_nav.c"
+TERMINAL_SESSION_LIST_NAV = (
+    ("terminal_session_list_step_5ed0b8", 0x5ED0B8, 154, 86, False),
+    ("terminal_session_row_kind_5ed152", 0x5ED152, 132, 84, True),
+)
+TERMINAL_SESSION_LIST_NAV_BINDINGS = {
+    "audio_terminal_session_count_5eca48": 0x5ECA48,
+    "td_has_active_session": 0x5973B2,
+    "audio_td_active_session": 0x59732A,
+    "terminal_host_streaming_ready_5eca84": 0x5ECA84,
+    "audio_terminal_session_valid_5eca64": 0x5ECA64,
+}
 TERMINAL_SESSION_LIST_REBUILD_BINDINGS = {
     "audio_td_active_session": 0x59732a,
     "audio_td_current_session_index_signed": 0x5ecaac,
@@ -2307,7 +2319,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_session_row_factory: bool = False,
           with_terminal_session_pending_prompt: bool = False,
           with_terminal_ui_stop_service_a: bool = False,
-          with_terminal_session_list_rebuild: bool = False) -> None:
+          with_terminal_session_list_rebuild: bool = False,
+          with_terminal_session_list_nav: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2992,6 +3005,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Terminal UI stop service requires the preceding pending prompt overlay")
     if with_terminal_session_list_rebuild and not with_terminal_ui_stop_service_a:
         raise ValueError("Terminal session list rebuild requires the preceding stop service overlay")
+    if with_terminal_session_list_nav and not with_terminal_session_list_rebuild:
+        raise ValueError("Terminal session list navigation requires the preceding list rebuild overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -20460,6 +20475,74 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        terminal_session_list_nav_receipts = None
+        if with_terminal_session_list_nav:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TERMINAL_SESSION_LIST_NAV_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-2":
+                raise ValueError("Terminal session list navigation source ownership changed")
+            link_dir = stage / "terminal-session-list-nav-linked"
+            link_dir.mkdir()
+            source = ROOT / TERMINAL_SESSION_LIST_NAV_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            bindings = dict(TERMINAL_SESSION_LIST_NAV_BINDINGS)
+            terminal_session_list_nav_receipts = []
+            for name, address, stock_size, expected_size, entry_branch in TERMINAL_SESSION_LIST_NAV:
+                short = "step" if not entry_branch else "kind"
+                script = link_dir / f"{short}.ld"
+                if entry_branch:
+                    script.write_text(f"SECTIONS {{ .entry 0x{address:x} : {{ SHORT(0xe7ff) }} "
+                                      f".provider 0x{address + 2:x} : {{ *(.text.{name}) }} "
+                                      f"/DISCARD/ : {{ *(*) }} }}\n")
+                else:
+                    script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                                      f"{{ *(.text.{name}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                linked = link_dir / f"{short}.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script),
+                                *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                                "-o", str(linked), str(obj)]
+                with (link_dir / f"{short}-link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                body_path = link_dir / f"{short}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "-O", "binary",
+                                str(linked), str(body_path)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"{name} linked layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"{name} region is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"{name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, stock_size))
+                (stage / f"terminal-session-list-{short}-provider.bin").write_bytes(body)
+                terminal_session_list_nav_receipts.append({
+                    "symbol": name, "source": TERMINAL_SESSION_LIST_NAV_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body), "entry_branch_bytes": 2 if entry_branch else 0,
+                    "c_body_bytes": len(body) - (2 if entry_branch else 0),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -24208,6 +24291,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "terminal_session_pending_prompt_provider": terminal_session_pending_prompt_receipt,
             "terminal_ui_stop_service_a_provider": terminal_ui_stop_service_a_receipt,
             "terminal_session_list_rebuild_provider": terminal_session_list_rebuild_receipt,
+            "terminal_session_list_nav_providers": terminal_session_list_nav_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -24908,6 +24992,8 @@ if __name__ == "__main__":
                         help="also replace terminal UI stop service from reconstructed G2 C")
     parser.add_argument("--with-terminal-session-list-rebuild", action="store_true",
                         help="also replace terminal session list rebuild from reconstructed G2 C")
+    parser.add_argument("--with-terminal-session-list-nav", action="store_true",
+                        help="also replace terminal session list navigation from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -25073,4 +25159,4 @@ if __name__ == "__main__":
           args.with_terminal_session_select, args.with_terminal_session_row_text,
           args.with_terminal_session_row_icon, args.with_terminal_session_row_factory,
           args.with_terminal_session_pending_prompt, args.with_terminal_ui_stop_service_a,
-          args.with_terminal_session_list_rebuild)
+          args.with_terminal_session_list_rebuild, args.with_terminal_session_list_nav)

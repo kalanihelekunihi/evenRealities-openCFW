@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-list-nav/overlay-report.json",
+  "tracked_payload_sha256": "4a2935d51410d89a3fea6950c16830b07ae5e469ce631dfd3bedd9691584beb2",
+  "tracked_bundle_sha256": "2a0d31730c58d8184d34552bb3d41ba1e14f87e6da7516ea31c7dbb5033d7ac3",
+  "image_diff_from_previous": "156 changed mainapp bytes confined to the two navigation function spans: step 0x1b50b8-0x1b5151 and row kind 0x1b5152-0x1b51d5.",
+  "source_note": "One manifest-owned source unit implements session list stepping and row classification. Clang -Oz yields an 86-byte step body and an 82-byte row-kind body reached by a 2-byte aligned entry branch.",
+  "direct_simulator_comparisons": {
+    "step_cases": [
+      "prev_new",
+      "prev_zero",
+      "next_new",
+      "next_end",
+      "next_empty"
+    ],
+    "row_kind_cases": [
+      "new_ready",
+      "new_off",
+      "current_off",
+      "other_off",
+      "other_on",
+      "invalid",
+      "inactive"
+    ],
+    "result": "Stock, scratch C, and tracked C call order and return values agree in all twelve cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-nav/{stock,c,tracked}-*.log",
+    "callee_stubs": "Session count, active state, record pointer, readiness, and validity stubbed identically; calls and returns observed."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-list-nav/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Root-hide and other terminal/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "providers": [
+    {
+      "symbol": "terminal_session_list_step_5ed0b8",
+      "source": "g2/src/apollo-main/app/x-03-terminal-session/terminal_session_list_nav.c",
+      "source_sha256": "959f61333899d1c7036e9038ddb8d34d16b8391fe719ad19be9268217ade9907",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5ed0b8",
+      "stock_span_bytes": 154,
+      "provider_bytes": 86,
+      "c_body_bytes": 86,
+      "entry_branch_bytes": 0,
+      "provider_sha256": "fefdcd7449c1a1bf34a0882ac88fe6edb92cc257224a16bc0072276ae17fe048",
+      "stock_bindings": {
+        "audio_terminal_session_count_5eca48": "0x5eca48",
+        "td_has_active_session": "0x5973b2",
+        "audio_td_active_session": "0x59732a",
+        "terminal_host_streaming_ready_5eca84": "0x5eca84",
+        "audio_terminal_session_valid_5eca64": "0x5eca64"
+      },
+      "builder_flag": "--with-terminal-session-list-nav"
+    },
+    {
+      "symbol": "terminal_session_row_kind_5ed152",
+      "source": "g2/src/apollo-main/app/x-03-terminal-session/terminal_session_list_nav.c",
+      "source_sha256": "959f61333899d1c7036e9038ddb8d34d16b8391fe719ad19be9268217ade9907",
+      "source_manifest_profile": "g2-apollo-main-2",
+      "stock_entry": "0x5ed152",
+      "stock_span_bytes": 132,
+      "provider_bytes": 84,
+      "c_body_bytes": 82,
+      "entry_branch_bytes": 2,
+      "provider_sha256": "da0f562d2ae8addafd1c59e044f3a9b1e38e75d485ddcb251f99386761da4c88",
+      "stock_bindings": {
+        "audio_terminal_session_count_5eca48": "0x5eca48",
+        "td_has_active_session": "0x5973b2",
+        "audio_td_active_session": "0x59732a",
+        "terminal_host_streaming_ready_5eca84": "0x5eca84",
+        "audio_terminal_session_valid_5eca64": "0x5eca64"
+      },
+      "builder_flag": "--with-terminal-session-list-nav"
+    }
+  ]
+}
