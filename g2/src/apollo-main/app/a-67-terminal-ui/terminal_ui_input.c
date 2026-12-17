@@ -205,10 +205,11 @@ uint8_t terminal_ui_query_scroll_index_5e4ce6(uint32_t v) { return (uint8_t)(v >
 
 /* ---- Query click record: idx[7:0] | output_mode[15:8] | output_active[31] -- */
 
-uint32_t terminal_ui_query_click_pack_5e4cec(uint8_t idx, uint8_t output_active, uint8_t output_mode)
+uint32_t terminal_ui_query_click_pack_5e4cec(uint32_t idx, uint32_t output_active,
+                                             uint32_t output_mode)
 {
-    uint32_t v = (uint32_t)idx | ((uint32_t)output_mode << 8);
-    if (output_active != 0u)
+    uint32_t v = (idx & 0xffu) | ((output_mode & 0xffu) << 8);
+    if ((output_active & 0xffu) != 0u)
         v |= 0x80000000u;
     return v;
 }
