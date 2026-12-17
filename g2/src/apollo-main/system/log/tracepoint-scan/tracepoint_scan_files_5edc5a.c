@@ -32,31 +32,34 @@ int32_t audio_tracepoint_scan_files_5edc5a(void) {
     audio_uart_buffer_zero(audio_tracepoint_file_inventory,0x88u,0u);
     void *dir=audio_tracepoint_dir_open_474b02(directory);
     if(dir==0) {
-        if((audio_log_flags()&2u)!=0u)
+        uint32_t flags=audio_log_flags();
+        if((flags&2u)!=0u)
             audio_log_extended(1u,module,path,function,0x85u,open_fail,directory);
-        if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        if((flags&5u)!=0u)
             (void)compressed_log_output(0x04400000u,open_fail_short,open_fail_short,directory);
         return -1;
     }
     void *entry;
     while((entry=audio_tracepoint_dir_read_474bb8(dir))!=0) {
-        uint32_t sequence=0;
+        uint32_t sequence;
         if(((const uint8_t *)entry)[0x100u]==8u &&
            audio_tracepoint_parse_sequence_5edaf0((const char *)entry,&sequence)!=0) {
             char full_path[0x50];
             audio_tracepoint_format_file_path_5edba2(full_path,0x50u,sequence);
             uint32_t size=audio_tracepoint_file_size_5edb68(full_path);
-            if((audio_log_flags()&2u)!=0u)
+            uint32_t flags=audio_log_flags();
+            if((flags&2u)!=0u)
                 audio_log_extended(4u,module,path,function,0x96u,file_msg,entry,sequence,size);
-            if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+            if((flags&5u)!=0u)
                 (void)compressed_log_output(0x10c00000u,file_short,file_short,entry,sequence,size);
             audio_tracepoint_insert_file_sorted_5edbb0(sequence,size);
         }
     }
     audio_tracepoint_dir_close_474c66(dir);
-    if((audio_log_flags()&2u)!=0u)
+    uint32_t flags=audio_log_flags();
+    if((flags&2u)!=0u)
         audio_log_extended(4u,module,path,function,0x9du,done_msg,word_at(0x80u),word_at(0x84u));
-    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+    if((flags&5u)!=0u)
         (void)compressed_log_output(0x10800000u,done_short,done_short,word_at(0x80u),word_at(0x84u));
     return 0;
 }

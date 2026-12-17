@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-scan/overlay-report.json",
+  "tracked_payload_sha256": "f2a3e2a3fdca2fa21a8f3b3d6273f20d654c33842f017ee6ab57158bba2f678d",
+  "tracked_bundle_sha256": "79e643fef0f4c5ab646bd0da45df84b3bf67935c17236392d277f464860db603",
+  "provider": {
+    "symbol": "audio_tracepoint_scan_files_5edc5a",
+    "source": "g2/src/apollo-main/system/log/tracepoint-scan/tracepoint_scan_files_5edc5a.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "efabc975de74d714d759df29e90a6ef55faf35d3608998dc48aae9fdc5d48b18",
+    "stock_entry": "0x5edc5a",
+    "stock_span_bytes": 360,
+    "provider_bytes": 354,
+    "provider_sha256": "076529eac4d70e618487e332d25f76c9d2abc7574d5edabdda46f3cf54904234",
+    "stock_inventory_ram": "0x2037cd24",
+    "stock_strings": 10,
+    "builder_flag": "--with-tracepoint-scan"
+  },
+  "image_diff_from_previous": "343 changed mainapp bytes at offsets 0x1b5c5a-0x1b5dbb, all inside the 360-byte stock function span.",
+  "source_note": "Existing manifest-owned C now leaves sequence uninitialized until the successful parser writes it, and reads the pure log flag getter once per logging decision. Clang -Oz produced a 352-byte body. A two-byte entry branch places it at a four-byte-aligned address for PC-relative literals. Six trailing stock bytes remain unreachable after the C return. Ten linked strings match stock bytes.",
+  "direct_simulator_comparison": {
+    "cases": ["openfail", "empty", "one", "openfail and one with flags 5", "openfail and one with flags 7"],
+    "result": "Stock, scratch C, and tracked C have matching call order, return, and inventory state for directory-open failure, empty directory, and one valid file. Stock and tracked C also match compressed and extended logging calls under flags 5 and 7. The valid file produces sequence 5, size 200, count 1, and total 200; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-scan/{stock,c,tracked}-{openfail,empty,one}.log and {stock,tracked}-{openfail,one}-flags{5,7}.log",
+    "callee_stubs": "Identical directory, parser, file-size, snprintf, and zero-log-flags stubs bound the comparison; stock zeroing and sorted insertion execute normally. Private stack buffer pointers differ."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-scan/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed after source change: G2 4903 payload units and R1 1065 payload units compiled; zero failed units, zero duplicate strong symbols, manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-scan/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Ten stock log strings, six trailing bytes in this slot, and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
