@@ -1715,6 +1715,10 @@ DISPLAY_INIT_WRAPPERS = (
     ("display_driver_init_473abc", 0x473ABC, "audio_uart_ring_state_transition_4c9b86", 0x4C9B87),
     ("display_driver_init_473ac6", 0x473AC6, "audio_uart_ring_resource_transition_4c9be2", 0x4C9BE3),
 )
+DISPLAY_TIMER_WRAPPERS = (
+    ("display_driver_case1_b", 0x473B34, 18, "osTimerStart", 0x449498, 20, 10, 14),
+    ("display_driver_case5_a", 0x473B46, 14, "audio_timer_stop", 0x4494D8, 16, 6, 10),
+)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -2004,7 +2008,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_display_fb_getter: bool = False,
           with_display_unlock: bool = False,
           with_display_lock: bool = False,
-          with_display_init_wrappers: bool = False) -> None:
+          with_display_init_wrappers: bool = False,
+          with_display_timer_wrappers: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2555,6 +2560,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Display lock overlay requires the preceding unlock overlay")
     if with_display_init_wrappers and not with_display_lock:
         raise ValueError("Display initialization wrappers require the preceding lock overlay")
+    if with_display_timer_wrappers and not with_display_init_wrappers:
+        raise ValueError("Display timer wrappers require the preceding initialization wrappers")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17692,6 +17699,94 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        display_timer_receipts = None
+        if with_display_timer_wrappers:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DISPLAY_INIT_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Display timer wrapper source ownership changed")
+            link_dir = stage / "display-timer-linked"
+            link_dir.mkdir()
+            source = ROOT / DISPLAY_INIT_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-fno-optimize-sibling-calls",
+                               "-mllvm", "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            undefined = subprocess.check_output(["arm-none-eabi-nm", "-u", str(obj)],
+                                                cwd=ROOT, text=True)
+            for name in ("osTimerStart", "audio_timer_stop"):
+                if name not in undefined:
+                    raise ValueError(f"Display timer wrapper binding changed: {name}")
+            symbols = subprocess.check_output(["arm-none-eabi-nm", str(obj)],
+                                              cwd=ROOT, text=True)
+            if " B display_driver_timer_handle" not in symbols:
+                raise ValueError("Display timer handle source definition changed")
+            pool_address = 0x474484
+            pool_offset = WRAPPER_SIZE + pool_address - LOAD_ADDRESS
+            if stock[pool_offset:pool_offset + 4] != struct.pack("<I", 0x200744F0):
+                raise ValueError("Display timer stock handle pointer changed")
+            display_timer_receipts = []
+            for symbol, address, stock_size, target, destination, raw_size, call_site, pop_site in DISPLAY_TIMER_WRAPPERS:
+                raw_path = link_dir / f"{symbol}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".text.{symbol}={raw_path}", str(obj)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                raw = raw_path.read_bytes()
+                if (len(raw) != raw_size or raw[:2] != bytes.fromhex("80b5") or
+                        struct.unpack_from("<H", raw, 2)[0] & 0xF800 != 0x4800 or
+                        raw[call_site:call_site + 4] != bytes.fromhex("fff7feff") or
+                        raw[pop_site:pop_site + 2] != bytes.fromhex("80bd") or
+                        raw[-4:] != bytes(4)):
+                    raise ValueError(f"{symbol} compiled instructions changed")
+                pc = (address + 2 + 4) & ~3
+                literal_delta = pool_address - pc
+                if not 0 <= literal_delta <= 4095:
+                    raise ValueError(f"{symbol} stock timer pool is out of range")
+                wide_load = struct.pack("<HH", 0xF8DF, literal_delta)
+                new_call_site = call_site + 2
+                branch_offset = destination - (address + new_call_site + 4)
+                if branch_offset % 2 or not -(1 << 24) <= branch_offset < (1 << 24):
+                    raise ValueError(f"{symbol} call is out of Thumb BL range")
+                bits = branch_offset & 0x1FFFFFF
+                sign = (bits >> 24) & 1
+                j1 = (~((bits >> 23) & 1) ^ sign) & 1
+                j2 = (~((bits >> 22) & 1) ^ sign) & 1
+                branch = struct.pack("<HH", 0xF000 | (sign << 10) | ((bits >> 12) & 0x3FF),
+                                     0xD000 | (j1 << 13) | (j2 << 11) | ((bits >> 1) & 0x7FF))
+                body = (raw[:2] + wide_load + raw[4:call_site] + branch +
+                        raw[pop_site:pop_site + 2])
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                if (len(body) != stock_size or
+                        branch != stock[offset + new_call_site:offset + new_call_site + 4]):
+                    raise ValueError(f"{symbol} stock call target changed")
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"{symbol} region is not stock-backed")
+                if any(start < offset + len(body) and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"{symbol} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                (stage / f"{symbol}-provider.bin").write_bytes(body)
+                display_timer_receipts.append({
+                    "symbol": symbol, "source": DISPLAY_INIT_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                    "stock_binding": {target: hex(destination),
+                                      "display_driver_timer_handle": "0x200744f0"},
+                    "compile_command": compile_command,
+                })
         display_init_receipts = None
         if with_display_init_wrappers:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -19488,6 +19583,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "display_unlock_provider": display_unlock_receipt,
             "display_lock_provider": display_lock_receipt,
             "display_init_wrappers_providers": display_init_receipts,
+            "display_timer_wrappers_providers": display_timer_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -20054,6 +20150,8 @@ if __name__ == "__main__":
                         help="also replace display buffer lock from reconstructed G2 C")
     parser.add_argument("--with-display-init-wrappers", action="store_true",
                         help="also replace two display initialization wrappers from reconstructed G2 C")
+    parser.add_argument("--with-display-timer-wrappers", action="store_true",
+                        help="also replace display timer start and stop wrappers from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -20189,4 +20287,5 @@ if __name__ == "__main__":
           args.with_display_brightness, args.with_display_profile,
           args.with_display_offsets, args.with_display_fb_sync,
           args.with_display_fb_getter, args.with_display_unlock,
-          args.with_display_lock, args.with_display_init_wrappers)
+          args.with_display_lock, args.with_display_init_wrappers,
+          args.with_display_timer_wrappers)

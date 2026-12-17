@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "providers": [
+    {
+      "symbol": "display_driver_case1_b",
+      "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_aux.c",
+      "source_sha256": "a564fedc5636e0a5c2ab8d10fb4a46f41e28a8dcf014d99b70806dfb52eaa582",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x473b34",
+      "stock_span_bytes": 18,
+      "provider_bytes": 18,
+      "provider_sha256": "40574d8a4998671bc94a478e6ac1a70e62ac2ebbf004835820115b26471b5afe"
+    },
+    {
+      "symbol": "display_driver_case5_a",
+      "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_aux.c",
+      "source_sha256": "a564fedc5636e0a5c2ab8d10fb4a46f41e28a8dcf014d99b70806dfb52eaa582",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x473b46",
+      "stock_span_bytes": 14,
+      "provider_bytes": 14,
+      "provider_sha256": "60c288b43c47a0282ec2736b1bbf2f9bba21a6868bcc394bdefedeb3050354a7"
+    }
+  ],
+  "builder_flag": "--with-display-timer-wrappers",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-display-timer/overlay-report.json",
+  "tracked_payload_sha256": "8cf5106baf72b1eae581ff040a6ab3037d0a9f022e4e15087617d3af247d1735",
+  "tracked_bundle_sha256": "ee0a98cfc2dfc5ca494c976ebfc403f76162992da5055461adbd4d332aaa7d2a",
+  "image_diff_from_previous": "Ten changed bytes confined to the two timer wrapper spans. Tracked and scratch images are byte identical.",
+  "source_note": "Both wrappers compile from the existing manifest-owned display_driver_aux.c unit. The source and manifests are unchanged from the full source build report. The 16-bit source literal loads are widened to reach the authenticated unchanged timer pointer at 0x474484; Thumb call relocations are calculated from the C target symbols.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "timer start",
+      "timer stop"
+    ],
+    "result": "Stock, scratch C, and tracked C call osTimerStart with the same handle and 2000 delay, and audio_timer_stop with the same handle; zero errors in all direct logs.",
+    "register_limit": "Both functions are declared void. Stock returns entry r7 in r0; compiled C restores r7 and leaves the service result in r0. Return-register parity is not claimed.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-timer-{stock,scratch,tracked}-{start,stop}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-timer-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other display and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
