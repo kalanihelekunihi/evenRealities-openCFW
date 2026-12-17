@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-session-row-icon-corrected/overlay-report.json",
+  "tracked_payload_sha256": "58b03cfee1c7328bb8dd2a1cb35d81a39bf5c31e7b1f88072c68c6b010301b2a",
+  "tracked_bundle_sha256": "122c1493a90e0c5c7530c14fb6bbe50858a66f1ff45d95ef03f853eaeee4c088",
+  "image_diff_from_previous": "65 changed mainapp bytes confined to the 66-byte session row icon span (offsets 0x1b4cc2-0x1b4d03).",
+  "source_note": "Manifest-owned C chooses the session icon, output style, query image, or idle asset. The 64-byte C body is linked at the next 4-byte aligned address and reached by a 2-byte entry branch, because linking its literal pool directly at the 2-byte-aligned stock entry misaddresses constants. This is explicit hybrid linkage glue, not source completeness.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "null-image": "no calls",
+      "session": "image asset 0x773060",
+      "style": "style 0x20003f80, selector 6, value 100",
+      "query": "image asset 0x770890",
+      "idle": "image asset 0x7733a8",
+      "kind-trunc": "kind 0x100 uses session asset",
+      "mode-trunc": "mode 0x101 uses output style"
+    },
+    "result": "Stock, scratch C, and corrected tracked C image/style call arguments agree in all seven cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-row-icon/{stock,c,tracked-corrected}-{null-image,session,style,query,idle,kind-trunc,mode-trunc}.log",
+    "callee_stubs": "Image-set and style-set callees record object, asset/style, and style arguments in RAM, identically in compared images."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-row-icon/tracked-corrected-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed on corrected builder state",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Row factory and other terminal session/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_row_icon_5eccc2",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_row_icon_5eccc2.c",
+    "source_sha256": "2f6e11a5b4e482b8d6fbb91d38e24181a110ebfac97aafc8b2e1da798e3bb6e0",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5eccc2",
+    "stock_span_bytes": 66,
+    "provider_bytes": 66,
+    "c_body_bytes": 64,
+    "entry_branch_bytes": 2,
+    "provider_sha256": "607d0cd5ff98ccb22731a324b1476f4957882eafba4fe69de3576684ba858a80",
+    "stock_bindings": {
+      "audio_terminal_image_set_5e47fe": "0x5e47fe",
+      "audio_terminal_set_label_style_5e482a": "0x5e482a",
+      "audio_terminal_session_icon_773060": "0x773060",
+      "audio_terminal_query_image_770890": "0x770890",
+      "audio_terminal_asset_7733a8": "0x7733a8",
+      "audio_terminal_output_style_20003f80": "0x20003f80"
+    },
+    "builder_flag": "--with-terminal-session-row-icon"
+  }
+}
