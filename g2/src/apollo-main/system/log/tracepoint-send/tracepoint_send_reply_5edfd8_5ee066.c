@@ -22,7 +22,7 @@ static const char master_short[] = "[tp.setting]tracepoint send to master event=
 
 uint32_t audio_tracepoint_send_to_phone_5edfd8(const uint8_t *reply)
 {
-    uint16_t length = 0;
+    uint16_t length;
     uint32_t result;
     if (audio_tracepoint_encode_response_5eded0(reply, &length) != 0u)
         return UINT32_MAX;
@@ -30,7 +30,7 @@ uint32_t audio_tracepoint_send_to_phone_5edfd8(const uint8_t *reply)
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, module, path, phone_fn, 0xf9u, phone_msg,
                            reply[0], length, result);
-    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+    if ((audio_log_flags() & 5u) != 0u)
         (void)compressed_log_output(0x10c00000u, phone_short, phone_short,
                                     reply[0], length, result);
     return result;
@@ -38,7 +38,7 @@ uint32_t audio_tracepoint_send_to_phone_5edfd8(const uint8_t *reply)
 
 uint32_t audio_tracepoint_send_to_master_5ee066(uint32_t event, const uint8_t *reply)
 {
-    uint16_t length = 0;
+    uint16_t length;
     uint32_t result;
     if (audio_tracepoint_encode_response_5eded0(reply, &length) != 0u)
         return UINT32_MAX;
@@ -47,7 +47,7 @@ uint32_t audio_tracepoint_send_to_master_5ee066(uint32_t event, const uint8_t *r
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, module, path, master_fn, 0x108u, master_msg,
                            (uint16_t)event, reply[0], length, result);
-    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+    if ((audio_log_flags() & 5u) != 0u)
         (void)compressed_log_output(0x11000000u, master_short, master_short,
                                     (uint16_t)event, reply[0], length, result);
     return result;

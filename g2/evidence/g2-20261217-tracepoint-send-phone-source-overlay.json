@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-send-phone/overlay-report.json",
+  "tracked_payload_sha256": "f9f7ec9e5ad48a4cd75b5a59d29810ffae2a5463a7dd46d07e400cfcc1818a3f",
+  "tracked_bundle_sha256": "2e049df0c8e16c679e18ed5b5f35925184b786b412888cc6dfa21fe117295380",
+  "provider": {
+    "symbol": "audio_tracepoint_send_to_phone_5edfd8",
+    "source": "g2/src/apollo-main/system/log/tracepoint-send/tracepoint_send_reply_5edfd8_5ee066.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "5729daa8ec2d85c5b35c1c38ff5c56a2591b07bedd52f337718995201f8bac5a",
+    "stock_entry": "0x5edfd8",
+    "stock_span_bytes": 142,
+    "provider_bytes": 140,
+    "provider_sha256": "700d3ba898627597f1aa39dfb90403f67c85db57a6e3243e5d600412c63fce91",
+    "stock_ram_buffer": "0x2037b6c0",
+    "builder_flag": "--with-tracepoint-send-phone"
+  },
+  "image_diff_from_previous": "133 changed mainapp bytes at offsets 0x1b5fd8-0x1b6063, all inside the 142-byte stock function span.",
+  "source_note": "The shared manifest-owned phone/master send C now omits redundant length initialization; the encoder writes length on every success path. A fresh log flag read tests bits 1 and 4 together. The pure stock flag getter reads one byte, so the extra stock getter call is not needed for the same log decision. Clang -Oz produced a 140-byte phone body. Two trailing stock bytes remain unreachable after the C return. The master function remains stock-backed in this milestone.",
+  "direct_simulator_comparison": {
+    "cases": ["success", "fail", "success with compressed logging enabled"],
+    "result": "Stock, scratch C, and tracked C have the same encoder and transport calls, transport argument values, return, and output state. Stock and tracked C also take the same compressed logging call when flags are five. The private stack address used for the length pointer differs; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-send/{stock,c,tracked}-phone-{success,fail}.log and {stock,tracked}-phone-flags5.log",
+    "callee_stubs": "Identical encoder, BLE transport, and zero-log-flags stubs exercise success and failure."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-send/tracked-phone-6s.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed after source change: G2 4903 payload units and R1 1065 payload units compiled; zero failed units, zero duplicate strong symbols, manifests unchanged",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-send/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The stock log strings, master send function, and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

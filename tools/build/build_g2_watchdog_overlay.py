@@ -1854,6 +1854,27 @@ TERMINAL_NEW_SESSION_SUCCESS_SOURCE = "g2/src/apollo-main/app/terminal-ui/termin
 TRACEPOINT_ROLE_CHAR_SOURCE = "g2/src/apollo-main/system/log/tracepoint-registry/tracepoint_registry_5eeec4.c"
 TRACEPOINT_PARSE_SOURCE = "g2/src/apollo-main/system/log/tracepoint-parse/tracepoint_parse_sequence_5edaf0.c"
 TRACEPOINT_FILE_SIZE_SOURCE = "g2/src/apollo-main/storage/tracepoint-file/tracepoint_file_size_5edb68.c"
+TRACEPOINT_SEND_PHONE_SOURCE = "g2/src/apollo-main/system/log/tracepoint-send/tracepoint_send_reply_5edfd8_5ee066.c"
+TRACEPOINT_SEND_PHONE = ("audio_tracepoint_send_to_phone_5edfd8", 0x5EDFD8, 142, 140)
+TRACEPOINT_SEND_PHONE_BINDINGS = {
+    "audio_tracepoint_encode_response_5eded0": 0x5eded0,
+    "audio_ring_pb_tx_ble_475b14": 0x475b14,
+    "audio_settings_send_peer_packet": 0x465480,
+    "audio_tracepoint_encoded_buffer": 0x2037b6c0,
+    "audio_log_flags": 0x43d0ce,
+    "audio_log_extended": 0x43d574,
+    "compressed_log_output": 0x43ce9e,
+}
+TRACEPOINT_SEND_PHONE_STOCK_STRINGS = {
+    "module": (".rodata.module", 0x78c764),
+    "path": (".rodata.path", 0x6f6efc),
+    "phone_fn": (".rodata.phone_fn", 0x773974),
+    "phone_msg": (".rodata.phone_msg", 0x73a124),
+    "phone_short": (".rodata.phone_short", 0x71a368),
+    "master_fn": (".rodata.master_fn", 0x773990),
+    "master_msg": (".rodata.master_msg", 0x724bc8),
+    "master_short": (".rodata.master_short", 0x7075c4),
+}
 TRACEPOINT_ENCODE_SOURCE = "g2/src/apollo-main/system/log/tracepoint-encode/tracepoint_encode_response_5eded0.c"
 TRACEPOINT_ENCODE = ("audio_tracepoint_encode_response_5eded0", 0x5EDED0, 264, 264)
 TRACEPOINT_ENCODE_BINDINGS = {
@@ -2638,7 +2659,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_tracepoint_list_name: bool = False,
           with_tracepoint_resolve: bool = False,
           with_tracepoint_validate: bool = False,
-          with_tracepoint_encode: bool = False) -> None:
+          with_tracepoint_encode: bool = False,
+          with_tracepoint_send_phone: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3363,6 +3385,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Tracepoint validator requires the preceding resolver overlay")
     if with_tracepoint_encode and not with_tracepoint_validate:
         raise ValueError("Tracepoint encoder requires the preceding validator overlay")
+    if with_tracepoint_send_phone and not with_tracepoint_encode:
+        raise ValueError("Tracepoint phone send requires the preceding encoder overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -22350,6 +22374,82 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "buffer_address": "0x2037b6c0", "buffer_bytes": 0x300,
                 "compile_command": compile_command, "link_command": link_command,
             }
+        tracepoint_send_phone_receipt = None
+        if with_tracepoint_send_phone:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TRACEPOINT_SEND_PHONE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Tracepoint phone send source ownership changed")
+            link_dir = stage / "tracepoint-send-phone-linked"
+            link_dir.mkdir()
+            source = ROOT / TRACEPOINT_SEND_PHONE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TRACEPOINT_SEND_PHONE
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{name}) }}\n"
+                              + "".join(f".rodata_{key} 0x{value:x} : "
+                                        f"{{ *({section}) }}\n"
+                                        for key, (section, value) in TRACEPOINT_SEND_PHONE_STOCK_STRINGS.items())
+                              + "/DISCARD/ : { *(*) } }\n")
+            bindings = dict(TRACEPOINT_SEND_PHONE_BINDINGS)
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            string_receipts = {}
+            for key, (_, string_address) in TRACEPOINT_SEND_PHONE_STOCK_STRINGS.items():
+                string_path = link_dir / f"{key}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".rodata_{key}={string_path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                value = string_path.read_bytes()
+                string_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+                if stock[string_offset:string_offset + len(value)] != value:
+                    raise ValueError(f"Tracepoint phone send stock string changed: {key}")
+                string_receipts[key] = {"address": hex(string_address),
+                                        "bytes": len(value), "sha256": digest(value)}
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Tracepoint phone send linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "tracepoint-send-phone-provider.bin").write_bytes(body)
+            tracepoint_send_phone_receipt = {
+                "symbol": name, "source": TRACEPOINT_SEND_PHONE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_strings": string_receipts,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -26118,6 +26218,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "tracepoint_resolve_provider": tracepoint_resolve_receipt,
             "tracepoint_validate_provider": tracepoint_validate_receipt,
             "tracepoint_encode_provider": tracepoint_encode_receipt,
+            "tracepoint_send_phone_provider": tracepoint_send_phone_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -26858,6 +26959,8 @@ if __name__ == "__main__":
                         help="also replace tracepoint filename validator from reconstructed G2 C")
     parser.add_argument("--with-tracepoint-encode", action="store_true",
                         help="also replace tracepoint response encoder from reconstructed G2 C")
+    parser.add_argument("--with-tracepoint-send-phone", action="store_true",
+                        help="also replace tracepoint phone send from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -27033,4 +27136,4 @@ if __name__ == "__main__":
           args.with_tracepoint_file_size, args.with_tracepoint_format_file_path,
           args.with_tracepoint_insert, args.with_tracepoint_list_name,
           args.with_tracepoint_resolve, args.with_tracepoint_validate,
-          args.with_tracepoint_encode)
+          args.with_tracepoint_encode, args.with_tracepoint_send_phone)
