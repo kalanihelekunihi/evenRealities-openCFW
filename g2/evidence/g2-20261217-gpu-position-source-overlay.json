@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "display_driver_gpu_position_4b1b48",
+    "source": "g2/src/apollo-main/graphics/ambiq-gpu/ambiq-gpu-position/position.c",
+    "source_sha256": "16f0aa7806199f17907505771853527793e95ca78796699f99e836af5ca9d72d",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x4b1b48",
+    "stock_span_bytes": 60,
+    "provider_bytes": 46,
+    "provider_sha256": "76156a774a03f7288f652570665bb3e3879fbc2490fc7d99f905ae3c292c9d4b",
+    "builder_flag": "--with-display-gpu-position"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-gpu-position/overlay-report.json",
+  "tracked_payload_sha256": "c5727efb95c0c01d63f8e78b6a0dd9f723e2477a3ab3c37708bf11e62bc5aff1",
+  "tracked_bundle_sha256": "bfdcab46d9254a85812cba0413cd090dc2f26a563c53118b4e3f15b9b3a65479",
+  "image_diff_from_previous": "43 changed bytes, all inside the 46-byte GPU position provider span. Tracked and scratch images are byte identical.",
+  "source_note": "The wrapper compiles from its existing manifest-owned C unit. A 16-bit source literal load uses the authenticated unchanged stock context pointer pool at 0x4b1b84. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "case": "x=5, y=9, context width 0x123 and height 0x456, FPU enabled",
+    "result": "Stock, scratch C, and tracked C call float translation with the same integer inputs and mask rectangle with the same coordinates and dimensions, with zero simulator errors. The stock and C instruction streams both convert the integer inputs to float arguments.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/gpu-position-{stock,scratch,tracked}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/gpu-position-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Fourteen trailing bytes of the stock position span and other GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
