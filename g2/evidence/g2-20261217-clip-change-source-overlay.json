@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "audio_uart_ambiq_clip_change_4b077e",
+    "source": "g2/src/apollo-main/graphics/ambiq-clip-change/clip.c",
+    "source_sha256": "331b4bd38266c29448d3db0495da987e423dd3d8bc9b31029879063f08242cbb",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x4b077e",
+    "stock_span_bytes": 96,
+    "provider_bytes": 90,
+    "provider_sha256": "f3fd0cc147ec8828f14b2df2f49d0b806bd31290510c0067beabbf629d9d31b0",
+    "builder_flag": "--with-clip-change"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-clip-change/overlay-report.json",
+  "tracked_payload_sha256": "c2764d5b34b29d39e96ecb925c3c5a5044b8aa7440ed17d0bd2843db68bc3f60",
+  "tracked_bundle_sha256": "5214d5d84cfebe6a58a7e91778416a8264105003e366a6f22dd5076a3fa27d04",
+  "image_diff_from_previous": "72 changed bytes confined to the first 90 bytes of the 96-byte clip-change span. The final six stock bytes remain unmodified. Tracked and scratch images are byte identical.",
+  "source_note": "The clip-change wrapper compiles from the same manifest-owned C unit as scissor. Calls bind to authenticated stock default-unit service 0x4c791a, the tracked C scissor provider at 0x4b1488, and stock aligned memcpy at 0x439c04. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "same rectangle",
+      "changed rectangle",
+      "upper force bits only",
+      "low force bit",
+      "default unit"
+    ],
+    "result": "Stock, scratch C, and tracked C produce matching scissor and aligned memcpy calls, preserve matching state fields, and report zero simulator errors in all five cases.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/clip-change-{stock,scratch,tracked}-{same,changed,force_high,force_low,default}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/clip-change-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
