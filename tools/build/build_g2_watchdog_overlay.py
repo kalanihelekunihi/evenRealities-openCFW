@@ -1685,6 +1685,8 @@ DM_CONN_OPEN_ACCEPT = ("dmConnOpenAccept", "dmConnOpenAccept", 0x4B6324, 166, 16
 DM_CONN_REMOTE_PARAM_REQ = ("dmConn2ActRemoteConnParamReq", "dmConn2ActRemoteConnParamReq", 0x4B6A6E, 66, 56)
 DM_CONN_2_HCI_HANDLER = ("dmConn2HciHandler", "dmConn2HciHandler", 0x4B6990, 134, 130)
 DM_CONN_WRITE_AUTH_TO_CMPL = ("dmConn2ActWriteAuthToCmpl", "dmConn2ActWriteAuthToCmpl", 0x4B6AFA, 46, 46)
+DM_CONN_CCB_INIT = ("vendorCcbInitLike", "vendorCcbInitLike", 0x4B73E8, 62, 60)
+DM_CONN_CCB_INIT_SOURCE = "g2/src/apollo-main/ble/u-02-cordio-variants/dm_conn_ccb_reset.c"
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1960,7 +1962,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_dm_conn_open_accept: bool = False,
           with_dm_conn_remote_param_req: bool = False,
           with_dm_conn_2_hci_handler: bool = False,
-          with_dm_conn_write_auth_to_cmpl: bool = False) -> None:
+          with_dm_conn_write_auth_to_cmpl: bool = False,
+          with_dm_conn_ccb_init: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2483,6 +2486,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("DM HCI dispatcher overlay requires the preceding parameter request overlay")
     if with_dm_conn_write_auth_to_cmpl and not with_dm_conn_2_hci_handler:
         raise ValueError("DM write-auth completion overlay requires the preceding HCI dispatcher overlay")
+    if with_dm_conn_ccb_init and not with_dm_conn_write_auth_to_cmpl:
+        raise ValueError("DM CCB initializer overlay requires the preceding write-auth completion overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17550,6 +17555,67 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "compile_command": compile_command, "link_command": link_command,
             }
+        dm_conn_ccb_init_receipt = None
+        if with_dm_conn_ccb_init:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DM_CONN_CCB_INIT_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-2":
+                raise ValueError("DM CCB initializer source ownership changed")
+            link_dir = stage / "dm-conn-ccb-init-linked"
+            link_dir.mkdir()
+            source = ROOT / DM_CONN_CCB_INIT_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size, source_size = DM_CONN_CCB_INIT
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"audio_dm_connection_records": 0x200712A4,
+                        "audio_uart_buffer_zero": 0x43C0E5}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={symbol}=0x{value:x}" for symbol, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != source_size:
+                raise ValueError(f"{name} linked layout changed: {len(body)} bytes")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            dm_conn_ccb_init_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": DM_CONN_CCB_INIT_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "compile_command": compile_command, "link_command": link_command,
+            }
         dm_conn_write_auth_to_cmpl_receipt = None
         if with_dm_conn_write_auth_to_cmpl:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -18393,6 +18459,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "dm_conn_remote_param_req_provider": dm_conn_remote_param_req_receipt,
             "dm_conn_2_hci_handler_provider": dm_conn_2_hci_handler_receipt,
             "dm_conn_write_auth_to_cmpl_provider": dm_conn_write_auth_to_cmpl_receipt,
+            "dm_conn_ccb_init_provider": dm_conn_ccb_init_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -18931,6 +18998,8 @@ if __name__ == "__main__":
                         help="also replace DM HCI event dispatcher from generated Cordio C")
     parser.add_argument("--with-dm-conn-write-auth-to-cmpl", action="store_true",
                         help="also replace DM write-auth completion action from generated Cordio C")
+    parser.add_argument("--with-dm-conn-ccb-init", action="store_true",
+                        help="also replace DM CCB initialization from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -19059,4 +19128,5 @@ if __name__ == "__main__":
           args.with_dm_conn_reset, args.with_dm_conn_set_scan_interval,
           args.with_dm_conn_id_by_handle, args.with_dm_conn_role,
           args.with_dm_conn_open_accept, args.with_dm_conn_remote_param_req,
-          args.with_dm_conn_2_hci_handler, args.with_dm_conn_write_auth_to_cmpl)
+          args.with_dm_conn_2_hci_handler, args.with_dm_conn_write_auth_to_cmpl,
+          args.with_dm_conn_ccb_init)
