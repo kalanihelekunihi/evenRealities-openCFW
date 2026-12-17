@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "audio_uart_ambiq_color_register_4b1474",
+    "source": "g2/src/apollo-main/graphics/ambiq-buffer-handlers/color_register.c",
+    "source_sha256": "a6ff13936f2d7e43bfd17f521b998d678cc6b720aa959370a9d54dd4ddaf2e83",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x4b1474",
+    "stock_span_bytes": 20,
+    "provider_bytes": 20,
+    "provider_sha256": "8dcc4173c93bedc26b1a43fed789cba2d2068d11b01094f1e8f66c483670a72a",
+    "builder_flag": "--with-color-register"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-color-register/overlay-report.json",
+  "tracked_payload_sha256": "25dfbbc829c1bb40722ee57236ffa6419c23a44e7ae1de49ebe8b9b663b0034c",
+  "tracked_bundle_sha256": "f417fcacc6b6a84400988627d58f7f9fa4f589506ffd8a8f32e0189098c1d8e7",
+  "image_diff_from_previous": "12 changed bytes confined to the 20-byte color register provider span. Tracked and scratch images are byte identical.",
+  "source_note": "The wrapper compiles from its existing single manifest-owned C unit. Its branch is relocated to the authenticated stock NEMA child service at 0x514846. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "index 0",
+      "index 3",
+      "index 4"
+    ],
+    "result": "Stock, scratch C, and tracked C call the child service for indices 0 and 3 with register addresses 0x200 and 0x20c and the original color, returning the stub result. Index 4 calls no child and returns 0x210. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/color-register-{stock,scratch,tracked}-{0,3,4}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/color-register-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
