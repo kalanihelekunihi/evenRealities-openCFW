@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-query-enter-browsing/overlay-report.json",
+  "tracked_payload_sha256": "1efeef293bd057e72a6917e00fad1eca01b1b4a728c02f7c9b5785413b6b2623",
+  "tracked_bundle_sha256": "c93e7b5685c379a461dd27e7af05be1b478ce9005f9e27663009da45bb77af08",
+  "image_diff_from_previous": "91 changed mainapp bytes confined to the 108-byte query enter-browsing span (offsets 0x1acd10-0x1acd6d); tracked and scratch images are byte identical.",
+  "source_note": "The manifest-owned C function is linked to stock object-Y, query-hit-count, and item-visible callees. Focused cases inject identical deterministic callee returns into stock and C test images; the tracked boot uses unmodified callees.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "null-ui": "0x0",
+      "null-panel": "0x0",
+      "wrong-key": "0x0",
+      "already-browsing": "0x0",
+      "index-nonzero": "0x0",
+      "scroll-zero": "0x0",
+      "scroll-upper": "0x0",
+      "y-zero": "0x0",
+      "target-at-y": "0x0",
+      "hit-zero": "0x1",
+      "visible-zero": "0x1",
+      "visible-one": "0x0"
+    },
+    "result": "Stock, scratch C, and tracked C outputs agree in all twelve cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-enter-browsing/{stock,scratch,tracked}-{null-ui,null-panel,wrong-key,already-browsing,index-nonzero,scroll-zero,scroll-upper,y-zero,target-at-y,hit-zero,visible-zero,visible-one}.log",
+    "callee_stubs": "Object Y returns 5 or 0; query hit count and item visibility each return 0 or 1 in the applicable branches, identically in both compared images."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-query-enter-browsing/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets": 20,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal UI and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "terminal_ui_query_enter_browsing_5e4d10",
+    "source": "g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c",
+    "source_sha256": "2508a1a26d8de07c9d7bd01584acd9adac675f09970fbc6d8952f29863d08804",
+    "source_manifest_profile": "g2-apollo-main-2",
+    "stock_entry": "0x5e4d10",
+    "stock_span_bytes": 108,
+    "provider_bytes": 94,
+    "provider_sha256": "1395ebaabdfdfc7d2b10c9a51294d441949830790f8e1e9ca1ef326542e839be",
+    "stock_bindings": {
+      "audio_uart_lv_obj_y_44e498": "0x44e498",
+      "audio_terminal_query_hit_count_5eb576": "0x5eb576",
+      "terminal_ui_query_item_visible_5eb47a": "0x5eb47a"
+    },
+    "builder_flag": "--with-terminal-query-enter-browsing"
+  }
+}
