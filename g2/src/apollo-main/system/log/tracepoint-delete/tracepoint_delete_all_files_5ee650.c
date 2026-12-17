@@ -32,7 +32,7 @@ static void log_open_failed(void) {
     if (audio_log_flags() & 2u)
         audio_log_extended(1u, module, source_file, function_name, G2_FW_SINCE(2, 3, 0, 24, 385u, 0x17bu),
                            open_failed, directory);
-    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+    if (audio_log_flags() & 5u)
         (void)compressed_log_output(0x04400000u, open_failed_short,
                                     open_failed_short, directory);
 }
@@ -40,7 +40,7 @@ static void log_removed(const char *path) {
     if (audio_log_flags() & 2u)
         audio_log_extended(4u, module, source_file, function_name, G2_FW_SINCE(2, 3, 0, 24, 405u, 0x18fu),
                            removed, path);
-    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+    if (audio_log_flags() & 5u)
         (void)compressed_log_output(0x10400000u, removed_short,
                                     removed_short, path);
 }
@@ -48,7 +48,7 @@ static void log_delete_failed(const char *path) {
     if (audio_log_flags() & 2u)
         audio_log_extended(2u, module, source_file, function_name, G2_FW_SINCE(2, 3, 0, 24, 407u, 0x191u),
                            delete_failed, path);
-    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+    if (audio_log_flags() & 5u)
         (void)compressed_log_output(0x08400000u, delete_failed_short,
                                     delete_failed_short, path);
 }
