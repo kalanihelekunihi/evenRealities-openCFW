@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "dmConn2ActRemoteConnParamReq",
+  "stock_entry": "0x4b6a6e",
+  "stock_span_bytes": 66,
+  "source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "generated_source": "g2/src/sources.json generated cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 56,
+  "builder_flag": "--with-dm-conn-remote-param-req",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-dm-remote-param-req/overlay-report.json",
+  "provider_sha256": "497a464628d0df15eec8822753de5796326e286b11410f31883dffbd65828885",
+  "generated_source_sha256": "b3564d61a4b00360a9a5ffa52cacd0782a41261cb42446f922eebade49dafd72",
+  "tracked_image_diff_from_previous": "52 changed bytes within the 56-byte remote parameter request provider; no other mainapp bytes changed",
+  "source_note": "Generated manifest C is compiled at -Os. Scratch and tracked linked provider bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "nontrivial request values",
+      "maximum connection ID and handle with boundary parameter values"
+    ],
+    "result": "Stock, scratch C, and tracked C deliver identical 14 callback bytes in both cases; callback stack addresses differ because frame layouts differ.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-dm-remote-param-req/{stock,source,tracked}{,-boundary}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-remote-param-req-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed for the identical source tree and manifests during the preceding handler milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-upd-msg-handler-full-sources/report.json",
+    "generated_source_matches_full_build": true,
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values still match the build report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other DM functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
