@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "display_driver_gpu_clear_4b1a78",
+    "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_gpu_clear.c",
+    "source_sha256": "cc4d6ee24c62fe6570fb46b0ebc6f1de01e0780270371c2f43e051a77277e527",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x4b1a78",
+    "stock_span_bytes": 50,
+    "provider_bytes": 50,
+    "provider_sha256": "792732c32ded1ca706f0c933b563654aecd8771ca54e8e3eea84c0920b25b0f9",
+    "builder_flag": "--with-display-gpu-clear"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-gpu-clear/overlay-report.json",
+  "tracked_payload_sha256": "0654fed1396e5cfc487f4444ec70bca8ffa7868a0edff52c0bc18f1e046820bd",
+  "tracked_bundle_sha256": "c005d667711a2fd3ed73da70d8a880b6c26ed80cddcca2999afcca9e6c88e851",
+  "image_diff_from_previous": "27 changed bytes, all inside the 50-byte GPU clear provider span. Tracked and scratch images are byte identical.",
+  "source_note": "The wrapper compiles from its existing single manifest-owned C unit. A 16-bit source literal load uses the authenticated unchanged stock context pointer pool at 0x4b1b84. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "case": "unit 7, context first 0x11111111 and last 0x22222222",
+    "result": "Stock, scratch C, and tracked C match all arguments and order for NEMA mode setup, unit selection, and clear; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/gpu-clear-{stock,scratch,tracked}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/gpu-clear-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
