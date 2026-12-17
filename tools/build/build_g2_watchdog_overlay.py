@@ -1693,6 +1693,8 @@ APP_SLAVE_VARIANTS = (
     ("appSlaveProcConnOpen", "appSlaveProcConnOpen_4b3746", "proc", 0x4B3746, 6, 6),
     ("app_slave_reload_resolving_list", "app_slave_reload_resolving_list_4b4720", "reload", 0x4B4720, 8, 4),
 )
+BLE_DELAYED_START_SOURCE = "g2/src/apollo-main/ble/app-ble-startup/app_ble_startup.c"
+BLE_DELAYED_START = ("bleDelayedStartCback", "bleDelayedStartCback", 0x4B758A, 68, 66)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1970,7 +1972,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_dm_conn_2_hci_handler: bool = False,
           with_dm_conn_write_auth_to_cmpl: bool = False,
           with_dm_conn_ccb_init: bool = False,
-          with_app_slave_variants: bool = False) -> None:
+          with_app_slave_variants: bool = False,
+          with_ble_delayed_start: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2497,6 +2500,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("DM CCB initializer overlay requires the preceding write-auth completion overlay")
     if with_app_slave_variants and not with_dm_conn_ccb_init:
         raise ValueError("App-slave variants overlay requires the preceding CCB initializer overlay")
+    if with_ble_delayed_start and not with_app_slave_variants:
+        raise ValueError("BLE delayed start overlay requires the preceding app-slave variants overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17564,6 +17569,84 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ble_delayed_start_receipt = None
+        if with_ble_delayed_start:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == BLE_DELAYED_START_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-2":
+                raise ValueError("BLE delayed start source ownership changed")
+            link_dir = stage / "ble-delayed-start-linked"
+            link_dir.mkdir()
+            source = ROOT / BLE_DELAYED_START_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size, source_size = BLE_DELAYED_START
+            aligned = link_dir / "source-align2.o"
+            align_command = ["arm-none-eabi-objcopy",
+                             f"--set-section-alignment=.text.{symbol}=2",
+                             str(obj), str(aligned)]
+            subprocess.run(align_command, cwd=ROOT, check=True)
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{symbol}) }} "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {
+                "audio_event_loop_remove_delayed": 0x476ACF,
+                "audio_event_loop_push_delayed": 0x47697F,
+                "WsfMsgAlloc": 0x4BF99F, "WsfMsgSend": 0x4BF9BB,
+                "audio_ble_comm_state": 0x200727F0,
+            }
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={symbol}=0x{value:x}" for symbol, value in bindings.items()),
+                            "-o", str(linked), str(aligned)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            # The halfword entry shifts both PC-relative literals two bytes.
+            # Preserve their compiler layout with a guarded padding NOP.
+            if (address & 3) != 2 or len(body) != 64 or \
+                    body[56:60] != bytes.fromhex("8b754b00") or \
+                    body[60:64] != bytes.fromhex("f0270720"):
+                raise ValueError(f"{name} literal layout changed")
+            body = body[:56] + b"\x00\xbf" + body[56:]
+            if len(body) != source_size:
+                raise ValueError(f"{name} linked layout changed: {len(body)} bytes")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ble_delayed_start_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": BLE_DELAYED_START_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "literal_alignment_nop_bytes": 2,
+                "compile_command": compile_command, "align_command": align_command,
+                "link_command": link_command,
+            }
         app_slave_variants_receipts = None
         if with_app_slave_variants:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -18534,6 +18617,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "dm_conn_write_auth_to_cmpl_provider": dm_conn_write_auth_to_cmpl_receipt,
             "dm_conn_ccb_init_provider": dm_conn_ccb_init_receipt,
             "app_slave_variants_providers": app_slave_variants_receipts,
+            "ble_delayed_start_provider": ble_delayed_start_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -19076,6 +19160,8 @@ if __name__ == "__main__":
                         help="also replace DM CCB initialization from reconstructed G2 C")
     parser.add_argument("--with-app-slave-variants", action="store_true",
                         help="also replace app-slave connection variants from reconstructed G2 C")
+    parser.add_argument("--with-ble-delayed-start", action="store_true",
+                        help="also replace delayed BLE start callback from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -19205,4 +19291,5 @@ if __name__ == "__main__":
           args.with_dm_conn_id_by_handle, args.with_dm_conn_role,
           args.with_dm_conn_open_accept, args.with_dm_conn_remote_param_req,
           args.with_dm_conn_2_hci_handler, args.with_dm_conn_write_auth_to_cmpl,
-          args.with_dm_conn_ccb_init, args.with_app_slave_variants)
+          args.with_dm_conn_ccb_init, args.with_app_slave_variants,
+          args.with_ble_delayed_start)
