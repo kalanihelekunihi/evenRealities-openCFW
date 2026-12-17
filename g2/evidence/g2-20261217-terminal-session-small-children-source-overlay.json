@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-small-children/overlay-report.json",
+  "tracked_payload_sha256": "388f683482173542edca2ee5085c9af42448ad78eb3e59742bb99abfd0f2af1a",
+  "tracked_bundle_sha256": "373e6a3fbe7498c538be83ffd500d0a23882875da1061d284709ae20a0517aeb",
+  "image_diff_from_previous": "8 changed mainapp bytes confined to the 14-byte session list event span (offsets 0x1b51fa-0x1b5203).",
+  "source_note": "Manifest-owned C forwards a list display event with arguments (2,0,0). Clang -Oz yields a 10-byte C body. The same source unit also contains the 4-byte signed index helper at 0x5eca44, which the locked baseline already owns as source-built, so this overlay does not replace it.",
+  "direct_simulator_comparisons": {
+    "index_cases": [
+      "index_7fff",
+      "index_8000",
+      "index_ffff",
+      "index_10000"
+    ],
+    "event_cases": [
+      "event"
+    ],
+    "result": "Four signed-index stock/C boundary cases match; stock, scratch C, and tracked C event call and arguments match; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-small-children/{stock,c,tracked}-*.log",
+    "callee_stubs": "Event callee stub records arguments; index return values observed."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-small-children/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed on corrected builder state",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Session list show and other terminal/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_list_event_5ed1fa",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_list_small_children_20261016.c",
+    "source_sha256": "15d9f0dfdb6468ba4fd632213253fc5e1531bd31ec1a112525e2e942a1ab0797",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ed1fa",
+    "stock_span_bytes": 14,
+    "provider_bytes": 10,
+    "provider_sha256": "3e93db7e38062ba03df571854cf9a4e6695fae0c4ac04d2aef2fc158a3c93b80",
+    "stock_bindings": {
+      "audio_terminal_ui_event_5e5484": "0x5e5484"
+    },
+    "builder_flag": "--with-terminal-session-small-children"
+  }
+}
