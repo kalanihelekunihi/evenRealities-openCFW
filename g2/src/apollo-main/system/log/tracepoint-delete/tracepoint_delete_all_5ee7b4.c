@@ -39,8 +39,7 @@ void audio_tracepoint_delete_all_5ee7b4(uint8_t magic)
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 418u, 0x19cu),
                            request, magic, audio_tracepoint_role_char_5edadc());
-    if ((audio_log_flags() & 1u) != 0u ||
-        (audio_log_flags() & 4u) != 0u)
+    if ((audio_log_flags() & 5u) != 0u)
         (void)compressed_log_output(0x0c800000u, request_short,
                                     request_short, magic,
                                     audio_tracepoint_role_char_5edadc());
@@ -48,8 +47,7 @@ void audio_tracepoint_delete_all_5ee7b4(uint8_t magic)
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 422u, 0x1a0u),
                            result_message, result);
-    if ((audio_log_flags() & 1u) != 0u ||
-        (audio_log_flags() & 4u) != 0u)
+    if ((audio_log_flags() & 5u) != 0u)
         (void)compressed_log_output(0x0c400000u, result_short,
                                     result_short, result);
     audio_tracepoint_make_result_message_5ee10a(3u, magic,
