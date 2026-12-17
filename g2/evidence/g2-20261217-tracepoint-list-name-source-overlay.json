@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-tracepoint-list-name/overlay-report.json",
+  "tracked_payload_sha256": "d21e01fd0efc9162fdd563a8f90bf26fa839f1d27eeb87dee232ec49be643ac6",
+  "tracked_bundle_sha256": "a1a7fd25ad9e6b1e2f8ff9eedbd03ce741fdcc78b1de20e7c462a2bfdf8aaf99",
+  "provider": {
+    "symbol": "audio_tracepoint_format_list_name_5eddc8",
+    "source": "g2/src/apollo-main/system/log/tracepoint-format/tracepoint_format_list_name_5eddc8.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "5291e00709d57e45788c6515339e2e2320a817c7679e52e69370ffbe22f0ced2",
+    "stock_entry": "0x5eddc8",
+    "stock_span_bytes": 46,
+    "provider_bytes": 40,
+    "provider_sha256": "64a51b4d22f58223bf0c80bab5916b330a03ef4d7e04ec5c8e9c6f44e8c8f8e9",
+    "stock_strings": {"format": "0x78ec1c"},
+    "builder_flag": "--with-tracepoint-list-name"
+  },
+  "image_diff_from_previous": "39 changed mainapp bytes at offsets 0x1b5dc8-0x1b5dee, all inside the 46-byte stock function span.",
+  "source_note": "Existing manifest-owned C compiled with Clang -Oz to 40 bytes. Its format string links virtually to identical stock bytes. Six trailing bytes remain stock-backed and are unreachable after the C return.",
+  "direct_simulator_comparison": {
+    "cases": ["valid", "zero", "null", "cap0"],
+    "result": "Stock, scratch C, and tracked C have identical call, return, and recorded snprintf arguments in all four cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-list-name/{stock,c,tracked}-{case}.log",
+    "callee_stub": "The same 40-byte snprintf stub records the buffer, capacity, format pointer, role, letter, and sequence and returns seven. Guard cases do not call it."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-tracepoint-list-name/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed on the unchanged source tree since switch-result milestone; every G2 and R1 payload unit compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-switch-result/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The stock format string, six trailing bytes in this slot, and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
