@@ -1751,6 +1751,8 @@ NEMA_MODE = (("display_driver_nema_mode_control_5226d6", 0x5226D6, 18, 18),
              ("display_driver_nema_mode_commit_52294c", 0x52294C, 10, 10))
 DISPLAY_TERMINATE_SOURCE = "g2/src/apollo-main/drivers/display/displaydrv-manager/displaydrv_manager_mode.c"
 DISPLAY_TERMINATE = ("display_driver_thread_terminate_473aa4", 0x473AA4, 24)
+DISPLAY_START_SOURCE = "g2/src/apollo-main/drivers/display/setting-display/setting_display_start_466890.c"
+DISPLAY_START = ("audio_setting_display_start_466890", 0x466890, 30)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -2055,7 +2057,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_vector_state: bool = False,
           with_vector_stroke: bool = False,
           with_nema_mode: bool = False,
-          with_display_terminate: bool = False) -> None:
+          with_display_terminate: bool = False,
+          with_display_start: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2636,6 +2639,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("NEMA mode requires the preceding vector stroke overlay")
     if with_display_terminate and not with_nema_mode:
         raise ValueError("Display termination requires the preceding NEMA mode overlay")
+    if with_display_start and not with_display_terminate:
+        raise ValueError("Display start requires the preceding display termination overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17773,6 +17778,67 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        display_start_receipt = None
+        if with_display_start:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DISPLAY_START_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Display start source ownership changed")
+            link_dir = stage / "display-start-linked"
+            link_dir.mkdir()
+            source = ROOT / DISPLAY_START_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size = DISPLAY_START
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                              f"{{ *(.text.{name}) }} /DISCARD/ : {{ *(*) }} }}\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"audio_settings_terminal_mode": 0x46C631,
+                        "audio_uart_master_display_start": 0x464B2F}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != stock_size:
+                raise ValueError("Display start linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "display-start-provider.bin").write_bytes(body)
+            display_start_receipt = {
+                "symbol": name, "source": DISPLAY_START_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         display_terminate_receipt = None
         if with_display_terminate:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -20607,6 +20673,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "vector_stroke_provider": vector_stroke_receipt,
             "nema_mode_providers": nema_mode_receipts,
             "display_terminate_provider": display_terminate_receipt,
+            "display_start_provider": display_start_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -21203,6 +21270,8 @@ if __name__ == "__main__":
                         help="also replace NEMA mode control and commit from reconstructed G2 C")
     parser.add_argument("--with-display-terminate", action="store_true",
                         help="also replace display manager thread termination from reconstructed G2 C")
+    parser.add_argument("--with-display-start", action="store_true",
+                        help="also replace display start selector from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -21344,4 +21413,4 @@ if __name__ == "__main__":
           args.with_color_register, args.with_scissor, args.with_clip_change,
           args.with_color_resolve, args.with_color_premultiply, args.with_label_fill,
           args.with_vector_path, args.with_vector_state, args.with_vector_stroke,
-          args.with_nema_mode, args.with_display_terminate)
+          args.with_nema_mode, args.with_display_terminate, args.with_display_start)
