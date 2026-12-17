@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-session-select/overlay-report.json",
+  "tracked_payload_sha256": "7c2b50bd3d14784a0bc3cdf76c0b92eb31c4fe6ab0e1f25dbe6d6dbb4262062a",
+  "tracked_bundle_sha256": "0bc3eef2ca35aa74c2c65c5b07498069cad6187825faaa717e9c7f37ef7359ac",
+  "image_diff_from_previous": "76 changed mainapp bytes confined to the 90-byte session selection span (offsets 0x1b4c1a-0x1b4c6b).",
+  "source_note": "Manifest-owned C compares the requested signed 16-bit selection with UI state, resolves from/to objects, uses the low byte of animation result, applies or stores selection, and sends focus. Clang -Os emits an 82-byte body without a literal-pool alignment fault. Focused images use the same synthetic session/UI state and deterministic call recorders; tracked boot uses unmodified callees.",
+  "direct_simulator_comparisons": {
+    "cases": {
+      "same": "no calls; unchanged selection",
+      "anim-zero": "animation args agree; apply and focus called",
+      "anim-one": "animation args agree; selection stored; focus called, apply skipped",
+      "no-objects": "animation skipped; apply and focus called",
+      "special": "special object animated; apply and focus called",
+      "anim-256": "low byte zero; apply and focus called"
+    },
+    "result": "Stock, scratch C, and tracked C selected state and complete animation/apply/focus call records agree in all six cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-select/{stock,c,tracked}-{same,anim-zero,anim-one,no-objects,special,anim-256}.log",
+    "callee_stubs": "Active session getter points to a synthetic two-row record. Animation returns 0, 1, or 0x100 and records from/to/duration; apply and focus record their arguments, identically in compared images."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-session-select/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other terminal session and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_session_select_5ecc1a",
+    "source": "g2/src/apollo-main/app/terminal-session/terminal_session_select_5ecc1a.c",
+    "source_sha256": "e8aae4f2de4aad64484f428525917d8648bc093b220c4fb8ca2e9e77a3ea4eca",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5ecc1a",
+    "stock_span_bytes": 90,
+    "provider_bytes": 82,
+    "provider_sha256": "db56046b53c2fdf21e54dd16ca7f9307364e8b4deffab53ec58a687c778476de",
+    "stock_bindings": {
+      "audio_terminal_ui_state_base": "0x2006e0d0",
+      "audio_terminal_session_object_5ecb52": "0x5ecb52",
+      "audio_terminal_session_animate_5896fc": "0x5896fc",
+      "audio_terminal_session_apply_5ecb88": "0x5ecb88",
+      "audio_terminal_session_focus_5ecbea": "0x5ecbea"
+    },
+    "builder_flag": "--with-terminal-session-select",
+    "compile_optimization": "-Os"
+  }
+}
