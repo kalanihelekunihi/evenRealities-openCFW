@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-conversate-style/overlay-report.json",
+  "tracked_payload_sha256": "75a2da20c2a568b617076c78c6fc2eee82878f4c1fe4d2298aebd2dece50e45d",
+  "tracked_bundle_sha256": "1b868a67877644d306824a276438d9ba009d9c047813f40926134c1652b0580a",
+  "image_diff_from_previous": "43 changed bytes confined to the 50-byte Conversate style stock span; the 46-byte tracked provider matches the scratch-C provider exactly.",
+  "source_note": "The stock 2.2.6.10 Conversate style quartet compiles from its single manifest-owned C unit and binds to the four stock LVGL style setters. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "object 0x20074080, padding 7, selector 0x1234"
+    ],
+    "result": "Stock, scratch C, and tracked C call left, right, top, bottom setters in identical order with identical three arguments. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/conversate-style-{stock,scratch,tracked}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/conversate-style-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_conversate_display_style_5b22bc",
+    "source": "g2/src/apollo-main/drivers/display/conversate-display/conversate_display_style_5b22bc.c",
+    "source_sha256": "d0abd6a527021070e1980acabb71750c827f120d92a7cd97e2cd473530272a4f",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5b22bc",
+    "stock_span_bytes": 50,
+    "provider_bytes": 46,
+    "provider_sha256": "ba629047f7acf5a7005352dfd8aafc2b4bb2b8bd5ea988a090f90ac24204821d",
+    "builder_flag": "--with-conversate-style"
+  }
+}
