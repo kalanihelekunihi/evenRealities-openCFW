@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-vector-stroke/overlay-report.json",
+  "tracked_payload_sha256": "31a9e4a7be85d746705be118ceaabee857f36e8a7116f40bb6dad10c0c818f78",
+  "tracked_bundle_sha256": "fd8d13a11748274226027965e9f06552fcab86e02b07613108d1a9236d019cb8",
+  "image_diff_from_previous": "10 changed bytes confined to the 10-byte vector stroke provider in the 12-byte stock span. The final two stock bytes remain unmodified. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The hard-float stroke-width setter compiles from its manifest-owned C unit. Its short literal load reuses authenticated stock context-cell literal 0x5156ac containing 0x20074f04. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "positive 1.25f",
+      "negative -2.5f"
+    ],
+    "result": "Stock, scratch C, and tracked C store identical IEEE-754 words 0x3fa00000 and 0xc0200000 in vector context using an ignored hard-float RAM harness. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/vector-stroke-{stock,scratch,tracked}{,-negative}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/vector-stroke-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_uart_ambiq_vector_stroke_width_515640",
+    "source": "g2/src/apollo-main/graphics/ambiq-buffer-handlers/vector_path_state.c",
+    "source_sha256": "18c052665905cc6dab12b50b30f69686099f64eeb79df0f0ea7f187e8214347a",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x515640",
+    "stock_span_bytes": 12,
+    "provider_bytes": 10,
+    "provider_sha256": "2eb8136e120eea8814a54f05cadc1995ad84543af8a2327d25efc6dc6cd81928",
+    "builder_flag": "--with-vector-stroke"
+  }
+}
