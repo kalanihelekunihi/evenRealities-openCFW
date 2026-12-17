@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "provider": {
+    "symbol": "display_buffer_lock",
+    "source_symbol": "audio_uart_display_flush_begin_47381e",
+    "source": "g2/src/apollo-main/graphics/flush-lock/display_flush_lock_47381e.c",
+    "source_sha256": "7571f5e05be8b4771bb7d3c88a36b946067d0eac724b4b967b5e68d32d437b9c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x47381e",
+    "stock_span_bytes": 76,
+    "provider_bytes": 52,
+    "provider_sha256": "81bbd8218d6655aec1f95a46c6ba7a3ae79d5e7a9d19fef44d5f7b25bbc14c16",
+    "builder_flag": "--with-display-lock"
+  },
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-display-lock/overlay-report.json",
+  "tracked_payload_sha256": "36603537fef9bff6129af642564d3618f59d09d1978abcf429466910207c7799",
+  "tracked_bundle_sha256": "a14bd394b952b6d3b863ae6cbca80e3890ced42eca65518ea396d51b103f3241",
+  "image_diff_from_previous": "48 changed bytes, all inside the 52-byte lock provider span",
+  "source_change": "Use the stock path, function name, and null and timeout message strings in the existing manifest-owned display buffer lock source. The compiled literal loads use authenticated unchanged stock pointer pools.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "null semaphore",
+      "acquired semaphore",
+      "semaphore timeout"
+    ],
+    "result": "Stock, scratch C, and tracked C match log level, path, line, function, message, and semaphore take arguments in all three cases; all six direct logs have zero errors. Scratch and tracked provider bytes are identical.",
+    "register_limit": "The function is declared void; stock restores entry r7 into r0 on return, while compiled C leaves a callee value in r0. Return-register parity is not claimed.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/lock-{stock,scratch,tracked}-{null,acquired,timeout}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/lock-tracked-display-4s.log",
+    "hci_sequence_matches_previous": true,
+    "group_expanded_hci_packets": 22,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed: all G2 and R1 payloads, no compile failures or duplicate strong symbols",
+    "g2_test": "passed",
+    "python_compile": "passed",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Twenty-four trailing bytes of the stock lock span and other display and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

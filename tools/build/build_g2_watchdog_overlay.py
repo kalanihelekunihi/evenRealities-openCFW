@@ -1708,6 +1708,8 @@ DISPLAY_FB_GETTER_SOURCE = "g2/src/apollo-main/app/service-entry/display_service
 DISPLAY_FB_GETTER = ("sram_top_addr_46ca6e", "audio_uart_display_pixel_format", 0x46CA6E, 4)
 DISPLAY_UNLOCK_SOURCE = "g2/src/apollo-main/drivers/display/display-driver/display_buffer_unlock.c"
 DISPLAY_UNLOCK = ("display_buffer_unlock", "display_driver_case3_sync", 0x47386A, 62, 60)
+DISPLAY_LOCK_SOURCE = "g2/src/apollo-main/graphics/flush-lock/display_flush_lock_47381e.c"
+DISPLAY_LOCK = ("display_buffer_lock", "audio_uart_display_flush_begin_47381e", 0x47381E, 76, 52)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -1995,7 +1997,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_display_offsets: bool = False,
           with_display_fb_sync: bool = False,
           with_display_fb_getter: bool = False,
-          with_display_unlock: bool = False) -> None:
+          with_display_unlock: bool = False,
+          with_display_lock: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2542,6 +2545,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Display framebuffer getter overlay requires the preceding sync overlay")
     if with_display_unlock and not with_display_fb_getter:
         raise ValueError("Display unlock overlay requires the preceding framebuffer getter overlay")
+    if with_display_lock and not with_display_unlock:
+        raise ValueError("Display lock overlay requires the preceding unlock overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17679,6 +17684,90 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        display_lock_receipt = None
+        if with_display_lock:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == DISPLAY_LOCK_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Display lock source ownership changed")
+            link_dir = stage / "display-lock-linked"
+            link_dir.mkdir()
+            source = ROOT / DISPLAY_LOCK_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-fno-optimize-sibling-calls",
+                               "-mllvm", "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, symbol, address, stock_size, source_size = DISPLAY_LOCK
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                              f"{{ *(.text.{symbol}) }} .rodata 0x600000 : "
+                              "{ *(.rodata*) } /DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"audio_uart_display_lock": 0x200746BC,
+                        "xQueueSemaphoreTake": 0x441C45,
+                        "lv_log_add": 0x44D25D}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            raw_body = body_path.read_bytes()
+            if (len(raw_body) != 72 or
+                    raw_body[source_size:source_size + 4] != struct.pack("<I", 0x200746BC)):
+                raise ValueError(f"{name} linked layout changed")
+            literal_values = {0x4738F0: 0x006DD7D4, 0x47390C: 0x200746BC,
+                              0x473910: 0x00734DB4, 0x473914: 0x0077F964,
+                              0x473918: 0x007550B8}
+            for pool_address, value in literal_values.items():
+                pool_offset = WRAPPER_SIZE + pool_address - LOAD_ADDRESS
+                if stock[pool_offset:pool_offset + 4] != struct.pack("<I", value):
+                    raise ValueError(f"{name} stock literal changed at 0x{pool_address:x}")
+            body = bytearray(raw_body[:source_size])
+            sites = {2: 0x47390C, 0x14: 0x473910, 0x16: 0x4738F0,
+                     0x18: 0x473914, 0x20: 0x473918,
+                     0x22: 0x4738F0, 0x24: 0x473914}
+            for site, pool_address in sites.items():
+                pc = (address + site + 4) & ~3
+                delta = pool_address - pc
+                opcode = struct.unpack_from("<H", body, site)[0]
+                if opcode & 0xF800 != 0x4800 or delta < 0 or delta > 1020 or delta % 4:
+                    raise ValueError(f"{name} literal load changed at offset {site}")
+                struct.pack_into("<H", body, site, (opcode & 0xFF00) | (delta // 4))
+            body = bytes(body)
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            (stage / "display-lock-provider.bin").write_bytes(body)
+            display_lock_receipt = {
+                "symbol": name, "source_symbol": symbol, "source": DISPLAY_LOCK_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         display_unlock_receipt = None
         if with_display_unlock:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -19324,6 +19413,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "display_fb_sync_provider": display_fb_sync_receipt,
             "display_fb_getter_provider": display_fb_getter_receipt,
             "display_unlock_provider": display_unlock_receipt,
+            "display_lock_provider": display_lock_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -19886,6 +19976,8 @@ if __name__ == "__main__":
                         help="also replace framebuffer base getter from reconstructed G2 C")
     parser.add_argument("--with-display-unlock", action="store_true",
                         help="also replace display buffer unlock from reconstructed G2 C")
+    parser.add_argument("--with-display-lock", action="store_true",
+                        help="also replace display buffer lock from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -20020,4 +20112,5 @@ if __name__ == "__main__":
           args.with_ble_att_cback, args.with_ble_ccc_cback,
           args.with_display_brightness, args.with_display_profile,
           args.with_display_offsets, args.with_display_fb_sync,
-          args.with_display_fb_getter, args.with_display_unlock)
+          args.with_display_fb_getter, args.with_display_unlock,
+          args.with_display_lock)

@@ -10,16 +10,19 @@ extern uint32_t audio_uart_display_in_isr_442228(void);
 extern void lv_log_add(uint32_t, const char *, uint32_t,
                                 const char *, const char *, ...);
 
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\lvgl_ambiq_porting\\lv_ambiq_display.c";
+static const char function[]="display_buffer_lock";
+static const char missing[]="display buffer semaphore is not initialized!\n";
+static const char timeout[]="display buffer transfer timer out!";
+
 void audio_uart_display_flush_begin_47381e(void) {
     void *lock = audio_uart_display_lock;
     if (lock == 0) {
-        lv_log_add(3u, "display", 0x124u,
-                            "display_buffer_lock", "lock missing");
+        lv_log_add(3u, source, 0x124u, function, missing);
         return;
     }
     if (xQueueSemaphoreTake(lock, 1000u) == 0)
-        lv_log_add(3u, "display", 0x12au,
-                            "display_buffer_lock", "lock timeout");
+        lv_log_add(3u, source, 0x12au, function, timeout);
 }
 
 /* display_buffer_unlock 0x47386a: audio_uart_display_flush_end_47386a is an
