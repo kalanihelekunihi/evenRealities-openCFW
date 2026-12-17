@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "dmConnSmActConnFailed",
+  "stock_entry": "0x4b6488",
+  "stock_span_bytes": 70,
+  "source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 64,
+  "builder_flag": "--with-dm-conn-sm-act-conn-failed",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-dm-conn-sm-act-conn-failed/overlay-report.json",
+  "provider_sha256": "9d8ae121793da3d8134dc27a73f649cb0522af737453919f25651f4fef698192",
+  "tracked_image_diff_from_previous": "56 changed bytes inside the 64-byte connection failure provider; no other mainapp bytes changed",
+  "source_note": "The maintained local-vendor Cordio unit is already in the consolidated manifest. Its scratch and tracked linked dmConnSmActConnFailed bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "peripheral": "stock, scratch C, and tracked C deallocate and dispatch the same close message without privacy events",
+    "central_last_connection": "stock, scratch C, and tracked C deallocate, send initiation stop, count zero connections, send RPA stop, and dispatch the same close message",
+    "central_other_connection": "stock, scratch C, and tracked C deallocate, send initiation stop, count one connection, skip RPA stop, and dispatch the same close message",
+    "message_fields": "event 0x28, handle 0, role 0, unaffected other fields; identical in all three cases",
+    "privacy_handler_note": "The central direct probes use a simulator hook returning from the existing privacy handler so the state action can be observed in isolation. Boot regression runs unmodified handlers.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/dm-failed/{stock,source,tracked}-{peripheral,stubpriv,otherconn}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-sm-act-conn-failed-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-sm-act-conn-failed-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other DM functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
