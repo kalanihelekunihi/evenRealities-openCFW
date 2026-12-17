@@ -49,8 +49,7 @@ uint32_t audio_tracepoint_handle_ble_data_5ee8bc(const void *data, uint32_t leng
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 431u, 0x1a9u),
                            length_message, length, audio_tracepoint_role_char_5edadc());
-    if ((audio_log_flags() & 1u) != 0u ||
-        (audio_log_flags() & 4u) != 0u)
+    if ((audio_log_flags() & 5u) != 0u)
         (void)compressed_log_output(0x10800000u, length_short, length_short,
                                     length, audio_tracepoint_role_char_5edadc());
     if (data == 0 || length == 0u)
@@ -65,8 +64,7 @@ uint32_t audio_tracepoint_handle_ble_data_5ee8bc(const void *data, uint32_t leng
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 443u, 0x1b5u),
                                decode_message, error);
-        if ((audio_log_flags() & 1u) != 0u ||
-            (audio_log_flags() & 4u) != 0u)
+        if ((audio_log_flags() & 5u) != 0u)
             (void)compressed_log_output(0x04400000u, decode_short,
                                         decode_short, error);
         return UINT32_MAX;
@@ -77,16 +75,14 @@ uint32_t audio_tracepoint_handle_ble_data_5ee8bc(const void *data, uint32_t leng
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 450u, 0x1bcu),
                            command_message, command, magic, which);
-    if ((audio_log_flags() & 1u) != 0u ||
-        (audio_log_flags() & 4u) != 0u)
+    if ((audio_log_flags() & 5u) != 0u)
         (void)compressed_log_output(0x10c00000u, command_short,
                                     command_short, command, magic, which);
     if (command == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 454u, 0x1c0u),
                                heartbeat_message);
-        if ((audio_log_flags() & 1u) != 0u ||
-            (audio_log_flags() & 4u) != 0u)
+        if ((audio_log_flags() & 5u) != 0u)
             (void)compressed_log_output(0x10000000u, heartbeat_short,
                                         heartbeat_short);
     } else if (command == 1u) {
@@ -109,8 +105,7 @@ uint32_t audio_tracepoint_handle_ble_data_5ee8bc(const void *data, uint32_t leng
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 476u, 0x1d6u),
                                unknown_message, command);
-        if ((audio_log_flags() & 1u) != 0u ||
-            (audio_log_flags() & 4u) != 0u)
+        if ((audio_log_flags() & 5u) != 0u)
             (void)compressed_log_output(0x08400000u, unknown_short,
                                         unknown_short, command);
     }
