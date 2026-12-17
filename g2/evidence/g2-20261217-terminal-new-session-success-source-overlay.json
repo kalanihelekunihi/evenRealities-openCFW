@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-new-session-success/overlay-report.json",
+  "tracked_payload_sha256": "46ac22887b8e16f96f6bb79df85256842de07f2c2355ee5e6a1605e310304d8d",
+  "tracked_bundle_sha256": "473cbc4b6675bfe717059c3e61d1cd7d8118ae106d1c08093f3c84270ac7ed17",
+  "provider": {
+    "symbol": "audio_terminal_ui_action_5ed870",
+    "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_new_session_success_5ed870.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "021be63b7c7a36fd5b46bba6e48cce8f3f77a791f5f30f7b5186b2e2faee450e",
+    "stock_entry": "0x5ed870",
+    "stock_span_bytes": 104,
+    "provider_bytes": 104,
+    "provider_sha256": "0c38f33721a5e11a348ece404bcffaf90d5cfffca1b36c60a55f72dde273e6f0",
+    "stock_strings": {
+      "module": "0x78c5c0",
+      "path": "0x6f0498",
+      "function": "0x739884",
+      "message": "0x744cd0",
+      "short_message": "0x7242d0"
+    },
+    "stock_literal_words": {
+      "0x16": "0x5ed9c4",
+      "0x30": "0x5eda44",
+      "0x32": "0x5ed9dc",
+      "0x34": "0x5ed9d8",
+      "0x36": "0x5eda48",
+      "0x56": "0x5eda4c"
+    },
+    "builder_flag": "--with-terminal-new-session-success"
+  },
+  "image_diff_from_previous": "93 changed mainapp bytes, all within the 104-byte stock function span at offsets 0x1b5870-0x1b58d7.",
+  "source_note": "Clang emits 104 bytes of C instructions plus six literal words. The builder checks each linked word against its locked stock word, redirects each literal load to that stock-backed pool, and overlays only the 104 instruction bytes. Five source string sections link virtually to identical stock strings. These are explicit hybrid data dependencies.",
+  "direct_simulator_comparison": {
+    "cases": ["quiet", "logged"],
+    "result": "Stock, scratch C, and tracked C have identical call order, recorded event, reset, and waiting-input arguments, and UI state in both cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-new-session-success/{stock,c,tracked}-{case}.log",
+    "callee_stubs": "Identical stock callee stubs record call order, event, reset, waiting-input arguments, and UI state."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-new-session-success/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed on the unchanged source tree since switch-result milestone; every G2 and R1 payload unit compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-switch-result/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Stock strings, literal words, and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

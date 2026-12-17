@@ -1850,6 +1850,35 @@ TERMINAL_LIST_SELECT_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_ac
 TERMINAL_LIST_CLOSE_SOURCE = "g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_session_list_close_5ed748.c"
 TERMINAL_SWITCH_RESULT_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_session_switch_result_5ed758.c"
 TERMINAL_NEW_SESSION_FAILED_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_new_session_failed_5ed8e0.c"
+TERMINAL_NEW_SESSION_SUCCESS_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_new_session_success_5ed870.c"
+TERMINAL_NEW_SESSION_SUCCESS = ("audio_terminal_ui_action_5ed870", 0x5ED870, 104, 128)
+TERMINAL_NEW_SESSION_SUCCESS_BINDINGS = {
+    "audio_terminal_ui_state_base": 0x2006e0d0,
+    "audio_terminal_ui_event_5e5484": 0x5e5484,
+    "audio_terminal_reset_mode_5eae2c": 0x5eae2c,
+    "audio_terminal_ui_stop_service_a_5eceb2": 0x5eceb2,
+    "audio_terminal_ui_action_5e57c6": 0x5e57c6,
+    "audio_log_flags": 0x43d0ce,
+    "audio_log_extended": 0x43d574,
+    "compressed_log_output": 0x43ce9e,
+}
+TERMINAL_NEW_SESSION_SUCCESS_STOCK_STRINGS = {
+    "module": 0x78c5c0,
+    "path": 0x6f0498,
+    "function": 0x739884,
+    "message": 0x744cd0,
+    "short_message": 0x7242d0,
+}
+# The Clang section is 104 bytes of instructions followed by six 32-bit literals.
+# All six equivalent words already live in the locked stock shared literal pool.
+TERMINAL_NEW_SESSION_SUCCESS_LITERALS = {
+    0x16: 0x5ed9c4,  # state base
+    0x30: 0x5eda44,  # message
+    0x32: 0x5ed9dc,  # module
+    0x34: 0x5ed9d8,  # path
+    0x36: 0x5eda48,  # function
+    0x56: 0x5eda4c,  # short message
+}
 TERMINAL_NEW_SESSION_FAILED = ("audio_terminal_ui_action_5ed8e0", 0x5ED8E0, 220, 220)
 TERMINAL_NEW_SESSION_FAILED_BINDINGS = {
     "audio_terminal_ui_state_base": 0x2006e0d0,
@@ -2504,7 +2533,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_list_select: bool = False,
           with_terminal_list_close: bool = False,
           with_terminal_switch_result: bool = False,
-          with_terminal_new_session_failed: bool = False) -> None:
+          with_terminal_new_session_failed: bool = False,
+          with_terminal_new_session_success: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3209,6 +3239,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Terminal switch result requires the preceding list close overlay")
     if with_terminal_new_session_failed and not with_terminal_switch_result:
         raise ValueError("Terminal new session failure requires the preceding switch result overlay")
+    if with_terminal_new_session_success and not with_terminal_new_session_failed:
+        raise ValueError("Terminal new session success requires the preceding failure overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -21402,6 +21434,115 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        terminal_new_session_success_receipt = None
+        if with_terminal_new_session_success:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TERMINAL_NEW_SESSION_SUCCESS_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Terminal new session success source ownership changed")
+            link_dir = stage / "terminal-new-session-success-linked"
+            link_dir.mkdir()
+            source = ROOT / TERMINAL_NEW_SESSION_SUCCESS_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TERMINAL_NEW_SESSION_SUCCESS
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : "
+                              f"{{ *(.text.{name}) *(.text.mark_pending) *(.rodata.str1.1) }}\n"
+                              + "".join(f".rodata_{key} 0x{value:x} : "
+                                        f"{{ *(.rodata.{key}) }}\n"
+                                        for key, value in TERMINAL_NEW_SESSION_SUCCESS_STOCK_STRINGS.items())
+                              + "/DISCARD/ : { *(*) } }\n")
+            bindings = dict(TERMINAL_NEW_SESSION_SUCCESS_BINDINGS)
+            linked = link_dir / "provider.elf"
+            # The unprefixed stock messages overlap their prefixed counterparts.
+            link_command = ["arm-none-eabi-ld", "--no-check-sections", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            string_receipts = {}
+            for key, string_address in TERMINAL_NEW_SESSION_SUCCESS_STOCK_STRINGS.items():
+                string_path = link_dir / f"{key}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".rodata_{key}={string_path}", str(linked)],
+                               cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                value = string_path.read_bytes()
+                string_offset = WRAPPER_SIZE + string_address - LOAD_ADDRESS
+                if stock[string_offset:string_offset + len(value)] != value:
+                    raise ValueError(f"Terminal new session success stock string changed: {key}")
+                string_receipts[key] = {"address": hex(string_address),
+                                        "bytes": len(value), "sha256": digest(value)}
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            linked_body = body_path.read_bytes()
+            if len(linked_body) != expected_size or stock_size != 104:
+                raise ValueError("Terminal new session success linked layout changed")
+            relocated = bytearray(linked_body)
+            literal_receipts = {}
+            for insn_offset, literal_address in TERMINAL_NEW_SESSION_SUCCESS_LITERALS.items():
+                opcode = int.from_bytes(relocated[insn_offset:insn_offset + 2], "little")
+                if (opcode & 0xF800) != 0x4800:
+                    raise ValueError("Terminal new session success literal instruction changed")
+                pc_base = (address + insn_offset + 4) & ~3
+                linked_word_address = pc_base + (opcode & 0xFF) * 4
+                linked_word_offset = linked_word_address - address
+                if not (stock_size <= linked_word_offset <= len(linked_body) - 4):
+                    raise ValueError("Terminal new session success linked literal moved")
+                linked_word = linked_body[linked_word_offset:linked_word_offset + 4]
+                literal_offset = WRAPPER_SIZE + literal_address - LOAD_ADDRESS
+                stock_word = stock[literal_offset:literal_offset + 4]
+                if linked_word != stock_word:
+                    raise ValueError("Terminal new session success stock literal changed")
+                literal_owner = next((region for region in main_accounting["regions"]
+                                      if region["start"] <= literal_offset
+                                      and literal_offset + 4 <= region["end"]), None)
+                if literal_owner is None or literal_owner["owner"] != "binary-pull-through":
+                    raise ValueError("Terminal new session success literal is not stock-backed")
+                delta = literal_address - pc_base
+                if delta < 0 or delta % 4 or delta // 4 > 255:
+                    raise ValueError("Terminal new session success literal is out of reach")
+                relocated[insn_offset:insn_offset + 2] = (
+                    (opcode & 0xFF00) | (delta // 4)).to_bytes(2, "little")
+                literal_receipts[hex(insn_offset)] = {
+                    "address": hex(literal_address), "value": hex(int.from_bytes(stock_word, "little")),
+                    "sha256": digest(stock_word),
+                }
+            body = bytes(relocated[:stock_size])
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "terminal-new-session-success-provider.bin").write_bytes(body)
+            terminal_new_session_success_receipt = {
+                "symbol": name, "source": TERMINAL_NEW_SESSION_SUCCESS_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_strings": string_receipts,
+                "stock_literal_words": literal_receipts,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -25160,6 +25301,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "terminal_list_close_provider": terminal_list_close_receipt,
             "terminal_switch_result_provider": terminal_switch_result_receipt,
             "terminal_new_session_failed_provider": terminal_new_session_failed_receipt,
+            "terminal_new_session_success_provider": terminal_new_session_success_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -25880,6 +26022,8 @@ if __name__ == "__main__":
                         help="also replace terminal switch result action from reconstructed G2 C")
     parser.add_argument("--with-terminal-new-session-failed", action="store_true",
                         help="also replace terminal new session failure action from reconstructed G2 C")
+    parser.add_argument("--with-terminal-new-session-success", action="store_true",
+                        help="also replace terminal new session success action from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -26050,4 +26194,4 @@ if __name__ == "__main__":
           args.with_terminal_list_show, args.with_terminal_list_update,
           args.with_terminal_list_scroll, args.with_terminal_list_select,
           args.with_terminal_list_close, args.with_terminal_switch_result,
-          args.with_terminal_new_session_failed)
+          args.with_terminal_new_session_failed, args.with_terminal_new_session_success)
