@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "providers": [
+    {
+      "symbol": "display_driver_init_473abc",
+      "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_aux.c",
+      "source_sha256": "a564fedc5636e0a5c2ab8d10fb4a46f41e28a8dcf014d99b70806dfb52eaa582",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x473abc",
+      "stock_span_bytes": 10,
+      "provider_bytes": 10,
+      "provider_sha256": "97df2ea804ea05d9d510f4741a21b34b72045eafe6af7b85a87c7d67215c92f2"
+    },
+    {
+      "symbol": "display_driver_init_473ac6",
+      "source": "g2/src/apollo-main/drivers/display/display-driver/display_driver_aux.c",
+      "source_sha256": "a564fedc5636e0a5c2ab8d10fb4a46f41e28a8dcf014d99b70806dfb52eaa582",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x473ac6",
+      "stock_span_bytes": 10,
+      "provider_bytes": 10,
+      "provider_sha256": "af6a2a0b248f566e8a370c34e142fad63e5c14955d8728ddbd6a3a82a5f93701"
+    }
+  ],
+  "builder_flag": "--with-display-init-wrappers",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-display-init/overlay-report.json",
+  "tracked_payload_sha256": "b50448002a1c117f7ad963da13d70426a2d34c8dd228a4b43931df72ff1535e4",
+  "tracked_bundle_sha256": "6372857eb382d08044e09516bb77d405f4e53b649128fa53547203744ed91ef9",
+  "image_diff_from_previous": "Two changed bytes, at 0x473ac4 and 0x473ace: compiled void returns; all other main application bytes match the preceding image.",
+  "source_note": "Both wrappers compile from the existing single manifest-owned display_driver_aux.c unit. Source and manifests were unchanged from the full source build report; no file under g2/src, r1/src, or third-party was newer than that report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "display state transition",
+      "display resource transition"
+    ],
+    "result": "Stock, scratch C, and tracked C call the same transition service with argument 12, with zero simulator errors. Scratch and tracked images are byte identical.",
+    "register_limit": "Both functions are declared void. Stock returns entry r7 in r0; compiled C restores r7 and leaves the service result in r0. Return-register parity is not claimed.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-init-{stock,scratch,tracked}-{state,resource}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-init-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units at preceding lock milestone",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other display and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
