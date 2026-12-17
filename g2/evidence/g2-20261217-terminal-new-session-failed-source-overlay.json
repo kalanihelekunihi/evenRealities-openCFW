@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-new-session-failed/overlay-report.json",
+  "tracked_payload_sha256": "53911468e0507a56f96a4d7e0d7113bf1c1f6dd118248eb1f7a5d051264d6283",
+  "tracked_bundle_sha256": "514e4fb57f1b9fd3dc0dabb437c4c946264a50ae2dc4cc14635152ece024e91f",
+  "provider": {
+    "symbol": "audio_terminal_ui_action_5ed8e0",
+    "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_action_new_session_failed_5ed8e0.c",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "source_sha256": "f1e75ad1e972cadeea8d83e50906904de8e1533acfdb0e9657093327f999a175",
+    "stock_entry": "0x5ed8e0",
+    "stock_span_bytes": 220,
+    "provider_bytes": 220,
+    "provider_sha256": "d8454d58340362e4827aa706ee0799c1a94c947487847ada866a53564b9539f2",
+    "stock_strings": {
+      "module": "0x78c5c0",
+      "path": "0x6f0498",
+      "function": "0x7398b4",
+      "denied": "0x75b544",
+      "denied_short": "0x7398e4",
+      "failed": "0x719d14",
+      "failed_short": "0x6fdf1c"
+    },
+    "builder_flag": "--with-terminal-new-session-failed"
+  },
+  "image_diff_from_previous": "204 changed mainapp bytes, all within the 220-byte stock function span at offsets 0x1b58e6-0x1b59bb.",
+  "source_note": "The existing manifest-owned C compiles to exactly the stock slot. Seven source string sections link virtually to identical stock strings; this remains a hybrid data dependency.",
+  "direct_simulator_comparison": {
+    "cases": ["denied", "failed", "denied_log", "failed_log"],
+    "result": "Stock and tracked C have identical call order, recorded list rebuild and display arguments, UART page arguments, state flags, and log calls in all four cases; zero simulator errors. Denial rebuilds index -2; other failure requests display (27, 2).",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-new-session-failed/stub-{case}-{stock,tracked}.log",
+    "callee_stubs": "Identical stock callee stubs record call order and argument words."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-new-session-failed/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed on the unchanged source tree since switch-result milestone; every G2 and R1 payload unit compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-switch-result/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Stock log strings and other terminal and payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
