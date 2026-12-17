@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "symbol": "dmConnSmActClose",
+  "stock_entry": "0x4b63cc",
+  "stock_span_bytes": 12,
+  "source": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c",
+  "source_manifest_profile": "g2-apollo-main-70",
+  "provider_bytes": 8,
+  "builder_flag": "--with-dm-conn-sm-act-close",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-dm-conn-sm-act-close/overlay-report.json",
+  "provider_sha256": "0393b0ad976f6a7e9a92ee810711ca5aa84d4c2a6f181e8d3ce82b07eafe50d0",
+  "tracked_image_diff_from_previous": "8 changed bytes inside the 8-byte close action provider; no other mainapp bytes changed",
+  "source_note": "The maintained local-vendor Cordio unit is already in the consolidated manifest. Its scratch and tracked linked dmConnSmActClose bytes match. No set-aside source was edited or staged.",
+  "direct_simulator_comparisons": {
+    "handle_0x2468_reason_0x42": "stock, scratch C, and tracked C call HciDisconnectCmd(0x2468, 0x42)",
+    "handle_0x1_reason_0x13": "stock, scratch C, and tracked C call HciDisconnectCmd(0x1, 0x13)",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-att-size/dm-close/{stock,source,tracked}{,-alt}.log"
+  },
+  "tracked_simulator": {
+    "group_expanded_hci_packets": 22,
+    "group_expanded_hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0,
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-sm-act-close-tracked-display-4s.log"
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "g2_test": "passed",
+    "full_sources_build": "passed; all G2 and R1 payloads compiled with no failures or duplicate strong symbols, both manifests stable; source completeness not established",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/dm-conn-sm-act-close-full-sources/report.json",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other DM functions and payloads remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}
