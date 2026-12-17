@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-stop-service/overlay-report.json",
+  "tracked_payload_sha256": "44e789b90784dbcd28f4fd315fc611d2a8227ea22913c291c4318dbdcfa61a4a",
+  "tracked_bundle_sha256": "66766f5e5409417a6a29bca16e397b102f1792ffb709fc3de2bf75b4abfbec32",
+  "image_diff_from_previous": "50 changed mainapp bytes confined to the 68-byte stop-service span (offsets 0x1b4eb2-0x1b4eeb).",
+  "source_note": "Manifest-owned C validates and optionally deletes the service object, clears both service slots, zeros the buffer through the stock callee, and clears the pending flag. Clang -Oz yields a 56-byte C body at a 4-byte-aligned address reached by a 2-byte entry branch; literal alignment requires that branch.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "empty",
+      "invalid",
+      "valid"
+    ],
+    "result": "Stock, scratch C, and tracked C call order and state values agree in all three cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-stop-service/{stock,c,tracked}-{empty,invalid,valid}.log",
+    "callee_stubs": "Valid, delete, and zero callees stubbed identically; call order and state words observed."
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-stop-service/tracked-boot.log",
+    "duration_seconds": 6,
+    "hci_host_packets_expanded": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed on unchanged source tree since agent-scroll pack milestone; all G2 and R1 payload units compiled with zero known failures and zero duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-agent-scroll-pack/full-sources/report.json",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Session list rebuild and other terminal/payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_ui_stop_service_a_5eceb2",
+    "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_service_a_5eceb2.c",
+    "source_sha256": "7aaf8cce259dfdf913c409f49a233d57bbcb6c36e6647b50c206a2e7d4905413",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5eceb2",
+    "stock_span_bytes": 68,
+    "provider_bytes": 58,
+    "c_body_bytes": 56,
+    "entry_branch_bytes": 2,
+    "provider_sha256": "dcb18846cc34855a46f5aa55c098cdaba867729883d8dc8627836cf08e195f36",
+    "stock_bindings": {
+      "audio_terminal_ui_object_valid_43e2ea": "0x43e2ea",
+      "audio_terminal_ui_state_base": "0x2006e0d0",
+      "audio_uart_buffer_zero": "0x43c0e4",
+      "audio_uart_page_delete_event_filter_44d7b8": "0x44d7b8"
+    },
+    "builder_flag": "--with-terminal-ui-stop-service-a"
+  }
+}

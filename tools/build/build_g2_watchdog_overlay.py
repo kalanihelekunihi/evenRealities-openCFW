@@ -1842,6 +1842,14 @@ TERMINAL_SESSION_ROW_FACTORY_SOURCE = "g2/src/apollo-main/app/terminal-session/t
 TERMINAL_SESSION_ROW_FACTORY = ("audio_terminal_session_row_factory_5ecd06", 0x5ECD06, 322, 322)
 TERMINAL_SESSION_PENDING_PROMPT_SOURCE = "g2/src/apollo-main/app/terminal-session/terminal_session_pending_prompt_5ece4c.c"
 TERMINAL_SESSION_PENDING_PROMPT = ("audio_terminal_session_pending_prompt_5ece4c", 0x5ECE4C, 100, 97)
+TERMINAL_UI_STOP_SERVICE_A_SOURCE = "g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_service_a_5eceb2.c"
+TERMINAL_UI_STOP_SERVICE_A = ("audio_terminal_ui_stop_service_a_5eceb2", 0x5ECEB2, 68, 58)
+TERMINAL_UI_STOP_SERVICE_A_BINDINGS = {
+    "audio_terminal_ui_object_valid_43e2ea": 0x43E2EA,
+    "audio_terminal_ui_state_base": 0x2006E0D0,
+    "audio_uart_buffer_zero": 0x43C0E4,
+    "audio_uart_page_delete_event_filter_44d7b8": 0x44D7B8,
+}
 TERMINAL_SESSION_PENDING_PROMPT_BINDINGS = {
     "audio_terminal_ui_stop_service_a_5eceb2": 0x5ECEB2,
     "audio_terminal_session_root_hide_5ed1d6": 0x5ED1D6,
@@ -2267,7 +2275,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_terminal_session_row_text: bool = False,
           with_terminal_session_row_icon: bool = False,
           with_terminal_session_row_factory: bool = False,
-          with_terminal_session_pending_prompt: bool = False) -> None:
+          with_terminal_session_pending_prompt: bool = False,
+          with_terminal_ui_stop_service_a: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2948,6 +2957,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Terminal session row factory requires the preceding row icon overlay")
     if with_terminal_session_pending_prompt and not with_terminal_session_row_factory:
         raise ValueError("Terminal session pending prompt requires the preceding row factory overlay")
+    if with_terminal_ui_stop_service_a and not with_terminal_session_pending_prompt:
+        raise ValueError("Terminal UI stop service requires the preceding pending prompt overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -20291,6 +20302,68 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        terminal_ui_stop_service_a_receipt = None
+        if with_terminal_ui_stop_service_a:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == TERMINAL_UI_STOP_SERVICE_A_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Terminal UI stop service source ownership changed")
+            link_dir = stage / "terminal-ui-stop-service-a-linked"
+            link_dir.mkdir()
+            source = ROOT / TERMINAL_UI_STOP_SERVICE_A_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = TERMINAL_UI_STOP_SERVICE_A
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .entry 0x{address:x} : {{ SHORT(0xe7ff) }} "
+                              f".provider 0x{address + 2:x} : {{ *(.text.{name}) }} "
+                              f"/DISCARD/ : {{ *(*) }} }}\n")
+            linked = link_dir / "provider.elf"
+            bindings = dict(TERMINAL_UI_STOP_SERVICE_A_BINDINGS)
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "-O", "binary",
+                            str(linked), str(body_path)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Terminal UI stop service linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "terminal-ui-stop-service-a-provider.bin").write_bytes(body)
+            terminal_ui_stop_service_a_receipt = {
+                "symbol": name, "source": TERMINAL_UI_STOP_SERVICE_A_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "entry_branch_bytes": 2,
+                "c_body_bytes": len(body) - 2,
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -24037,6 +24110,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "terminal_session_row_icon_provider": terminal_session_row_icon_receipt,
             "terminal_session_row_factory_provider": terminal_session_row_factory_receipt,
             "terminal_session_pending_prompt_provider": terminal_session_pending_prompt_receipt,
+            "terminal_ui_stop_service_a_provider": terminal_ui_stop_service_a_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -24733,6 +24807,8 @@ if __name__ == "__main__":
                         help="also replace terminal session row factory from reconstructed G2 C")
     parser.add_argument("--with-terminal-session-pending-prompt", action="store_true",
                         help="also replace terminal session pending prompt from reconstructed G2 C")
+    parser.add_argument("--with-terminal-ui-stop-service-a", action="store_true",
+                        help="also replace terminal UI stop service from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -24897,4 +24973,4 @@ if __name__ == "__main__":
           args.with_terminal_session_apply, args.with_terminal_session_focus,
           args.with_terminal_session_select, args.with_terminal_session_row_text,
           args.with_terminal_session_row_icon, args.with_terminal_session_row_factory,
-          args.with_terminal_session_pending_prompt)
+          args.with_terminal_session_pending_prompt, args.with_terminal_ui_stop_service_a)
