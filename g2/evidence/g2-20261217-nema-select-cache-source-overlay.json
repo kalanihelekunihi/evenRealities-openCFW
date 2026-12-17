@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "providers": [
+    {
+      "symbol": "display_driver_nema_select_522a16",
+      "source": "g2/src/apollo-main/graphics/ambiq-gpu/ambiq-gpu-position/nema_select.c",
+      "source_sha256": "4a8b9fdb08e98246f3d6b278aaf911cb5f287ee03d28475b05b22a73cb268d34",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x522a16",
+      "stock_span_bytes": 10,
+      "provider_bytes": 10,
+      "provider_sha256": "1fa2df446335cccdbc67f68d7b33ca7095bf3226532b07fbba739948114a44eb"
+    },
+    {
+      "symbol": "display_driver_nema_cache_4b1588",
+      "source": "g2/src/apollo-main/graphics/ambiq-gpu/ambiq-gpu-blit/nema_cache.c",
+      "source_sha256": "acccbfb58be8280b7f8ff8e5cee5dc807f768cddc5793c1aaca37aa2491fbc67",
+      "source_manifest_profile": "g2-apollo-main-1",
+      "stock_entry": "0x4b1588",
+      "stock_span_bytes": 30,
+      "provider_bytes": 30,
+      "provider_sha256": "15955fdb0b63ba0f435d8fecf3da97aa9178b80c2861597e020e2c61d3f83ca4"
+    }
+  ],
+  "builder_flag": "--with-nema-select-cache",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-nema-select-cache/overlay-report.json",
+  "tracked_payload_sha256": "c197ad4dbb7b7848896ab174a7661c47b53247d8b3ced8a8721674d452c02cbe",
+  "tracked_bundle_sha256": "5a76fe89910ab641af1cf1d628658b54dc5d4a5f54d49bfa3dfca7396ed3dae9",
+  "image_diff_from_previous": "21 changed bytes confined to the 30-byte NEMA cache provider. The ten-byte select provider is byte identical to stock. Tracked and scratch images are byte identical.",
+  "source_note": "Both functions compile from existing manifest-owned C units. The cache source literal load uses the authenticated unchanged stock context pointer pool at 0x4b178c. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "select color 0x12345678",
+      "cache disabled",
+      "cache enabled"
+    ],
+    "result": "Stock and tracked select call the child service at register 0x12c with the original color; linked C bytes are identical to stock. Stock, scratch, and tracked cache agree on RAM flag and aggregate cells for disabled and enabled inputs, with zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/nema-select-{stock,tracked}.log and nema-cache-{stock,scratch,tracked}-{0,1}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/nema-select-cache-tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other NEMA, GPU, display, and payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing."
+}

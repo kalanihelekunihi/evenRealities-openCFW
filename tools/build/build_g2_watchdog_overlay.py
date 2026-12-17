@@ -1723,6 +1723,10 @@ DISPLAY_GPU_CLEAR_SOURCE = "g2/src/apollo-main/drivers/display/display-driver/di
 DISPLAY_GPU_CLEAR = ("display_driver_gpu_clear_4b1a78", 0x4B1A78, 50)
 DISPLAY_GPU_POSITION_SOURCE = "g2/src/apollo-main/graphics/ambiq-gpu/ambiq-gpu-position/position.c"
 DISPLAY_GPU_POSITION = ("display_driver_gpu_position_4b1b48", 0x4B1B48, 60, 46)
+NEMA_SELECT_SOURCE = "g2/src/apollo-main/graphics/ambiq-gpu/ambiq-gpu-position/nema_select.c"
+NEMA_CACHE_SOURCE = "g2/src/apollo-main/graphics/ambiq-gpu/ambiq-gpu-blit/nema_cache.c"
+NEMA_SELECT = ("display_driver_nema_select_522a16", 0x522A16, 10)
+NEMA_CACHE = ("display_driver_nema_cache_4b1588", 0x4B1588, 30)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -2015,7 +2019,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_display_init_wrappers: bool = False,
           with_display_timer_wrappers: bool = False,
           with_display_gpu_clear: bool = False,
-          with_display_gpu_position: bool = False) -> None:
+          with_display_gpu_position: bool = False,
+          with_nema_select_cache: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2572,6 +2577,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Display GPU clear requires the preceding timer wrappers")
     if with_display_gpu_position and not with_display_gpu_clear:
         raise ValueError("Display GPU position requires the preceding GPU clear overlay")
+    if with_nema_select_cache and not with_display_gpu_position:
+        raise ValueError("NEMA select and cache require the preceding GPU position overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17709,6 +17716,90 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        nema_select_cache_receipts = None
+        if with_nema_select_cache:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            nema_select_cache_receipts = []
+            for label, source_name, (symbol, address, stock_size), bindings in (
+                ("select", NEMA_SELECT_SOURCE, NEMA_SELECT,
+                 {"audio_uart_nema_child_514846": 0x514847}),
+                ("cache", NEMA_CACHE_SOURCE, NEMA_CACHE,
+                 {"audio_uart_nema_context_cell": 0x20074EFC}),
+            ):
+                units = [unit for unit in source_manifest["units"]
+                         if unit.get("source") == source_name]
+                if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                    raise ValueError(f"NEMA {label} source ownership changed")
+                link_dir = stage / f"nema-{label}-linked"
+                link_dir.mkdir()
+                source = ROOT / source_name
+                ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+                flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+                obj = link_dir / "source.o"
+                compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                                   "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+                with (link_dir / "compile.log").open("w") as log:
+                    subprocess.run(compile_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                script = link_dir / "layout.ld"
+                script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                                  f"{{ *(.text.{symbol}) }} /DISCARD/ : {{ *(*) }} }}\n")
+                linked = link_dir / "provider.elf"
+                link_command = ["arm-none-eabi-ld", "-T", str(script),
+                                *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                                "-o", str(linked), str(obj)]
+                with (link_dir / "link.log").open("w") as log:
+                    subprocess.run(link_command, cwd=ROOT, check=True,
+                                   stdout=log, stderr=subprocess.STDOUT)
+                body_path = link_dir / "provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".provider={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                raw_body = body_path.read_bytes()
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                if label == "select":
+                    if len(raw_body) != stock_size or raw_body != stock[offset:offset + stock_size]:
+                        raise ValueError("NEMA select source no longer matches stock bytes")
+                    body = raw_body
+                else:
+                    if (len(raw_body) != 36 or
+                            raw_body[stock_size:stock_size + 2] != bytes.fromhex("00bf") or
+                            raw_body[stock_size + 2:] != struct.pack("<I", 0x20074EFC)):
+                        raise ValueError("NEMA cache linked layout changed")
+                    pool_address = 0x4B178C
+                    pool_offset = WRAPPER_SIZE + pool_address - LOAD_ADDRESS
+                    if stock[pool_offset:pool_offset + 4] != struct.pack("<I", 0x20074EFC):
+                        raise ValueError("NEMA cache stock context pointer changed")
+                    body_array = bytearray(raw_body[:stock_size])
+                    pc = (address + 4) & ~3
+                    delta = pool_address - pc
+                    opcode = struct.unpack_from("<H", body_array, 0)[0]
+                    if opcode & 0xF800 != 0x4800 or delta < 0 or delta > 1020 or delta % 4:
+                        raise ValueError("NEMA cache literal load changed")
+                    struct.pack_into("<H", body_array, 0, (opcode & 0xFF00) | (delta // 4))
+                    body = bytes(body_array)
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"NEMA {label} region is not stock-backed")
+                if any(start < offset + len(body) and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"NEMA {label} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                (stage / f"nema-{label}-provider.bin").write_bytes(body)
+                nema_select_cache_receipts.append({
+                    "symbol": symbol, "source": source_name,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                    "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         display_gpu_position_receipt = None
         if with_display_gpu_position:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -19751,6 +19842,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "display_timer_wrappers_providers": display_timer_receipts,
             "display_gpu_clear_provider": display_gpu_clear_receipt,
             "display_gpu_position_provider": display_gpu_position_receipt,
+            "nema_select_cache_providers": nema_select_cache_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -20323,6 +20415,8 @@ if __name__ == "__main__":
                         help="also replace display GPU clear wrapper from reconstructed G2 C")
     parser.add_argument("--with-display-gpu-position", action="store_true",
                         help="also replace display GPU position wrapper from reconstructed G2 C")
+    parser.add_argument("--with-nema-select-cache", action="store_true",
+                        help="also replace NEMA select and mode cache from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -20460,4 +20554,4 @@ if __name__ == "__main__":
           args.with_display_fb_getter, args.with_display_unlock,
           args.with_display_lock, args.with_display_init_wrappers,
           args.with_display_timer_wrappers, args.with_display_gpu_clear,
-          args.with_display_gpu_position)
+          args.with_display_gpu_position, args.with_nema_select_cache)
