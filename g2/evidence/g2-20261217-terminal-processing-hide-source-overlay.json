@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-terminal-processing-hide/overlay-report.json",
+  "tracked_payload_sha256": "ae5226ab9dc3135770d8e1ab380aa0aa742e79ec8a0f2e37bd90c77b9d3489cd",
+  "tracked_bundle_sha256": "3e69a787ecc27973cb3adaf41f0e98e6814ed06fd16afe6225c2cbbc3c59c4ac",
+  "image_diff_from_previous": "22 changed bytes confined to the 28-byte stock terminal processing-label hide span. Tracked and cumulative scratch images are byte identical.",
+  "source_note": "The stock 2.2.6.10 terminal processing-label hide wrapper compiles from its single manifest-owned C unit and binds to two stock LV object calls. Source and manifests remain unchanged from the full source build report.",
+  "direct_simulator_comparisons": {
+    "cases": [
+      "null object",
+      "object 0x20074020"
+    ],
+    "result": "Stock, scratch C, and tracked C agree: null calls nothing; nonzero calls both LV object functions with the same object and zero arguments. All direct runs report zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-processing-hide/{stock,scratch,tracked}-{null,object}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-terminal-processing-hide/tracked-display-4s.log",
+    "group_expanded_hci_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4907 units and R1 1449 units",
+    "full_sources_build": "passed for identical source tree and manifests at preceding lock milestone; all G2 and R1 payloads compiled with no failures or duplicate strong symbols",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/display-lock-full-sources/report.json",
+    "source_tree_reuse_check": "G2 and R1 manifest SHA256 values match the report; no source file under g2/src, r1/src, or third-party is newer than the report",
+    "g2_test": "passed",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. The two LV object functions and other payload functions remain stock-backed. No source-complete release, tag, physical device, or flashing.",
+  "provider": {
+    "symbol": "audio_terminal_processing_hide_5e4878",
+    "source": "g2/src/apollo-main/app/terminal-processing/terminal_processing_hide_5e4878.c",
+    "source_sha256": "b88e646fb951ff4a0a2b4b7a6d176391d42f88051ee13309eb77c8980136c114",
+    "source_manifest_profile": "g2-apollo-main-1",
+    "stock_entry": "0x5e4878",
+    "stock_span_bytes": 28,
+    "provider_bytes": 28,
+    "provider_sha256": "62f712a11362c52e335b27153c7b4e9e0643caa07b1a752f292bae1117ddbb87",
+    "builder_flag": "--with-terminal-processing-hide"
+  }
+}
