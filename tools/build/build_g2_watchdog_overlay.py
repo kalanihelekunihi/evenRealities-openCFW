@@ -1757,6 +1757,8 @@ CONVERSATE_STYLE_SOURCE = "g2/src/apollo-main/drivers/display/conversate-display
 CONVERSATE_STYLE = ("audio_conversate_display_style_5b22bc", 0x5B22BC, 50, 46)
 LEGAL_FADE_SOURCE = "g2/src/apollo-main/drivers/display/legal-regulatory/legal_regulatory_fade_helpers.c"
 LEGAL_FADE = ("audio_legal_regulatory_fade_callback_58c12c", 0x58C12C, 12, 8)
+LEGAL_ZERO_STYLE_SOURCE = "g2/src/apollo-main/drivers/display/legal-regulatory/legal_regulatory_page_helpers.c"
+LEGAL_ZERO_STYLE = ("audio_legal_regulatory_zero_styles_5bf114", 0x5BF114, 50, 46)
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -2064,7 +2066,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_display_terminate: bool = False,
           with_display_start: bool = False,
           with_conversate_style: bool = False,
-          with_legal_fade: bool = False) -> None:
+          with_legal_fade: bool = False,
+          with_legal_zero_style: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -2651,6 +2654,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("Conversate style requires the preceding display start overlay")
     if with_legal_fade and not with_conversate_style:
         raise ValueError("Legal fade requires the preceding Conversate style overlay")
+    if with_legal_zero_style and not with_legal_fade:
+        raise ValueError("Legal zero style requires the preceding legal fade overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -17848,6 +17853,69 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {key: hex(value) for key, value in bindings.items()},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        legal_zero_style_receipt = None
+        if with_legal_zero_style:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == LEGAL_ZERO_STYLE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-1":
+                raise ValueError("Legal zero style source ownership changed")
+            link_dir = stage / "legal-zero-style-linked"
+            link_dir.mkdir()
+            source = ROOT / LEGAL_ZERO_STYLE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-mllvm",
+                               "-enable-machine-outliner=never", "-c", str(source), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            name, address, stock_size, expected_size = LEGAL_ZERO_STYLE
+            script = link_dir / "layout.ld"
+            script.write_text(f"SECTIONS {{ .provider 0x{address:x} : SUBALIGN(2) "
+                              f"{{ *(.text.{name}) }} /DISCARD/ : {{ *(*) }} }}\n")
+            linked = link_dir / "provider.elf"
+            bindings = {"lv_obj_set_style_pad_left": 0x44122B,
+                        "lv_obj_set_style_pad_right": 0x441239,
+                        "lv_obj_set_style_pad_top": 0x44120F,
+                        "lv_obj_set_style_pad_bottom": 0x44121D}
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            *(f"--defsym={key}=0x{value:x}" for key, value in bindings.items()),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("Legal zero style linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError(f"{name} region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError(f"{name} overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "legal-zero-style-provider.bin").write_bytes(body)
+            legal_zero_style_receipt = {
+                "symbol": name, "source": LEGAL_ZERO_STYLE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {key: hex(value) for key, value in bindings.items()},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         conversate_style_receipt = None
         if with_conversate_style:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -20809,6 +20877,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "display_start_provider": display_start_receipt,
             "conversate_style_provider": conversate_style_receipt,
             "legal_fade_provider": legal_fade_receipt,
+            "legal_zero_style_provider": legal_zero_style_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -21411,6 +21480,8 @@ if __name__ == "__main__":
                         help="also replace Conversate display style quartet from reconstructed G2 C")
     parser.add_argument("--with-legal-fade", action="store_true",
                         help="also replace legal/regulatory fade callback from reconstructed G2 C")
+    parser.add_argument("--with-legal-zero-style", action="store_true",
+                        help="also replace legal/regulatory zero-style quartet from reconstructed G2 C")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -21553,4 +21624,4 @@ if __name__ == "__main__":
           args.with_color_resolve, args.with_color_premultiply, args.with_label_fill,
           args.with_vector_path, args.with_vector_state, args.with_vector_stroke,
           args.with_nema_mode, args.with_display_terminate, args.with_display_start,
-          args.with_conversate_style, args.with_legal_fade)
+          args.with_conversate_style, args.with_legal_fade, args.with_legal_zero_style)
