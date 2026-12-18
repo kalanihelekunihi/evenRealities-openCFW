@@ -2246,6 +2246,9 @@ FT_ANGLE_DIFF_BODY_ADDRESS = 0x5F4D38
 FT_ANGLE_DIFF_BODY_SIZE = 32
 FT_ANGLE_DIFF_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_angle_diff.c"
 FT_ANGLE_DIFF_BRIDGE_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_angle_diff_bridge.c"
+FT_COS_ADDRESS = 0x528F8C
+FT_COS_STOCK_SIZE = 14
+FT_COS_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_cos.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3233,7 +3236,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_vector_from_polar: bool = False,
           with_ft_atan2: bool = False,
           with_ft_vector_unit: bool = False,
-          with_ft_angle_diff: bool = False) -> None:
+          with_ft_angle_diff: bool = False,
+          with_ft_cos: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4118,6 +4122,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType vector unit requires the preceding atan2 overlay")
     if with_ft_angle_diff and not with_ft_vector_unit:
         raise ValueError("FreeType angle diff requires the preceding vector unit overlay")
+    if with_ft_cos and not with_ft_angle_diff:
+        raise ValueError("FreeType cosine requires the preceding angle diff overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -27923,6 +27929,70 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "body_compile_command": body_compile_command, "link_command": link_command,
                 "layout_note": "A C bridge preserves the stock entry. A license-free GCC C body occupies 32 aligned bytes in the unused SetSuperRound stock tail.",
             }
+        ft_cos_receipt = None
+        if with_ft_cos:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_COS_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType cosine source ownership changed")
+            link_dir = stage / "ft-cos-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_COS_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_ft_vector_unit_entry = 0x528fdf;\nSECTIONS {\n"
+                              ".cos 0x528f8c : { *(.text.g2_ft_cos) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_ft_cos") != FT_COS_ADDRESS or
+                    symbols.get("g2_ft_vector_unit_entry") != 0x528fdf):
+                raise ValueError("FreeType cosine binding changed")
+            path = stage / "ft-cos-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section", f".cos={path}",
+                            str(linked)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != FT_COS_STOCK_SIZE:
+                raise ValueError("FreeType cosine no longer fits stock span")
+            offset = WRAPPER_SIZE + FT_COS_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_COS_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType cosine is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType cosine overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_cos_receipt = {
+                "symbol": "FT_Cos", "address": hex(FT_COS_ADDRESS),
+                "source": FT_COS_SOURCE, "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_COS_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "source_bindings": {"FT_Vector_Unit": "0x528fdf"},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C cosine body fills the stock span and calls source-built FT_Vector_Unit.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -31771,6 +31841,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_atan2_provider": ft_atan2_receipt,
             "ft_vector_unit_provider": ft_vector_unit_receipt,
             "ft_angle_diff_provider": ft_angle_diff_receipt,
+            "ft_cos_provider": ft_cos_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -32671,6 +32742,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType vector unit from source")
     parser.add_argument("--with-ft-angle-diff", action="store_true",
                         help="also replace pinned FreeType angle diff from source")
+    parser.add_argument("--with-ft-cos", action="store_true",
+                        help="also replace pinned FreeType cosine from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32922,4 +32995,5 @@ if __name__ == "__main__":
           args.with_ft_vector_from_polar,
           args.with_ft_atan2,
           args.with_ft_vector_unit,
-          args.with_ft_angle_diff)
+          args.with_ft_angle_diff,
+          args.with_ft_cos)

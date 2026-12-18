@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-cos/overlay-report.json",
+  "tracked_payload_sha256": "902e3eefc04b6bc1d40d566d0bf2db31d55d0f6d0aefc18fcd0e15568bb83562",
+  "tracked_bundle_sha256": "3aa1a65a29998f9a455c1ceefad3d79184d98e4f659bebf988214f838d64c303",
+  "source": "g2/src/apollo-main/ui/freetype/truetype/ft_cos.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_Cos",
+    "address": "0x528f8c",
+    "source": "g2/src/apollo-main/ui/freetype/truetype/ft_cos.c",
+    "source_sha256": "7311bfcd2f556b049a3aad08724d76bcb27fdedf3a46d60a1f25fe4ee4f3cf8f",
+    "bytes": 14,
+    "stock_span_bytes": 14,
+    "stock_sha256": "5f8de766f4c41fc0456a7080f69b4fd04de813873e68f4fa391670ce8d422d4f",
+    "provider_sha256": "3c352f039a10296b3f6d7199d1551c508dc21c61d90bd15ffee0b13c4be161fa",
+    "stock_bindings": {},
+    "source_bindings": {
+      "FT_Vector_Unit": "0x528fdf"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-bw2scute/ft-cos-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/truetype/ft_cos.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-bw2scute/ft-cos-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-bw2scute/ft-cos-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-bw2scute/ft-cos-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-bw2scute/ft-cos-linked/source.o"
+    ],
+    "layout_note": "The C cosine body fills the stock span and calls source-built FT_Vector_Unit."
+  },
+  "builder_flag": "--with-ft-cos",
+  "image_diff_from_previous": "2 changed mainapp bytes within the FT_Cos stock span; other bytes unchanged.",
+  "source_note": "The 14-byte Clang C body fills the stock span and calls the already source-built FT_Vector_Unit entry.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "pi4",
+      "pi2",
+      "negpi4",
+      "pi",
+      "large"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical return value, PC, and memory in six direct cases. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/tracked-pi4.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/tracked-pi2.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/tracked-negpi4.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/tracked-pi.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/tracked-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4924 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4919 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cos/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the arctangent data location remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
