@@ -38089,6 +38089,16 @@
    "note": "The C bridge preserves the stock callback dispatcher entry and calls a pinned FreeType C body aligned within the same stock function span."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/tt_trig_rotate_bridge.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 fttrigon.c pseudo-rotate entry bridge",
+   "link": false,
+   "note": "The bridge preserves the stock entry and return register; the pinned FreeType C body occupies the aligned remainder of the stock function span."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

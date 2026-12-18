@@ -2212,6 +2212,11 @@ FT_TRIG_DOWNSCALE_PROVIDER_SIZE = 70
 FT_TRIG_PSEUDO_ADDRESS = 0x528EE4
 FT_TRIG_PSEUDO_STOCK_SIZE = 162
 FT_TRIG_PSEUDO_PROVIDER_SIZE = 160
+FT_TRIG_ROTATE_ADDRESS = 0x528E5A
+FT_TRIG_ROTATE_STOCK_SIZE = 122
+FT_TRIG_ROTATE_BRIDGE_SIZE = 10
+FT_TRIG_ROTATE_BODY_SIZE = 112
+FT_TRIG_ROTATE_BRIDGE_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/tt_trig_rotate_bridge.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3192,7 +3197,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_round_hypot: bool = False,
           with_ft_vector_length: bool = False,
           with_ft_trig_downscale: bool = False,
-          with_ft_trig_pseudo: bool = False) -> None:
+          with_ft_trig_pseudo: bool = False,
+          with_ft_trig_rotate: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4063,6 +4069,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType trig downscale requires the preceding vector length overlay")
     if with_ft_trig_pseudo and not with_ft_trig_downscale:
         raise ValueError("FreeType pseudo-polarize requires the preceding trig downscale overlay")
+    if with_ft_trig_rotate and not with_ft_trig_pseudo:
+        raise ValueError("FreeType pseudo-rotate requires the preceding pseudo-polarize overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -27307,6 +27315,89 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command, "link_command": link_command,
                 "layout_note": "Pinned ft_trig_pseudo_polarize C body fits at the stock entry. The 88-byte pinned arctangent table is byte-identical to stock data at 0x6e35c0 and is not copied into the image.",
             }
+        ft_trig_rotate_receipt = None
+        if with_ft_trig_rotate:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_TRIG_ROTATE_BRIDGE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType pseudo-rotate bridge source ownership changed")
+            link_dir = stage / "ft-trig-rotate-linked"
+            link_dir.mkdir()
+            bridge_source = ROOT / FT_TRIG_ROTATE_BRIDGE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            bridge_obj = link_dir / "bridge.o"
+            bridge_compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                                      str(bridge_source), "-o", str(bridge_obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(bridge_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_trig_rotate_body = 0x528e65;\nSECTIONS {\n"
+                              ".bridge 0x528e5a : { *(.text.g2_trig_rotate_bridge) }\n"
+                              ".body 0x528e64 : { *(.text.ft_trig_pseudo_rotate) }\n"
+                              ".arctan 0x6e35c0 : { *(.rodata.ft_trig_arctan_table) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                            str(bridge_obj), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_trig_rotate_bridge") != FT_TRIG_ROTATE_ADDRESS or
+                    symbols.get("ft_trig_pseudo_rotate") != FT_TRIG_ROTATE_ADDRESS + FT_TRIG_ROTATE_BRIDGE_SIZE or
+                    symbols.get("ft_trig_arctan_table") != FT_TRIG_ARCTAN_TABLE_ADDRESS):
+                raise ValueError("FreeType pseudo-rotate binding changed")
+            sections = {}
+            for section in ("bridge", "body", "arctan"):
+                path = stage / f"ft-trig-rotate-{section}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{section}={path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                sections[section] = path.read_bytes()
+            bridge, body, table = (sections[name] for name in ("bridge", "body", "arctan"))
+            if (len(bridge), len(body), len(table)) != (FT_TRIG_ROTATE_BRIDGE_SIZE,
+                                                        FT_TRIG_ROTATE_BODY_SIZE,
+                                                        FT_TRIG_ARCTAN_TABLE_SIZE):
+                raise ValueError("FreeType pseudo-rotate layout changed")
+            table_offset = WRAPPER_SIZE + FT_TRIG_ARCTAN_TABLE_ADDRESS - LOAD_ADDRESS
+            if stock[table_offset:table_offset + len(table)] != table:
+                raise ValueError("FreeType stock arctangent table differs from pinned rotate source")
+            offset = WRAPPER_SIZE + FT_TRIG_ROTATE_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_TRIG_ROTATE_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType pseudo-rotate is not stock-backed")
+            if any(start < offset + FT_TRIG_ROTATE_STOCK_SIZE and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType pseudo-rotate overlaps another provider")
+            image[offset:offset + len(bridge)] = bridge
+            image[offset + len(bridge):offset + len(bridge) + len(body)] = body
+            providers.append((offset, FT_TRIG_ROTATE_STOCK_SIZE))
+            ft_trig_rotate_receipt = {
+                "symbol": "ft_trig_pseudo_rotate", "address": hex(FT_TRIG_ROTATE_ADDRESS),
+                "source": FT_VECTOR_NORMLEN_SOURCE, "source_sha256": digest(source.read_bytes()),
+                "bridge_source": FT_TRIG_ROTATE_BRIDGE_SOURCE,
+                "bridge_source_sha256": digest(bridge_source.read_bytes()),
+                "bridge_bytes": len(bridge), "body_bytes": len(body),
+                "stock_span_bytes": FT_TRIG_ROTATE_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + FT_TRIG_ROTATE_STOCK_SIZE]),
+                "provider_sha256": digest(bridge + body), "stock_bindings": {},
+                "stock_data_binding": {"ft_trig_arctan_table": hex(FT_TRIG_ARCTAN_TABLE_ADDRESS)},
+                "table_sha256": digest(table), "table_bytes": len(table),
+                "bridge_compile_command": bridge_compile_command, "upstream_compile_command": compile_command,
+                "link_command": link_command,
+                "layout_note": "A ten-byte C bridge preserves the stock entry and R0 return register; the 112-byte pinned FreeType C body fills the aligned remainder of the stock span. The source table matches stock data and remains bound there.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -31148,6 +31239,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_vector_length_provider": ft_vector_length_receipt,
             "ft_trig_downscale_provider": ft_trig_downscale_receipt,
             "ft_trig_pseudo_provider": ft_trig_pseudo_receipt,
+            "ft_trig_rotate_provider": ft_trig_rotate_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -32034,6 +32126,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType trigonometric downscale from source")
     parser.add_argument("--with-ft-trig-pseudo", action="store_true",
                         help="also replace pinned FreeType pseudo-polarize from source")
+    parser.add_argument("--with-ft-trig-rotate", action="store_true",
+                        help="also replace pinned FreeType pseudo-rotate from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32278,4 +32372,5 @@ if __name__ == "__main__":
           args.with_ft_round_hypot,
           args.with_ft_vector_length,
           args.with_ft_trig_downscale,
-          args.with_ft_trig_pseudo)
+          args.with_ft_trig_pseudo,
+          args.with_ft_trig_rotate)
