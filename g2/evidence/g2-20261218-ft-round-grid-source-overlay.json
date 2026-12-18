@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-round-grid/overlay-report.json",
+  "tracked_payload_sha256": "99bd643edd3df9cc1c22b11ce415718e91b80bd0770fc9304ffcb822337b3ba8",
+  "tracked_bundle_sha256": "62acc341c7da7715b1f5088eb1091ac26a66bbb06a39fe2d084825c28875ec77",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "Round_To_Grid",
+    "address": "0x5f4a88",
+    "bytes": 40,
+    "stock_span_bytes": 40,
+    "provider_sha256": "6224bd2cf00aa6e181c177013958e800ec605bd0d763869dbd6f104ee6eb3aaf",
+    "stock_sha256": "68fe65f3088df45dc29b1b067e846d7bab523a6e6a1f36eb039573de705c220e",
+    "stock_bindings": {}
+  },
+  "builder_flag": "--with-ft-round-grid",
+  "image_diff_from_previous": "34 changed mainapp bytes, all within stock Round_To_Grid span 0x5f4a88-0x5f4ab0. Other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz. Round_To_Grid has no stock callee binding; the machine outliner is disabled for the standalone callback.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "positive",
+      "negative",
+      "positive-clamp",
+      "negative-clamp",
+      "large"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical return values for zero, signed, compensation clamp, and overflow cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/tracked-positive.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/tracked-positive-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/tracked-negative-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/tracked-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4910 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4905 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
