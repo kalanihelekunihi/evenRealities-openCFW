@@ -2103,6 +2103,11 @@ FT_TRUETYPE_UPDATE_MAX_PROVIDER = ("Update_Max", 0x5F4334, 58, 52)
 FT_TRUETYPE_RUN_CONTEXT_PROVIDER = ("TT_Run_Context", 0x5F452E, 146, 130)
 FT_TRUETYPE_LOAD_CONTEXT_PROVIDER = ("TT_Load_Context", 0x5F436E, 380, 364)
 FT_TRUETYPE_NEW_CONTEXT_PROVIDER = ("TT_New_Context", 0x5F45C0, 58, 40)
+FT_TRUETYPE_FIXED14_MATH_PROVIDERS = (
+    ("TT_MulFix14", 0x5F45FA, 62, 54),
+    ("TT_DotFix14", 0x5F4638, 128, 80),
+    ("Current_Ratio", 0x5F46B8, 92, 70),
+)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3048,7 +3053,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_update_max: bool = False,
           with_ft_run_context: bool = False,
           with_ft_load_context: bool = False,
-          with_ft_new_context: bool = False) -> None:
+          with_ft_new_context: bool = False,
+          with_ft_fixed14_math: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3873,6 +3879,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType context load requires the preceding runner overlay")
     if with_ft_new_context and not with_ft_load_context:
         raise ValueError("FreeType context creation requires the preceding load overlay")
+    if with_ft_fixed14_math and not with_ft_new_context:
+        raise ValueError("FreeType fixed-point math requires the preceding context creation overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25866,6 +25874,88 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"ft_mem_alloc": "0x529149", "Init_Context": "0x5f42d1"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_fixed14_math_receipts = []
+        if with_ft_fixed14_math:
+            for name, address, stock_size, expected_size in FT_TRUETYPE_FIXED14_MATH_PROVIDERS[:2]:
+                body_path = stage / f"ft-fixed14-{name.lower()}-provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".text.{name}={body_path}", str(obj)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"FreeType {name} compiled layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"FreeType {name} region is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"FreeType {name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, stock_size))
+                ft_fixed14_math_receipts.append({
+                    "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body), "stock_bindings": {},
+                    "compile_command": compile_command,
+                })
+            name, address, stock_size, expected_size = FT_TRUETYPE_FIXED14_MATH_PROVIDERS[2]
+            link_dir = stage / "ft-current-ratio-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("FT_Hypot = 0x52453d;\nSECTIONS {\n"
+                              ".mul 0x5f45fa : { *(.text.TT_MulFix14) }\n"
+                              ".provider 0x5f46b8 : { *(.text.Current_Ratio) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get(name) != address or symbols.get("TT_MulFix14") != 0x5F45FA
+                    or symbols.get("FT_Hypot") != 0x52453D):
+                raise ValueError("FreeType current ratio binding changed")
+            mul_path = link_dir / "mul.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".mul={mul_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            if mul_path.read_bytes() != (stage / "ft-fixed14-tt_mulfix14-provider.bin").read_bytes():
+                raise ValueError("FreeType current ratio changed prior multiply provider")
+            body_path = stage / "ft-fixed14-current_ratio-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType current ratio linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType current ratio region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType current ratio overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            ft_fixed14_math_receipts.append({
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"TT_MulFix14": "0x5f45fb", "FT_Hypot": "0x52453d"},
+                "compile_command": compile_command, "link_command": link_command,
+            })
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29684,6 +29774,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_run_context_provider": ft_run_context_receipt,
             "ft_load_context_provider": ft_load_context_receipt,
             "ft_new_context_provider": ft_new_context_receipt,
+            "ft_fixed14_math_providers": ft_fixed14_math_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30524,6 +30615,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType context loader from source")
     parser.add_argument("--with-ft-new-context", action="store_true",
                         help="also replace pinned FreeType context creation from source")
+    parser.add_argument("--with-ft-fixed14-math", action="store_true",
+                        help="also replace pinned FreeType fixed-point multiply, dot, and ratio from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30745,4 +30838,5 @@ if __name__ == "__main__":
           args.with_ft_update_max,
           args.with_ft_run_context,
           args.with_ft_load_context,
-          args.with_ft_new_context)
+          args.with_ft_new_context,
+          args.with_ft_fixed14_math)

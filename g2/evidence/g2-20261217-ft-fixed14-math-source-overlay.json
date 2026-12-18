@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-fixed14-math/overlay-report.json",
+  "tracked_payload_sha256": "72f21040fb82dde2b8133af3a09e01596725624abc1d3b1fb4d15f34f870825c",
+  "tracked_bundle_sha256": "d60217650ff72b0fac526ac186b156a886a58113ab0cf39493d30c3de0b6dd74",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "TT_MulFix14",
+      "address": "0x5f45fa",
+      "bytes": 54,
+      "stock_span_bytes": 62,
+      "provider_sha256": "142e30834289625e82db0aefee710640b89b3bf1a74842509aeae00cb49075c9",
+      "stock_sha256": "416108e05e63d79064bb704e03c734d558cb50af258bd95c16202402f4e4ce22",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "TT_DotFix14",
+      "address": "0x5f4638",
+      "bytes": 80,
+      "stock_span_bytes": 128,
+      "provider_sha256": "759d0596155b5bafae127e84618f290fdf3926d4f74b1db61445e472560f50ee",
+      "stock_sha256": "2a15ca92b880b837dc9617ee996e371d7485531faa16f1880cf0cf58f01cf548",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "Current_Ratio",
+      "address": "0x5f46b8",
+      "bytes": 70,
+      "stock_span_bytes": 92,
+      "provider_sha256": "6f297080d00def2a45e8f29d717db9310693d9ac930989c0797313f67139b03e",
+      "stock_sha256": "0e52e208c0ba55a42afc9640f7084881878f50304edac3866adbb8ae39591e7c",
+      "stock_bindings": {
+        "TT_MulFix14": "0x5f45fb",
+        "FT_Hypot": "0x52453d"
+      }
+    }
+  ],
+  "builder_flag": "--with-ft-fixed14-math",
+  "image_diff_from_previous": "187 changed mainapp bytes, all within three adjacent stock spans 0x5f45fa-0x5f4714. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The two 14-bit fixed-point arithmetic functions have no stock bindings; Current_Ratio calls the earlier source-built TT_MulFix14 and stock FT_Hypot.",
+  "direct_simulator_comparison": {
+    "cases": {
+      "mulfix14": [
+        "zero",
+        "unit",
+        "negative",
+        "rounding",
+        "large",
+        "signed-min"
+      ],
+      "dotfix14": [
+        "zero",
+        "xunit",
+        "yunit",
+        "diagonal",
+        "mixed",
+        "large"
+      ],
+      "current-ratio": [
+        "cached",
+        "yzero",
+        "xzero",
+        "diagonal",
+        "mixed"
+      ]
+    },
+    "result": "Stock, scratch C, and tracked image produce identical final return values and state across signed, rounding, axis, cached, diagonal, and mixed-vector cases; zero simulator errors. The two FT_Hypot cases were stepped through completion.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-mulfix14-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-mulfix14-unit.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-mulfix14-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-mulfix14-rounding.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-mulfix14-large.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-mulfix14-signed-min.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-dotfix14-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-dotfix14-xunit.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-dotfix14-yunit.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-dotfix14-diagonal.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-dotfix14-mixed.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-dotfix14-large.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-current-ratio-cached.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-current-ratio-yzero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-current-ratio-xzero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-current-ratio-diagonal.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-current-ratio-mixed.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-fixed14-math/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
