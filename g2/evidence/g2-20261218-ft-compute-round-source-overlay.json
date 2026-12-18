@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-compute-round/overlay-report.json",
+  "tracked_payload_sha256": "90e67fbe2b7bb426df85630aafe1363bcaa3031a965bffc9092e4605c45eb023",
+  "tracked_bundle_sha256": "030eb6441bd260a2be243c96077ba6eb5bd73b2611d43d3ca62a5b86e245d6a1",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "Compute_Round",
+    "address": "0x5f4c14",
+    "bytes": 52,
+    "stock_span_bytes": 110,
+    "compiled_body_bytes": 20,
+    "compiled_table_bytes": 32,
+    "provider_sha256": "b6915c99c658519492564283fefc86fb812c3006d970a561419c765b220211ba",
+    "stock_sha256": "0700e4a5e5336e595fcf6fd02b59b53fa9eb7d6346276c82500c359afa730f35",
+    "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+    "callback_bindings": {
+      "Round_None": "0x5f4a6f",
+      "Round_To_Grid": "0x5f4a89",
+      "Round_To_Half_Grid": "0x5f4ab1",
+      "Round_Down_To_Grid": "0x5f4adb",
+      "Round_Up_To_Grid": "0x5f4aff",
+      "Round_To_Double_Grid": "0x5f4b27",
+      "Round_Super": "0x5f4b4f",
+      "Round_Super_45": "0x5f4bab"
+    }
+  },
+  "builder_flag": "--with-ft-compute-round",
+  "image_diff_from_previous": "52 changed mainapp bytes, all inside stock Compute_Round span 0x5f4c14-0x5f4c82. Other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz with machine outliner disabled. Its 20-byte body and 32-byte compiler-generated callback table are placed together. The builder validates the relocation names and materializes eight Thumb callback addresses in the table.",
+  "direct_simulator_comparison": {
+    "modes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "result": "Stock, scratch C, and tracked image store identical callback pointers for all eight modes; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-0.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-1.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-2.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-3.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-4.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-5.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-6.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-7.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-round/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4911 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs on the identical stable source manifest, G2 4906 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/full-sources-retry/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

@@ -2149,6 +2149,17 @@ FT_TRUETYPE_SUPER_ROUND_PROVIDERS = (
     ("Round_Super_45", 0x5F4BAA, 106, 66),
 )
 FT_TRUETYPE_SET_SUPER_ROUND_PROVIDER = ("SetSuperRound", 0x5F4C82, 216, 92)
+FT_TRUETYPE_COMPUTE_ROUND_PROVIDER = ("Compute_Round", 0x5F4C14, 110, 52)
+FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
+    "Round_None": 0x5F4A6F,
+    "Round_To_Grid": 0x5F4A89,
+    "Round_To_Half_Grid": 0x5F4AB1,
+    "Round_Down_To_Grid": 0x5F4ADB,
+    "Round_Up_To_Grid": 0x5F4AFF,
+    "Round_To_Double_Grid": 0x5F4B27,
+    "Round_Super": 0x5F4B4F,
+    "Round_Super_45": 0x5F4BAB,
+}
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3107,7 +3118,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_grid_variants: bool = False,
           with_ft_round_half: bool = False,
           with_ft_super_rounds: bool = False,
-          with_ft_set_super_round: bool = False) -> None:
+          with_ft_set_super_round: bool = False,
+          with_ft_compute_round: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3958,6 +3970,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType super-round callbacks require the preceding half-grid overlay")
     if with_ft_set_super_round and not with_ft_super_rounds:
         raise ValueError("FreeType super-round setup requires the preceding super-round callbacks overlay")
+    if with_ft_compute_round and not with_ft_set_super_round:
+        raise ValueError("FreeType round dispatch requires the preceding super-round setup overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26575,6 +26589,65 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body), "stock_bindings": {},
                 "compile_command": grid_compile_command,
             }
+        ft_compute_round_receipt = None
+        if with_ft_compute_round:
+            name, address, stock_size, expected_size = FT_TRUETYPE_COMPUTE_ROUND_PROVIDER
+            body_path = stage / "ft-compute-round-body.bin"
+            table_path = stage / "ft-compute-round-table.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".text.{name}={body_path}", "--dump-section",
+                            f".rodata..Lswitch.table.{name}={table_path}",
+                            str(grid_obj)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = bytearray(body_path.read_bytes())
+            table = bytearray(table_path.read_bytes())
+            if (len(body) != 20 or len(table) != 32 or
+                    body[4:6] != b"\x02\x4a" or body[16:20] != b"\x00" * 4 or
+                    table != b"\x00" * 32):
+                raise ValueError("FreeType round dispatch C layout changed")
+            relocs_output = subprocess.check_output(["arm-none-eabi-readelf", "-Wr", str(grid_obj)],
+                                                    cwd=ROOT, text=True)
+            section_marker = "Relocation section '.rel.rodata..Lswitch.table.Compute_Round'"
+            if relocs_output.count(section_marker) != 1:
+                raise ValueError("FreeType round dispatch callback relocation section changed")
+            section = relocs_output.split(section_marker, 1)[1].split("\n\n", 1)[0]
+            entries = []
+            for line in section.splitlines():
+                parts = line.split()
+                if len(parts) >= 5 and parts[2] == "R_ARM_ABS32":
+                    entries.append((int(parts[0], 16), parts[-1]))
+            if ([offset for offset, _ in entries] != list(range(0, 32, 4)) or
+                    {symbol for _, symbol in entries} != set(FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES)):
+                raise ValueError("FreeType round dispatch C callback table changed")
+            table_address = address + len(body)
+            body[16:20] = table_address.to_bytes(4, "little")
+            for offset_in_table, symbol in entries:
+                table[offset_in_table:offset_in_table + 4] = (
+                    FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES[symbol].to_bytes(4, "little"))
+            provider = bytes(body + table)
+            if len(provider) != expected_size or len(provider) > stock_size:
+                raise ValueError("FreeType round dispatch compiled provider changed")
+            provider_path = stage / "ft-compute-round-provider.bin"
+            provider_path.write_bytes(provider)
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType round dispatch is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType round dispatch overlaps another provider")
+            image[offset:offset + len(provider)] = provider
+            providers.append((offset, len(provider)))
+            ft_compute_round_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(provider), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(provider)]),
+                "provider_sha256": digest(provider),
+                "compiled_body_bytes": len(body), "compiled_table_bytes": len(table),
+                "callback_bindings": {symbol: hex(target) for symbol, target in FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES.items()},
+                "compile_command": grid_compile_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -30406,6 +30479,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_round_half_provider": ft_round_half_receipt,
             "ft_super_round_providers": ft_super_round_receipts,
             "ft_set_super_round_provider": ft_set_super_round_receipt,
+            "ft_compute_round_provider": ft_compute_round_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -31272,6 +31346,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType super-round callbacks from source")
     parser.add_argument("--with-ft-set-super-round", action="store_true",
                         help="also replace pinned FreeType super-round setup from source")
+    parser.add_argument("--with-ft-compute-round", action="store_true",
+                        help="also replace pinned FreeType rounding dispatcher from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -31506,4 +31582,5 @@ if __name__ == "__main__":
           args.with_ft_grid_variants,
           args.with_ft_round_half,
           args.with_ft_super_rounds,
-          args.with_ft_set_super_round)
+          args.with_ft_set_super_round,
+          args.with_ft_compute_round)
