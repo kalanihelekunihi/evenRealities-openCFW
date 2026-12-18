@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-vector-normlen/overlay-report.json",
+  "tracked_payload_sha256": "b112667581cdf384a7d07132f2194a6fb68d41a96a7a030a1bf388e6a5968be5",
+  "tracked_bundle_sha256": "58599167d8f723f418c38a066b92b931b82918eca29872e34fe3d10ea1669bfa",
+  "source": "third-party/upstream/freetype/src/base/ftbase.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "providers": [
+    {
+      "symbol": "FT_MSB",
+      "source": "third-party/upstream/freetype/src/base/ftbase.c",
+      "source_sha256": "321f1dda8f49d0988ee015b44d120821cd0dc4d1f6785f0f4b47773d3c70cfdb",
+      "address": "0x524506",
+      "bytes": 50,
+      "stock_span_bytes": 54,
+      "stock_sha256": "ebb0b58af6e535db02f30186a476775de4fa529876592d53d9688745f9f91a24",
+      "provider_sha256": "102d6698b907ce76e4f63a49037a6dda506b0be68c632d082bef66305a4d3a1d",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "FT_Vector_NormLen",
+      "source": "third-party/upstream/freetype/src/base/ftbase.c",
+      "source_sha256": "321f1dda8f49d0988ee015b44d120821cd0dc4d1f6785f0f4b47773d3c70cfdb",
+      "address": "0x524902",
+      "bytes": 296,
+      "stock_span_bytes": 302,
+      "stock_sha256": "96f6d5888c75883f2cd6737b45bd5402024d1c177422f3c725cc216f929fb196",
+      "provider_sha256": "e89c72e36696f6f21cb699cdd35aa327858b2f1d1e5e9507e48311300fdabef4",
+      "stock_bindings": {}
+    }
+  ],
+  "builder_flag": "--with-ft-vector-normlen",
+  "image_diff_from_previous": "338 changed mainapp bytes, confined to the FT_MSB and FT_Vector_NormLen stock spans; other bytes unchanged.",
+  "source_note": "Pinned FreeType 2.9.1 C bodies compile to 50 and 296 bytes at the stock entry addresses. FT_Vector_NormLen calls the source-built FT_MSB provider.",
+  "direct_simulator_comparison": {
+    "msb_cases": [
+      "zero",
+      "one",
+      "hundred",
+      "high",
+      "all",
+      "pattern"
+    ],
+    "norm_cases": [
+      "zero",
+      "x",
+      "y",
+      "diag",
+      "negative",
+      "large"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical returns and vector writes in 12 direct cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-msb-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-msb-one.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-msb-hundred.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-msb-high.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-msb-all.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-msb-pattern.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-norm-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-norm-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-norm-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-norm-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-norm-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-norm-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-normlen/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4914 units and R1 1449 units",
+    "full_sources_build": "same manifest and pinned source as the green Compute_Funcs full source build; G2 4909 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
