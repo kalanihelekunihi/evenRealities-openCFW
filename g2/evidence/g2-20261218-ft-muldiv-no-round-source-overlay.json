@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-muldiv-no-round/overlay-report.json",
+  "tracked_payload_sha256": "9fa42b100214e9e5afbfc6eacef3105e5d6d8c5e6f5c06c398ceed66c4b67d71",
+  "tracked_bundle_sha256": "1bbf3531d2b452331e653075aee635843e795d24fc98184f66b81733f0409b2c",
+  "source": "g2/src/apollo-main/ui/freetype/base/ft_muldiv_no_round.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_MulDiv_No_Round",
+    "address": "0x524690",
+    "source": "g2/src/apollo-main/ui/freetype/base/ft_muldiv_no_round.c",
+    "source_sha256": "37a285fdb581d354b99d9d2b2e98b609a188d2d2c6c76d639cde09e0ad884249",
+    "bytes": 98,
+    "stock_span_bytes": 104,
+    "stock_sha256": "c40ffac6d958912df76c2bdd36011fb5a3f821e152f41b72f2e1fc431889da80",
+    "provider_sha256": "fba6bade8088ad3d2c5468f5c457c9b7f8eff24e3874c70be00811deae70f07e",
+    "stock_bindings": {},
+    "source_bindings": {
+      "ft_div64by32": "0x524589"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-otwq4zpm/ft-muldiv-no-round-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/base/ft_muldiv_no_round.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-otwq4zpm/ft-muldiv-no-round-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-otwq4zpm/ft-muldiv-no-round-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-otwq4zpm/ft-muldiv-no-round-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-otwq4zpm/ft-muldiv-no-round-linked/source.o"
+    ],
+    "layout_note": "The C muldiv no-round body preserves the stock fast path and fits the stock span."
+  },
+  "builder_flag": "--with-ft-muldiv-no-round",
+  "image_diff_from_previous": "93 changed mainapp bytes within the FT_MulDiv_No_Round stock span; other bytes unchanged.",
+  "source_note": "The 98-byte Clang C body fits the 104-byte stock span, preserves the stock unsigned fast path, and binds to source-built ft_div64by32.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "one",
+      "fraction",
+      "neg_a",
+      "neg_all",
+      "min_a",
+      "maxpair",
+      "overflow",
+      "wide",
+      "divzero"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical return value and PC in ten direct cases, including signed overflow and zero divisor. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-one.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-fraction.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-neg_a.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-neg_all.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-min_a.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-maxpair.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-overflow.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-wide.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-divzero.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4932 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4927 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-muldiv-no-round/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the arctangent data location remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

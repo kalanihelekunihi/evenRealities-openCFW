@@ -2275,6 +2275,10 @@ FT_MULDIV_ADDRESS = 0x524606
 FT_MULDIV_STOCK_SIZE = 138
 FT_MULDIV_BODY_SIZE = 116
 FT_MULDIV_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_muldiv.c"
+FT_MULDIV_NO_ROUND_ADDRESS = 0x524690
+FT_MULDIV_NO_ROUND_STOCK_SIZE = 104
+FT_MULDIV_NO_ROUND_BODY_SIZE = 98
+FT_MULDIV_NO_ROUND_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_muldiv_no_round.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3270,7 +3274,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_add64: bool = False,
           with_ft_div64by32: bool = False,
           with_ft_multo64: bool = False,
-          with_ft_muldiv: bool = False) -> None:
+          with_ft_muldiv: bool = False,
+          with_ft_muldiv_no_round: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4171,6 +4176,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType multo64 requires the preceding div64by32 overlay")
     if with_ft_muldiv and not with_ft_multo64:
         raise ValueError("FreeType muldiv requires the preceding multo64 overlay")
+    if with_ft_muldiv_no_round and not with_ft_muldiv:
+        raise ValueError("FreeType muldiv no-round requires the preceding muldiv overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -28528,6 +28535,76 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     continue
                 address = receipt["stock_bindings"].pop("FT_MulDiv")
                 receipt.setdefault("source_bindings", {})["FT_MulDiv"] = address
+        ft_muldiv_no_round_receipt = None
+        if with_ft_muldiv_no_round:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_MULDIV_NO_ROUND_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType muldiv no-round source ownership changed")
+            link_dir = stage / "ft-muldiv-no-round-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_MULDIV_NO_ROUND_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_ft_div64by32 = 0x524589;\nSECTIONS {\n"
+                              ".muldiv_no_round 0x524690 : SUBALIGN(2) "
+                              "{ *(.text.g2_ft_muldiv_no_round) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_ft_muldiv_no_round") != FT_MULDIV_NO_ROUND_ADDRESS or
+                    symbols.get("g2_ft_div64by32") != 0x524589):
+                raise ValueError("FreeType muldiv no-round binding changed")
+            path = stage / "ft-muldiv-no-round-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section", f".muldiv_no_round={path}",
+                            str(linked)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != FT_MULDIV_NO_ROUND_BODY_SIZE or len(body) > FT_MULDIV_NO_ROUND_STOCK_SIZE:
+                raise ValueError("FreeType muldiv no-round no longer fits stock span")
+            div_offset = WRAPPER_SIZE + FT_DIV64BY32_ADDRESS - LOAD_ADDRESS
+            if (ft_div64by32_receipt is None or
+                    (div_offset, FT_DIV64BY32_BODY_SIZE) not in providers):
+                raise ValueError("FreeType muldiv no-round source div64by32 provider changed")
+            offset = WRAPPER_SIZE + FT_MULDIV_NO_ROUND_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_MULDIV_NO_ROUND_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType muldiv no-round is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType muldiv no-round overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_muldiv_no_round_receipt = {
+                "symbol": "FT_MulDiv_No_Round", "address": hex(FT_MULDIV_NO_ROUND_ADDRESS),
+                "source": FT_MULDIV_NO_ROUND_SOURCE,
+                "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_MULDIV_NO_ROUND_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "source_bindings": {"ft_div64by32": "0x524589"},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C muldiv no-round body preserves the stock fast path and fits the stock span.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -32384,6 +32461,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_div64by32_provider": ft_div64by32_receipt,
             "ft_multo64_provider": ft_multo64_receipt,
             "ft_muldiv_provider": ft_muldiv_receipt,
+            "ft_muldiv_no_round_provider": ft_muldiv_no_round_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -33300,6 +33378,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType multo64 from source")
     parser.add_argument("--with-ft-muldiv", action="store_true",
                         help="also replace pinned FreeType muldiv from source")
+    parser.add_argument("--with-ft-muldiv-no-round", action="store_true",
+                        help="also replace pinned FreeType muldiv no-round from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -33559,4 +33639,5 @@ if __name__ == "__main__":
           args.with_ft_add64,
           args.with_ft_div64by32,
           args.with_ft_multo64,
-          args.with_ft_muldiv)
+          args.with_ft_muldiv,
+          args.with_ft_muldiv_no_round)
