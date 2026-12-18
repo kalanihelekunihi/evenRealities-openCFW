@@ -2711,6 +2711,22 @@
    "-Wextra",
    "-fshort-enums"
   ],
+  "g2-apollo-main-gcc-trig-o2": [
+   "-mcpu=cortex-m55",
+   "-mthumb",
+   "-mfpu=fpv5-d16",
+   "-mfloat-abi=hard",
+   "-std=c11",
+   "-ffreestanding",
+   "-fwrapv",
+   "-fno-builtin",
+   "-O2",
+   "-ffunction-sections",
+   "-fdata-sections",
+   "-Wall",
+   "-Wextra",
+   "-fshort-enums"
+  ],
   "g2-apollo-main-61": [
    "-DG2_STOCK_PWRCTRL_ORDER",
    "-DG2_STOCK_TF_TIMEOUT_ARG",
@@ -38177,6 +38193,26 @@
    "origin": "FreeType 2.9.1 fttrigon.c FT_Vector_Unit entry bridge",
    "link": false,
    "note": "A C branch preserves the stock FT_Vector_Unit entry and reaches the aligned GCC C body."
+  },
+  {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/ft_angle_diff.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "arm-gcc-host",
+   "profile": "g2-apollo-main-gcc-trig-o2",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 fttrigon.c FT_Angle_Diff",
+   "link": false,
+   "note": "The GCC C body occupies 32 bytes of the unused SetSuperRound stock tail."
+  },
+  {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/ft_angle_diff_bridge.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 fttrigon.c FT_Angle_Diff entry bridge",
+   "link": false,
+   "note": "A C branch preserves the stock FT_Angle_Diff entry and reaches the aligned GCC C body."
   },
   {
    "source": "third-party/upstream/liblc3/src/attdet.c",

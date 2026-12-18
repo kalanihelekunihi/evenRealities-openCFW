@@ -2239,6 +2239,13 @@ FT_VECTOR_UNIT_BODY_ADDRESS = 0x5F4C48
 FT_VECTOR_UNIT_BODY_SIZE = 40
 FT_VECTOR_UNIT_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_vector_unit.c"
 FT_VECTOR_UNIT_BRIDGE_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_vector_unit_bridge.c"
+FT_ANGLE_DIFF_ADDRESS = 0x52910E
+FT_ANGLE_DIFF_STOCK_SIZE = 28
+FT_ANGLE_DIFF_BRIDGE_SIZE = 4
+FT_ANGLE_DIFF_BODY_ADDRESS = 0x5F4D38
+FT_ANGLE_DIFF_BODY_SIZE = 32
+FT_ANGLE_DIFF_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_angle_diff.c"
+FT_ANGLE_DIFF_BRIDGE_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_angle_diff_bridge.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3225,7 +3232,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_vector_rotate: bool = False,
           with_ft_vector_from_polar: bool = False,
           with_ft_atan2: bool = False,
-          with_ft_vector_unit: bool = False) -> None:
+          with_ft_vector_unit: bool = False,
+          with_ft_angle_diff: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4108,6 +4116,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType atan2 requires the preceding vector from polar overlay")
     if with_ft_vector_unit and not with_ft_atan2:
         raise ValueError("FreeType vector unit requires the preceding atan2 overlay")
+    if with_ft_angle_diff and not with_ft_vector_unit:
+        raise ValueError("FreeType angle diff requires the preceding vector unit overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -27812,6 +27822,107 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "body_compile_command": body_compile_command, "link_command": link_command,
                 "layout_note": "A C bridge preserves the stock entry. A license-free GCC C body occupies 40 aligned bytes in the unused Compute_Round stock tail and calls source-built pseudo-rotate. FT_Vector_Unit returns void; raw R0 may differ while vector writes match stock.",
             }
+        ft_angle_diff_receipt = None
+        if with_ft_angle_diff:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            bridge_units = [unit for unit in source_manifest["units"]
+                            if unit.get("source") == FT_ANGLE_DIFF_BRIDGE_SOURCE]
+            body_units = [unit for unit in source_manifest["units"]
+                          if unit.get("source") == FT_ANGLE_DIFF_SOURCE]
+            if (len(bridge_units) != 1 or bridge_units[0]["profile"] != "g2-apollo-main-60" or
+                    len(body_units) != 1 or body_units[0]["profile"] != "g2-apollo-main-gcc-trig-o2" or
+                    body_units[0]["toolchain"] != "arm-gcc-host"):
+                raise ValueError("FreeType angle diff source ownership changed")
+            link_dir = stage / "ft-angle-diff-linked"
+            link_dir.mkdir()
+            bridge_source = ROOT / FT_ANGLE_DIFF_BRIDGE_SOURCE
+            body_source = ROOT / FT_ANGLE_DIFF_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            bridge_flags = source_builder.unit_argv(source_manifest, bridge_units[0], ctx)
+            body_flags = source_builder.unit_argv(source_manifest, body_units[0], ctx)
+            bridge_obj = link_dir / "bridge.o"
+            body_obj = link_dir / "body.o"
+            bridge_compile_command = ["/usr/bin/clang", *bridge_flags, "-Oz", "-c",
+                                      str(bridge_source), "-o", str(bridge_obj)]
+            gcc = shutil.which("arm-none-eabi-gcc")
+            if gcc is None:
+                raise ValueError("license-free Arm GCC is unavailable")
+            body_compile_command = [gcc, *body_flags, "-c", str(body_source), "-o", str(body_obj)]
+            with (link_dir / "bridge-compile.log").open("w") as log:
+                subprocess.run(bridge_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            with (link_dir / "body-compile.log").open("w") as log:
+                subprocess.run(body_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_ft_angle_diff_body = 0x5f4d39;\nSECTIONS {\n"
+                              ".bridge 0x52910e : { *(.text.g2_ft_angle_diff_entry) }\n"
+                              ".body 0x5f4d38 : { *(.text.g2_ft_angle_diff) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked),
+                            str(bridge_obj), str(body_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_ft_angle_diff_entry") != FT_ANGLE_DIFF_ADDRESS or
+                    symbols.get("g2_ft_angle_diff") != FT_ANGLE_DIFF_BODY_ADDRESS or
+                    symbols.get("g2_ft_angle_diff_body") != FT_ANGLE_DIFF_BODY_ADDRESS + 1):
+                raise ValueError("FreeType angle diff binding changed")
+            sections = {}
+            for section in ("bridge", "body"):
+                path = stage / f"ft-angle-diff-{section}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{section}={path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                sections[section] = path.read_bytes()
+            bridge, body = sections["bridge"], sections["body"]
+            if (len(bridge), len(body)) != (FT_ANGLE_DIFF_BRIDGE_SIZE, FT_ANGLE_DIFF_BODY_SIZE):
+                raise ValueError("FreeType angle diff layout changed")
+            if (ft_set_super_round_receipt is None or
+                    FT_ANGLE_DIFF_BODY_ADDRESS < int(ft_set_super_round_receipt["address"], 16) + ft_set_super_round_receipt["bytes"] or
+                    FT_ANGLE_DIFF_BODY_ADDRESS + len(body) > int(ft_set_super_round_receipt["address"], 16) + ft_set_super_round_receipt["stock_span_bytes"]):
+                raise ValueError("FreeType angle diff body no longer fits the SetSuperRound tail")
+            for address, content, stock_size in ((FT_ANGLE_DIFF_ADDRESS, bridge, FT_ANGLE_DIFF_STOCK_SIZE),
+                                                 (FT_ANGLE_DIFF_BODY_ADDRESS, body, len(body))):
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError("FreeType angle diff target is not stock-backed")
+                if any(start < offset + len(content) and offset < start + size
+                       for start, size in providers):
+                    raise ValueError("FreeType angle diff overlaps another provider")
+                image[offset:offset + len(content)] = content
+                providers.append((offset, len(content)))
+            bridge_offset = WRAPPER_SIZE + FT_ANGLE_DIFF_ADDRESS - LOAD_ADDRESS
+            body_offset = WRAPPER_SIZE + FT_ANGLE_DIFF_BODY_ADDRESS - LOAD_ADDRESS
+            ft_angle_diff_receipt = {
+                "symbol": "FT_Angle_Diff", "address": hex(FT_ANGLE_DIFF_ADDRESS),
+                "bridge_source": FT_ANGLE_DIFF_BRIDGE_SOURCE,
+                "bridge_source_sha256": digest(bridge_source.read_bytes()),
+                "source": FT_ANGLE_DIFF_SOURCE,
+                "source_sha256": digest(body_source.read_bytes()),
+                "body_address": hex(FT_ANGLE_DIFF_BODY_ADDRESS),
+                "bridge_bytes": len(bridge), "body_bytes": len(body),
+                "stock_span_bytes": FT_ANGLE_DIFF_STOCK_SIZE,
+                "bridge_stock_sha256": digest(stock[bridge_offset:bridge_offset + len(bridge)]),
+                "body_stock_sha256": digest(stock[body_offset:body_offset + len(body)]),
+                "bridge_sha256": digest(bridge), "body_sha256": digest(body),
+                "stock_bindings": {}, "source_bindings": {},
+                "gcc_sha256": digest(Path(gcc).read_bytes()),
+                "bridge_compile_command": bridge_compile_command,
+                "body_compile_command": body_compile_command, "link_command": link_command,
+                "layout_note": "A C bridge preserves the stock entry. A license-free GCC C body occupies 32 aligned bytes in the unused SetSuperRound stock tail.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -31659,6 +31770,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_vector_from_polar_provider": ft_vector_from_polar_receipt,
             "ft_atan2_provider": ft_atan2_receipt,
             "ft_vector_unit_provider": ft_vector_unit_receipt,
+            "ft_angle_diff_provider": ft_angle_diff_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -32557,6 +32669,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType atan2 from source")
     parser.add_argument("--with-ft-vector-unit", action="store_true",
                         help="also replace pinned FreeType vector unit from source")
+    parser.add_argument("--with-ft-angle-diff", action="store_true",
+                        help="also replace pinned FreeType angle diff from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32807,4 +32921,5 @@ if __name__ == "__main__":
           args.with_ft_vector_rotate,
           args.with_ft_vector_from_polar,
           args.with_ft_atan2,
-          args.with_ft_vector_unit)
+          args.with_ft_vector_unit,
+          args.with_ft_angle_diff)
