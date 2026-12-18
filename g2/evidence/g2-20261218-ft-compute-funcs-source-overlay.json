@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-compute-funcs/overlay-report.json",
+  "tracked_payload_sha256": "fd1af7bc7776d7549829e44617b8000f2e937e833a14113c79618deb3278a7d3",
+  "tracked_bundle_sha256": "f8d55824d6b6ac20020c5ce175c7c29acb20c2bd31a3897ccbcc5f311d03c21f",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "bridge_source": "g2/src/apollo-main/ui/freetype/truetype/tt_compute_funcs_bridge.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "providers": [
+    {
+      "symbol": "g2_compute_funcs_bridge",
+      "source": "g2/src/apollo-main/ui/freetype/truetype/tt_compute_funcs_bridge.c",
+      "source_sha256": "8141ccbc5e9a1e96e369c6055efee26c311e893876f0a31547df53b5386de092",
+      "address": "0x5f4d8e",
+      "bytes": 4,
+      "stock_span_bytes": 292,
+      "stock_sha256": "65fb866ae3eb6214bf7ced2c6b181662aaed6fa2f5116f6cb411b3745dff3ee4",
+      "provider_sha256": "3bc0634a5128b4a902e7d3a6c3f0672fd2f5c9fd3bfe1d6faad014d81d5444f9",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "Compute_Funcs",
+      "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "address": "0x5f4d94",
+      "bytes": 248,
+      "stock_span_bytes": 286,
+      "stock_sha256": "d18640baf31d998734e2cf9955a8ee254215e6ae634cb58bcb1e23b2815ae964",
+      "provider_sha256": "771c20eaf22c234375cb9c38234b47c03a0c4b55bfbb8c7c5df9403c3df8d1dc",
+      "stock_bindings": {}
+    }
+  ],
+  "builder_flag": "--with-ft-compute-funcs",
+  "callback_literals": {
+    "Project": "0x5f4d5b",
+    "Project_y": "0x5f4d8b",
+    "Project_x": "0x5f4d87",
+    "Dual_Project": "0x5f4d71",
+    "Direct_Move_Orig": "0x5f4923",
+    "Direct_Move": "0x5f483d",
+    "Direct_Move_Orig_X": "0x5f4a37",
+    "Direct_Move_X": "0x5f4981",
+    "Direct_Move_Orig_Y": "0x5f4a51",
+    "Direct_Move_Y": "0x5f49e3"
+  },
+  "image_diff_from_previous": "237 changed mainapp bytes within the Compute_Funcs stock span; other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 Compute_Funcs C body is called by a four-byte C entry bridge. Its linker-produced callback literal addresses are rebound to the existing source-built callback entries; temporary link sections are not copied into the image.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "x",
+      "y",
+      "diag",
+      "cross",
+      "negative",
+      "xdiag"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical F_dot_P, callback pointers, ratio, and return values in six branch cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/tracked-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/tracked-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/tracked-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/tracked-cross.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/tracked-xdiag.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4914 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4909 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
