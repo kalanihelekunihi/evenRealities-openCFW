@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-load-context/overlay-report.json",
+  "tracked_payload_sha256": "92952d8f585a6164997dedad4bf798781d5a2a0a90d810006e3fa9b541bac7fb",
+  "tracked_bundle_sha256": "e9d1010b73ee23d3955688e9043302744f7ef8a2db3a78869d582b5aa9b7b8e2",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "TT_Load_Context",
+    "address": "0x5f436e",
+    "bytes": 364,
+    "body_bytes": 358,
+    "helper_bytes": 6,
+    "stock_span_bytes": 380,
+    "provider_sha256": "034565e3e873317d24d6dd50a350eeee4ec12eed950dccd18898dc441cc8e193",
+    "stock_sha256": "a1a0bcd88d90700965beb22d6549de1bb0d95787dec08f0b4666c946355c16b7",
+    "stock_bindings": {
+      "__aeabi_memcpy": "0x439be5",
+      "__aeabi_memcpy4": "0x439c05",
+      "memset": "0x43bb01",
+      "ft_mem_realloc": "0x52919d",
+      "Update_Max": "0x5f4335"
+    }
+  },
+  "builder_flag": "--with-ft-load-context",
+  "image_diff_from_previous": "345 changed mainapp bytes, all within stock function span 0x5f436e-0x5f44ea. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The 358-byte body and 6-byte compiler helper occupy 364 bytes of its 380-byte stock span. It binds the earlier source-built Update_Max plus stock memcpy, memset, and allocator entries.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "populated size without growth",
+      "successful stack and glyph growth",
+      "failed first growth"
+    ],
+    "synthetic_realloc_callback": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-init-context/stubs.s",
+    "result": "Stock, scratch linked C, and tracked image produce identical callback order, return, and sampled context fields. Allocation cases differ only in the transient stack-local error pointer address (0x2007fad0 stock, 0x2007fac0 C); traces normalize only that address. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-load-context/tracked.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-load-context/tracked-success.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-load-context/tracked-failure.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-load-context/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed on retry with four jobs, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation. Initial full build hit an ARC GCC internal segmentation fault in unrelated EM9305 init_native_child_32be78.c and was not accepted.",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-load-context/full-sources-retry/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

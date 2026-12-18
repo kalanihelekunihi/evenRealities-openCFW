@@ -2101,6 +2101,7 @@ FT_TRUETYPE_INIT_CONTEXT_PROVIDER = ("Init_Context", 0x5F42D0, 100, 76)
 FT_TRUETYPE_GOTO_CODE_RANGE_PROVIDER = ("TT_Goto_CodeRange", 0x5F421A, 34, 30)
 FT_TRUETYPE_UPDATE_MAX_PROVIDER = ("Update_Max", 0x5F4334, 58, 52)
 FT_TRUETYPE_RUN_CONTEXT_PROVIDER = ("TT_Run_Context", 0x5F452E, 146, 130)
+FT_TRUETYPE_LOAD_CONTEXT_PROVIDER = ("TT_Load_Context", 0x5F436E, 380, 364)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3044,7 +3045,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_init_context: bool = False,
           with_ft_goto_code_range: bool = False,
           with_ft_update_max: bool = False,
-          with_ft_run_context: bool = False) -> None:
+          with_ft_run_context: bool = False,
+          with_ft_load_context: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3865,6 +3867,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType maximum update requires the preceding code-range jump overlay")
     if with_ft_run_context and not with_ft_update_max:
         raise ValueError("FreeType context runner requires the preceding maximum update overlay")
+    if with_ft_load_context and not with_ft_run_context:
+        raise ValueError("FreeType context load requires the preceding runner overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25722,6 +25726,77 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"TT_Goto_CodeRange": "0x5f421b"},
                 "compile_command": run_compile_command, "link_command": link_command,
             }
+        ft_load_context_receipt = None
+        if with_ft_load_context:
+            name, address, stock_size, expected_size = FT_TRUETYPE_LOAD_CONTEXT_PROVIDER
+            link_dir = stage / "ft-load-context-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("__aeabi_memcpy = 0x439be5;\n"
+                              "__aeabi_memcpy4 = 0x439c05;\n"
+                              "memset = 0x43bb01;\n"
+                              "ft_mem_realloc = 0x52919d;\nSECTIONS {\n"
+                              ".update 0x5f4334 : { *(.text.Update_Max) }\n"
+                              ".provider 0x5f436e : { *(.text.TT_Load_Context) }\n"
+                              ".helper 0x5f44d4 : { *(.text.OUTLINED_FUNCTION_16) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            bindings = {"Update_Max": 0x5F4334, "OUTLINED_FUNCTION_16": 0x5F44D4,
+                        "__aeabi_memcpy": 0x439BE5, "__aeabi_memcpy4": 0x439C05,
+                        "memset": 0x43BB01, "ft_mem_realloc": 0x52919D}
+            if symbols.get(name) != address or any(symbols.get(key) != value
+                                                    for key, value in bindings.items()):
+                raise ValueError("FreeType context load binding changed")
+            update_path = link_dir / "update.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".update={update_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            if update_path.read_bytes() != (stage / "ft-update-max-provider.bin").read_bytes():
+                raise ValueError("FreeType context load changed prior maximum update provider")
+            body_path = link_dir / "body.bin"
+            helper_path = link_dir / "helper.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", "--dump-section",
+                            f".helper={helper_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            helper = helper_path.read_bytes()
+            if len(body) != 358 or len(helper) != 6 or len(body) + len(helper) != expected_size:
+                raise ValueError("FreeType context load linked layout changed")
+            provider = body + helper
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType context load region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType context load overlaps another provider")
+            image[offset:offset + len(provider)] = provider
+            providers.append((offset, stock_size))
+            (stage / "ft-load-context-provider.bin").write_bytes(provider)
+            ft_load_context_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(provider), "body_bytes": len(body),
+                "helper_bytes": len(helper), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(provider)]),
+                "provider_sha256": digest(provider),
+                "stock_bindings": {"__aeabi_memcpy": "0x439be5", "__aeabi_memcpy4": "0x439c05",
+                                   "memset": "0x43bb01", "ft_mem_realloc": "0x52919d",
+                                   "Update_Max": "0x5f4335"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29538,6 +29613,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_goto_code_range_provider": ft_goto_code_range_receipt,
             "ft_update_max_provider": ft_update_max_receipt,
             "ft_run_context_provider": ft_run_context_receipt,
+            "ft_load_context_provider": ft_load_context_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30374,6 +30450,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType maximum update from source")
     parser.add_argument("--with-ft-run-context", action="store_true",
                         help="also replace pinned FreeType context runner from source")
+    parser.add_argument("--with-ft-load-context", action="store_true",
+                        help="also replace pinned FreeType context loader from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30593,4 +30671,5 @@ if __name__ == "__main__":
           args.with_ft_init_context,
           args.with_ft_goto_code_range,
           args.with_ft_update_max,
-          args.with_ft_run_context)
+          args.with_ft_run_context,
+          args.with_ft_load_context)
