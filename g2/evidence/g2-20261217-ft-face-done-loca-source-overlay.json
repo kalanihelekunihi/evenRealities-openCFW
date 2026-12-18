@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-face-done-loca/overlay-report.json",
+  "tracked_payload_sha256": "53455cb01e091dc88302a5ea0686859d7dbf8704036e31e768ec0caff0213001",
+  "tracked_bundle_sha256": "d57337493eed8f2db6fc86faf936111ff13dfc0de03bc82329cc8c288d380ba5",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "tt_face_done_loca",
+    "address": "0x5f9292",
+    "bytes": 22,
+    "stock_span_bytes": 22,
+    "provider_sha256": "3ebb95c71e736c692f30662abca837f6beb6d6d745097ac9019b4ab3b5460c68",
+    "stock_sha256": "219174615e777ad68a7720c635834bdae501124320408817c94d888de6feb8b6",
+    "stock_bindings": {
+      "FT_Stream_ReleaseFrame": "0x5289b0"
+    }
+  },
+  "builder_flag": "--with-ft-face-done-loca",
+  "image_diff_from_previous": "3 changed mainapp bytes, all within stock function span 0x5f9292-0x5f92a8. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The cleanup calls stock FT_Stream_ReleaseFrame, then clears num_locations. The direct case stubs that helper equally in stock, scratch C, and tracked images to compare the call and final fields; normal boot retains the real helper.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "loca-cleanup"
+    ],
+    "result": "Stock, scratch linked upstream C, and tracked image have identical call order, return, and checked face fields; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-face-done-loca/stock-loca.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-face-done-loca/c-loca.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-face-done-loca/tracked-loca.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-face-done-loca/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-face-done-loca/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
