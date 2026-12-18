@@ -2163,6 +2163,13 @@ FT_TRUETYPE_PROJECT_DUAL_PROVIDERS = (
     ("Project", 0x5F4CE0, 24, 24, "project_body"),
     ("Dual_Project", 0x5F4CF8, 98, 24, "dual_body"),
 )
+FT_TRUETYPE_NORMALIZE_BRIDGE_SOURCE = (
+    "g2/src/apollo-main/ui/freetype/truetype/tt_normalize_bridge.c"
+)
+FT_TRUETYPE_NORMALIZE_PROVIDERS = (
+    ("g2_normalize_bridge", 0x5F4EB2, 50, 10, "bridge"),
+    ("Normalize", 0x5F4D10, 74, 40, "body"),
+)
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
     "Round_None": 0x5F4A6F,
     "Round_To_Grid": 0x5F4A89,
@@ -3134,7 +3141,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_set_super_round: bool = False,
           with_ft_compute_round: bool = False,
           with_ft_project_axis: bool = False,
-          with_ft_project_dual: bool = False) -> None:
+          with_ft_project_dual: bool = False,
+          with_ft_normalize: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3991,6 +3999,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType projection axes require the preceding round dispatch overlay")
     if with_ft_project_dual and not with_ft_project_axis:
         raise ValueError("FreeType vector projections require the preceding projection axes overlay")
+    if with_ft_normalize and not with_ft_project_dual:
+        raise ValueError("FreeType Normalize requires the preceding vector projections overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26777,6 +26787,83 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "upstream_compile_command": grid_compile_command, "link_command": link_command,
                 "layout_note": "Four-byte C bridges preserve the stock Project and Dual_Project entries; their pinned C bodies occupy 48 bytes of the unused SetSuperRound stock tail and call source-built TT_DotFix14.",
             }
+        ft_normalize_receipt = None
+        if with_ft_normalize:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_TRUETYPE_NORMALIZE_BRIDGE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60" or units[0].get("link") is not False:
+                raise ValueError("FreeType Normalize bridge source ownership changed")
+            link_dir = stage / "ft-normalize-linked"
+            link_dir.mkdir()
+            bridge_source = ROOT / FT_TRUETYPE_NORMALIZE_BRIDGE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            bridge_obj = link_dir / "bridge.o"
+            bridge_compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                                      str(bridge_source), "-o", str(bridge_obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(bridge_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("FT_Vector_NormLen = 0x524903;\n"
+                              "g2_normalize_body = 0x5f4d11;\nSECTIONS {\n"
+                              ".bridge 0x5f4eb2 : { *(.text.g2_normalize_bridge) }\n"
+                              ".body 0x5f4d10 : { *(.text.Normalize) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(bridge_obj), str(grid_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            expected_symbols = {"FT_Vector_NormLen": 0x524903,
+                                "g2_normalize_body": 0x5F4D11,
+                                "g2_normalize_bridge": 0x5F4EB2,
+                                "Normalize": 0x5F4D10}
+            if any(symbols.get(name) != address for name, address in expected_symbols.items()):
+                raise ValueError("FreeType Normalize binding changed")
+            receipts = []
+            for name, address, stock_size, expected_size, section in FT_TRUETYPE_NORMALIZE_PROVIDERS:
+                body_path = stage / f"ft-normalize-{section}-provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{section}={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"FreeType Normalize {section} layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"FreeType Normalize {section} is not stock-backed")
+                if any(start < offset + len(body) and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"FreeType Normalize {section} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                source_path = bridge_source if section == "bridge" else source
+                receipts.append({
+                    "symbol": name, "source": str(source_path.relative_to(ROOT)),
+                    "source_sha256": digest(source_path.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                    "stock_bindings": {"FT_Vector_NormLen": "0x524903"} if section == "body" else {},
+                })
+            ft_normalize_receipt = {
+                "providers": receipts, "bridge_compile_command": bridge_compile_command,
+                "upstream_compile_command": grid_compile_command, "link_command": link_command,
+                "layout_note": "A ten-byte C bridge preserves the stock Normalize entry and its pinned 40-byte C body occupies the unused SetSuperRound stock tail. FT_Vector_NormLen remains stock-backed.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -30611,6 +30698,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_compute_round_provider": ft_compute_round_receipt,
             "ft_project_axis_providers": ft_project_axis_receipts,
             "ft_project_dual_provider": ft_project_dual_receipt,
+            "ft_normalize_provider": ft_normalize_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -31483,6 +31571,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType x and y projection callbacks from source")
     parser.add_argument("--with-ft-project-dual", action="store_true",
                         help="also replace pinned FreeType vector projection callbacks using C entry bridges")
+    parser.add_argument("--with-ft-normalize", action="store_true",
+                        help="also replace pinned FreeType Normalize with a C entry bridge")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -31720,4 +31810,5 @@ if __name__ == "__main__":
           args.with_ft_set_super_round,
           args.with_ft_compute_round,
           args.with_ft_project_axis,
-          args.with_ft_project_dual)
+          args.with_ft_project_dual,
+          args.with_ft_normalize)

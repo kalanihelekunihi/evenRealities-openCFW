@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-normalize/overlay-report.json",
+  "tracked_payload_sha256": "5cc4a2c67945409e0b04aaf664cc2605e8d9415c70d72dd5e05e863f12c7fbc0",
+  "tracked_bundle_sha256": "79fef01f56e5b7642ccd08bc83f450819bb68e06489f5707b078fb4dd516cede",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "bridge_source": "g2/src/apollo-main/ui/freetype/truetype/tt_normalize_bridge.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "providers": [
+    {
+      "symbol": "g2_normalize_bridge",
+      "source": "g2/src/apollo-main/ui/freetype/truetype/tt_normalize_bridge.c",
+      "source_sha256": "0e7e591fdc0c53c7f49689cbe4899508dc96169889c768b6f861e242481d332e",
+      "address": "0x5f4eb2",
+      "bytes": 10,
+      "stock_span_bytes": 50,
+      "stock_sha256": "74d765a5582b690395dc0ba9d9b33784a048f16700e0462985f994c5bed1f14d",
+      "provider_sha256": "d624bc30a25376ca95fc1aa8942b3e8f8f6e7a0f3296379da0e1171fe5c11c03",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "Normalize",
+      "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "address": "0x5f4d10",
+      "bytes": 40,
+      "stock_span_bytes": 74,
+      "stock_sha256": "ab9bfa610899376818adb534d4450d43c25e0e56e89429d56d3c1dcad41110b0",
+      "provider_sha256": "1a1af97dac50b7c97ca3623553622823946a2dc7b8a23eeb514dc72b32f57920",
+      "stock_bindings": {
+        "FT_Vector_NormLen": "0x524903"
+      }
+    }
+  ],
+  "builder_flag": "--with-ft-normalize",
+  "image_diff_from_previous": "48 changed mainapp bytes, confined to the ten-byte bridge and 40-byte C body; other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 Normalize C body is linked to a C entry bridge that preserves the stock zero return value. FT_Vector_NormLen remains a stock-backed callee.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "x",
+      "y",
+      "diag",
+      "negative",
+      "large"
+    ],
+    "result": "Stock, scratch C, and tracked image return identical values and output vectors in six cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/tracked-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/tracked-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/tracked-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/tracked-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4913 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4908 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-normalize/full-sources-retry/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. FT_Vector_NormLen and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

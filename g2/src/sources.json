@@ -38069,6 +38069,16 @@
    "note": "Two C bridges preserve stock callback entries and tail-call pinned FreeType C bodies in the unused SetSuperRound stock tail."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/tt_normalize_bridge.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ttinterp.c Normalize entry bridge",
+   "link": false,
+   "note": "The C bridge preserves the stock entry and calls the pinned Normalize body in the unused SetSuperRound stock tail. The body still calls stock FT_Vector_NormLen."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
