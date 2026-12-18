@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-set-super-round/overlay-report.json",
+  "tracked_payload_sha256": "ab759fc816c78474621f67883d4c82c2dbc4a2c15b3214f6a30341c1755d017d",
+  "tracked_bundle_sha256": "f98a206adfb47d8a1c15fc5b297fbd2698ad7ba4b64e855747bdba266760c5e5",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "SetSuperRound",
+    "address": "0x5f4c82",
+    "bytes": 92,
+    "stock_span_bytes": 216,
+    "provider_sha256": "46ea26bfdd3b4b211eb048c964adf34c36d917c8f9e8b88310241ce4c31786cd",
+    "stock_sha256": "b83b83644c29fe31d88fc6eaad05aee81f7cbfd0763bf37479414fbbd617447a",
+    "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+    "stock_bindings": {}
+  },
+  "builder_flag": "--with-ft-set-super-round",
+  "image_diff_from_previous": "90 changed mainapp bytes, all inside stock SetSuperRound span 0x5f4c82-0x5f4d5a. Other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz with machine outliner disabled. The 92-byte body includes its own Thumb branch table and has no stock callee binding.",
+  "direct_simulator_comparison": {
+    "selectors": [
+      "00",
+      "40",
+      "80",
+      "c0",
+      "12",
+      "34",
+      "8f",
+      "cf"
+    ],
+    "grid_periods": [
+      "0x0040 F2.14",
+      "0x4000 F2.14"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical period, phase, and threshold fields in 16 direct cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-00.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-40.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-80.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-c0.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-12.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-34.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-8f.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-cf.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-00.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-40.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-80.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-c0.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-12.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-34.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-8f.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-real-cf.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-set-super-round/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4911 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs on the identical stable source manifest, G2 4906 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/full-sources-retry/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
