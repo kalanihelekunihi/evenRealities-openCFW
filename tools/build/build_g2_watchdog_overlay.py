@@ -2070,6 +2070,7 @@ FT_TRUETYPE_SFNT_CHECKSUMS = (
     ("tt_get_sfnt_checksum", 0x5F85B4, 70, 54, "get"),
 )
 FT_TRUETYPE_VAR_BLEND = ("tt_get_var_blend", 0x5F3FF0, 94, 56)
+FT_TRUETYPE_DRIVER_INIT = ("tt_driver_init", 0x5F903C, 12, 8)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -2985,7 +2986,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_size_reset: bool = False,
           with_ft_size_lifecycle: bool = False,
           with_ft_sfnt_checksums: bool = False,
-          with_ft_var_blend: bool = False) -> None:
+          with_ft_var_blend: bool = False,
+          with_ft_driver_init: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3750,6 +3752,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType SFNT checksums require the preceding size lifecycle overlay")
     if with_ft_var_blend and not with_ft_sfnt_checksums:
         raise ValueError("FreeType variation blend requires the preceding SFNT checksum overlay")
+    if with_ft_driver_init and not with_ft_var_blend:
+        raise ValueError("FreeType driver init requires the preceding variation blend overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -24321,6 +24325,54 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body), "stock_bindings": {},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_driver_init_receipt = None
+        if with_ft_driver_init:
+            link_dir = stage / "ft-driver-init-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".init 0x5f903c : { *(.text.tt_driver_init) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            name, address, stock_size, expected_size = FT_TRUETYPE_DRIVER_INIT
+            if symbols.get(name) != address:
+                raise ValueError("FreeType driver init binding changed")
+            body_path = link_dir / "init.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".init={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType driver init linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType driver init region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType driver init overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-driver-init-provider.bin").write_bytes(body)
+            ft_driver_init_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -28109,6 +28161,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_size_lifecycle_providers": ft_size_lifecycle_receipts,
             "ft_sfnt_checksum_providers": ft_sfnt_checksum_receipts,
             "ft_var_blend_provider": ft_var_blend_receipt,
+            "ft_driver_init_provider": ft_driver_init_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -28889,6 +28942,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType SFNT checksum functions from source")
     parser.add_argument("--with-ft-var-blend", action="store_true",
                         help="also replace pinned FreeType variation blend getter from source")
+    parser.add_argument("--with-ft-driver-init", action="store_true",
+                        help="also replace pinned FreeType driver init callback from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -29080,4 +29135,5 @@ if __name__ == "__main__":
           args.with_ft_size_reset,
           args.with_ft_size_lifecycle,
           args.with_ft_sfnt_checksums,
-          args.with_ft_var_blend)
+          args.with_ft_var_blend,
+          args.with_ft_driver_init)

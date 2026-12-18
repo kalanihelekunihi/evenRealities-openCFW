@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-driver-init/overlay-report.json",
+  "tracked_payload_sha256": "c9905037a88fd43c9c59718509116dde6c9198d4a1b86055505bc9c6d77551ed",
+  "tracked_bundle_sha256": "811cd2d47d8d38b8e3aa2429f610fd5561df00c2903e2bcfc072374690a2825b",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "tt_driver_init",
+    "address": "0x5f903c",
+    "bytes": 8,
+    "stock_span_bytes": 12,
+    "provider_sha256": "7947f290bebc20f24c076a92a94b5e2937f90db541ec6cda4ed521b0f469457c",
+    "stock_sha256": "0a5692e26e2371d46f25e2f4d4e15abab72c8c4446e2359e1d6cbb1508241c19",
+    "stock_bindings": {}
+  },
+  "builder_flag": "--with-ft-driver-init",
+  "image_diff_from_previous": "5 changed mainapp bytes, all within stock function span 0x5f903c-0x5f9048. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. Driver init writes interpreter version 40 directly; stock first writes 35 then 40. Final state and return behavior match. Driver done is already source-built in the baseline and is not overlaid.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "init"
+    ],
+    "result": "Stock, scratch linked upstream C, and tracked image have identical call, return, and checked final memory values; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-driver-lifecycle/stock-init.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-driver-lifecycle/c-init.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-driver-lifecycle/tracked-init.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-driver-lifecycle/tracked-init-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-driver-lifecycle/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python after builder correction",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
