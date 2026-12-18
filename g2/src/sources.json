@@ -38415,6 +38415,16 @@
    "note": "The C body fits the 28-byte stock function span, calls source-backed Reset, and calls stock-backed ft_mem_free."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_adjust_points.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftgloadr.c FT_GlyphLoader_Adjust_Points",
+   "link": false,
+   "note": "The C body fits the 78-byte stock function span and adjusts glyph loader pointers without external calls."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
