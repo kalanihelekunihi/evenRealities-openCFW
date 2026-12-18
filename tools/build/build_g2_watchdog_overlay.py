@@ -2079,6 +2079,7 @@ FT_TRUETYPE_LOADER_DONE = ("tt_loader_done", 0x5F0FB4, 18, 14)
 FT_LIST_FINALIZE = 0x529378
 FT_TRUETYPE_SIZE_RESET_ITERATOR = ("tt_size_reset_iterator", 0x5F2250, 14, 14)
 FT_TRUETYPE_DEVICE_METRICS = ("tt_face_get_device_metrics", 0x5F954E, 60, 54)
+FT_TRUETYPE_PREPARE_ZONE = ("tt_prepare_zone", 0x5EFB04, 60, 56)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3000,7 +3001,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_face_done_loca: bool = False,
           with_ft_loader_done: bool = False,
           with_ft_size_reset_iterator: bool = False,
-          with_ft_device_metrics: bool = False) -> None:
+          with_ft_device_metrics: bool = False,
+          with_ft_prepare_zone: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3777,6 +3779,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType size reset iterator requires the preceding loader cleanup overlay")
     if with_ft_device_metrics and not with_ft_size_reset_iterator:
         raise ValueError("FreeType device metrics requires the preceding size reset iterator overlay")
+    if with_ft_prepare_zone and not with_ft_device_metrics:
+        raise ValueError("FreeType zone preparation requires the preceding device metrics overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -24651,6 +24655,54 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body), "stock_bindings": {},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_prepare_zone_receipt = None
+        if with_ft_prepare_zone:
+            link_dir = stage / "ft-prepare-zone-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".provider 0x5efb04 : { *(.text.tt_prepare_zone) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            name, address, stock_size, expected_size = FT_TRUETYPE_PREPARE_ZONE
+            if symbols.get(name) != address:
+                raise ValueError("FreeType zone preparation binding changed")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType zone preparation linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType zone preparation region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType zone preparation overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-prepare-zone-provider.bin").write_bytes(body)
+            ft_prepare_zone_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -28445,6 +28497,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_loader_done_provider": ft_loader_done_receipt,
             "ft_size_reset_iterator_provider": ft_size_reset_iterator_receipt,
             "ft_device_metrics_provider": ft_device_metrics_receipt,
+            "ft_prepare_zone_provider": ft_prepare_zone_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -29237,6 +29290,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType size reset iterator from source")
     parser.add_argument("--with-ft-device-metrics", action="store_true",
                         help="also replace pinned FreeType device metrics lookup from source")
+    parser.add_argument("--with-ft-prepare-zone", action="store_true",
+                        help="also replace pinned FreeType glyph zone preparation from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -29434,4 +29489,5 @@ if __name__ == "__main__":
           args.with_ft_face_done_loca,
           args.with_ft_loader_done,
           args.with_ft_size_reset_iterator,
-          args.with_ft_device_metrics)
+          args.with_ft_device_metrics,
+          args.with_ft_prepare_zone)
