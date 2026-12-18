@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-glyph-load/overlay-report.json",
+  "tracked_payload_sha256": "aac56a6a892db3c70c5cdf783ed6343c6cbf85bdbd6af2bb6f05c878f6a4db1c",
+  "tracked_bundle_sha256": "96cfef0c42be40299800db76681da244694d4693865497408761df3e26981281",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "tt_glyph_load",
+    "address": "0x5ef280",
+    "bytes": 106,
+    "stock_span_bytes": 122,
+    "provider_sha256": "4d3b688036ee1f8c79d7439f68aeacfc4b87467ac1006f8a4cf9fbcb42eb4459",
+    "stock_sha256": "c1ad956cbc5515b52278691e9fcffa7e1f989ce383185da9fdcbe163144cf8d0",
+    "stock_bindings": {
+      "TT_Load_Glyph": "0x5f0fc7"
+    },
+    "branch_site": "0x5ef2da",
+    "branch_kind": "Thumb B.W"
+  },
+  "builder_flag": "--with-ft-glyph-load",
+  "image_diff_from_previous": "104 changed mainapp bytes, all within stock function span 0x5ef280-0x5ef2fa. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. Its tail branch to the existing TT_Load_Glyph entry is assembled at the stock branch site.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "no-size",
+      "no-face",
+      "out-of-range",
+      "plain",
+      "no-hint",
+      "no-recurse"
+    ],
+    "synthetic_downstream_loader": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/glyph-stub.s",
+    "result": "Stock, scratch linked upstream C, and tracked image produce identical early error codes and valid-path flags, metrics pointer, downstream arguments, and fixed stub result; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/tracked-no-size.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/tracked-no-face.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/tracked-out-of-range.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/tracked-plain.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/tracked-no-hint.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/tracked-no-recurse.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-glyph-load/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

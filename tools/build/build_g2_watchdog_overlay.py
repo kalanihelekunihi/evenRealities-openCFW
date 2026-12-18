@@ -2088,6 +2088,7 @@ FT_TRUETYPE_GLYPHZONE_DONE_PROVIDER = ("tt_glyphzone_done", 0x5F83EC, 92, 64)
 FT_TRUETYPE_SIZE_DONE_BYTECODE = ("tt_size_done_bytecode", 0x5F8BCA, 162, 134)
 FT_TRUETYPE_FACE_LOAD_FPGM = ("tt_face_load_fpgm", 0x5F935C, 68, 56)
 FT_TRUETYPE_FACE_LOAD_PREP = ("tt_face_load_prep", 0x5F93A4, 68, 56)
+FT_TRUETYPE_GLYPH_LOAD = ("tt_glyph_load", 0x5EF280, 122, 106)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3018,7 +3019,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_glyphzone_done: bool = False,
           with_ft_size_done_bytecode: bool = False,
           with_ft_face_load_fpgm: bool = False,
-          with_ft_face_load_prep: bool = False) -> None:
+          with_ft_face_load_prep: bool = False,
+          with_ft_glyph_load: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3813,6 +3815,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType font program loading requires the preceding size bytecode overlay")
     if with_ft_face_load_prep and not with_ft_face_load_fpgm:
         raise ValueError("FreeType prep program loading requires the preceding font program overlay")
+    if with_ft_glyph_load and not with_ft_face_load_prep:
+        raise ValueError("FreeType glyph loading requires the preceding prep program overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25130,6 +25134,69 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body), "stock_bindings": {"FT_Stream_ExtractFrame": "0x528993"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_glyph_load_receipt = None
+        if with_ft_glyph_load:
+            name, address, stock_size, expected_size = FT_TRUETYPE_GLYPH_LOAD
+            link_dir = stage / "ft-glyph-load-linked"
+            link_dir.mkdir()
+            raw_path = link_dir / "source-section.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".text.{name}={raw_path}", str(obj)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = bytearray(raw_path.read_bytes())
+            if len(body) != expected_size:
+                raise ValueError("FreeType glyph loading compiled layout changed")
+            branch_address = address + 0x5A
+            branch_source = link_dir / "stock-branch.s"
+            branch_source.write_text(".syntax unified\n.thumb\n.section .branch,\"ax\"\n"
+                                     ".global glyph_branch\nglyph_branch:\n"
+                                     "b.w TT_Load_Glyph\n")
+            branch_obj = link_dir / "stock-branch.o"
+            assemble_command = ["arm-none-eabi-as", "-mcpu=cortex-m55", "-mthumb",
+                                "-o", str(branch_obj), str(branch_source)]
+            subprocess.run(assemble_command, cwd=ROOT, check=True)
+            script = link_dir / "layout.ld"
+            script.write_text("TT_Load_Glyph = 0x5f0fc7;\nSECTIONS {\n"
+                              f".branch 0x{branch_address:x} : {{ *(.branch) }}\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "stock-branch.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o",
+                            str(linked), str(branch_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            branch_path = link_dir / "stock-branch.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".branch={branch_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            branch = branch_path.read_bytes()
+            if len(branch) != 4:
+                raise ValueError("FreeType glyph loading branch layout changed")
+            body[0x5A:0x5E] = branch
+            if len(body) > stock_size:
+                raise ValueError("FreeType glyph loading exceeds stock span")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType glyph loading region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType glyph loading overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-glyph-load-provider.bin").write_bytes(body)
+            ft_glyph_load_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"TT_Load_Glyph": "0x5f0fc7"},
+                "branch_site": hex(branch_address), "branch_kind": "Thumb B.W",
+                "compile_command": compile_command,
+                "assemble_command": assemble_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -28933,6 +29000,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_size_done_bytecode_provider": ft_size_done_bytecode_receipt,
             "ft_face_load_fpgm_provider": ft_face_load_fpgm_receipt,
             "ft_face_load_prep_provider": ft_face_load_prep_receipt,
+            "ft_glyph_load_provider": ft_glyph_load_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -29743,6 +29811,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType font program loader from source")
     parser.add_argument("--with-ft-face-load-prep", action="store_true",
                         help="also replace pinned FreeType prep program loader from source")
+    parser.add_argument("--with-ft-glyph-load", action="store_true",
+                        help="also replace pinned FreeType glyph loader from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -29949,4 +30019,5 @@ if __name__ == "__main__":
           args.with_ft_glyphzone_done,
           args.with_ft_size_done_bytecode,
           args.with_ft_face_load_fpgm,
-          args.with_ft_face_load_prep)
+          args.with_ft_face_load_prep,
+          args.with_ft_glyph_load)
