@@ -2118,6 +2118,7 @@ FT_TRUETYPE_CVT_STRETCHED_PROVIDERS = (
     ("Move_CVT_Stretched", 0x5F4794, 30, 30, "move"),
     ("OUTLINED_FUNCTION_44", 0x5F47B2, 12, 10, "helper"),
 )
+FT_TRUETYPE_GETSHORTINS_PROVIDER = ("GetShortIns", 0x5F47BE, 48, 20)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3066,7 +3067,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_new_context: bool = False,
           with_ft_fixed14_math: bool = False,
           with_ft_cvt_basic: bool = False,
-          with_ft_cvt_stretched: bool = False) -> None:
+          with_ft_cvt_stretched: bool = False,
+          with_ft_getshortins: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3897,6 +3899,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType basic CVT callbacks require the preceding math overlay")
     if with_ft_cvt_stretched and not with_ft_cvt_basic:
         raise ValueError("FreeType stretched CVT callbacks require the preceding basic CVT overlay")
+    if with_ft_getshortins and not with_ft_cvt_stretched:
+        raise ValueError("FreeType short instruction reader requires the preceding stretched CVT overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26075,6 +26079,34 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                              "FT_DivFix": "0x524755"}),
                     "compile_command": compile_command, "link_command": link_command,
                 })
+        ft_getshortins_receipt = None
+        if with_ft_getshortins:
+            name, address, stock_size, expected_size = FT_TRUETYPE_GETSHORTINS_PROVIDER
+            body_path = stage / "ft-getshortins-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".text.{name}={body_path}", str(obj)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType short instruction reader compiled layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType short instruction reader is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType short instruction reader overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            ft_getshortins_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29896,6 +29928,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_fixed14_math_providers": ft_fixed14_math_receipts,
             "ft_cvt_basic_providers": ft_cvt_basic_receipts,
             "ft_cvt_stretched_providers": ft_cvt_stretched_receipts,
+            "ft_getshortins_provider": ft_getshortins_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30742,6 +30775,8 @@ if __name__ == "__main__":
                         help="also replace the remaining pinned FreeType basic CVT move callback from source")
     parser.add_argument("--with-ft-cvt-stretched", action="store_true",
                         help="also replace pinned FreeType stretched ppem and CVT callbacks from source")
+    parser.add_argument("--with-ft-getshortins", action="store_true",
+                        help="also replace pinned FreeType short instruction reader from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30966,4 +31001,5 @@ if __name__ == "__main__":
           args.with_ft_new_context,
           args.with_ft_fixed14_math,
           args.with_ft_cvt_basic,
-          args.with_ft_cvt_stretched)
+          args.with_ft_cvt_stretched,
+          args.with_ft_getshortins)

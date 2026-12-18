@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-getshortins/overlay-report.json",
+  "tracked_payload_sha256": "78e31bea68976407f7eb143f9bf12cae3597895a16af68ece4aa8caa5f31aa13",
+  "tracked_bundle_sha256": "368bf7ade3f09b359f6d428bf8a80354a5314ff990b9b4b4b0f7ae000849d187",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "GetShortIns",
+    "address": "0x5f47be",
+    "bytes": 20,
+    "stock_span_bytes": 48,
+    "provider_sha256": "c93bb71bff506f9b551e7f3fe472d8df4b3715c4b1f6d458cd26fc01cf56b928",
+    "stock_sha256": "1b2f6747b896f76bef7ce0447cf8ce188a789d56640a542a85754d870d00c242",
+    "stock_bindings": {}
+  },
+  "builder_flag": "--with-ft-getshortins",
+  "image_diff_from_previous": "16 changed mainapp bytes, all within stock GetShortIns span 0x5f47be-0x5f47ee. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz. The callback reads a signed big-endian short and advances the instruction pointer by two.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "positive",
+      "negative",
+      "offset",
+      "zero"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical signed values and instruction-pointer state in positive, negative, offset, and zero cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-getshortins/tracked-positive.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-getshortins/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-getshortins/tracked-offset.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-getshortins/tracked-zero.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-getshortins/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-getshortins/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
