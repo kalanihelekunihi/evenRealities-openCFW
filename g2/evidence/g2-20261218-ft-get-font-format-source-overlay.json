@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-get-font-format/overlay-report.json",
+  "tracked_payload_sha256": "26ec17a736f221d2e6a73d041d3d7c77a0fa2a2c5e77a8ce082a35fd09054174",
+  "tracked_bundle_sha256": "4bc24db7254e56d23b086dd2e513ebab9d092a83b9d41f0c4665f2b1d61b74f8",
+  "source": "g2/src/apollo-main/ui/freetype/base/ft_get_font_format.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_Get_Font_Format",
+    "address": "0x524b64",
+    "source": "g2/src/apollo-main/ui/freetype/base/ft_get_font_format.c",
+    "source_sha256": "b92ce73b2b150d78d184f251c451e9bb205f70e7c87f07337185e2ad01fadae2",
+    "bytes": 24,
+    "stock_span_bytes": 36,
+    "stock_sha256": "f08fade724fa33527e50dab0b0d9f242902303deda76faf39203fe4c64bcce8f",
+    "provider_sha256": "fc4d9b35723620ae559683732c5623d6ccd75cb7e01314b4cc5a5362c560686b",
+    "stock_bindings": {
+      "font_format_service_name": "0x78aa84"
+    },
+    "source_bindings": {},
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-qjybvmwq/ft-get-font-format-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/base/ft_get_font_format.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-qjybvmwq/ft-get-font-format-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-qjybvmwq/ft-get-font-format-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-qjybvmwq/ft-get-font-format-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-qjybvmwq/ft-get-font-format-linked/source.o"
+    ],
+    "layout_note": "The C body fits the stock span and retains the stock font-format service name."
+  },
+  "builder_flag": "--with-ft-get-font-format",
+  "image_diff_from_previous": "23 changed mainapp bytes within the FT_Get_Font_Format stock span; other bytes unchanged.",
+  "source_note": "The 24-byte C body fits the 36-byte stock span and retains the stock font-format service name at 0x78aa84.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "null_face",
+      "null_interface",
+      "service_id"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical return and PC in null and callable service cases. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-get-font-format/tracked-null_face.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-get-font-format/tracked-null_interface.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-get-font-format/tracked-service_id.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-get-font-format/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4939 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4934 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-get-font-format/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the font-format service name remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

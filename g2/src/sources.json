@@ -38365,6 +38365,16 @@
    "note": "The C body preserves the stock approximate hypot comparison within the 142-byte stock span."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_get_font_format.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftfntfmt.c FT_Get_Font_Format",
+   "link": false,
+   "note": "The C body fits the 36-byte stock function span and references the stock font-format service name."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
