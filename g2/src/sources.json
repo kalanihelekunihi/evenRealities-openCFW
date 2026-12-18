@@ -38355,6 +38355,16 @@
    "note": "The C body preserves the stock 32-bit fast path and 64-bit fallback within the 166-byte stock span."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_corner_is_flat.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftcalc.c ft_corner_is_flat",
+   "link": false,
+   "note": "The C body preserves the stock approximate hypot comparison within the 142-byte stock span."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
