@@ -38285,6 +38285,16 @@
    "note": "The 10-byte C body fits the 62-byte stock span and writes a low and high 32-bit product."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_muldiv.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftcalc.c FT_MulDiv",
+   "link": false,
+   "note": "The C body retains the stock unsigned fast path and fits the 138-byte function span."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
