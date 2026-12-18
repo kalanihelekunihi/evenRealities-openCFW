@@ -2119,6 +2119,7 @@ FT_TRUETYPE_CVT_STRETCHED_PROVIDERS = (
     ("OUTLINED_FUNCTION_44", 0x5F47B2, 12, 10, "helper"),
 )
 FT_TRUETYPE_GETSHORTINS_PROVIDER = ("GetShortIns", 0x5F47BE, 48, 20)
+FT_TRUETYPE_DIRECT_MOVE_PROVIDER = ("Direct_Move", 0x5F483C, 230, 148)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3068,7 +3069,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_fixed14_math: bool = False,
           with_ft_cvt_basic: bool = False,
           with_ft_cvt_stretched: bool = False,
-          with_ft_getshortins: bool = False) -> None:
+          with_ft_getshortins: bool = False,
+          with_ft_direct_move: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3901,6 +3903,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType stretched CVT callbacks require the preceding basic CVT overlay")
     if with_ft_getshortins and not with_ft_cvt_stretched:
         raise ValueError("FreeType short instruction reader requires the preceding stretched CVT overlay")
+    if with_ft_direct_move and not with_ft_getshortins:
+        raise ValueError("FreeType direct point move requires the preceding instruction reader overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26107,6 +26111,54 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body), "stock_bindings": {},
                 "compile_command": compile_command,
             }
+        ft_direct_move_receipt = None
+        if with_ft_direct_move:
+            name, address, stock_size, expected_size = FT_TRUETYPE_DIRECT_MOVE_PROVIDER
+            link_dir = stage / "ft-direct-move-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("FT_MulDiv = 0x524607;\nSECTIONS { "
+                              ".provider 0x5f483c : { *(.text.Direct_Move) } "
+                              "/DISCARD/ : { *(*) } }\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get(name) != address or symbols.get("FT_MulDiv") != 0x524607:
+                raise ValueError("FreeType direct point move binding changed")
+            body_path = stage / "ft-direct-move-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType direct point move linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType direct point move is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType direct point move overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_direct_move_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"FT_MulDiv": "0x524607"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29929,6 +29981,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_cvt_basic_providers": ft_cvt_basic_receipts,
             "ft_cvt_stretched_providers": ft_cvt_stretched_receipts,
             "ft_getshortins_provider": ft_getshortins_receipt,
+            "ft_direct_move_provider": ft_direct_move_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30777,6 +30830,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType stretched ppem and CVT callbacks from source")
     parser.add_argument("--with-ft-getshortins", action="store_true",
                         help="also replace pinned FreeType short instruction reader from source")
+    parser.add_argument("--with-ft-direct-move", action="store_true",
+                        help="also replace pinned FreeType direct point move from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -31002,4 +31057,5 @@ if __name__ == "__main__":
           args.with_ft_fixed14_math,
           args.with_ft_cvt_basic,
           args.with_ft_cvt_stretched,
-          args.with_ft_getshortins)
+          args.with_ft_getshortins,
+          args.with_ft_direct_move)

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-direct-move-v2/overlay-report.json",
+  "tracked_payload_sha256": "a1386216154bea3b0e73940da4e9d47690d4d009ed92d2eb2420fce2a23e110d",
+  "tracked_bundle_sha256": "3c0c0898c150fe57bc14d6fdd191ffd8388db80f1bfb3d2c019d5b65577a3e6d",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "Direct_Move",
+    "address": "0x5f483c",
+    "bytes": 148,
+    "stock_span_bytes": 230,
+    "provider_sha256": "3e1c29629c64cb10cf24e203ffa487b45cd64c2c48d16074c362532b7f0f3d1c",
+    "stock_sha256": "a9c8991abc35502bbbef29dc486772dd00b54578528dae3d9819954167270fbd",
+    "stock_bindings": {
+      "FT_MulDiv": "0x524607"
+    }
+  },
+  "builder_flag": "--with-ft-direct-move",
+  "image_diff_from_previous": "136 changed mainapp bytes, all within stock Direct_Move span 0x5f483c-0x5f4922. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz, linked to stock FT_MulDiv. Direct_Move returns void; the scratch return register is not a behavior claim.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "x",
+      "y",
+      "xy",
+      "v40-x-skip",
+      "v40-y-skip",
+      "v40-y-run"
+    ],
+    "result": "Stock, scratch C, and tracked image complete at the same sentinel PC with identical point coordinates and touch flags, including version 40 skip/run branches; zero simulator errors. The void return register is excluded.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-xy.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-v40-x-skip.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-v40-y-skip.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-v40-y-run.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-direct-move/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
