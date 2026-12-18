@@ -2132,6 +2132,7 @@ FT_TRUETYPE_MOVE_VARIANTS = (
     ("Direct_Move_Orig_X", 0x5F4A36, 26, 14),
     ("Direct_Move_Orig_Y", 0x5F4A50, 30, 14),
 )
+FT_TRUETYPE_ROUND_NONE_PROVIDER = ("Round_None", 0x5F4A6E, 26, 20)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3084,7 +3085,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_getshortins: bool = False,
           with_ft_direct_move: bool = False,
           with_ft_ins_goto: bool = False,
-          with_ft_move_variants: bool = False) -> None:
+          with_ft_move_variants: bool = False,
+          with_ft_round_none: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3923,6 +3925,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType instruction jump requires the preceding direct point move overlay")
     if with_ft_move_variants and not with_ft_ins_goto:
         raise ValueError("FreeType movement callbacks require the preceding instruction jump overlay")
+    if with_ft_round_none and not with_ft_move_variants:
+        raise ValueError("FreeType unrounded callback requires the preceding movement callbacks overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26304,6 +26308,34 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "compile_command": compile_command,
                     "link_command": orig_link_command if name == "Direct_Move_Orig" else None,
                 })
+        ft_round_none_receipt = None
+        if with_ft_round_none:
+            name, address, stock_size, expected_size = FT_TRUETYPE_ROUND_NONE_PROVIDER
+            body_path = stage / "ft-round-none-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".text.{name}={body_path}", str(obj)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType unrounded callback compiled layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType unrounded callback is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType unrounded callback overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_round_none_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -30129,6 +30161,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_direct_move_provider": ft_direct_move_receipt,
             "ft_ins_goto_provider": ft_ins_goto_receipt,
             "ft_move_variants_providers": ft_move_variants_receipts,
+            "ft_round_none_provider": ft_round_none_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30983,6 +31016,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType instruction jump using a C entry bridge")
     parser.add_argument("--with-ft-move-variants", action="store_true",
                         help="also replace pinned FreeType original and axis point move callbacks from source")
+    parser.add_argument("--with-ft-round-none", action="store_true",
+                        help="also replace pinned FreeType unrounded callback from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -31211,4 +31246,5 @@ if __name__ == "__main__":
           args.with_ft_getshortins,
           args.with_ft_direct_move,
           args.with_ft_ins_goto,
-          args.with_ft_move_variants)
+          args.with_ft_move_variants,
+          args.with_ft_round_none)

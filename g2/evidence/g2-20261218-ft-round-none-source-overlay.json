@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-round-none/overlay-report.json",
+  "tracked_payload_sha256": "1edfe9f59c6392367c87223e791f3aa059241ccdb750db9cfcdd980a8a2b1656",
+  "tracked_bundle_sha256": "7fa30e7db68593b578465bed7c2cba8bca8b8533718a17bbb1fad5c48d4f8465",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "Round_None",
+    "address": "0x5f4a6e",
+    "bytes": 20,
+    "stock_span_bytes": 26,
+    "provider_sha256": "a2bca936c33c8b8a58539e9f0775947edaea958f7d0b9fbddc90865a249aa548",
+    "stock_sha256": "8a9f3ffdb622f7245aa4b13601871dae95d0598ba7940263ddf9b0d7d37ce3cf",
+    "stock_bindings": {}
+  },
+  "builder_flag": "--with-ft-round-none",
+  "image_diff_from_previous": "16 changed mainapp bytes, all within stock Round_None span 0x5f4a6e-0x5f4a88. Other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz. Round_None has no stock callee binding.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "positive",
+      "negative",
+      "positive-clamp",
+      "negative-clamp",
+      "large"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical return values for zero, signed, compensation clamp, and overflow cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/tracked-positive.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/tracked-positive-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/tracked-negative-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/tracked-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4910 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4905 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-none/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
