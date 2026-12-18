@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-glyphzone-lifecycle/overlay-report.json",
+  "tracked_payload_sha256": "3f7cae0bcab03183236d04c7cd0b7498e8b50b1c34cbf5269f47f60cac3c128e",
+  "tracked_bundle_sha256": "f2f808400a73ce9ca9f40e2632d43dcca1eaa96e9e82ccf2a4fb5c2159c93136",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "tt_glyphzone_done",
+      "address": "0x5f83ec",
+      "bytes": 64,
+      "stock_span_bytes": 92,
+      "provider_sha256": "e133a71c3699cd8bb168617b032c1e7a0c146282bab5c18ac2792e4ea64476c6",
+      "stock_sha256": "29d8cf218669b5b6830dcd2ac776ff35a19cb85ae06f5b893a899e0033d56524",
+      "stock_bindings": {
+        "ft_mem_free": "0x529257"
+      }
+    },
+    {
+      "symbol": "tt_size_done_bytecode",
+      "address": "0x5f8bca",
+      "bytes": 134,
+      "stock_span_bytes": 162,
+      "provider_sha256": "ec8d669160b6938ece071db2e9e19045b58f19242f7f30a37b421cf8c470c1e7",
+      "stock_sha256": "6a9004286695a3bcf5da851af9efcc098d81fe1056b85d3943050be6afc55f01",
+      "stock_bindings": {
+        "TT_Done_Context": "0x5f4269",
+        "tt_glyphzone_done": "0x5f83ed",
+        "ft_mem_free": "0x529257"
+      }
+    }
+  ],
+  "builder_flags": [
+    "--with-ft-glyphzone-done",
+    "--with-ft-size-done-bytecode"
+  ],
+  "image_diff_from_previous": "176 changed mainapp bytes, all within the two named stock function spans. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. Size bytecode cleanup uses a two-byte Thumb branch at the stock entry for four-byte-aligned compiled C.",
+  "direct_simulator_comparison": {
+    "glyphzone_done_cases": [
+      "no-memory",
+      "full",
+      "sparse"
+    ],
+    "size_done_bytecode_cases": [
+      "empty",
+      "populated",
+      "context"
+    ],
+    "result": "Stock, scratch linked upstream C, and tracked image produce identical cleanup fields and free callback traces; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/tracked-glyphzone-done-no-memory.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/tracked-glyphzone-done-full.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/tracked-glyphzone-done-sparse.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/tracked-size-done-bytecode-empty.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/tracked-size-done-bytecode-populated.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/tracked-size-done-bytecode-context.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphzone-lifecycle/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
