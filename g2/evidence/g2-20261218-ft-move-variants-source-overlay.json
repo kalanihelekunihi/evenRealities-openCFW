@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-move-variants/overlay-report.json",
+  "tracked_payload_sha256": "0427f417991f8df073b77baefea28f488f09270d1b522bcbae3c627ebf462442",
+  "tracked_bundle_sha256": "d397d6723d68396d9316e4625370cc5da8fab8ce090ce1d6ebfe884a49d2f72c",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "Direct_Move_Orig",
+      "address": "0x5f4922",
+      "bytes": 82,
+      "stock_span_bytes": 94,
+      "provider_sha256": "a0b6793680e674ed03ae33ae8937f6b9f837733a48271bba84032802ebf35dc8",
+      "stock_sha256": "f46634576e1fb29b9383d0b18b6015e52b9f7d68ea9390b747c36eb67e80b87c",
+      "stock_bindings": {
+        "FT_MulDiv": "0x524607"
+      }
+    },
+    {
+      "symbol": "Direct_Move_X",
+      "address": "0x5f4980",
+      "bytes": 46,
+      "stock_span_bytes": 98,
+      "provider_sha256": "82b0084c375f34ebc376b170a827a48e3f36831e2505b33b7071241518c3e397",
+      "stock_sha256": "e2d2d55d5f43643ad27a052602b39fd65af16e4dbb17301f8c348b6972512869",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "Direct_Move_Y",
+      "address": "0x5f49e2",
+      "bytes": 54,
+      "stock_span_bytes": 84,
+      "provider_sha256": "ecb5db8518bb9e41b42ce9e28aa09cb5256d5ec9c04d5501a3c8cbfa93ef70cb",
+      "stock_sha256": "c3933fca4f5dd42faae5011358185e1b9f4e8eeae5eb603bac7e93807faf3e4a",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "Direct_Move_Orig_X",
+      "address": "0x5f4a36",
+      "bytes": 14,
+      "stock_span_bytes": 26,
+      "provider_sha256": "28bf2821ef4dad3b23f414366657d6c8c7f5c8b48f389d7b3616a6520e6a289e",
+      "stock_sha256": "0f94ebf395a3eb4e8093033caa6f765dc38ccc5be29ed0ec47ba4adbf5baee4f",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "Direct_Move_Orig_Y",
+      "address": "0x5f4a50",
+      "bytes": 14,
+      "stock_span_bytes": 30,
+      "provider_sha256": "d56d0ec97afe68bbca29d951402ca3edd23ed6dd3e201cf637003c728bc51da0",
+      "stock_sha256": "c92c5b4e86c238cce59f66d2be016d0e4e66569779c765e3cfe3b38a48387908",
+      "stock_bindings": {}
+    }
+  ],
+  "builder_flag": "--with-ft-move-variants",
+  "image_diff_from_previous": "178 changed mainapp bytes, all within five adjacent point movement stock spans 0x5f4922-0x5f4a6e. Other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz. Direct_Move_Orig calls stock FT_MulDiv; the axis callbacks are self-contained. They return void, so scratch return registers are excluded from behavior comparison.",
+  "direct_simulator_comparison": {
+    "cases": {
+      "Direct_Move_Orig": [
+        "zero",
+        "x",
+        "y",
+        "xy"
+      ],
+      "axis_variants": [
+        "x-basic",
+        "y-basic",
+        "x-v40-skip",
+        "y-v40-skip",
+        "orig-x",
+        "orig-y"
+      ]
+    },
+    "result": "Stock, scratch C, and tracked image complete at the same sentinel PC with identical point coordinates and touch flags across movement and version 40 skip cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-full-orig-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-full-orig-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-full-orig-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-full-orig-xy.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-x-basic.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-y-basic.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-x-v40-skip.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-y-v40-skip.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-orig-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-orig-y.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4910 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4905 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-move-variants/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
