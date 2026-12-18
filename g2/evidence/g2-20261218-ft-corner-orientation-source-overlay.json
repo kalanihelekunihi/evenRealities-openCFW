@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-corner-orientation/overlay-report.json",
+  "tracked_payload_sha256": "442982da856a7506b16438f0beea4e3974c97f70e69fe1c94715f8228e49e93e",
+  "tracked_bundle_sha256": "b0dc1a62273215f8a5e15492e3c01f24b5abe50b82f8796c194aef6ee230ada9",
+  "source": "g2/src/apollo-main/ui/freetype/base/ft_corner_orientation.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "ft_corner_orientation",
+    "address": "0x524a30",
+    "source": "g2/src/apollo-main/ui/freetype/base/ft_corner_orientation.c",
+    "source_sha256": "df7fcef1672c572d4c5deb242e8f6b9952f30feb55969fb7546e33b16df23789",
+    "bytes": 130,
+    "stock_span_bytes": 166,
+    "stock_sha256": "48ce63d0547de93e3071829d0e3eae78b484b6a37b06cc3c7dc443b30be3e64e",
+    "provider_sha256": "f6fc5b4d16d24c9f58076f5de3f6953de778518b45585d9391adb36401efd069",
+    "stock_bindings": {},
+    "source_bindings": {
+      "ft_multo64": "0x52454b"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-libfvme1/ft-corner-orientation-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/base/ft_corner_orientation.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-libfvme1/ft-corner-orientation-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-libfvme1/ft-corner-orientation-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-libfvme1/ft-corner-orientation-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-libfvme1/ft-corner-orientation-linked/source.o"
+    ],
+    "layout_note": "The C body preserves the stock fast path and 64-bit fallback within the stock span."
+  },
+  "builder_flag": "--with-ft-corner-orientation",
+  "image_diff_from_previous": "118 changed mainapp bytes within the ft_corner_orientation stock span; other bytes unchanged.",
+  "source_note": "The 130-byte C body fits the 166-byte stock span and preserves the 32-bit fast path and 64-bit fallback.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "ccw",
+      "cw",
+      "collinear",
+      "small_ccw",
+      "small_cw",
+      "large_ccw",
+      "large_cw",
+      "mixed",
+      "extreme"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical return and PC in ten direct cases, including large and extreme signed operands. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-ccw.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-cw.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-collinear.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-small_ccw.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-small_cw.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-large_ccw.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-large_cw.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-mixed.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-extreme.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4937 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4932 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-corner-orientation/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the arctangent data location remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
