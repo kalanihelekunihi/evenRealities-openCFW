@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-sfnt-checksums/overlay-report.json",
+  "tracked_payload_sha256": "d2a2c759b4c9a190d68d9964c8887f9dcb6944089bfc32553d647b2dda72f8d6",
+  "tracked_bundle_sha256": "42b47639a38d8c4ca72027b707192786120ea15c5dbb4ae5f0306f39f6250785",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "tt_synth_sfnt_checksum",
+      "address": "0x5f8568",
+      "bytes": 70,
+      "stock_span_bytes": 76,
+      "provider_sha256": "cf73c91dde2151c65d446dcc70493264f5c90c30d8d569590bee1f40c1b16fcb",
+      "stock_sha256": "79533e96906822bf188b5771ed917d84a79bf39c06540a53c8b8c16d27e2fd6a",
+      "stock_bindings": {
+        "FT_Stream_EnterFrame": "0x5289d0",
+        "FT_Stream_GetULong": "0x528ac6",
+        "FT_Stream_GetChar": "0x528a86",
+        "FT_Stream_ExitFrame": "0x528a66"
+      }
+    },
+    {
+      "symbol": "tt_get_sfnt_checksum",
+      "address": "0x5f85b4",
+      "bytes": 54,
+      "stock_span_bytes": 70,
+      "provider_sha256": "b314b8d61a1fe995b0161028b076d1540e72cf53e8b8fdae098a41ffe4f69eb4",
+      "stock_sha256": "0f63917a942e6824e40efe026982c84e847c3e8362f622a6c0d96be98b78e49c",
+      "stock_bindings": {
+        "tt_synth_sfnt_checksum": "0x5f8568"
+      }
+    }
+  ],
+  "builder_flag": "--with-ft-sfnt-checksums",
+  "image_diff_from_previous": "120 changed mainapp bytes, all within the adjacent stock function spans 0x5f8568-0x5f85fa. Other stock-backed bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. Only the two checksum functions are copied; stream helpers remain at their stock addresses.",
+  "direct_simulator_comparison": {
+    "cases": {
+      "synth": [
+        "empty",
+        "word",
+        "word-byte",
+        "word-three-bytes",
+        "enter-error"
+      ],
+      "get": [
+        "no-callback",
+        "callback-error",
+        "callback-success"
+      ]
+    },
+    "result": "Stock, scratch linked upstream C, and tracked image have identical call order and return values in eight cases; zero simulator errors.",
+    "logs": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-sfnt-checksums/tracked-{synth,get}-{case}.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-sfnt-checksums/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-sfnt-checksums/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
