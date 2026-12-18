@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-trig-downscale/overlay-report.json",
+  "tracked_payload_sha256": "a5b7aac30052c8d3463399605395bd063272ac33a1e80eb004959c694ff85d3d",
+  "tracked_bundle_sha256": "8a529be477e73884f19aaf9ed4474ef9068ffd0691645b9eac53b48598c86dc4",
+  "source": "third-party/upstream/freetype/src/base/ftbase.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "ft_trig_downscale",
+    "source": "third-party/upstream/freetype/src/base/ftbase.c",
+    "source_sha256": "321f1dda8f49d0988ee015b44d120821cd0dc4d1f6785f0f4b47773d3c70cfdb",
+    "address": "0x528db8",
+    "bytes": 70,
+    "stock_span_bytes": 96,
+    "stock_sha256": "d9a810cc7e77a54bd3c8c96e8e92a1828965a5417e1c2c2a76d7ced62aa7393c",
+    "provider_sha256": "cf0a16e4f3f36fe7fa82248ceeef35ede8fa01c99ad8a1578e78108457a13f14",
+    "stock_bindings": {},
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-96b2fwv9/ft-vector-normlen-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/src/base/ftbase.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-96b2fwv9/ft-vector-normlen-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-96b2fwv9/ft-trig-downscale-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-96b2fwv9/ft-trig-downscale-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-96b2fwv9/ft-vector-normlen-linked/source.o"
+    ],
+    "layout_note": "Pinned ft_trig_downscale C body fits at the stock entry and is used by source-built FT_Vector_Length."
+  },
+  "builder_flag": "--with-ft-trig-downscale",
+  "image_diff_from_previous": "65 changed mainapp bytes within the ft_trig_downscale stock span; other bytes unchanged.",
+  "source_note": "Pinned FreeType 2.9.1 ft_trig_downscale C body compiles to 70 bytes at its stock entry. The source-built FT_Vector_Length now calls this provider; prenorm and pseudo-polarize remain stock-backed.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "one",
+      "fixed",
+      "negative",
+      "large",
+      "pattern",
+      "min"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical returns in seven direct cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-one.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-fixed.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-large.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-pattern.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-min.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-downscale/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4914 units and R1 1449 units",
+    "full_sources_build": "same manifest and pinned source as the green Compute_Funcs full source build; G2 4909 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Two trig helpers and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

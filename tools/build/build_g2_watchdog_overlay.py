@@ -2206,6 +2206,9 @@ FT_VECTOR_LENGTH_STOCK_BINDINGS = {
     "ft_trig_prenorm": "0x528e19",
     "ft_trig_pseudo_polarize": "0x528ee5",
 }
+FT_TRIG_DOWNSCALE_ADDRESS = 0x528DB8
+FT_TRIG_DOWNSCALE_STOCK_SIZE = 96
+FT_TRIG_DOWNSCALE_PROVIDER_SIZE = 70
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
     "Round_None": 0x5F4A6F,
     "Round_To_Grid": 0x5F4A89,
@@ -3182,7 +3185,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_compute_funcs: bool = False,
           with_ft_vector_normlen: bool = False,
           with_ft_round_hypot: bool = False,
-          with_ft_vector_length: bool = False) -> None:
+          with_ft_vector_length: bool = False,
+          with_ft_trig_downscale: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4049,6 +4053,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType fixed-point math requires the preceding vector norm overlay")
     if with_ft_vector_length and not with_ft_round_hypot:
         raise ValueError("FreeType vector length requires the preceding fixed-point math overlay")
+    if with_ft_trig_downscale and not with_ft_vector_length:
+        raise ValueError("FreeType trig downscale requires the preceding vector length overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26905,12 +26911,13 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
                     "stock_sha256": digest(stock[offset:offset + len(body)]),
                     "provider_sha256": digest(body),
-                    "stock_bindings": {"FT_Vector_NormLen": "0x524903"} if section == "body" else {},
+                    "stock_bindings": {"FT_Vector_NormLen": "0x524903"}
+                                      if section == "body" and not with_ft_vector_normlen else {},
                 })
             ft_normalize_receipt = {
                 "providers": receipts, "bridge_compile_command": bridge_compile_command,
                 "upstream_compile_command": grid_compile_command, "link_command": link_command,
-                "layout_note": "A ten-byte C bridge preserves the stock Normalize entry and its pinned 40-byte C body occupies the unused SetSuperRound stock tail. FT_Vector_NormLen remains stock-backed.",
+                "layout_note": "A ten-byte C bridge preserves the stock Normalize entry and its pinned 40-byte C body occupies the unused SetSuperRound stock tail. FT_Vector_NormLen is linked at its stock address from source when enabled, otherwise it remains stock-backed.",
             }
         ft_compute_funcs_receipt = None
         if with_ft_compute_funcs:
@@ -27117,12 +27124,13 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
                     "stock_sha256": digest(stock[offset:offset + len(body)]),
                     "provider_sha256": digest(body),
-                    "stock_bindings": {"FT_Vector_Length": "0x529087"} if section == "hypot" else {},
+                    "stock_bindings": {"FT_Vector_Length": "0x529087"}
+                                      if section == "hypot" and not with_ft_vector_length else {},
                 })
             ft_round_hypot_receipt = {
                 "providers": receipts, "compile_command": compile_command,
                 "link_command": link_command,
-                "layout_note": "Pinned FT_RoundFix and FT_Hypot C bodies fit at their stock entries. FT_Hypot still calls stock FT_Vector_Length.",
+                "layout_note": "Pinned FT_RoundFix and FT_Hypot C bodies fit at their stock entries. FT_Hypot calls FT_Vector_Length at its stock address, from source when enabled.",
             }
         ft_vector_length_receipt = None
         if with_ft_vector_length:
@@ -27178,9 +27186,57 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_span_bytes": FT_VECTOR_LENGTH_STOCK_SIZE,
                 "stock_sha256": digest(stock[offset:offset + len(body)]),
                 "provider_sha256": digest(body),
-                "stock_bindings": FT_VECTOR_LENGTH_STOCK_BINDINGS,
+                "stock_bindings": {name: address for name, address in FT_VECTOR_LENGTH_STOCK_BINDINGS.items()
+                                   if not (with_ft_trig_downscale and name == "ft_trig_downscale")},
                 "compile_command": compile_command, "link_command": link_command,
-                "layout_note": "Pinned FT_Vector_Length C body fits at its stock entry. Temporary C helper sections only resolve branch relocations and are not copied into the image; three trig helpers remain stock-backed.",
+                "layout_note": "Pinned FT_Vector_Length C body fits at its stock entry. Temporary C helper sections only resolve branch relocations and are not copied into the image; trig helpers remain stock-backed until their source providers are enabled.",
+            }
+        ft_trig_downscale_receipt = None
+        if with_ft_trig_downscale:
+            link_dir = stage / "ft-trig-downscale-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".downscale 0x528db8 : { *(.text.ft_trig_downscale) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get("ft_trig_downscale") != FT_TRIG_DOWNSCALE_ADDRESS:
+                raise ValueError("FreeType trig downscale binding changed")
+            body_path = stage / "ft-trig-downscale-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".downscale={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != FT_TRIG_DOWNSCALE_PROVIDER_SIZE:
+                raise ValueError("FreeType trig downscale layout changed")
+            offset = WRAPPER_SIZE + FT_TRIG_DOWNSCALE_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_TRIG_DOWNSCALE_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType trig downscale is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType trig downscale overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_trig_downscale_receipt = {
+                "symbol": "ft_trig_downscale", "source": FT_VECTOR_NORMLEN_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(FT_TRIG_DOWNSCALE_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": FT_TRIG_DOWNSCALE_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "Pinned ft_trig_downscale C body fits at the stock entry and is used by source-built FT_Vector_Length.",
             }
         iar_round_receipt = None
         if with_iar_round:
@@ -31021,6 +31077,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_vector_normlen_provider": ft_vector_normlen_receipt,
             "ft_round_hypot_provider": ft_round_hypot_receipt,
             "ft_vector_length_provider": ft_vector_length_receipt,
+            "ft_trig_downscale_provider": ft_trig_downscale_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -31903,6 +31960,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType fixed-point round and hypot from source")
     parser.add_argument("--with-ft-vector-length", action="store_true",
                         help="also replace pinned FreeType vector length from source")
+    parser.add_argument("--with-ft-trig-downscale", action="store_true",
+                        help="also replace pinned FreeType trigonometric downscale from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32145,4 +32204,5 @@ if __name__ == "__main__":
           args.with_ft_compute_funcs,
           args.with_ft_vector_normlen,
           args.with_ft_round_hypot,
-          args.with_ft_vector_length)
+          args.with_ft_vector_length,
+          args.with_ft_trig_downscale)
