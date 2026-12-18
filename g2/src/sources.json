@@ -38375,6 +38375,16 @@
    "note": "The C body fits the 36-byte stock function span and references the stock font-format service name."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_new.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftgloadr.c FT_GlyphLoader_New",
+   "link": false,
+   "note": "The C body fits the 32-byte stock function span and calls stock-backed ft_mem_alloc."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
