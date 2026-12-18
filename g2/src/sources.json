@@ -38265,6 +38265,16 @@
    "note": "The 20-byte C body fits the 38-byte stock span, including aliased input and output buffers."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_div64by32.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftcalc.c ft_div64by32",
+   "link": false,
+   "note": "The 78-byte C body fits the 88-byte stock span and calls source-built FT_MSB."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
