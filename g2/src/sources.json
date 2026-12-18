@@ -38245,6 +38245,16 @@
    "note": "The C body fills the 20-byte stock span, calling source-built FT_Vector_Unit and stock-backed FT_DivFix."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_divfix.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftcalc.c FT_DivFix",
+   "link": false,
+   "note": "The 112-byte C body fits the 114-byte stock span; FT_Add64 and ft_div64by32 remain stock-backed."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

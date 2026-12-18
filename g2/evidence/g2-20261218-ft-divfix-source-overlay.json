@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-divfix/overlay-report.json",
+  "tracked_payload_sha256": "3be96f6534e2e642d9d527f602b5a12ac747b2d088412a3359505b1773736094",
+  "tracked_bundle_sha256": "36ff2f3d138747816a5ddb492e29ab8d77d5ae467cc5a4c3d4fc1f91fb8e7848",
+  "source": "g2/src/apollo-main/ui/freetype/base/ft_divfix.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_DivFix",
+    "address": "0x524754",
+    "source": "g2/src/apollo-main/ui/freetype/base/ft_divfix.c",
+    "source_sha256": "643273815003eb26812cb050a91756d511e64acb0b78db5fb7f96e44549434a1",
+    "bytes": 112,
+    "stock_span_bytes": 114,
+    "stock_sha256": "fe5d72b5934fe03bd6e4b6bf631555cd89e651c9a07f224c07b3388d8c1c7ac4",
+    "provider_sha256": "b0fba7dcfb8986ecd5ba0ae3061e43886327fb23befb2ff6cefed04b6c004474",
+    "stock_bindings": {
+      "FT_Add64": "0x5245e1",
+      "ft_div64by32": "0x524589"
+    },
+    "source_bindings": {},
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-mm_xc4iw/ft-divfix-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/base/ft_divfix.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-mm_xc4iw/ft-divfix-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-mm_xc4iw/ft-divfix-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-mm_xc4iw/ft-divfix-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-mm_xc4iw/ft-divfix-linked/source.o"
+    ],
+    "layout_note": "The C divfix body fits the stock span and calls two stock-backed FreeType 64-bit arithmetic helpers."
+  },
+  "builder_flag": "--with-ft-divfix",
+  "image_diff_from_previous": "106 changed mainapp bytes within the FT_DivFix stock span; other bytes unchanged.",
+  "source_note": "The 112-byte Clang C body fits the 114-byte stock span and calls stock-backed FT_Add64 and ft_div64by32.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zerozero",
+      "onezero",
+      "zeroone",
+      "oneone",
+      "negoneone",
+      "onenegone",
+      "negneg",
+      "ratio",
+      "intmin",
+      "maxone"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical return value, PC, and memory in ten direct cases. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-zerozero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-onezero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-zeroone.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-oneone.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-negoneone.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-onenegone.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-negneg.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-ratio.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-intmin.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-maxone.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4927 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4922 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-divfix/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the arcdivfix data location remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

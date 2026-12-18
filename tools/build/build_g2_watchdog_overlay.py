@@ -2255,6 +2255,10 @@ FT_SIN_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_sin.c"
 FT_TAN_ADDRESS = 0x528FA8
 FT_TAN_STOCK_SIZE = 20
 FT_TAN_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_tan.c"
+FT_DIVFIX_ADDRESS = 0x524754
+FT_DIVFIX_STOCK_SIZE = 114
+FT_DIVFIX_BODY_SIZE = 112
+FT_DIVFIX_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_divfix.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3245,7 +3249,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_angle_diff: bool = False,
           with_ft_cos: bool = False,
           with_ft_sin: bool = False,
-          with_ft_tan: bool = False) -> None:
+          with_ft_tan: bool = False,
+          with_ft_divfix: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4136,6 +4141,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType sine requires the preceding cosine overlay")
     if with_ft_tan and not with_ft_sin:
         raise ValueError("FreeType tangent requires the preceding sine overlay")
+    if with_ft_divfix and not with_ft_tan:
+        raise ValueError("FreeType divfix requires the preceding tangent overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -28135,6 +28142,86 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command, "link_command": link_command,
                 "layout_note": "The C tangent body fills the stock span and calls source-built FT_Vector_Unit plus stock-backed FT_DivFix.",
             }
+        ft_divfix_receipt = None
+        if with_ft_divfix:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_DIVFIX_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType divfix source ownership changed")
+            link_dir = stage / "ft-divfix-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_DIVFIX_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_ft_add64 = 0x5245e1;\n"
+                              "g2_ft_div64by32 = 0x524589;\nSECTIONS {\n"
+                              ".divfix 0x524754 : { *(.text.g2_ft_div_fix) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_ft_div_fix") != FT_DIVFIX_ADDRESS or
+                    symbols.get("g2_ft_add64") != 0x5245e1 or
+                    symbols.get("g2_ft_div64by32") != 0x524589):
+                raise ValueError("FreeType divfix binding changed")
+            path = stage / "ft-divfix-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section", f".divfix={path}",
+                            str(linked)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != FT_DIVFIX_BODY_SIZE or len(body) > FT_DIVFIX_STOCK_SIZE:
+                raise ValueError("FreeType divfix no longer fits stock span")
+            for helper_address, helper_size in ((0x524588, 88), (0x5245e0, 38)):
+                helper_offset = WRAPPER_SIZE + helper_address - LOAD_ADDRESS
+                helper_owner = next((region for region in main_accounting["regions"]
+                                     if region["start"] <= helper_offset and
+                                     helper_offset + helper_size <= region["end"]), None)
+                if helper_owner is None or helper_owner["owner"] != "binary-pull-through":
+                    raise ValueError("FreeType divfix helper is not stock-backed")
+                if any(start < helper_offset + helper_size and helper_offset < start + size
+                       for start, size in providers):
+                    raise ValueError("FreeType divfix helper is no longer stock-backed")
+            offset = WRAPPER_SIZE + FT_DIVFIX_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_DIVFIX_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType divfix is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType divfix overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_divfix_receipt = {
+                "symbol": "FT_DivFix", "address": hex(FT_DIVFIX_ADDRESS),
+                "source": FT_DIVFIX_SOURCE, "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_DIVFIX_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"FT_Add64": "0x5245e1", "ft_div64by32": "0x524589"},
+                "source_bindings": {},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C divfix body fits the stock span and calls two stock-backed FreeType 64-bit arithmetic helpers.",
+            }
+            if ft_tan_receipt is not None:
+                ft_tan_receipt["stock_bindings"] = {}
+                ft_tan_receipt["source_bindings"]["FT_DivFix"] = "0x524755"
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -31986,6 +32073,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_cos_provider": ft_cos_receipt,
             "ft_sin_provider": ft_sin_receipt,
             "ft_tan_provider": ft_tan_receipt,
+            "ft_divfix_provider": ft_divfix_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -32892,6 +32980,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType sine from source")
     parser.add_argument("--with-ft-tan", action="store_true",
                         help="also replace pinned FreeType tangent from source")
+    parser.add_argument("--with-ft-divfix", action="store_true",
+                        help="also replace pinned FreeType divfix from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -33146,4 +33236,5 @@ if __name__ == "__main__":
           args.with_ft_angle_diff,
           args.with_ft_cos,
           args.with_ft_sin,
-          args.with_ft_tan)
+          args.with_ft_tan,
+          args.with_ft_divfix)
