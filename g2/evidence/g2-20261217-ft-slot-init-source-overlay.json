@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-slot-init/overlay-report.json",
+  "tracked_payload_sha256": "58e62c9a51a81aeb7a8907c3a93ced360e2d78a029126cb12f86946601954026",
+  "tracked_bundle_sha256": "46bb130476a0344ef4974f262cad73b25f9dfa7ab408937552b9e10007030331",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "tt_slot_init",
+    "address": "0x5f904a",
+    "bytes": 10,
+    "stock_span_bytes": 14,
+    "provider_sha256": "3c2ef3c896fc28dd8351d77fda11583e892e63111eea732f172ba77ac814165e",
+    "stock_sha256": "c7c054bfc74387c7890eb37422f98d8495087222ff93d163545e5aad8f03cc9c",
+    "stock_bindings": {
+      "FT_GlyphLoader_CreateExtra": "0x524c88"
+    }
+  },
+  "builder_flag": "--with-ft-slot-init",
+  "image_diff_from_previous": "10 changed mainapp bytes, all within stock function span 0x5f904a-0x5f9058. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The wrapper obtains slot internal loader and branches to the stock glyph loader helper. Direct cases stub that helper equally in stock, scratch C, and tracked images to check the passed pointer and returned code; normal boot retains the real helper.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "loader-pointer",
+      "helper-error-return"
+    ],
+    "result": "Stock, scratch linked upstream C, and tracked image have identical call order, helper argument or return code, and sentinel memory; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-slot-init/tracked-slot.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-slot-init/tracked-error.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-slot-init/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-slot-init/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
