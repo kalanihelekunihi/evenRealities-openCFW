@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-vector-transform-scaled/overlay-report.json",
+  "tracked_payload_sha256": "8912a7f335e5b65d983f37a0911543cf3f6400e77f3890b3b8b4f4dda7641d58",
+  "tracked_bundle_sha256": "8f6008e8e6afedb71082ef96089154b4abf10aa85383a8eaacba58aadce206f2",
+  "source": "g2/src/apollo-main/ui/freetype/base/ft_vector_transform_scaled.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_Vector_Transform_Scaled",
+    "address": "0x5248ae",
+    "source": "g2/src/apollo-main/ui/freetype/base/ft_vector_transform_scaled.c",
+    "source_sha256": "e473b31803fb7515dc0283760bca5fa8f378c52df697e41df8eb4d6e1a4d5fba",
+    "bytes": 78,
+    "stock_span_bytes": 84,
+    "stock_sha256": "158953f68a4cfcbbed0f1572a1000d9f75764644c70577f1c18df87b3ad2ecff",
+    "provider_sha256": "233630621d0313310d586f92fb4af02438dbbc5496984f4343b4801544894192",
+    "stock_bindings": {},
+    "source_bindings": {
+      "FT_MulDiv": "0x524607"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ag6gazho/ft-vector-transform-scaled-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/base/ft_vector_transform_scaled.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ag6gazho/ft-vector-transform-scaled-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ag6gazho/ft-vector-transform-scaled-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ag6gazho/ft-vector-transform-scaled-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ag6gazho/ft-vector-transform-scaled-linked/source.o"
+    ],
+    "layout_note": "A two-byte linker alignment NOP precedes the C body at 0x5248b0."
+  },
+  "builder_flag": "--with-ft-vector-transform-scaled",
+  "image_diff_from_previous": "74 changed mainapp bytes within the FT_Vector_Transform_Scaled stock span; other bytes unchanged.",
+  "source_note": "The C body begins at an aligned address after a two-byte linker NOP and fits the 84-byte stock span.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "null_vector",
+      "null_matrix",
+      "identity",
+      "scale",
+      "halved",
+      "rotation",
+      "shear"
+    ],
+    "result": "Stock, aligned scratch C, and tracked image yield identical return PC, vector memory, and matrix memory in seven direct cases. Void return register excluded. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-null_vector.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-null_matrix.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-identity.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-scale.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-halved.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-rotation.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-shear.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4936 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4931 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-transform-scaled/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the arctangent data location remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
