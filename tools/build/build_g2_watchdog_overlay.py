@@ -2120,6 +2120,11 @@ FT_TRUETYPE_CVT_STRETCHED_PROVIDERS = (
 )
 FT_TRUETYPE_GETSHORTINS_PROVIDER = ("GetShortIns", 0x5F47BE, 48, 20)
 FT_TRUETYPE_DIRECT_MOVE_PROVIDER = ("Direct_Move", 0x5F483C, 230, 148)
+FT_TRUETYPE_INS_GOTO_BRIDGE_SOURCE = (
+    "g2/src/apollo-main/ui/freetype/truetype/tt_ins_goto_code_range_bridge.c"
+)
+FT_TRUETYPE_INS_GOTO_BRIDGE = ("g2_ins_goto_bridge", 0x5F47EE, 78, 4)
+FT_TRUETYPE_INS_GOTO_BODY = ("Ins_Goto_CodeRange", 0x5F48D0, 82, 80)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3070,7 +3075,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_cvt_basic: bool = False,
           with_ft_cvt_stretched: bool = False,
           with_ft_getshortins: bool = False,
-          with_ft_direct_move: bool = False) -> None:
+          with_ft_direct_move: bool = False,
+          with_ft_ins_goto: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3905,6 +3911,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType short instruction reader requires the preceding stretched CVT overlay")
     if with_ft_direct_move and not with_ft_getshortins:
         raise ValueError("FreeType direct point move requires the preceding instruction reader overlay")
+    if with_ft_ins_goto and not with_ft_direct_move:
+        raise ValueError("FreeType instruction jump requires the preceding direct point move overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26159,6 +26167,82 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"FT_MulDiv": "0x524607"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_ins_goto_receipt = None
+        if with_ft_ins_goto:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_TRUETYPE_INS_GOTO_BRIDGE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60" or units[0].get("link") is not False:
+                raise ValueError("FreeType instruction jump bridge source ownership changed")
+            link_dir = stage / "ft-ins-goto-linked"
+            link_dir.mkdir()
+            bridge_source = ROOT / FT_TRUETYPE_INS_GOTO_BRIDGE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            bridge_obj = link_dir / "bridge.o"
+            bridge_compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                                      str(bridge_source), "-o", str(bridge_obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(bridge_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_ins_goto_body = 0x5f48d1;\nSECTIONS {\n"
+                              ".bridge 0x5f47ee : { *(.text.g2_ins_goto_bridge) }\n"
+                              ".body 0x5f48d0 : { *(.text.Ins_Goto_CodeRange) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(bridge_obj), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            expected_symbols = {"g2_ins_goto_bridge": 0x5F47EE,
+                                "Ins_Goto_CodeRange": 0x5F48D0,
+                                "g2_ins_goto_body": 0x5F48D1}
+            if any(symbols.get(name) != address for name, address in expected_symbols.items()):
+                raise ValueError("FreeType instruction jump binding changed")
+            receipts = []
+            for (name, address, stock_size, expected_size), section, source_path in (
+                (FT_TRUETYPE_INS_GOTO_BRIDGE, "bridge", bridge_source),
+                (FT_TRUETYPE_INS_GOTO_BODY, "body", source),
+            ):
+                body_path = stage / f"ft-ins-goto-{section}-provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{section}={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"FreeType instruction jump {section} layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"FreeType instruction jump {section} is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"FreeType instruction jump {section} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                receipts.append({
+                    "symbol": name, "source": str(source_path.relative_to(ROOT)),
+                    "source_sha256": digest(source_path.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                })
+            ft_ins_goto_receipt = {
+                "providers": receipts, "bridge_compile_command": bridge_compile_command,
+                "upstream_compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C bridge occupies the stock entry; the pinned FreeType C body uses 80 of the 82 bytes left after source-built Direct_Move.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29982,6 +30066,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_cvt_stretched_providers": ft_cvt_stretched_receipts,
             "ft_getshortins_provider": ft_getshortins_receipt,
             "ft_direct_move_provider": ft_direct_move_receipt,
+            "ft_ins_goto_provider": ft_ins_goto_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30832,6 +30917,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType short instruction reader from source")
     parser.add_argument("--with-ft-direct-move", action="store_true",
                         help="also replace pinned FreeType direct point move from source")
+    parser.add_argument("--with-ft-ins-goto", action="store_true",
+                        help="also replace pinned FreeType instruction jump using a C entry bridge")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -31058,4 +31145,5 @@ if __name__ == "__main__":
           args.with_ft_cvt_basic,
           args.with_ft_cvt_stretched,
           args.with_ft_getshortins,
-          args.with_ft_direct_move)
+          args.with_ft_direct_move,
+          args.with_ft_ins_goto)

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-ins-goto/overlay-report.json",
+  "tracked_payload_sha256": "88bb69a2eea0198ebb60d44f4f9e4940859eb354ec28f5a271e2cc26f214d543",
+  "tracked_bundle_sha256": "fc600e8e6b4d81adeb2a13bb9974758bbbd3d213d7b1d8b924e25a067423cc26",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "providers": [
+    {
+      "symbol": "g2_ins_goto_bridge",
+      "source": "g2/src/apollo-main/ui/freetype/truetype/tt_ins_goto_code_range_bridge.c",
+      "source_sha256": "c7785479a448b027ab410f18c9dae231c1b139634986c1cead1c933f42710422",
+      "address": "0x5f47ee",
+      "bytes": 4,
+      "stock_span_bytes": 78,
+      "provider_sha256": "efc5106df56ed69815393fe83569dd005909bc8cffca6520cc583b42e2854bd8",
+      "stock_sha256": "8fd3375de21fcf12c1355164d2adf195f43a5665996fd12171893ddbeb8d4727"
+    },
+    {
+      "symbol": "Ins_Goto_CodeRange",
+      "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "address": "0x5f48d0",
+      "bytes": 80,
+      "stock_span_bytes": 82,
+      "provider_sha256": "21fb08babd41a0cdd68cc09c54c240e3b521d922cf9864410f37c0703a887b9b",
+      "stock_sha256": "3ee20e6038d0d6a16072cc18c9d26993d561c245ebce6f7798cb364f4d1bb86d"
+    }
+  ],
+  "builder_flag": "--with-ft-ins-goto",
+  "image_diff_from_previous": "82 changed mainapp bytes, confined to the four-byte stock entry and 80 bytes in the unused Direct_Move stock tail. Other bytes are unchanged.",
+  "source_note": "The four-byte entry bridge is compiled from g2/src C with the manifest profile; the 80-byte body is pinned upstream FreeType 2.9.1 C. The bridge tail-calls the body in the stock Direct_Move tail because the compiled body exceeds the original 78-byte slot by two bytes.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "invalid-zero",
+      "invalid-four",
+      "missing",
+      "past",
+      "edge",
+      "valid",
+      "range-three",
+      "range-two",
+      "negative-ip"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical return values, error fields, code base, instruction pointer, and range size across invalid, missing, boundary, valid, and negative-IP cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-invalid-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-invalid-four.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-missing.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-past.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-edge.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-valid.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-range-three.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-range-two.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-negative-ip.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4910 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4905 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-ins-goto-code-range/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

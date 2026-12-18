@@ -38039,6 +38039,16 @@
    "note": "Isolated callable ABI preserves variable IP; the whole truetype.c unit already emits the same symbol, so this unit is compiled separately and only the verified provider enters the hybrid image."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/tt_ins_goto_code_range_bridge.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ttinterp.c Ins_Goto_CodeRange entry bridge",
+   "link": false,
+   "note": "The C bridge preserves the stock entry address and tail-calls the pinned FreeType C body linked into the unused Direct_Move stock tail."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
