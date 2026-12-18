@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-loader-done/overlay-report.json",
+  "tracked_payload_sha256": "7a623cb783a0ef5f831fc004739f474f6a2adafcdbb84de132cb775f228fa92e",
+  "tracked_bundle_sha256": "6c76fd607bf0c74b39d27ac0dce19510ba0de197646b040bc3b19f8527a1b763",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "tt_loader_done",
+    "address": "0x5f0fb4",
+    "bytes": 14,
+    "stock_span_bytes": 18,
+    "provider_sha256": "e0b2f3f2c22d2472ec2aa0c41b18c6aaae374fc176314481fc06bf374262f871",
+    "stock_sha256": "a0b0eed049da8c01e23b0b9ec19e4ca5550c87bb31c29212b110e7d94be9e3bf",
+    "stock_bindings": {
+      "FT_List_Finalize": "0x529378"
+    }
+  },
+  "builder_flag": "--with-ft-loader-done",
+  "image_diff_from_previous": "10 changed mainapp bytes, all within stock function span 0x5f0fb4-0x5f0fc6. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The void wrapper tail-calls stock FT_List_Finalize. Its unused final R0 differs from stock when the helper is stubbed; the direct case records the list pointer passed to the helper and compares the other arguments and sentinel memory. Normal boot retains the real helper.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "list-finalize-arguments"
+    ],
+    "result": "Stock, scratch linked upstream C, and tracked image have identical call order, list pointer, remaining helper arguments, and sentinel memory; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-loader-done/stock-arg.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-loader-done/c-arg.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-loader-done/tracked-arg.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-loader-done/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-loader-done/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
