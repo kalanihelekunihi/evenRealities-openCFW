@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-code-range/overlay-report.json",
+  "tracked_payload_sha256": "c8287b865d806f8340b999c87c9c48f77f18b0f7912a9289f382299207538c1a",
+  "tracked_bundle_sha256": "793e29eec5318bbfa3584d7ef5f60b8c4e94ae2a558837977f1081a770f5d247",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "TT_Set_CodeRange",
+      "address": "0x5f423c",
+      "bytes": 14,
+      "stock_span_bytes": 22,
+      "provider_sha256": "94f7f816c79c234ac44edabc744e84b86193902533e923c197fee759a6e89a6f",
+      "stock_sha256": "df589a225c3ff588a91753b5c0fa5ff51024a55e086eee0333e14a234a68ef74",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "TT_Clear_CodeRange",
+      "address": "0x5f4252",
+      "bytes": 16,
+      "stock_span_bytes": 22,
+      "provider_sha256": "a97703f36ed2bd1837f720abbbb95c78fb94fcf9a105a5e4abb70160b9431ab4",
+      "stock_sha256": "b6ff06cf49da2d2277c381343b8bea856d637cc0ec76455e1eacec112fd8c3c7",
+      "stock_bindings": {}
+    }
+  ],
+  "builder_flags": [
+    "--with-ft-code-range-set",
+    "--with-ft-code-range-clear"
+  ],
+  "image_diff_from_previous": "28 changed mainapp bytes, all within the two code-range stock function spans. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The pair updates and clears TrueType interpreter code ranges.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "set range 1",
+      "set range 2",
+      "set range 3",
+      "clear range 1",
+      "clear range 2",
+      "clear range 3"
+    ],
+    "result": "Stock, scratch compiled upstream C, and tracked image produce identical range table fields for ranges 1 through 3; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/tracked-set-1.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/tracked-set-2.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/tracked-set-3.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/tracked-clear-1.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/tracked-clear-2.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/tracked-clear-3.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-code-range/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
