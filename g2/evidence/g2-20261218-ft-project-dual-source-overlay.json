@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-project-dual/overlay-report.json",
+  "tracked_payload_sha256": "8e5fd1b6f768232c8f960baa079816a400e90266e7b000447ac833f586198a43",
+  "tracked_bundle_sha256": "26188b6b0745defe96e544bd5b0fa74caa6f2b0b026351b34fac9923e993f691",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "bridge_source": "g2/src/apollo-main/ui/freetype/truetype/tt_project_bridge.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "providers": [
+    {
+      "symbol": "g2_project_bridge",
+      "source": "g2/src/apollo-main/ui/freetype/truetype/tt_project_bridge.c",
+      "source_sha256": "bb4932681269215fe07f7f1eadbe415a77b9e6b9cfa2834b9fef6fde14929e23",
+      "address": "0x5f4d5a",
+      "bytes": 4,
+      "stock_span_bytes": 22,
+      "stock_sha256": "4a5aebfe81236ef7089dd17eac4980fcbb8033605a8827b09fb6441cbac0d34f",
+      "provider_sha256": "c9eec3f7dc42007209f74f8b630a5b2bb1aa6390c89f1a676b3377f29ef6a766",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "g2_dual_project_bridge",
+      "source": "g2/src/apollo-main/ui/freetype/truetype/tt_project_bridge.c",
+      "source_sha256": "bb4932681269215fe07f7f1eadbe415a77b9e6b9cfa2834b9fef6fde14929e23",
+      "address": "0x5f4d70",
+      "bytes": 4,
+      "stock_span_bytes": 22,
+      "stock_sha256": "4a5aebfe81236ef7089dd17eac4980fcbb8033605a8827b09fb6441cbac0d34f",
+      "provider_sha256": "46a2477067613107c2f53abe8f4977ba8f9b1a010f346e5d05902b8b41095295",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "Project",
+      "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "address": "0x5f4ce0",
+      "bytes": 24,
+      "stock_span_bytes": 24,
+      "stock_sha256": "66040cb0793471ff165388d12c659feb27f18af3bb2f994530d5703c902953f8",
+      "provider_sha256": "17b5bd8526e40b501213d88c134aec80771ef29f0fc770d0d17d46c737538002",
+      "stock_bindings": {
+        "TT_DotFix14": "0x5f4639"
+      }
+    },
+    {
+      "symbol": "Dual_Project",
+      "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "address": "0x5f4cf8",
+      "bytes": 24,
+      "stock_span_bytes": 98,
+      "stock_sha256": "4a897dc6203a76ab854cc2df44d4525fc779fbb85807970614bd7f39d7de4a37",
+      "provider_sha256": "d6def8b59e3910d2a15a7e60bfd064322ead942c949dc3a28671bc34f2606b8b",
+      "stock_bindings": {
+        "TT_DotFix14": "0x5f4639"
+      }
+    }
+  ],
+  "builder_flag": "--with-ft-project-dual",
+  "image_diff_from_previous": "55 changed mainapp bytes, confined to two four-byte bridges and two 24-byte C bodies in the unused SetSuperRound stock tail. Other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 Project and Dual_Project C bodies are linked to C entry bridges. The bodies call the existing source-built TT_DotFix14 at its stock address.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "x",
+      "y",
+      "diag",
+      "neg"
+    ],
+    "callbacks": [
+      "Project",
+      "Dual_Project"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical return values in eight direct cases across axis, diagonal, and negative vectors; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-project-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-project-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-project-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-project-neg.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-dual-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-dual-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-dual-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-dual-neg.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4912 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4907 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-project-dual/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
