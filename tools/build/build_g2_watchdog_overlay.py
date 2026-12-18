@@ -2287,6 +2287,10 @@ FT_MATRIX_INVERT_ADDRESS = 0x5247C6
 FT_MATRIX_INVERT_STOCK_SIZE = 90
 FT_MATRIX_INVERT_BODY_SIZE = 90
 FT_MATRIX_INVERT_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_matrix_invert.c"
+FT_MATRIX_MULTIPLY_SCALED_ADDRESS = 0x524820
+FT_MATRIX_MULTIPLY_SCALED_STOCK_SIZE = 142
+FT_MATRIX_MULTIPLY_SCALED_BODY_SIZE = 132
+FT_MATRIX_MULTIPLY_SCALED_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_matrix_multiply_scaled.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3285,7 +3289,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_muldiv: bool = False,
           with_ft_muldiv_no_round: bool = False,
           with_ft_mulfix: bool = False,
-          with_ft_matrix_invert: bool = False) -> None:
+          with_ft_matrix_invert: bool = False,
+          with_ft_matrix_multiply_scaled: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4192,6 +4197,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType mulfix requires the preceding muldiv no-round overlay")
     if with_ft_matrix_invert and not with_ft_mulfix:
         raise ValueError("FreeType matrix invert requires the preceding mulfix overlay")
+    if with_ft_matrix_multiply_scaled and not with_ft_matrix_invert:
+        raise ValueError("FreeType matrix multiply scaled requires the preceding matrix invert overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -28757,6 +28764,73 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command, "link_command": link_command,
                 "layout_note": "A two-byte linker alignment NOP precedes the C body at 0x5247c8.",
             }
+        ft_matrix_multiply_scaled_receipt = None
+        if with_ft_matrix_multiply_scaled:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_MATRIX_MULTIPLY_SCALED_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType matrix multiply scaled source ownership changed")
+            link_dir = stage / "ft-matrix-multiply-scaled-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_MATRIX_MULTIPLY_SCALED_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_ft_muldiv = 0x524607;\n"
+                              "SECTIONS {\n"
+                              ".multiply 0x524820 : SUBALIGN(2) { *(.text.g2_ft_matrix_multiply_scaled) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get("g2_ft_matrix_multiply_scaled") != FT_MATRIX_MULTIPLY_SCALED_ADDRESS:
+                raise ValueError("FreeType matrix multiply scaled entry changed")
+            path = stage / "ft-matrix-multiply-scaled-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section", f".multiply={path}",
+                            str(linked)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if (len(body) != FT_MATRIX_MULTIPLY_SCALED_BODY_SIZE or
+                    len(body) > FT_MATRIX_MULTIPLY_SCALED_STOCK_SIZE):
+                raise ValueError("FreeType matrix multiply scaled no longer fits stock span")
+            offset = WRAPPER_SIZE + FT_MATRIX_MULTIPLY_SCALED_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + FT_MATRIX_MULTIPLY_SCALED_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType matrix multiply scaled is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType matrix multiply scaled overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_matrix_multiply_scaled_receipt = {
+                "symbol": "FT_Matrix_Multiply_Scaled", "address": hex(FT_MATRIX_MULTIPLY_SCALED_ADDRESS),
+                "source": FT_MATRIX_MULTIPLY_SCALED_SOURCE,
+                "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_MATRIX_MULTIPLY_SCALED_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "source_bindings": {"FT_MulDiv": "0x524607"},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C body fits the stock span and calls the source-backed FT_MulDiv.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -32616,6 +32690,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_muldiv_no_round_provider": ft_muldiv_no_round_receipt,
             "ft_mulfix_provider": ft_mulfix_receipt,
             "ft_matrix_invert_provider": ft_matrix_invert_receipt,
+            "ft_matrix_multiply_scaled_provider": ft_matrix_multiply_scaled_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -33538,6 +33613,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType mulfix from source")
     parser.add_argument("--with-ft-matrix-invert", action="store_true",
                         help="also replace pinned FreeType matrix invert from source")
+    parser.add_argument("--with-ft-matrix-multiply-scaled", action="store_true",
+                        help="also replace pinned FreeType matrix multiply scaled from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -33800,4 +33877,5 @@ if __name__ == "__main__":
           args.with_ft_muldiv,
           args.with_ft_muldiv_no_round,
           args.with_ft_mulfix,
-          args.with_ft_matrix_invert)
+          args.with_ft_matrix_invert,
+          args.with_ft_matrix_multiply_scaled)
