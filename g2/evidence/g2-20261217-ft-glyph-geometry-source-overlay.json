@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-glyph-geometry/overlay-report.json",
+  "tracked_payload_sha256": "9af1a8f105556b85ac62f0e02808cb8021eabd235b18e3414c3a1920c652b581",
+  "tracked_bundle_sha256": "ec4b29430ad58fcb92e512114e247644abfe00f6ac9c082396e01044d7097af1",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "tt_delta_shift",
+      "address": "0x5f3748",
+      "bytes": 92,
+      "stock_span_bytes": 122,
+      "provider_sha256": "6b2d49ead5acc0695069b12c15eb22b0a06726542563298ff62a1a16c553257b",
+      "stock_sha256": "5ad060b8fe7a402b766a63f80792ea162467ed422c8949fd779f009ad7b7be14",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "tt_loader_set_pp",
+      "address": "0x5f0252",
+      "bytes": 112,
+      "stock_span_bytes": 172,
+      "provider_sha256": "a97c7166291c7588c812b3e5a142428cd53542dc9546c580a397d3769370bf60",
+      "stock_sha256": "8c232359c221193585c5aaf16bfff04eea209472a87a9fce89ad94ec24a345b6",
+      "stock_bindings": {}
+    }
+  ],
+  "builder_flags": [
+    "--with-ft-delta-shift",
+    "--with-ft-loader-set-pp"
+  ],
+  "image_diff_from_previous": "200 changed mainapp bytes, all within the two named stock function spans. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The functions shift glyph points and set phantom points.",
+  "direct_simulator_comparison": {
+    "delta_shift_cases": [
+      "zero",
+      "middle",
+      "edge"
+    ],
+    "loader_set_pp_cases": [
+      "plain",
+      "subpixel",
+      "hint-only"
+    ],
+    "result": "Stock, scratch linked upstream C, and tracked image produce identical point coordinates and phantom points; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/tracked-delta-shift-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/tracked-delta-shift-middle.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/tracked-delta-shift-edge.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/tracked-loader-set-pp-plain.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/tracked-loader-set-pp-subpixel.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/tracked-loader-set-pp-hint-only.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-geometry/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
