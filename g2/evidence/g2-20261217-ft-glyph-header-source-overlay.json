@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-glyph-header/overlay-report.json",
+  "tracked_payload_sha256": "538402460c575e17222e7b3a79754c003fdb5b9ae5edb6db6e9adcbbf222828e",
+  "tracked_bundle_sha256": "9e90e8f0031dd3944325b164b35ed91a4556543c2336912456b91ce9a441b15d",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "TT_Load_Glyph_Header",
+    "address": "0x5ef53c",
+    "bytes": 60,
+    "stock_span_bytes": 116,
+    "provider_sha256": "386715959b08dc8087a2c7421d1a907d6468a10bc5173730755647c9b6197450",
+    "stock_sha256": "4b52f6f40e21785e70b6adaaddf14377966bf7cd15631928f692d3eff43ef8f0",
+    "stock_bindings": {}
+  },
+  "builder_flag": "--with-ft-glyph-header",
+  "image_diff_from_previous": "47 changed mainapp bytes, all within stock function span 0x5ef53c-0x5ef5b0. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The parser reads a ten-byte TrueType glyph header.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "short",
+      "valid-negative",
+      "valid-positive"
+    ],
+    "result": "Stock, scratch compiled upstream C, and tracked image produce identical short-frame rejection, signed metrics, and cursor advancement; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-header/tracked-short.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-header/tracked-valid-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-header/tracked-valid-positive.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-header/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-header/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
