@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-grid-variants/overlay-report.json",
+  "tracked_payload_sha256": "262c14ac3830f225b508edde9fc8cbda91320a71cb9a477f33b81e7c581855e0",
+  "tracked_bundle_sha256": "df767467bd7f68df7bead1598eb099d984ae4713eb00cb7c0b7ea17904203770",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "providers": [
+    {
+      "symbol": "Round_Down_To_Grid",
+      "address": "0x5f4ada",
+      "bytes": 36,
+      "stock_span_bytes": 36,
+      "provider_sha256": "e0a7a1464e4122cc34a1d8309621d529205557eec2113316ecb617c93066d13f",
+      "stock_sha256": "8a067ecfd05ec855a4e579fcd10abdf402ab4cffc4e96b820def0f18b008060f",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "stock_bindings": {},
+      "literal_relocation": "PC-relative word literal moved 2 bytes into trailing NOP slot for 2-mod-4 stock entry"
+    },
+    {
+      "symbol": "Round_Up_To_Grid",
+      "address": "0x5f4afe",
+      "bytes": 40,
+      "stock_span_bytes": 40,
+      "provider_sha256": "a0d32a2e3169375c19134c86befdfdd68c4ee401fe2f08db6bd0594898862498",
+      "stock_sha256": "9ac735271a4a16593fe6947d478ce05effe9328d478a32ced0963804e9357325",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "stock_bindings": {},
+      "literal_relocation": "PC-relative word literal moved 2 bytes into trailing NOP slot for 2-mod-4 stock entry"
+    },
+    {
+      "symbol": "Round_To_Double_Grid",
+      "address": "0x5f4b26",
+      "bytes": 40,
+      "stock_span_bytes": 40,
+      "provider_sha256": "08d589411e50cb2403adf8e76e2cd79ee09072299134da5cd308962668050061",
+      "stock_sha256": "3737e484a43a2266d56a4b42677503e9b54a9a4422176dfe0bed0e190de0c2b8",
+      "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+      "stock_bindings": {},
+      "literal_relocation": "PC-relative word literal moved 2 bytes into trailing NOP slot for 2-mod-4 stock entry"
+    }
+  ],
+  "builder_flag": "--with-ft-grid-variants",
+  "image_diff_from_previous": "103 changed mainapp bytes, all inside the three named stock callback spans. Other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz with machine outliner disabled. Each callback has one PC-relative word load; the literal and load displacement are adjusted for its 2-mod-4 stock entry. Layout checks guard this relocation.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "positive",
+      "negative",
+      "positive-clamp",
+      "negative-clamp",
+      "large"
+    ],
+    "callbacks": [
+      "Round_Down_To_Grid",
+      "Round_Up_To_Grid",
+      "Round_To_Double_Grid"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical return values in 18 direct cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-down-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-down-positive.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-down-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-down-positive-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-down-negative-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-down-large.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-up-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-up-positive.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-up-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-up-positive-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-up-negative-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-up-large.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-double-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-double-positive.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-double-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-double-positive-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-double-negative-clamp.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-double-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4910 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs against the stable current manifest, G2 4906 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation. The additional G2 unit is the pending link-false half-grid bridge and does not enter this grid-variant image.",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-round-grid-family/full-sources-retry/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
