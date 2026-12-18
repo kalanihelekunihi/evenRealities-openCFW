@@ -2090,6 +2090,7 @@ FT_TRUETYPE_FACE_LOAD_FPGM = ("tt_face_load_fpgm", 0x5F935C, 68, 56)
 FT_TRUETYPE_FACE_LOAD_PREP = ("tt_face_load_prep", 0x5F93A4, 68, 56)
 FT_TRUETYPE_GLYPH_LOAD = ("tt_glyph_load", 0x5EF280, 122, 106)
 FT_TRUETYPE_FORGET_GLYPH_FRAME = ("TT_Forget_Glyph_Frame", 0x5EF532, 10, 6)
+FT_TRUETYPE_ACCESS_GLYPH_FRAME = ("TT_Access_Glyph_Frame", 0x5EF4F8, 58, 48)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3022,7 +3023,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_face_load_fpgm: bool = False,
           with_ft_face_load_prep: bool = False,
           with_ft_glyph_load: bool = False,
-          with_ft_forget_glyph_frame: bool = False) -> None:
+          with_ft_forget_glyph_frame: bool = False,
+          with_ft_access_glyph_frame: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3821,6 +3823,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType glyph loading requires the preceding prep program overlay")
     if with_ft_forget_glyph_frame and not with_ft_glyph_load:
         raise ValueError("FreeType glyph frame release requires the preceding glyph loading overlay")
+    if with_ft_access_glyph_frame and not with_ft_forget_glyph_frame:
+        raise ValueError("FreeType glyph frame access requires the preceding frame release overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25250,6 +25254,58 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"FT_Stream_ExitFrame": "0x528a67"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_access_glyph_frame_receipt = None
+        if with_ft_access_glyph_frame:
+            name, address, stock_size, expected_size = FT_TRUETYPE_ACCESS_GLYPH_FRAME
+            link_dir = stage / "ft-access-glyph-frame-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("FT_Stream_Seek = 0x5288e1;\n"
+                              "FT_Stream_EnterFrame = 0x5289d1;\nSECTIONS {\n"
+                              ".provider 0x5ef4f8 : { *(.text.TT_Access_Glyph_Frame) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get(name) != address or symbols.get("FT_Stream_Seek") != 0x5288e1
+                    or symbols.get("FT_Stream_EnterFrame") != 0x5289d1):
+                raise ValueError("FreeType glyph frame access binding changed")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType glyph frame access linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType glyph frame access region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType glyph frame access overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-access-glyph-frame-provider.bin").write_bytes(body)
+            ft_access_glyph_frame_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"FT_Stream_Seek": "0x5288e1",
+                                   "FT_Stream_EnterFrame": "0x5289d1"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29055,6 +29111,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_face_load_prep_provider": ft_face_load_prep_receipt,
             "ft_glyph_load_provider": ft_glyph_load_receipt,
             "ft_forget_glyph_frame_provider": ft_forget_glyph_frame_receipt,
+            "ft_access_glyph_frame_provider": ft_access_glyph_frame_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -29869,6 +29926,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType glyph loader from source")
     parser.add_argument("--with-ft-forget-glyph-frame", action="store_true",
                         help="also replace pinned FreeType glyph frame release from source")
+    parser.add_argument("--with-ft-access-glyph-frame", action="store_true",
+                        help="also replace pinned FreeType glyph frame access from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30077,4 +30136,5 @@ if __name__ == "__main__":
           args.with_ft_face_load_fpgm,
           args.with_ft_face_load_prep,
           args.with_ft_glyph_load,
-          args.with_ft_forget_glyph_frame)
+          args.with_ft_forget_glyph_frame,
+          args.with_ft_access_glyph_frame)
