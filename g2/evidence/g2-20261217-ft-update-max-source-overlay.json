@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-update-max/overlay-report.json",
+  "tracked_payload_sha256": "0c2faa5f5160bb91b58b4275376129c1d89085f012a79dce9c6480325cf1b1eb",
+  "tracked_bundle_sha256": "481b306bef132a64c9919de8d9ec9a49bf31e198aa5d950001be50a3490e8da7",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "Update_Max",
+    "address": "0x5f4334",
+    "bytes": 52,
+    "stock_span_bytes": 58,
+    "provider_sha256": "be754e6e667ba47e64ac49a8f35782d108196f1e37f78f25f8c823677c7e54b7",
+    "stock_sha256": "f9dfa75c121a840d0802a79990e2691cc73b928e6a6337db304e147ab5f484f7",
+    "stock_bindings": {
+      "ft_mem_realloc": "0x52919d"
+    }
+  },
+  "builder_flag": "--with-ft-update-max",
+  "image_diff_from_previous": "34 changed mainapp bytes, all within stock function span 0x5f4334-0x5f436e. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The linked function binds stock ft_mem_realloc. The first builder attempt expected the earlier scratch -Os size of 56 bytes; -Oz emitted 52 bytes. Its actual body passed direct stock comparison before the guard was corrected and the builder restarted.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "no allocation",
+      "successful growth",
+      "failed growth"
+    ],
+    "synthetic_realloc_callback": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-init-context/stubs.s",
+    "result": "Stock, scratch linked -Oz C, and tracked image produce identical allocator call and arguments, return values, size, and buffer fields; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-update-max/tracked-noalloc.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-update-max/tracked-success.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-update-max/tracked-failure.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-update-max/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-update-max/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
