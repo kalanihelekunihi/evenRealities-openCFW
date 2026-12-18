@@ -38225,6 +38225,16 @@
    "note": "The C body fills the 14-byte stock span and calls the source-built FT_Vector_Unit entry."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/ft_sin.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 fttrigon.c FT_Sin",
+   "link": false,
+   "note": "The C body fills the 14-byte stock span and calls the source-built FT_Vector_Unit entry."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
