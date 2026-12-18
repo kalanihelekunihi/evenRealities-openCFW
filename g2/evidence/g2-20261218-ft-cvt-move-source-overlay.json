@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-cvt-move/overlay-report.json",
+  "tracked_payload_sha256": "78fe1f93e87158a83ec9f7efb42f1d0fffbff38b717f4d60552e8a4519b8e123",
+  "tracked_bundle_sha256": "ee292411b3b163849b6454bc9c9fd307b1eb5a659958abca263c3ea7a387c5b2",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "Move_CVT",
+      "address": "0x5f4780",
+      "bytes": 16,
+      "stock_span_bytes": 20,
+      "provider_sha256": "ca61e9dee0483924fda9a05021a5315c031b2d332b2cb0b30e83387de35875f2",
+      "stock_sha256": "ecda510424f24c22fe4557bb8b89dc155b12aeed7c93ae6369031bdeb7b6e908",
+      "stock_bindings": {}
+    }
+  ],
+  "builder_flag": "--with-ft-cvt-basic",
+  "image_diff_from_previous": "9 changed mainapp bytes, all within stock Move_CVT span 0x5f4780-0x5f4794. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. Current_Ppem, Read_CVT, and Write_CVT are already source-built in the baseline and are not replaced again.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "move-positive",
+      "move-negative"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical final return values and CVT state; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-basic/tracked-move-positive.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-basic/tracked-move-negative.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-basic/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-basic/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
