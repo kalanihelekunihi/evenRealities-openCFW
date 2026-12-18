@@ -38465,6 +38465,16 @@
    "note": "The C body fits the 80-byte stock function span, calls source-backed Adjust_Subglyphs, and calls stock-backed ft_mem_realloc."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_prepare.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftgloadr.c FT_GlyphLoader_Prepare",
+   "link": false,
+   "note": "The C body fits the 34-byte stock function span and calls source-backed Adjust_Points and Adjust_Subglyphs."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
