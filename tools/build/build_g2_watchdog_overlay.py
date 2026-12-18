@@ -2100,6 +2100,7 @@ FT_TRUETYPE_DONE_CONTEXT_PROVIDER = ("TT_Done_Context", 0x5F4268, 104, 80)
 FT_TRUETYPE_INIT_CONTEXT_PROVIDER = ("Init_Context", 0x5F42D0, 100, 76)
 FT_TRUETYPE_GOTO_CODE_RANGE_PROVIDER = ("TT_Goto_CodeRange", 0x5F421A, 34, 30)
 FT_TRUETYPE_UPDATE_MAX_PROVIDER = ("Update_Max", 0x5F4334, 58, 52)
+FT_TRUETYPE_RUN_CONTEXT_PROVIDER = ("TT_Run_Context", 0x5F452E, 146, 130)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3042,7 +3043,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_done_context: bool = False,
           with_ft_init_context: bool = False,
           with_ft_goto_code_range: bool = False,
-          with_ft_update_max: bool = False) -> None:
+          with_ft_update_max: bool = False,
+          with_ft_run_context: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3861,6 +3863,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType code-range jump requires the preceding initialization overlay")
     if with_ft_update_max and not with_ft_goto_code_range:
         raise ValueError("FreeType maximum update requires the preceding code-range jump overlay")
+    if with_ft_run_context and not with_ft_update_max:
+        raise ValueError("FreeType context runner requires the preceding maximum update overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25661,6 +25665,63 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"ft_mem_realloc": "0x52919d"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_run_context_receipt = None
+        if with_ft_run_context:
+            name, address, stock_size, expected_size = FT_TRUETYPE_RUN_CONTEXT_PROVIDER
+            run_obj = stage / "ft-run-context.o"
+            run_compile_command = list(compile_command)
+            run_compile_command[run_compile_command.index("-Oz")] = "-Os"
+            run_compile_command[run_compile_command.index("-o") + 1] = str(run_obj)
+            with (stage / "ft-run-context-compile.log").open("w") as log:
+                subprocess.run(run_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            link_dir = stage / "ft-run-context-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".goto 0x5f421a : { *(.text.TT_Goto_CodeRange) }\n"
+                              ".provider 0x5f452e : { *(.text.TT_Run_Context) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(run_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get(name) != address or symbols.get("TT_Goto_CodeRange") != 0x5F421A:
+                raise ValueError("FreeType context runner binding changed")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType context runner linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType context runner region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType context runner overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-run-context-provider.bin").write_bytes(body)
+            ft_run_context_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"TT_Goto_CodeRange": "0x5f421b"},
+                "compile_command": run_compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29476,6 +29537,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_init_context_provider": ft_init_context_receipt,
             "ft_goto_code_range_provider": ft_goto_code_range_receipt,
             "ft_update_max_provider": ft_update_max_receipt,
+            "ft_run_context_provider": ft_run_context_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30310,6 +30372,8 @@ if __name__ == "__main__":
                         help="also replace the isolated FreeType code-range jump from source")
     parser.add_argument("--with-ft-update-max", action="store_true",
                         help="also replace pinned FreeType maximum update from source")
+    parser.add_argument("--with-ft-run-context", action="store_true",
+                        help="also replace pinned FreeType context runner from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30528,4 +30592,5 @@ if __name__ == "__main__":
           args.with_ft_done_context,
           args.with_ft_init_context,
           args.with_ft_goto_code_range,
-          args.with_ft_update_max)
+          args.with_ft_update_max,
+          args.with_ft_run_context)

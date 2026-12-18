@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-run-context/overlay-report.json",
+  "tracked_payload_sha256": "81e9b216d54c4e33ec102b8814c4b6b554571398827179584f1e57815402c39f",
+  "tracked_bundle_sha256": "87d44773b1a2e08a60d703c1a3d042b42040ad3e42696b4415e14c4691cc7629",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60 with -Os for this linked provider",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "TT_Run_Context",
+    "address": "0x5f452e",
+    "bytes": 130,
+    "stock_span_bytes": 146,
+    "provider_sha256": "f6c988ba836c6250db8f4224bc2f6c79b5b8116cc69809e407ca039f5d97e158",
+    "stock_sha256": "2cea9bab5a82597beb632c4dc49b994fde2b314b6892b9fb39b2e69d10ae3fa0",
+    "stock_bindings": {
+      "TT_Goto_CodeRange": "0x5f421b"
+    }
+  },
+  "builder_flag": "--with-ft-run-context",
+  "image_diff_from_previous": "123 changed mainapp bytes, all within stock function span 0x5f452e-0x5f45c0. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is separately compiled with the manifest profile and -Os to keep the linked function within its stock span. Its call target is the previously source-built TT_Goto_CodeRange. The interpreter callback remains supplied by the face at runtime.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "context setup and interpreter callback"
+    ],
+    "synthetic_interpreter_callback": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-run-context/interpreter.s",
+    "result": "Stock, scratch linked -Os C, and tracked image produce identical goto and interpreter call order, interpreter argument and return, and sampled context words; zero simulator errors.",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-run-context/tracked.log"
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-run-context/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-run-context/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
