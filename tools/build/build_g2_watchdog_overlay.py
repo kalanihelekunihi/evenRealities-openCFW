@@ -2097,6 +2097,7 @@ FT_TRUETYPE_CODE_RANGE_SET_PROVIDER = ("TT_Set_CodeRange", 0x5F423C, 22, 14)
 FT_TRUETYPE_CODE_RANGE_CLEAR_PROVIDER = ("TT_Clear_CodeRange", 0x5F4252, 22, 16)
 FT_TRUETYPE_SAVE_CONTEXT_PROVIDER = ("TT_Save_Context", 0x5F44EA, 68, 62)
 FT_TRUETYPE_DONE_CONTEXT_PROVIDER = ("TT_Done_Context", 0x5F4268, 104, 80)
+FT_TRUETYPE_INIT_CONTEXT_PROVIDER = ("Init_Context", 0x5F42D0, 100, 76)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3036,7 +3037,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_code_range_set: bool = False,
           with_ft_code_range_clear: bool = False,
           with_ft_save_context: bool = False,
-          with_ft_done_context: bool = False) -> None:
+          with_ft_done_context: bool = False,
+          with_ft_init_context: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3849,6 +3851,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType context save requires the preceding code-range overlay")
     if with_ft_done_context and not with_ft_save_context:
         raise ValueError("FreeType context disposal requires the preceding context save overlay")
+    if with_ft_init_context and not with_ft_done_context:
+        raise ValueError("FreeType context initialization requires the preceding disposal overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25503,6 +25507,65 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "stock_bindings": {"ft_mem_free": "0x529257"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_init_context_receipt = None
+        if with_ft_init_context:
+            name, address, stock_size, expected_size = FT_TRUETYPE_INIT_CONTEXT_PROVIDER
+            link_dir = stage / "ft-init-context-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("ft_mem_realloc = 0x52919d;\nft_mem_free = 0x529257;\nSECTIONS {\n"
+                              ".done 0x5f4268 : { *(.text.TT_Done_Context) }\n"
+                              ".provider 0x5f42d0 : { *(.text.Init_Context) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get(name) != address or symbols.get("TT_Done_Context") != 0x5F4268
+                    or symbols.get("ft_mem_realloc") != 0x52919D
+                    or symbols.get("ft_mem_free") != 0x529257):
+                raise ValueError("FreeType context initialization binding changed")
+            done_path = link_dir / "done.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".done={done_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            if done_path.read_bytes() != (stage / "ft-done-context-provider.bin").read_bytes():
+                raise ValueError("FreeType context initialization changed prior disposal provider")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType context initialization linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType context initialization region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType context initialization overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-init-context-provider.bin").write_bytes(body)
+            ft_init_context_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {"ft_mem_realloc": "0x52919d", "ft_mem_free": "0x529257",
+                                   "TT_Done_Context": "0x5f4269"},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29315,6 +29378,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_code_range_clear_provider": ft_code_range_clear_receipt,
             "ft_save_context_provider": ft_save_context_receipt,
             "ft_done_context_provider": ft_done_context_receipt,
+            "ft_init_context_provider": ft_init_context_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30143,6 +30207,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType context save from source")
     parser.add_argument("--with-ft-done-context", action="store_true",
                         help="also replace pinned FreeType context disposal from source")
+    parser.add_argument("--with-ft-init-context", action="store_true",
+                        help="also replace pinned FreeType context initialization from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30358,4 +30424,5 @@ if __name__ == "__main__":
           args.with_ft_code_range_set,
           args.with_ft_code_range_clear,
           args.with_ft_save_context,
-          args.with_ft_done_context)
+          args.with_ft_done_context,
+          args.with_ft_init_context)

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-init-context/overlay-report.json",
+  "tracked_payload_sha256": "fb842ea732bd047e4cec47a9ea54cd5f2548dbcad1b6228117044b6bc002ec42",
+  "tracked_bundle_sha256": "033ef9ab1c2c73517957ddd14b7bfbdef5ce0b57024ccd9e96a1a021d067a4bf",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "provider": {
+    "symbol": "Init_Context",
+    "address": "0x5f42d0",
+    "bytes": 76,
+    "stock_span_bytes": 100,
+    "provider_sha256": "d49032ec27bdaeee434a77ec603953aae64b7644dce266e084af1f4db8dcba69",
+    "stock_sha256": "c7623602ca5a0c3a470c55c458522a8ed5b8594338a6088b4773dd9994e9b365",
+    "stock_bindings": {
+      "ft_mem_realloc": "0x52919d",
+      "ft_mem_free": "0x529257",
+      "TT_Done_Context": "0x5f4269"
+    }
+  },
+  "builder_flag": "--with-ft-init-context",
+  "image_diff_from_previous": "73 changed mainapp bytes, all within stock function span 0x5f42d0-0x5f4334. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The linked image binds stock ft_mem_realloc and the earlier source-built TT_Done_Context. The context initializer sets the glyph instruction buffer or disposes the context on allocation failure.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "success",
+      "failure"
+    ],
+    "synthetic_realloc_callback": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-init-context/stubs.s",
+    "result": "Stock, scratch linked upstream C, and tracked image produce identical callback order, allocator arguments except the transient stack-local error pointer address, return values, and context fields. The pointer is 0x2007faf0 in stock and 0x2007faec in C; traces were normalized only for that address. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-init-context/tracked-success.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-init-context/tracked-failure.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-init-context/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-init-context/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
