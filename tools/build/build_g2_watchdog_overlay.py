@@ -2150,6 +2150,10 @@ FT_TRUETYPE_SUPER_ROUND_PROVIDERS = (
 )
 FT_TRUETYPE_SET_SUPER_ROUND_PROVIDER = ("SetSuperRound", 0x5F4C82, 216, 92)
 FT_TRUETYPE_COMPUTE_ROUND_PROVIDER = ("Compute_Round", 0x5F4C14, 110, 52)
+FT_TRUETYPE_PROJECT_AXIS_PROVIDERS = (
+    ("Project_x", 0x5F4D86, 4, 4),
+    ("Project_y", 0x5F4D8A, 4, 4),
+)
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
     "Round_None": 0x5F4A6F,
     "Round_To_Grid": 0x5F4A89,
@@ -3119,7 +3123,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_round_half: bool = False,
           with_ft_super_rounds: bool = False,
           with_ft_set_super_round: bool = False,
-          with_ft_compute_round: bool = False) -> None:
+          with_ft_compute_round: bool = False,
+          with_ft_project_axis: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3972,6 +3977,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType super-round setup requires the preceding super-round callbacks overlay")
     if with_ft_compute_round and not with_ft_set_super_round:
         raise ValueError("FreeType round dispatch requires the preceding super-round setup overlay")
+    if with_ft_project_axis and not with_ft_compute_round:
+        raise ValueError("FreeType projection axes require the preceding round dispatch overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26648,6 +26655,34 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "callback_bindings": {symbol: hex(target) for symbol, target in FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES.items()},
                 "compile_command": grid_compile_command,
             }
+        ft_project_axis_receipts = []
+        if with_ft_project_axis:
+            for name, address, stock_size, expected_size in FT_TRUETYPE_PROJECT_AXIS_PROVIDERS:
+                body_path = stage / f"ft-project-axis-{name.lower()}-provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".text.{name}={body_path}", str(grid_obj)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"FreeType {name} compiled layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"FreeType {name} is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"FreeType {name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                ft_project_axis_receipts.append({
+                    "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body), "stock_bindings": {},
+                    "compile_command": grid_compile_command,
+                })
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -30480,6 +30515,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_super_round_providers": ft_super_round_receipts,
             "ft_set_super_round_provider": ft_set_super_round_receipt,
             "ft_compute_round_provider": ft_compute_round_receipt,
+            "ft_project_axis_providers": ft_project_axis_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -31348,6 +31384,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType super-round setup from source")
     parser.add_argument("--with-ft-compute-round", action="store_true",
                         help="also replace pinned FreeType rounding dispatcher from source")
+    parser.add_argument("--with-ft-project-axis", action="store_true",
+                        help="also replace pinned FreeType x and y projection callbacks from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -31583,4 +31621,5 @@ if __name__ == "__main__":
           args.with_ft_round_half,
           args.with_ft_super_rounds,
           args.with_ft_set_super_round,
-          args.with_ft_compute_round)
+          args.with_ft_compute_round,
+          args.with_ft_project_axis)
