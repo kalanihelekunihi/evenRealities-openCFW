@@ -38109,6 +38109,16 @@
    "note": "The C body fits the 66-byte stock function span and calls the source-built FT_MSB entry."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/ft_vector_rotate.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 fttrigon.c FT_Vector_Rotate",
+   "link": false,
+   "note": "The C body fits the stock function span and calls the source-built prenorm, pseudo-rotate, and downscale entries."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

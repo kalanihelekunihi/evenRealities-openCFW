@@ -2220,6 +2220,10 @@ FT_TRIG_ROTATE_BRIDGE_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/tt_trig_
 FT_TRIG_PRENORM_ADDRESS = 0x528E18
 FT_TRIG_PRENORM_STOCK_SIZE = 66
 FT_TRIG_PRENORM_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_trig_prenorm.c"
+FT_VECTOR_ROTATE_ADDRESS = 0x529006
+FT_VECTOR_ROTATE_STOCK_SIZE = 128
+FT_VECTOR_ROTATE_PROVIDER_SIZE = 104
+FT_VECTOR_ROTATE_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_vector_rotate.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3202,7 +3206,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_trig_downscale: bool = False,
           with_ft_trig_pseudo: bool = False,
           with_ft_trig_rotate: bool = False,
-          with_ft_trig_prenorm: bool = False) -> None:
+          with_ft_trig_prenorm: bool = False,
+          with_ft_vector_rotate: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4077,6 +4082,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType pseudo-rotate requires the preceding pseudo-polarize overlay")
     if with_ft_trig_prenorm and not with_ft_trig_rotate:
         raise ValueError("FreeType trig prenorm requires the preceding pseudo-rotate overlay")
+    if with_ft_vector_rotate and not with_ft_trig_prenorm:
+        raise ValueError("FreeType vector rotate requires the preceding trig prenorm overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -27471,6 +27478,78 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command, "link_command": link_command,
                 "layout_note": "The C prenorm body exactly fills the stock span and calls the source-built FT_MSB entry. Zero vectors are outside the upstream function contract.",
             }
+        ft_vector_rotate_receipt = None
+        if with_ft_vector_rotate:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_VECTOR_ROTATE_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType vector rotate source ownership changed")
+            link_dir = stage / "ft-vector-rotate-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_VECTOR_ROTATE_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            provider_obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(provider_obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_trig_prenorm = 0x528e19;\n"
+                              "g2_trig_rotate_bridge = 0x528e5b;\n"
+                              "ft_trig_downscale = 0x528db9;\nSECTIONS {\n"
+                              ".rotate 0x529006 : { *(.text.g2_ft_vector_rotate) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(provider_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_ft_vector_rotate") != FT_VECTOR_ROTATE_ADDRESS or
+                    symbols.get("g2_trig_prenorm") != 0x528e19 or
+                    symbols.get("g2_trig_rotate_bridge") != 0x528e5b or
+                    symbols.get("ft_trig_downscale") != 0x528db9):
+                raise ValueError("FreeType vector rotate binding changed")
+            body_path = stage / "ft-vector-rotate-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".rotate={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != FT_VECTOR_ROTATE_PROVIDER_SIZE:
+                raise ValueError("FreeType vector rotate layout changed")
+            offset = WRAPPER_SIZE + FT_VECTOR_ROTATE_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_VECTOR_ROTATE_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType vector rotate is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType vector rotate overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_vector_rotate_receipt = {
+                "symbol": "FT_Vector_Rotate", "address": hex(FT_VECTOR_ROTATE_ADDRESS),
+                "source": FT_VECTOR_ROTATE_SOURCE,
+                "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_VECTOR_ROTATE_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "source_bindings": {"ft_trig_prenorm": "0x528e19",
+                                    "ft_trig_pseudo_rotate": "0x528e5b",
+                                    "ft_trig_downscale": "0x528db9"},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C rotate body fits the stock span and calls three source-built trig helpers. FT_Vector_Rotate returns void; raw R0 may differ while vector outputs match stock.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -31314,6 +31393,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_trig_pseudo_provider": ft_trig_pseudo_receipt,
             "ft_trig_rotate_provider": ft_trig_rotate_receipt,
             "ft_trig_prenorm_provider": ft_trig_prenorm_receipt,
+            "ft_vector_rotate_provider": ft_vector_rotate_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -32204,6 +32284,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType pseudo-rotate from source")
     parser.add_argument("--with-ft-trig-prenorm", action="store_true",
                         help="also replace pinned FreeType trig prenorm from source")
+    parser.add_argument("--with-ft-vector-rotate", action="store_true",
+                        help="also replace pinned FreeType vector rotate from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32450,4 +32532,5 @@ if __name__ == "__main__":
           args.with_ft_trig_downscale,
           args.with_ft_trig_pseudo,
           args.with_ft_trig_rotate,
-          args.with_ft_trig_prenorm)
+          args.with_ft_trig_prenorm,
+          args.with_ft_vector_rotate)
