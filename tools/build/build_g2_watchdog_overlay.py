@@ -2228,6 +2228,9 @@ FT_VECTOR_FROM_POLAR_ADDRESS = 0x5290FA
 FT_VECTOR_FROM_POLAR_STOCK_SIZE = 20
 FT_VECTOR_FROM_POLAR_PROVIDER_SIZE = 16
 FT_VECTOR_FROM_POLAR_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_vector_from_polar.c"
+FT_ATAN2_ADDRESS = 0x528FBC
+FT_ATAN2_STOCK_SIZE = 34
+FT_ATAN2_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_atan2.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3212,7 +3215,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_trig_rotate: bool = False,
           with_ft_trig_prenorm: bool = False,
           with_ft_vector_rotate: bool = False,
-          with_ft_vector_from_polar: bool = False) -> None:
+          with_ft_vector_from_polar: bool = False,
+          with_ft_atan2: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4091,6 +4095,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType vector rotate requires the preceding trig prenorm overlay")
     if with_ft_vector_from_polar and not with_ft_vector_rotate:
         raise ValueError("FreeType vector from polar requires the preceding vector rotate overlay")
+    if with_ft_atan2 and not with_ft_vector_from_polar:
+        raise ValueError("FreeType atan2 requires the preceding vector from polar overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -27623,6 +27629,75 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "compile_command": compile_command, "link_command": link_command,
                 "layout_note": "The C body fits within the stock span and calls source-built FT_Vector_Rotate. This void function's unused raw R0 may differ from stock.",
             }
+        ft_atan2_receipt = None
+        if with_ft_atan2:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_ATAN2_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType atan2 source ownership changed")
+            link_dir = stage / "ft-atan2-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_ATAN2_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            provider_obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(provider_obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("g2_trig_prenorm = 0x528e19;\n"
+                              "ft_trig_pseudo_polarize = 0x528ee5;\nSECTIONS {\n"
+                              ".atan2 0x528fbc : { *(.text.g2_ft_atan2) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(provider_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_ft_atan2") != FT_ATAN2_ADDRESS or
+                    symbols.get("g2_trig_prenorm") != 0x528e19 or
+                    symbols.get("ft_trig_pseudo_polarize") != 0x528ee5):
+                raise ValueError("FreeType atan2 binding changed")
+            body_path = stage / "ft-atan2-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".atan2={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != FT_ATAN2_STOCK_SIZE:
+                raise ValueError("FreeType atan2 layout changed")
+            offset = WRAPPER_SIZE + FT_ATAN2_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_ATAN2_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType atan2 is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType atan2 overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_atan2_receipt = {
+                "symbol": "FT_Atan2", "address": hex(FT_ATAN2_ADDRESS),
+                "source": FT_ATAN2_SOURCE,
+                "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_ATAN2_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "source_bindings": {"ft_trig_prenorm": "0x528e19",
+                                    "ft_trig_pseudo_polarize": "0x528ee5"},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C atan2 body exactly fills the stock span and calls source-built trig helpers.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -31468,6 +31543,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_trig_prenorm_provider": ft_trig_prenorm_receipt,
             "ft_vector_rotate_provider": ft_vector_rotate_receipt,
             "ft_vector_from_polar_provider": ft_vector_from_polar_receipt,
+            "ft_atan2_provider": ft_atan2_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -32362,6 +32438,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType vector rotate from source")
     parser.add_argument("--with-ft-vector-from-polar", action="store_true",
                         help="also replace pinned FreeType vector from polar from source")
+    parser.add_argument("--with-ft-atan2", action="store_true",
+                        help="also replace pinned FreeType atan2 from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32610,4 +32688,5 @@ if __name__ == "__main__":
           args.with_ft_trig_rotate,
           args.with_ft_trig_prenorm,
           args.with_ft_vector_rotate,
-          args.with_ft_vector_from_polar)
+          args.with_ft_vector_from_polar,
+          args.with_ft_atan2)

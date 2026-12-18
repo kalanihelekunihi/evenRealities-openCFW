@@ -38129,6 +38129,16 @@
    "note": "The C body fits the 20-byte stock span and calls the source-built FT_Vector_Rotate entry."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/ft_atan2.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 fttrigon.c FT_Atan2",
+   "link": false,
+   "note": "The C body fills the 34-byte stock span and calls the source-built prenorm and pseudo-polarize entries."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
