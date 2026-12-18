@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-glyphloader-reset/overlay-report.json",
+  "tracked_payload_sha256": "825a7bcf36ab00ff01219ed5075d5526d52bc69383b4888b67288d625f5ddcd2",
+  "tracked_bundle_sha256": "65413074856887c132ad54d0cac874f5797c3671b996523128e52c4d6d5d9cfe",
+  "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_reset.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_GlyphLoader_Reset",
+    "address": "0x524bc4",
+    "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_reset.c",
+    "source_sha256": "05f383f5c6d201d49d82b2ddb55dd805dc0a2f07f378e5352171993efbff4e75",
+    "bytes": 72,
+    "stock_span_bytes": 90,
+    "stock_sha256": "d50f3e194eaf730de6f710729159b16be91eb8a8e13650841f84c2bd87cbc8bd",
+    "provider_sha256": "692e52cb2bfe2d7ae56c577ed706cf69ce82256c3af6d39f63592a04005c4b57",
+    "stock_bindings": {
+      "ft_mem_free": "0x529257"
+    },
+    "source_bindings": {
+      "FT_GlyphLoader_Rewind": "0x524ba9"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ypxwoj97/ft-glyphloader-reset-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/base/ft_glyphloader_reset.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ypxwoj97/ft-glyphloader-reset-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ypxwoj97/ft-glyphloader-reset-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ypxwoj97/ft-glyphloader-reset-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-ypxwoj97/ft-glyphloader-reset-linked/source.o"
+    ],
+    "layout_note": "The C body fits the stock span, calls stock-backed ft_mem_free, and calls source-backed Rewind."
+  },
+  "builder_flag": "--with-ft-glyphloader-reset",
+  "image_diff_from_previous": "70 changed mainapp bytes within the FT_GlyphLoader_Reset stock span; other bytes unchanged.",
+  "source_note": "The 72-byte C body fits the 90-byte stock span and calls stock-backed ft_mem_free and source-backed Rewind.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "empty",
+      "allocated"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical return PC and glyph loader state in two direct cases. Void return register excluded. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-reset/tracked-empty.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-reset/tracked-allocated.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-reset/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4942 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4937 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-reset/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and ft_mem_free remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
