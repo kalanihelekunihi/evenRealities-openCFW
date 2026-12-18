@@ -38028,6 +38028,17 @@
    "origin": "third-party/upstream/freetype/src/truetype/truetype.c"
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/tt_goto_code_range.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "flags": ["-I{root}/third-party/upstream/freetype/src/truetype"],
+   "role": "candidate",
+   "origin": "third-party/upstream/freetype/src/truetype/ttinterp.c (FreeType 2.9.1)",
+   "link": false,
+   "note": "Isolated callable ABI preserves variable IP; the whole truetype.c unit already emits the same symbol, so this unit is compiled separately and only the verified provider enters the hybrid image."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

@@ -2098,6 +2098,7 @@ FT_TRUETYPE_CODE_RANGE_CLEAR_PROVIDER = ("TT_Clear_CodeRange", 0x5F4252, 22, 16)
 FT_TRUETYPE_SAVE_CONTEXT_PROVIDER = ("TT_Save_Context", 0x5F44EA, 68, 62)
 FT_TRUETYPE_DONE_CONTEXT_PROVIDER = ("TT_Done_Context", 0x5F4268, 104, 80)
 FT_TRUETYPE_INIT_CONTEXT_PROVIDER = ("Init_Context", 0x5F42D0, 100, 76)
+FT_TRUETYPE_GOTO_CODE_RANGE_PROVIDER = ("TT_Goto_CodeRange", 0x5F421A, 34, 30)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3038,7 +3039,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_code_range_clear: bool = False,
           with_ft_save_context: bool = False,
           with_ft_done_context: bool = False,
-          with_ft_init_context: bool = False) -> None:
+          with_ft_init_context: bool = False,
+          with_ft_goto_code_range: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3853,6 +3855,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType context disposal requires the preceding context save overlay")
     if with_ft_init_context and not with_ft_done_context:
         raise ValueError("FreeType context initialization requires the preceding disposal overlay")
+    if with_ft_goto_code_range and not with_ft_init_context:
+        raise ValueError("FreeType code-range jump requires the preceding initialization overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25566,6 +25570,44 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                    "TT_Done_Context": "0x5f4269"},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_goto_code_range_receipt = None
+        if with_ft_goto_code_range:
+            name, address, stock_size, expected_size = FT_TRUETYPE_GOTO_CODE_RANGE_PROVIDER
+            goto_source = ROOT / "g2/src/apollo-main/ui/freetype/truetype/tt_goto_code_range.c"
+            goto_obj = stage / "ft-goto-code-range.o"
+            goto_compile_command = list(compile_command)
+            goto_compile_command[goto_compile_command.index("-c") + 1] = str(goto_source)
+            goto_compile_command[goto_compile_command.index("-o") + 1] = str(goto_obj)
+            goto_compile_command.insert(goto_compile_command.index("-c"),
+                                        f"-I{ROOT}/third-party/upstream/freetype/src/truetype")
+            with (stage / "ft-goto-code-range-compile.log").open("w") as log:
+                subprocess.run(goto_compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            body_path = stage / "ft-goto-code-range-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".text.{name}={body_path}", str(goto_obj)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType code-range jump compiled layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType code-range jump region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType code-range jump overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            ft_goto_code_range_receipt = {
+                "symbol": name, "source": goto_source.relative_to(ROOT).as_posix(),
+                "source_sha256": digest(goto_source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": goto_compile_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29379,6 +29421,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_save_context_provider": ft_save_context_receipt,
             "ft_done_context_provider": ft_done_context_receipt,
             "ft_init_context_provider": ft_init_context_receipt,
+            "ft_goto_code_range_provider": ft_goto_code_range_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30209,6 +30252,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType context disposal from source")
     parser.add_argument("--with-ft-init-context", action="store_true",
                         help="also replace pinned FreeType context initialization from source")
+    parser.add_argument("--with-ft-goto-code-range", action="store_true",
+                        help="also replace the isolated FreeType code-range jump from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30425,4 +30470,5 @@ if __name__ == "__main__":
           args.with_ft_code_range_clear,
           args.with_ft_save_context,
           args.with_ft_done_context,
-          args.with_ft_init_context)
+          args.with_ft_init_context,
+          args.with_ft_goto_code_range)

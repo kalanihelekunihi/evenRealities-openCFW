@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-goto-code-range/overlay-report.json",
+  "tracked_payload_sha256": "e189b0ae2806351bfecbcd0cfb99dbaa85580bb985696f02a513713c0b8cd59f",
+  "tracked_bundle_sha256": "b3acb9a7fbbec896dd8703e59f0286ad9dcb998773ef62dac8bb8eba4751726a",
+  "source": "g2/src/apollo-main/ui/freetype/truetype/tt_goto_code_range.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "be3d8018064eda09550ac481d95b3b812a5be5fc63127bfb981226c3c6af29ae",
+  "provider": {
+    "symbol": "TT_Goto_CodeRange",
+    "address": "0x5f421a",
+    "bytes": 30,
+    "stock_span_bytes": 34,
+    "provider_sha256": "081bba99e104ef1f91aa33fe97e36e089ab9482dd802b72b3459f760c6958b87",
+    "stock_sha256": "8a6515a23a2864d858ef1dfb92b15ebfbc01333a39bdfa6d0a56b1c15d201b19",
+    "stock_bindings": {}
+  },
+  "builder_flag": "--with-ft-goto-code-range",
+  "image_diff_from_previous": "29 changed mainapp bytes, all within stock function span 0x5f421a-0x5f423c. Other bytes are unchanged.",
+  "source_note": "The isolated translation unit retains the pinned FreeType 2.9.1 function body and is compiled with the manifest profile and -Oz. Whole-unit compilation specialized IP to zero and failed the IP=7 stock comparison. The isolated unit is unlinked in source composition because the whole truetype.c unit emits that symbol; the builder selects this verified body for the hybrid image.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "range 2 IP 0",
+      "range 2 IP 7",
+      "range 1 IP 7",
+      "range 3 IP 7"
+    ],
+    "result": "Stock, isolated C, and tracked image produce identical range, code base, instruction pointer, and code size; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-goto-isolated/tracked-ip-0.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-goto-isolated/tracked-ip-7.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-goto-isolated/tracked-range-1.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-goto-isolated/tracked-range-3.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-goto-isolated/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-goto-isolated/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
