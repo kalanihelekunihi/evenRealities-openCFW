@@ -2331,6 +2331,10 @@ FT_GLYPHLOADER_CREATE_EXTRA_ADDRESS = 0x524C88
 FT_GLYPHLOADER_CREATE_EXTRA_STOCK_SIZE = 60
 FT_GLYPHLOADER_CREATE_EXTRA_BODY_SIZE = 58
 FT_GLYPHLOADER_CREATE_EXTRA_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_create_extra.c"
+FT_GLYPHLOADER_ADJUST_SUBGLYPHS_ADDRESS = 0x524CC4
+FT_GLYPHLOADER_ADJUST_SUBGLYPHS_STOCK_SIZE = 18
+FT_GLYPHLOADER_ADJUST_SUBGLYPHS_BODY_SIZE = 12
+FT_GLYPHLOADER_ADJUST_SUBGLYPHS_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_adjust_subglyphs.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3340,7 +3344,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_glyphloader_reset: bool = False,
           with_ft_glyphloader_done: bool = False,
           with_ft_glyphloader_adjust_points: bool = False,
-          with_ft_glyphloader_create_extra: bool = False) -> None:
+          with_ft_glyphloader_create_extra: bool = False,
+          with_ft_glyphloader_adjust_subglyphs: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4269,6 +4274,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType glyph loader adjust points requires the preceding glyph loader done overlay")
     if with_ft_glyphloader_create_extra and not with_ft_glyphloader_adjust_points:
         raise ValueError("FreeType glyph loader create extra requires the preceding adjust points overlay")
+    if with_ft_glyphloader_adjust_subglyphs and not with_ft_glyphloader_create_extra:
+        raise ValueError("FreeType glyph loader adjust subglyphs requires the preceding create extra overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -29529,7 +29536,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 subprocess.run(compile_command, cwd=ROOT, check=True,
                                stdout=log, stderr=subprocess.STDOUT)
             script = link_dir / "layout.ld"
-            script.write_text("g2_ft_mem_qrealloc = 0x52919d;\n"
+            script.write_text("g2_ft_mem_realloc = 0x52919d;\n"
                               "g2_ft_glyphloader_adjust_points = 0x524c3b;\n"
                               "SECTIONS {\n"
                               ".create 0x524c88 : SUBALIGN(2) { *(.text.g2_ft_glyphloader_create_extra) }\n"
@@ -29570,10 +29577,76 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "bytes": len(body), "stock_span_bytes": FT_GLYPHLOADER_CREATE_EXTRA_STOCK_SIZE,
                 "stock_sha256": digest(stock[offset:offset + len(body)]),
                 "provider_sha256": digest(body),
-                "stock_bindings": {"ft_mem_qrealloc": "0x52919d"},
+                "stock_bindings": {"ft_mem_realloc": "0x52919d"},
                 "source_bindings": {"FT_GlyphLoader_Adjust_Points": "0x524c3b"},
                 "compile_command": compile_command, "link_command": link_command,
-                "layout_note": "The C body fits the stock span, calls stock-backed ft_mem_qrealloc, and calls source-backed Adjust_Points.",
+                "layout_note": "The C body fits the stock span, calls stock-backed ft_mem_realloc, and calls source-backed Adjust_Points.",
+            }
+        ft_glyphloader_adjust_subglyphs_receipt = None
+        if with_ft_glyphloader_adjust_subglyphs:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_GLYPHLOADER_ADJUST_SUBGLYPHS_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType glyph loader adjust subglyphs source ownership changed")
+            link_dir = stage / "ft-glyphloader-adjust-subglyphs-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_GLYPHLOADER_ADJUST_SUBGLYPHS_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".adjust 0x524cc4 : SUBALIGN(2) { *(.text.g2_ft_glyphloader_adjust_subglyphs) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get("g2_ft_glyphloader_adjust_subglyphs") != FT_GLYPHLOADER_ADJUST_SUBGLYPHS_ADDRESS:
+                raise ValueError("FreeType glyph loader adjust subglyphs entry changed")
+            path = stage / "ft-glyphloader-adjust-subglyphs-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section", f".adjust={path}",
+                            str(linked)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != FT_GLYPHLOADER_ADJUST_SUBGLYPHS_BODY_SIZE or len(body) > FT_GLYPHLOADER_ADJUST_SUBGLYPHS_STOCK_SIZE:
+                raise ValueError("FreeType glyph loader adjust subglyphs no longer fits stock span")
+            offset = WRAPPER_SIZE + FT_GLYPHLOADER_ADJUST_SUBGLYPHS_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and
+                          offset + FT_GLYPHLOADER_ADJUST_SUBGLYPHS_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType glyph loader adjust subglyphs is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType glyph loader adjust subglyphs overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_glyphloader_adjust_subglyphs_receipt = {
+                "symbol": "FT_GlyphLoader_Adjust_Subglyphs", "address": hex(FT_GLYPHLOADER_ADJUST_SUBGLYPHS_ADDRESS),
+                "source": FT_GLYPHLOADER_ADJUST_SUBGLYPHS_SOURCE,
+                "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_GLYPHLOADER_ADJUST_SUBGLYPHS_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": {},
+                "source_bindings": {},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C body fits the stock span and adjusts the subglyph pointer without external calls.",
             }
         iar_round_receipt = None
         if with_iar_round:
@@ -33445,6 +33518,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_glyphloader_done_provider": ft_glyphloader_done_receipt,
             "ft_glyphloader_adjust_points_provider": ft_glyphloader_adjust_points_receipt,
             "ft_glyphloader_create_extra_provider": ft_glyphloader_create_extra_receipt,
+            "ft_glyphloader_adjust_subglyphs_provider": ft_glyphloader_adjust_subglyphs_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -34389,6 +34463,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType glyph loader adjust points from source")
     parser.add_argument("--with-ft-glyphloader-create-extra", action="store_true",
                         help="also replace pinned FreeType glyph loader create extra from source")
+    parser.add_argument("--with-ft-glyphloader-adjust-subglyphs", action="store_true",
+                        help="also replace pinned FreeType glyph loader adjust subglyphs from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -34662,4 +34738,5 @@ if __name__ == "__main__":
           args.with_ft_glyphloader_reset,
           args.with_ft_glyphloader_done,
           args.with_ft_glyphloader_adjust_points,
-          args.with_ft_glyphloader_create_extra)
+          args.with_ft_glyphloader_create_extra,
+          args.with_ft_glyphloader_adjust_subglyphs)
