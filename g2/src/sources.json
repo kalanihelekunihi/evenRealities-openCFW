@@ -38275,6 +38275,16 @@
    "note": "The 78-byte C body fits the 88-byte stock span and calls source-built FT_MSB."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_multo64.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftcalc.c ft_multo64",
+   "link": false,
+   "note": "The 10-byte C body fits the 62-byte stock span and writes a low and high 32-bit product."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

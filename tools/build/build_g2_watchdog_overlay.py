@@ -2267,6 +2267,10 @@ FT_DIV64BY32_ADDRESS = 0x524588
 FT_DIV64BY32_STOCK_SIZE = 88
 FT_DIV64BY32_BODY_SIZE = 78
 FT_DIV64BY32_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_div64by32.c"
+FT_MULTO64_ADDRESS = 0x52454A
+FT_MULTO64_STOCK_SIZE = 62
+FT_MULTO64_BODY_SIZE = 10
+FT_MULTO64_SOURCE = "g2/src/apollo-main/ui/freetype/base/ft_multo64.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3260,7 +3264,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_tan: bool = False,
           with_ft_divfix: bool = False,
           with_ft_add64: bool = False,
-          with_ft_div64by32: bool = False) -> None:
+          with_ft_div64by32: bool = False,
+          with_ft_multo64: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4157,6 +4162,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType add64 requires the preceding divfix overlay")
     if with_ft_div64by32 and not with_ft_add64:
         raise ValueError("FreeType div64by32 requires the preceding add64 overlay")
+    if with_ft_multo64 and not with_ft_div64by32:
+        raise ValueError("FreeType multo64 requires the preceding div64by32 overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -28376,6 +28383,69 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             if ft_divfix_receipt is not None:
                 ft_divfix_receipt["stock_bindings"].pop("ft_div64by32")
                 ft_divfix_receipt["source_bindings"]["ft_div64by32"] = "0x524589"
+        ft_multo64_receipt = None
+        if with_ft_multo64:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_MULTO64_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType multo64 source ownership changed")
+            link_dir = stage / "ft-multo64-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_MULTO64_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".multo64 0x52454a : { *(.text.g2_ft_multo64) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if symbols.get("g2_ft_multo64") != FT_MULTO64_ADDRESS:
+                raise ValueError("FreeType multo64 entry changed")
+            path = stage / "ft-multo64-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section", f".multo64={path}",
+                            str(linked)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = path.read_bytes()
+            if len(body) != FT_MULTO64_BODY_SIZE or len(body) > FT_MULTO64_STOCK_SIZE:
+                raise ValueError("FreeType multo64 no longer fits stock span")
+            offset = WRAPPER_SIZE + FT_MULTO64_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_MULTO64_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType multo64 is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType multo64 overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_multo64_receipt = {
+                "symbol": "ft_multo64", "address": hex(FT_MULTO64_ADDRESS),
+                "source": FT_MULTO64_SOURCE, "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_MULTO64_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "source_bindings": {}, "compile_command": compile_command,
+                "link_command": link_command,
+                "layout_note": "The C multo64 body fits the stock span and writes the full unsigned product.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -32230,6 +32300,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_divfix_provider": ft_divfix_receipt,
             "ft_add64_provider": ft_add64_receipt,
             "ft_div64by32_provider": ft_div64by32_receipt,
+            "ft_multo64_provider": ft_multo64_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -33142,6 +33213,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType add64 from source")
     parser.add_argument("--with-ft-div64by32", action="store_true",
                         help="also replace pinned FreeType div64by32 from source")
+    parser.add_argument("--with-ft-multo64", action="store_true",
+                        help="also replace pinned FreeType multo64 from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -33399,4 +33472,5 @@ if __name__ == "__main__":
           args.with_ft_tan,
           args.with_ft_divfix,
           args.with_ft_add64,
-          args.with_ft_div64by32)
+          args.with_ft_div64by32,
+          args.with_ft_multo64)
