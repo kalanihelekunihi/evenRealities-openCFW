@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-program-tables/overlay-report.json",
+  "tracked_payload_sha256": "a9dfec73c9484d3093243cb2b1b9f89e7adbd7a55fc443fdea0eb7e5208feb43",
+  "tracked_bundle_sha256": "734d638a3989a128855d4bfa84918f58039594a338100c25f64675f89edfa534",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "tt_face_load_fpgm",
+      "address": "0x5f935c",
+      "bytes": 56,
+      "stock_span_bytes": 68,
+      "provider_sha256": "eff7a1805db05c4bd2a65e674ad86543b22e22d95a33fc8ed6d8a44aa7900fe4",
+      "stock_sha256": "2dd2e5b5b16a2d3e65665573e541de65852d82f1c914dc02f772a7a83a917571",
+      "stock_bindings": {
+        "FT_Stream_ExtractFrame": "0x528993"
+      }
+    },
+    {
+      "symbol": "tt_face_load_prep",
+      "address": "0x5f93a4",
+      "bytes": 56,
+      "stock_span_bytes": 68,
+      "provider_sha256": "b60c5b58e00ed9a722ca542f6c89e231cce479dc78629d42689f8f99df530b3f",
+      "stock_sha256": "85934583a12263cfd37f468215d19fffe794360f5d9cc126a8f2cce9b4d7d5ca",
+      "stock_bindings": {
+        "FT_Stream_ExtractFrame": "0x528993"
+      }
+    }
+  ],
+  "builder_flags": [
+    "--with-ft-face-load-fpgm",
+    "--with-ft-face-load-prep"
+  ],
+  "image_diff_from_previous": "96 changed mainapp bytes, all within the two named stock function spans. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The functions load font and prep program table frames.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "fpgm missing",
+      "fpgm present",
+      "fpgm oversized",
+      "prep missing",
+      "prep present",
+      "prep oversized"
+    ],
+    "callback_fixture": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/callbacks.c",
+    "result": "Stock, scratch linked upstream C, and tracked image produce identical program table fields and callback traces; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/tracked-fpgm-missing.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/tracked-fpgm-present.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/tracked-fpgm-oversized.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/tracked-prep-missing.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/tracked-prep-present.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/tracked-prep-oversized.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-program-tables/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
