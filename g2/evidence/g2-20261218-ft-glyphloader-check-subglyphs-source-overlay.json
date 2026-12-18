@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-glyphloader-check-subglyphs/overlay-report.json",
+  "tracked_payload_sha256": "1b613b20160ecbe2d29482542e9e46468e2438a5a128b677e4e10134c4f9e8fd",
+  "tracked_bundle_sha256": "6ea7348d5e0cf30d7c979170ec2955ac7df26789cecbd28dfe5cc0481a362d62",
+  "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_check_subglyphs.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_GlyphLoader_CheckSubGlyphs",
+    "address": "0x524e08",
+    "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_check_subglyphs.c",
+    "source_sha256": "ae678ff84008abba0f23e8b2d8087a26d9eaf9e3cbbbc85d20a4fea3c8e21066",
+    "bytes": 66,
+    "stock_span_bytes": 80,
+    "stock_sha256": "c18061bddbf5604af63d5617a8ed82965109b57d364901158bb4733775901971",
+    "provider_sha256": "920f5f910e590750cf2aa8eea58839717b36b36c8ec6d1007c1000c594ccebe0",
+    "stock_bindings": {
+      "ft_mem_realloc": "0x52919d"
+    },
+    "source_bindings": {
+      "FT_GlyphLoader_Adjust_Subglyphs": "0x524cc5"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_qxqn_5w/ft-glyphloader-check-subglyphs-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/base/ft_glyphloader_check_subglyphs.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_qxqn_5w/ft-glyphloader-check-subglyphs-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_qxqn_5w/ft-glyphloader-check-subglyphs-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_qxqn_5w/ft-glyphloader-check-subglyphs-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-_qxqn_5w/ft-glyphloader-check-subglyphs-linked/source.o"
+    ],
+    "layout_note": "The C body fits the stock span, calls stock-backed ft_mem_realloc, and calls source-backed Adjust_Subglyphs."
+  },
+  "builder_flag": "--with-ft-glyphloader-check-subglyphs",
+  "image_diff_from_previous": "62 changed mainapp bytes within the FT_GlyphLoader_CheckSubGlyphs stock span; other bytes unchanged.",
+  "source_note": "The 66-byte C body fits the 80-byte stock span, calls stock-backed ft_mem_realloc, and calls source-backed Adjust_Subglyphs.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "no_growth",
+      "growth",
+      "alloc_fail",
+      "wrap"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical return PC and glyph loader state in four direct cases, including allocation success, failure, and count wraparound. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-check-subglyphs/tracked-no_growth.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-check-subglyphs/tracked-growth.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-check-subglyphs/tracked-alloc_fail.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-check-subglyphs/tracked-wrap.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-check-subglyphs/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4948 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4943 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyphloader-check-subglyphs/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and ft_mem_realloc remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
