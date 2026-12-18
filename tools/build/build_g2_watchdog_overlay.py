@@ -2082,6 +2082,8 @@ FT_TRUETYPE_DEVICE_METRICS = ("tt_face_get_device_metrics", 0x5F954E, 60, 54)
 FT_TRUETYPE_PREPARE_ZONE = ("tt_prepare_zone", 0x5EFB04, 60, 56)
 FT_TRUETYPE_DELTA_SHIFT = ("tt_delta_shift", 0x5F3748, 122, 92)
 FT_TRUETYPE_LOADER_SET_PP = ("tt_loader_set_pp", 0x5F0252, 172, 112)
+FT_TRUETYPE_FACE_LOCATION = ("tt_face_get_location", 0x5F919C, 246, 124)
+FT_TRUETYPE_INCR_METRICS = ("tt_get_metrics_incr_overrides", 0x5EF474, 132, 84)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3006,7 +3008,9 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_device_metrics: bool = False,
           with_ft_prepare_zone: bool = False,
           with_ft_delta_shift: bool = False,
-          with_ft_loader_set_pp: bool = False) -> None:
+          with_ft_loader_set_pp: bool = False,
+          with_ft_face_location: bool = False,
+          with_ft_incr_metrics: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3789,6 +3793,10 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType delta shift requires the preceding zone preparation overlay")
     if with_ft_loader_set_pp and not with_ft_delta_shift:
         raise ValueError("FreeType phantom-point setup requires the preceding delta shift overlay")
+    if with_ft_face_location and not with_ft_loader_set_pp:
+        raise ValueError("FreeType glyph-location lookup requires the preceding phantom-point overlay")
+    if with_ft_incr_metrics and not with_ft_face_location:
+        raise ValueError("FreeType incremental metrics requires the preceding glyph-location overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -24807,6 +24815,102 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body), "stock_bindings": {},
                 "compile_command": compile_command, "link_command": link_command,
             }
+        ft_face_location_receipt = None
+        if with_ft_face_location:
+            link_dir = stage / "ft-face-location-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".provider 0x5f919c : { *(.text.tt_face_get_location) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            name, address, stock_size, expected_size = FT_TRUETYPE_FACE_LOCATION
+            if symbols.get(name) != address:
+                raise ValueError("FreeType glyph-location lookup binding changed")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType glyph-location lookup linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType glyph-location lookup region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType glyph-location lookup overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-face-location-provider.bin").write_bytes(body)
+            ft_face_location_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command, "link_command": link_command,
+            }
+        ft_incr_metrics_receipt = None
+        if with_ft_incr_metrics:
+            link_dir = stage / "ft-incr-metrics-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".provider 0x5ef474 : { *(.text.tt_get_metrics_incr_overrides) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script),
+                            "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            name, address, stock_size, expected_size = FT_TRUETYPE_INCR_METRICS
+            if symbols.get(name) != address:
+                raise ValueError("FreeType incremental metrics binding changed")
+            body_path = link_dir / "provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".provider={body_path}", str(linked)],
+                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType incremental metrics linked layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType incremental metrics region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType incremental metrics overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            (stage / "ft-incr-metrics-provider.bin").write_bytes(body)
+            ft_incr_metrics_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command, "link_command": link_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -28604,6 +28708,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_prepare_zone_provider": ft_prepare_zone_receipt,
             "ft_delta_shift_provider": ft_delta_shift_receipt,
             "ft_loader_set_pp_provider": ft_loader_set_pp_receipt,
+            "ft_face_location_provider": ft_face_location_receipt,
+            "ft_incr_metrics_provider": ft_incr_metrics_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -29402,6 +29508,10 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType point delta shift from source")
     parser.add_argument("--with-ft-loader-set-pp", action="store_true",
                         help="also replace pinned FreeType phantom-point setup from source")
+    parser.add_argument("--with-ft-face-location", action="store_true",
+                        help="also replace pinned FreeType glyph-location lookup from source")
+    parser.add_argument("--with-ft-incr-metrics", action="store_true",
+                        help="also replace pinned FreeType incremental metrics override from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -29602,4 +29712,6 @@ if __name__ == "__main__":
           args.with_ft_device_metrics,
           args.with_ft_prepare_zone,
           args.with_ft_delta_shift,
-          args.with_ft_loader_set_pp)
+          args.with_ft_loader_set_pp,
+          args.with_ft_face_location,
+          args.with_ft_incr_metrics)

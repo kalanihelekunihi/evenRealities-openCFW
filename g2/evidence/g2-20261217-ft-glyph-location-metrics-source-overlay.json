@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-glyph-location-metrics/overlay-report.json",
+  "tracked_payload_sha256": "05b8ca89a638986383d3fc346cf6d8dd300237a20f4114f942d8ea0c8e2f7752",
+  "tracked_bundle_sha256": "1162afd1b752fda45a8cf096ee11d9e8c4212b1d6e8b745eff70e860517717f8",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "tt_face_get_location",
+      "address": "0x5f919c",
+      "bytes": 124,
+      "stock_span_bytes": 246,
+      "provider_sha256": "c23c9e15650b33b7efcde83abf9a337e9fafbf0917aea40985dd8f7879f3b79b",
+      "stock_sha256": "77d306c6bc50fbb2811a4bb04650828596cc6905bfd40b487b07b7edd5bb8f2f",
+      "stock_bindings": {}
+    },
+    {
+      "symbol": "tt_get_metrics_incr_overrides",
+      "address": "0x5ef474",
+      "bytes": 84,
+      "stock_span_bytes": 132,
+      "provider_sha256": "5e4671f65d985de76b57c639c22e4e27e5e4e78cac38c7fa20bfa1022e99725e",
+      "stock_sha256": "86aaa78b5a90d115c18d16fa014d5fcd27c1856b84591e7d1055d038ed5ae40e",
+      "stock_bindings": {}
+    }
+  ],
+  "builder_flags": [
+    "--with-ft-face-location",
+    "--with-ft-incr-metrics"
+  ],
+  "image_diff_from_previous": "199 changed mainapp bytes, all within the two named stock function spans. Other bytes are unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with the manifest profile and -Oz. The functions read glyph locations and apply optional incremental metrics.",
+  "direct_simulator_comparison": {
+    "face_location_cases": [
+      "short-valid",
+      "long-valid",
+      "out-of-range",
+      "last-truncate",
+      "descending",
+      "start-beyond",
+      "next-beyond"
+    ],
+    "incremental_metrics_cases": [
+      "absent",
+      "success",
+      "success-defined",
+      "error"
+    ],
+    "callback_fixture": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-tt-incr-metrics/callbacks.c",
+    "result": "Stock, scratch linked upstream C, and tracked image produce identical location, size, and metric fields and callback traces; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-face-location-short-valid.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-face-location-long-valid.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-face-location-out-of-range.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-face-location-last-truncate.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-face-location-descending.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-face-location-start-beyond.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-face-location-next-beyond.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-incr-metrics-absent.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-incr-metrics-success.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-incr-metrics-success-defined.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-incr-metrics-error.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4908 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4903 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-glyph-location-metrics/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
