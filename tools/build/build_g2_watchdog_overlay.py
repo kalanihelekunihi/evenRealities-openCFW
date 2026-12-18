@@ -2095,6 +2095,7 @@ FT_TRUETYPE_GLYPH_HEADER = ("TT_Load_Glyph_Header", 0x5EF53C, 116, 60)
 FT_TRUETYPE_VMETRICS_PROVIDER = ("TT_Get_VMetrics", 0x5EF356, 136, 88)
 FT_TRUETYPE_CODE_RANGE_SET_PROVIDER = ("TT_Set_CodeRange", 0x5F423C, 22, 14)
 FT_TRUETYPE_CODE_RANGE_CLEAR_PROVIDER = ("TT_Clear_CodeRange", 0x5F4252, 22, 16)
+FT_TRUETYPE_SAVE_CONTEXT_PROVIDER = ("TT_Save_Context", 0x5F44EA, 68, 62)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3032,7 +3033,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_glyph_header: bool = False,
           with_ft_vmetrics: bool = False,
           with_ft_code_range_set: bool = False,
-          with_ft_code_range_clear: bool = False) -> None:
+          with_ft_code_range_clear: bool = False,
+          with_ft_save_context: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3841,6 +3843,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType code-range set requires the preceding vertical metrics overlay")
     if with_ft_code_range_clear and not with_ft_code_range_set:
         raise ValueError("FreeType code-range clear requires the preceding set overlay")
+    if with_ft_save_context and not with_ft_code_range_clear:
+        raise ValueError("FreeType context save requires the preceding code-range overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25418,6 +25422,34 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 ft_code_range_set_receipt = receipt
             else:
                 ft_code_range_clear_receipt = receipt
+        ft_save_context_receipt = None
+        if with_ft_save_context:
+            name, address, stock_size, expected_size = FT_TRUETYPE_SAVE_CONTEXT_PROVIDER
+            body_path = stage / "ft-save-context-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".text.{name}={body_path}", str(obj)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != expected_size or len(body) > stock_size:
+                raise ValueError("FreeType context save compiled layout changed")
+            offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType context save region is not stock-backed")
+            if any(start < offset + stock_size and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType context save overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, stock_size))
+            ft_save_context_receipt = {
+                "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "compile_command": compile_command,
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29228,6 +29260,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_vmetrics_provider": ft_vmetrics_receipt,
             "ft_code_range_set_provider": ft_code_range_set_receipt,
             "ft_code_range_clear_provider": ft_code_range_clear_receipt,
+            "ft_save_context_provider": ft_save_context_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30052,6 +30085,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType code-range set from source")
     parser.add_argument("--with-ft-code-range-clear", action="store_true",
                         help="also replace pinned FreeType code-range clear from source")
+    parser.add_argument("--with-ft-save-context", action="store_true",
+                        help="also replace pinned FreeType context save from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30265,4 +30300,5 @@ if __name__ == "__main__":
           args.with_ft_glyph_header,
           args.with_ft_vmetrics,
           args.with_ft_code_range_set,
-          args.with_ft_code_range_clear)
+          args.with_ft_code_range_clear,
+          args.with_ft_save_context)
