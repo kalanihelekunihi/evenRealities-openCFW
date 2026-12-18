@@ -38315,6 +38315,16 @@
    "note": "The C body retains the stock fixed-point fast path and fits the 92-byte function span."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_matrix_invert.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftcalc.c FT_Matrix_Invert",
+   "link": false,
+   "note": "The C body plus two-byte alignment pad fits the 90-byte stock function span."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
