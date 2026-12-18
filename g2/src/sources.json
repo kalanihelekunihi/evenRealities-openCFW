@@ -38049,6 +38049,16 @@
    "note": "The C bridge preserves the stock entry address and tail-calls the pinned FreeType C body linked into the unused Direct_Move stock tail."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/tt_round_half_grid_bridge.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ttinterp.c Round_To_Half_Grid entry bridge",
+   "link": false,
+   "note": "The C bridge preserves the stock entry address and tail-calls the pinned FreeType C body linked into the unused Direct_Move_X stock tail."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
