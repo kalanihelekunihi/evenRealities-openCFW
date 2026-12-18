@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-trig-pseudo/overlay-report.json",
+  "tracked_payload_sha256": "73b92bd0ee62fbed88ae9b20c4bcd6da9db618de4de90d887e1d56e503ee8716",
+  "tracked_bundle_sha256": "b6a4de3768c0b12db04bd6da912a2617199255fb4ca27286b9f3813bf49142ac",
+  "source": "third-party/upstream/freetype/src/base/ftbase.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "ft_trig_pseudo_polarize",
+    "source": "third-party/upstream/freetype/src/base/ftbase.c",
+    "source_sha256": "321f1dda8f49d0988ee015b44d120821cd0dc4d1f6785f0f4b47773d3c70cfdb",
+    "address": "0x528ee4",
+    "bytes": 160,
+    "stock_span_bytes": 162,
+    "stock_sha256": "efd5b324ceeedc7a17d498813dbaac2f86cf12c8cf3cee5a344b37f2afe1dbc8",
+    "provider_sha256": "1048e0bee4db28a8ab6747bc4915043b966367753e6ada73375d79bffc02ec31",
+    "stock_bindings": {},
+    "stock_data_binding": {
+      "ft_trig_arctan_table": "0x6e35c0"
+    },
+    "table_sha256": "fb2ce8d7a263b2fde4f6c4e05d7bf31df78bbce273e39bddc828acae359ed9a5",
+    "table_bytes": 88,
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-rlkb5o9y/ft-vector-normlen-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/src/base/ftbase.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-rlkb5o9y/ft-vector-normlen-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-rlkb5o9y/ft-trig-pseudo-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-rlkb5o9y/ft-trig-pseudo-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-rlkb5o9y/ft-vector-normlen-linked/source.o"
+    ],
+    "layout_note": "Pinned ft_trig_pseudo_polarize C body fits at the stock entry. The 88-byte pinned arctangent table is byte-identical to stock data at 0x6e35c0 and is not copied into the image."
+  },
+  "builder_flag": "--with-ft-trig-pseudo",
+  "image_diff_from_previous": "150 changed mainapp bytes within the ft_trig_pseudo_polarize stock span; other bytes unchanged.",
+  "source_note": "Pinned FreeType 2.9.1 ft_trig_pseudo_polarize C body compiles to 160 bytes at its stock entry. Its 88-byte source arctangent table is byte-identical to the stock table and remains bound at 0x6e35c0. ft_trig_prenorm remains stock-backed.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "x",
+      "y",
+      "diag",
+      "negative",
+      "large"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical vector writes and returns in six direct cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-pseudo/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-pseudo/tracked-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-pseudo/tracked-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-pseudo/tracked-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-pseudo/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-pseudo/tracked-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-pseudo/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4914 units and R1 1449 units",
+    "full_sources_build": "same manifest and pinned source as the green Compute_Funcs full source build; G2 4909 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. ft_trig_prenorm, the arctangent data location, and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
