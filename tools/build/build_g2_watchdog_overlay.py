@@ -2144,6 +2144,10 @@ FT_TRUETYPE_ROUND_HALF_BRIDGE_SOURCE = (
 )
 FT_TRUETYPE_ROUND_HALF_BRIDGE = ("g2_round_half_bridge", 0x5F4AB0, 42, 4)
 FT_TRUETYPE_ROUND_HALF_BODY = ("Round_To_Half_Grid", 0x5F49B0, 50, 44)
+FT_TRUETYPE_SUPER_ROUND_PROVIDERS = (
+    ("Round_Super", 0x5F4B4E, 92, 64),
+    ("Round_Super_45", 0x5F4BAA, 106, 66),
+)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3100,7 +3104,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_round_none: bool = False,
           with_ft_round_grid: bool = False,
           with_ft_grid_variants: bool = False,
-          with_ft_round_half: bool = False) -> None:
+          with_ft_round_half: bool = False,
+          with_ft_super_rounds: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3947,6 +3952,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType grid variants require the preceding grid callback overlay")
     if with_ft_round_half and not with_ft_grid_variants:
         raise ValueError("FreeType half-grid callback requires the preceding grid variants overlay")
+    if with_ft_super_rounds and not with_ft_round_half:
+        raise ValueError("FreeType super-round callbacks require the preceding half-grid overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -26508,6 +26515,34 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "upstream_compile_command": grid_compile_command, "link_command": link_command,
                 "layout_note": "The four-byte C bridge occupies the stock half-grid entry; the 44-byte pinned FreeType C body occupies the unused Direct_Move_X stock tail.",
             }
+        ft_super_round_receipts = []
+        if with_ft_super_rounds:
+            for name, address, stock_size, expected_size in FT_TRUETYPE_SUPER_ROUND_PROVIDERS:
+                body_path = stage / f"ft-super-round-{name.lower()}-provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".text.{name}={body_path}", str(grid_obj)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"FreeType {name} compiled layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"FreeType {name} is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"FreeType {name} overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, len(body)))
+                ft_super_round_receipts.append({
+                    "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body), "stock_bindings": {},
+                    "compile_command": grid_compile_command,
+                })
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -30337,6 +30372,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_round_grid_provider": ft_round_grid_receipt,
             "ft_grid_variant_providers": ft_grid_variant_receipts,
             "ft_round_half_provider": ft_round_half_receipt,
+            "ft_super_round_providers": ft_super_round_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -31199,6 +31235,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType up, down, and double grid callbacks from source")
     parser.add_argument("--with-ft-round-half", action="store_true",
                         help="also replace pinned FreeType half-grid callback using a C entry bridge")
+    parser.add_argument("--with-ft-super-rounds", action="store_true",
+                        help="also replace pinned FreeType super-round callbacks from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -31431,4 +31469,5 @@ if __name__ == "__main__":
           args.with_ft_round_none,
           args.with_ft_round_grid,
           args.with_ft_grid_variants,
-          args.with_ft_round_half)
+          args.with_ft_round_half,
+          args.with_ft_super_rounds)
