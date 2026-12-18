@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-trig-prenorm/overlay-report.json",
+  "tracked_payload_sha256": "5f31df05328837cb4dd9ebf06a589a721cabd41ad2cfc1baa294d92831946c11",
+  "tracked_bundle_sha256": "a9d99ed6ab180406d970a20b6b6a2d2be3459fc6b42569a47d0f386d836da15b",
+  "source": "g2/src/apollo-main/ui/freetype/truetype/ft_trig_prenorm.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "ft_trig_prenorm",
+    "address": "0x528e18",
+    "source": "g2/src/apollo-main/ui/freetype/truetype/ft_trig_prenorm.c",
+    "source_sha256": "8c295b34e9ea080d5516f8d610dc9890e486720a8548ba65ac98b2a505354b82",
+    "bytes": 66,
+    "stock_span_bytes": 66,
+    "stock_sha256": "ceb6c02f61795b24c17f9882cd2c4fab8e613441d99fe7424baf3e1a76a8ee49",
+    "provider_sha256": "287653cd5f4cd70d2695b8cd325a05f786bb64dc879429a96748edfea33ff72f",
+    "stock_bindings": {},
+    "source_bindings": {
+      "FT_MSB": "0x524507"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-k114_5bb/ft-trig-prenorm-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/truetype/ft_trig_prenorm.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-k114_5bb/ft-trig-prenorm-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-k114_5bb/ft-trig-prenorm-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-k114_5bb/ft-trig-prenorm-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-k114_5bb/ft-trig-prenorm-linked/source.o"
+    ],
+    "layout_note": "The C prenorm body exactly fills the stock span and calls the source-built FT_MSB entry. Zero vectors are outside the upstream function contract."
+  },
+  "builder_flag": "--with-ft-trig-prenorm",
+  "image_diff_from_previous": "55 changed mainapp bytes within the ft_trig_prenorm stock span; other bytes unchanged.",
+  "source_note": "The C prenormalization body exactly fills the 66-byte stock span and calls the source-built FT_MSB entry. Zero vectors are outside this helper\u2019s upstream contract.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "x",
+      "y",
+      "diag",
+      "negative",
+      "large",
+      "minint"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical vector writes and return shifts in six nonzero direct cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/tracked-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/tracked-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/tracked-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/tracked-large.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/tracked-minint.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4916 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4911 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-trig-prenorm/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the arctangent data location remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}

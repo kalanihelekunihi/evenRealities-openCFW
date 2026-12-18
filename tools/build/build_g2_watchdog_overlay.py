@@ -2217,6 +2217,9 @@ FT_TRIG_ROTATE_STOCK_SIZE = 122
 FT_TRIG_ROTATE_BRIDGE_SIZE = 10
 FT_TRIG_ROTATE_BODY_SIZE = 112
 FT_TRIG_ROTATE_BRIDGE_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/tt_trig_rotate_bridge.c"
+FT_TRIG_PRENORM_ADDRESS = 0x528E18
+FT_TRIG_PRENORM_STOCK_SIZE = 66
+FT_TRIG_PRENORM_SOURCE = "g2/src/apollo-main/ui/freetype/truetype/ft_trig_prenorm.c"
 FT_TRIG_ARCTAN_TABLE_ADDRESS = 0x6E35C0
 FT_TRIG_ARCTAN_TABLE_SIZE = 88
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
@@ -3198,7 +3201,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_vector_length: bool = False,
           with_ft_trig_downscale: bool = False,
           with_ft_trig_pseudo: bool = False,
-          with_ft_trig_rotate: bool = False) -> None:
+          with_ft_trig_rotate: bool = False,
+          with_ft_trig_prenorm: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4071,6 +4075,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType pseudo-polarize requires the preceding trig downscale overlay")
     if with_ft_trig_rotate and not with_ft_trig_pseudo:
         raise ValueError("FreeType pseudo-rotate requires the preceding pseudo-polarize overlay")
+    if with_ft_trig_prenorm and not with_ft_trig_rotate:
+        raise ValueError("FreeType trig prenorm requires the preceding pseudo-rotate overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -27204,7 +27210,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "provider_sha256": digest(body),
                 "stock_bindings": {name: address for name, address in FT_VECTOR_LENGTH_STOCK_BINDINGS.items()
                                    if not (with_ft_trig_downscale and name == "ft_trig_downscale")
-                                   and not (with_ft_trig_pseudo and name == "ft_trig_pseudo_polarize")},
+                                   and not (with_ft_trig_pseudo and name == "ft_trig_pseudo_polarize")
+                                   and not (with_ft_trig_prenorm and name == "ft_trig_prenorm")},
                 "compile_command": compile_command, "link_command": link_command,
                 "layout_note": "Pinned FT_Vector_Length C body fits at its stock entry. Temporary C helper sections only resolve branch relocations and are not copied into the image; trig helpers remain stock-backed until their source providers are enabled.",
             }
@@ -27397,6 +27404,72 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "bridge_compile_command": bridge_compile_command, "upstream_compile_command": compile_command,
                 "link_command": link_command,
                 "layout_note": "A ten-byte C bridge preserves the stock entry and R0 return register; the 112-byte pinned FreeType C body fills the aligned remainder of the stock span. The source table matches stock data and remains bound there.",
+            }
+        ft_trig_prenorm_receipt = None
+        if with_ft_trig_prenorm:
+            spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
+            source_builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(source_builder)
+            source_manifest = json.loads((ROOT / "g2/src/sources.json").read_text())
+            units = [unit for unit in source_manifest["units"]
+                     if unit.get("source") == FT_TRIG_PRENORM_SOURCE]
+            if len(units) != 1 or units[0]["profile"] != "g2-apollo-main-60":
+                raise ValueError("FreeType trig prenorm source ownership changed")
+            link_dir = stage / "ft-trig-prenorm-linked"
+            link_dir.mkdir()
+            source_path = ROOT / FT_TRIG_PRENORM_SOURCE
+            ctx = {"root": str(ROOT), "out": str(link_dir), "gen": str(link_dir / "gen")}
+            flags = source_builder.unit_argv(source_manifest, units[0], ctx)
+            provider_obj = link_dir / "source.o"
+            compile_command = ["/usr/bin/clang", *flags, "-Oz", "-c",
+                               str(source_path), "-o", str(provider_obj)]
+            with (link_dir / "compile.log").open("w") as log:
+                subprocess.run(compile_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            script = link_dir / "layout.ld"
+            script.write_text("FT_MSB = 0x524507;\nSECTIONS {\n"
+                              ".prenorm 0x528e18 : { *(.text.g2_trig_prenorm) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(provider_obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            if (symbols.get("g2_trig_prenorm") != FT_TRIG_PRENORM_ADDRESS or
+                    symbols.get("FT_MSB") != 0x524507):
+                raise ValueError("FreeType trig prenorm binding changed")
+            body_path = stage / "ft-trig-prenorm-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".prenorm={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != FT_TRIG_PRENORM_STOCK_SIZE:
+                raise ValueError("FreeType trig prenorm layout changed")
+            offset = WRAPPER_SIZE + FT_TRIG_PRENORM_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_TRIG_PRENORM_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType trig prenorm is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType trig prenorm overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_trig_prenorm_receipt = {
+                "symbol": "ft_trig_prenorm", "address": hex(FT_TRIG_PRENORM_ADDRESS),
+                "source": FT_TRIG_PRENORM_SOURCE,
+                "source_sha256": digest(source_path.read_bytes()),
+                "bytes": len(body), "stock_span_bytes": FT_TRIG_PRENORM_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body), "stock_bindings": {},
+                "source_bindings": {"FT_MSB": "0x524507"},
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "The C prenorm body exactly fills the stock span and calls the source-built FT_MSB entry. Zero vectors are outside the upstream function contract.",
             }
         iar_round_receipt = None
         if with_iar_round:
@@ -31240,6 +31313,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_trig_downscale_provider": ft_trig_downscale_receipt,
             "ft_trig_pseudo_provider": ft_trig_pseudo_receipt,
             "ft_trig_rotate_provider": ft_trig_rotate_receipt,
+            "ft_trig_prenorm_provider": ft_trig_prenorm_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -32128,6 +32202,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType pseudo-polarize from source")
     parser.add_argument("--with-ft-trig-rotate", action="store_true",
                         help="also replace pinned FreeType pseudo-rotate from source")
+    parser.add_argument("--with-ft-trig-prenorm", action="store_true",
+                        help="also replace pinned FreeType trig prenorm from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32373,4 +32449,5 @@ if __name__ == "__main__":
           args.with_ft_vector_length,
           args.with_ft_trig_downscale,
           args.with_ft_trig_pseudo,
-          args.with_ft_trig_rotate)
+          args.with_ft_trig_rotate,
+          args.with_ft_trig_prenorm)

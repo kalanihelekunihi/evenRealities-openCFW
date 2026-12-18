@@ -38099,6 +38099,16 @@
    "note": "The bridge preserves the stock entry and return register; the pinned FreeType C body occupies the aligned remainder of the stock function span."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/truetype/ft_trig_prenorm.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 fttrigon.c vector prenormalization",
+   "link": false,
+   "note": "The C body fits the 66-byte stock function span and calls the source-built FT_MSB entry."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
