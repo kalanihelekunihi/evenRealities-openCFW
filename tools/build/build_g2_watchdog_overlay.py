@@ -2198,6 +2198,14 @@ FT_ROUND_HYPOT_PROVIDERS = (
     ("FT_RoundFix", 0x5244EE, 24, 16, "round"),
     ("FT_Hypot", 0x52453C, 14, 14, "hypot"),
 )
+FT_VECTOR_LENGTH_ADDRESS = 0x529086
+FT_VECTOR_LENGTH_STOCK_SIZE = 116
+FT_VECTOR_LENGTH_PROVIDER_SIZE = 86
+FT_VECTOR_LENGTH_STOCK_BINDINGS = {
+    "ft_trig_downscale": "0x528db9",
+    "ft_trig_prenorm": "0x528e19",
+    "ft_trig_pseudo_polarize": "0x528ee5",
+}
 FT_TRUETYPE_ROUND_CALLBACK_ADDRESSES = {
     "Round_None": 0x5F4A6F,
     "Round_To_Grid": 0x5F4A89,
@@ -3173,7 +3181,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_normalize: bool = False,
           with_ft_compute_funcs: bool = False,
           with_ft_vector_normlen: bool = False,
-          with_ft_round_hypot: bool = False) -> None:
+          with_ft_round_hypot: bool = False,
+          with_ft_vector_length: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -4038,6 +4047,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType vector norm requires the preceding callback dispatch overlay")
     if with_ft_round_hypot and not with_ft_vector_normlen:
         raise ValueError("FreeType fixed-point math requires the preceding vector norm overlay")
+    if with_ft_vector_length and not with_ft_round_hypot:
+        raise ValueError("FreeType vector length requires the preceding fixed-point math overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -27113,6 +27124,64 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                 "link_command": link_command,
                 "layout_note": "Pinned FT_RoundFix and FT_Hypot C bodies fit at their stock entries. FT_Hypot still calls stock FT_Vector_Length.",
             }
+        ft_vector_length_receipt = None
+        if with_ft_vector_length:
+            link_dir = stage / "ft-vector-length-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("SECTIONS {\n"
+                              ".msb 0x524506 : { *(.text.FT_MSB) }\n"
+                              ".downscale 0x528db8 : { *(.text.ft_trig_downscale) }\n"
+                              ".prenorm 0x528e18 : { *(.text.ft_trig_prenorm) }\n"
+                              ".pseudo 0x528ee4 : { *(.text.ft_trig_pseudo_polarize) }\n"
+                              ".length 0x529086 : { *(.text.FT_Vector_Length) }\n"
+                              ".arctan 0x600000 : { *(.rodata.ft_trig_arctan_table) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            expected_symbols = {"FT_MSB": 0x524506,
+                                "ft_trig_downscale": 0x528DB8,
+                                "ft_trig_prenorm": 0x528E18,
+                                "ft_trig_pseudo_polarize": 0x528EE4,
+                                "FT_Vector_Length": FT_VECTOR_LENGTH_ADDRESS}
+            if any(symbols.get(name) != address for name, address in expected_symbols.items()):
+                raise ValueError("FreeType vector length binding changed")
+            body_path = stage / "ft-vector-length-provider.bin"
+            subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                            f".length={body_path}", str(linked)], cwd=ROOT,
+                           check=True, stdout=subprocess.DEVNULL)
+            body = body_path.read_bytes()
+            if len(body) != FT_VECTOR_LENGTH_PROVIDER_SIZE:
+                raise ValueError("FreeType vector length layout changed")
+            offset = WRAPPER_SIZE + FT_VECTOR_LENGTH_ADDRESS - LOAD_ADDRESS
+            owner = next((region for region in main_accounting["regions"]
+                          if region["start"] <= offset and offset + FT_VECTOR_LENGTH_STOCK_SIZE <= region["end"]), None)
+            if owner is None or owner["owner"] != "binary-pull-through":
+                raise ValueError("FreeType vector length is not stock-backed")
+            if any(start < offset + len(body) and offset < start + size
+                   for start, size in providers):
+                raise ValueError("FreeType vector length overlaps another provider")
+            image[offset:offset + len(body)] = body
+            providers.append((offset, len(body)))
+            ft_vector_length_receipt = {
+                "symbol": "FT_Vector_Length", "source": FT_VECTOR_NORMLEN_SOURCE,
+                "source_sha256": digest(source.read_bytes()),
+                "address": hex(FT_VECTOR_LENGTH_ADDRESS), "bytes": len(body),
+                "stock_span_bytes": FT_VECTOR_LENGTH_STOCK_SIZE,
+                "stock_sha256": digest(stock[offset:offset + len(body)]),
+                "provider_sha256": digest(body),
+                "stock_bindings": FT_VECTOR_LENGTH_STOCK_BINDINGS,
+                "compile_command": compile_command, "link_command": link_command,
+                "layout_note": "Pinned FT_Vector_Length C body fits at its stock entry. Temporary C helper sections only resolve branch relocations and are not copied into the image; three trig helpers remain stock-backed.",
+            }
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -30951,6 +31020,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_compute_funcs_provider": ft_compute_funcs_receipt,
             "ft_vector_normlen_provider": ft_vector_normlen_receipt,
             "ft_round_hypot_provider": ft_round_hypot_receipt,
+            "ft_vector_length_provider": ft_vector_length_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -31831,6 +31901,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType vector normalization math from source")
     parser.add_argument("--with-ft-round-hypot", action="store_true",
                         help="also replace pinned FreeType fixed-point round and hypot from source")
+    parser.add_argument("--with-ft-vector-length", action="store_true",
+                        help="also replace pinned FreeType vector length from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -32072,4 +32144,5 @@ if __name__ == "__main__":
           args.with_ft_normalize,
           args.with_ft_compute_funcs,
           args.with_ft_vector_normlen,
-          args.with_ft_round_hypot)
+          args.with_ft_round_hypot,
+          args.with_ft_vector_length)

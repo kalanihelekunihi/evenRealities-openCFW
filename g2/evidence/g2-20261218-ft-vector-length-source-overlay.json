@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-vector-length/overlay-report.json",
+  "tracked_payload_sha256": "ac39a37ddbd12fd4aa451e786b3b69a6ea1939022384040c4c602150b1ffff51",
+  "tracked_bundle_sha256": "91abefaf68094e497e60e8358971f76740eb09de1d4526fabe5db93e8ba3d67e",
+  "source": "third-party/upstream/freetype/src/base/ftbase.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_Vector_Length",
+    "source": "third-party/upstream/freetype/src/base/ftbase.c",
+    "source_sha256": "321f1dda8f49d0988ee015b44d120821cd0dc4d1f6785f0f4b47773d3c70cfdb",
+    "address": "0x529086",
+    "bytes": 86,
+    "stock_span_bytes": 116,
+    "stock_sha256": "bfe1cb40886bea1c1641a61aa1db66ffd2662f87ba7db3668fd3d7cb494e0c40",
+    "provider_sha256": "876afafc06cddc4ae2c4af07c4af1d34e9921569d44c03a3884f48eeb3fbd27b",
+    "stock_bindings": {
+      "ft_trig_downscale": "0x528db9",
+      "ft_trig_prenorm": "0x528e19",
+      "ft_trig_pseudo_polarize": "0x528ee5"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-a5e8mpyd/ft-vector-normlen-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/src/base/ftbase.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-a5e8mpyd/ft-vector-normlen-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-a5e8mpyd/ft-vector-length-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-a5e8mpyd/ft-vector-length-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-a5e8mpyd/ft-vector-normlen-linked/source.o"
+    ],
+    "layout_note": "Pinned FT_Vector_Length C body fits at its stock entry. Temporary C helper sections only resolve branch relocations and are not copied into the image; three trig helpers remain stock-backed."
+  },
+  "builder_flag": "--with-ft-vector-length",
+  "image_diff_from_previous": "79 changed mainapp bytes within the FT_Vector_Length stock span; other bytes unchanged.",
+  "source_note": "Pinned FreeType 2.9.1 FT_Vector_Length C body compiles to 86 bytes at its stock entry. Linker-only helper sections resolve branch relocations; three trig helpers remain stock-backed and their linked C sections are not copied.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "zero",
+      "x",
+      "y",
+      "diag",
+      "negative",
+      "large"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical returns and input-vector contents in six direct cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-length/tracked-zero.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-length/tracked-x.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-length/tracked-y.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-length/tracked-diag.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-length/tracked-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-length/tracked-large.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-length/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4914 units and R1 1449 units",
+    "full_sources_build": "same manifest and pinned source as the green Compute_Funcs full source build; G2 4909 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-compute-funcs/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Three trig helpers and other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
