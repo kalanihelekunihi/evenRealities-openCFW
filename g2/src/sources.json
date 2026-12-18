@@ -38405,6 +38405,16 @@
    "note": "The C body fits the 90-byte stock function span, calls source-backed Rewind, and calls stock-backed ft_mem_free."
   },
   {
+   "source": "g2/src/apollo-main/ui/freetype/base/ft_glyphloader_done.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-60",
+   "role": "candidate",
+   "origin": "FreeType 2.9.1 ftgloadr.c FT_GlyphLoader_Done",
+   "link": false,
+   "note": "The C body fits the 28-byte stock function span, calls source-backed Reset, and calls stock-backed ft_mem_free."
+  },
+  {
    "source": "third-party/upstream/liblc3/src/attdet.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
