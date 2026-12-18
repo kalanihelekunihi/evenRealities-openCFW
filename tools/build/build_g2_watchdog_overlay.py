@@ -2111,6 +2111,13 @@ FT_TRUETYPE_FIXED14_MATH_PROVIDERS = (
 FT_TRUETYPE_CVT_BASIC_PROVIDERS = (
     ("Move_CVT", 0x5F4780, 20, 16),
 )
+FT_TRUETYPE_CVT_STRETCHED_PROVIDERS = (
+    ("Current_Ppem_Stretched", 0x5F471A, 22, 22, "ppem"),
+    ("Read_CVT_Stretched", 0x5F473A, 28, 26, "read"),
+    ("Write_CVT_Stretched", 0x5F4760, 32, 24, "write"),
+    ("Move_CVT_Stretched", 0x5F4794, 30, 30, "move"),
+    ("OUTLINED_FUNCTION_44", 0x5F47B2, 12, 10, "helper"),
+)
 FT_TRUETYPE_STREAM_BINDINGS = {
     "FT_Stream_EnterFrame": 0x5289D0,
     "FT_Stream_GetULong": 0x528AC6,
@@ -3058,7 +3065,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_ft_load_context: bool = False,
           with_ft_new_context: bool = False,
           with_ft_fixed14_math: bool = False,
-          with_ft_cvt_basic: bool = False) -> None:
+          with_ft_cvt_basic: bool = False,
+          with_ft_cvt_stretched: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -3887,6 +3895,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("FreeType fixed-point math requires the preceding context creation overlay")
     if with_ft_cvt_basic and not with_ft_fixed14_math:
         raise ValueError("FreeType basic CVT callbacks require the preceding math overlay")
+    if with_ft_cvt_stretched and not with_ft_cvt_basic:
+        raise ValueError("FreeType stretched CVT callbacks require the preceding basic CVT overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -25990,6 +26000,81 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                     "provider_sha256": digest(body), "stock_bindings": {},
                     "compile_command": compile_command,
                 })
+        ft_cvt_stretched_receipts = []
+        if with_ft_cvt_stretched:
+            link_dir = stage / "ft-cvt-stretched-linked"
+            link_dir.mkdir()
+            script = link_dir / "layout.ld"
+            script.write_text("FT_Hypot = 0x52453d; FT_MulFix = 0x5246f9; "
+                              "FT_DivFix = 0x524755;\nSECTIONS {\n"
+                              ".mul 0x5f45fa : { *(.text.TT_MulFix14) }\n"
+                              ".ratio 0x5f46b8 : { *(.text.Current_Ratio) }\n"
+                              ".ppem 0x5f471a : { *(.text.Current_Ppem_Stretched) }\n"
+                              ".read 0x5f473a : { *(.text.Read_CVT_Stretched) }\n"
+                              ".write 0x5f4760 : { *(.text.Write_CVT_Stretched) }\n"
+                              ".move 0x5f4794 : { *(.text.Move_CVT_Stretched) }\n"
+                              ".helper 0x5f47b2 : { *(.text.OUTLINED_FUNCTION_44) }\n"
+                              "/DISCARD/ : { *(*) }\n}\n")
+            linked = link_dir / "provider.elf"
+            link_command = ["arm-none-eabi-ld", "-T", str(script), "-o", str(linked), str(obj)]
+            with (link_dir / "link.log").open("w") as log:
+                subprocess.run(link_command, cwd=ROOT, check=True,
+                               stdout=log, stderr=subprocess.STDOUT)
+            symbols_output = subprocess.check_output(["arm-none-eabi-nm", "-n", str(linked)],
+                                                     cwd=ROOT, text=True)
+            symbols = {parts[-1]: int(parts[0], 16)
+                       for line in symbols_output.splitlines()
+                       if (parts := line.split()) and len(parts) >= 3 and parts[0] != "U"}
+            expected_symbols = {name: address for name, address, _, _, _
+                                in FT_TRUETYPE_CVT_STRETCHED_PROVIDERS}
+            expected_symbols.update({"TT_MulFix14": 0x5F45FA,
+                                     "Current_Ratio": 0x5F46B8,
+                                     "FT_Hypot": 0x52453D,
+                                     "FT_MulFix": 0x5246F9,
+                                     "FT_DivFix": 0x524755})
+            if any(symbols.get(name) != address for name, address in expected_symbols.items()):
+                raise ValueError("FreeType stretched CVT bindings changed")
+            for section, previous in (("mul", "ft-fixed14-tt_mulfix14-provider.bin"),
+                                      ("ratio", "ft-fixed14-current_ratio-provider.bin")):
+                body_path = link_dir / f"{section}.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{section}={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                if body_path.read_bytes() != (stage / previous).read_bytes():
+                    raise ValueError(f"FreeType stretched CVT changed prior {section} provider")
+            for name, address, stock_size, expected_size, section in FT_TRUETYPE_CVT_STRETCHED_PROVIDERS:
+                body_path = stage / f"ft-cvt-stretched-{name.lower()}-provider.bin"
+                subprocess.run(["arm-none-eabi-objcopy", "--dump-section",
+                                f".{section}={body_path}", str(linked)], cwd=ROOT,
+                               check=True, stdout=subprocess.DEVNULL)
+                body = body_path.read_bytes()
+                if len(body) != expected_size or len(body) > stock_size:
+                    raise ValueError(f"FreeType {name} stretched CVT layout changed")
+                offset = WRAPPER_SIZE + address - LOAD_ADDRESS
+                owner = next((region for region in main_accounting["regions"]
+                              if region["start"] <= offset and offset + stock_size <= region["end"]), None)
+                if owner is None or owner["owner"] != "binary-pull-through":
+                    raise ValueError(f"FreeType {name} stretched CVT region is not stock-backed")
+                if any(start < offset + stock_size and offset < start + size
+                       for start, size in providers):
+                    raise ValueError(f"FreeType {name} stretched CVT overlaps another provider")
+                image[offset:offset + len(body)] = body
+                providers.append((offset, stock_size))
+                ft_cvt_stretched_receipts.append({
+                    "symbol": name, "source": FT_TRUETYPE_SOURCE,
+                    "source_sha256": digest(source.read_bytes()),
+                    "address": hex(address), "bytes": len(body), "stock_span_bytes": stock_size,
+                    "stock_sha256": digest(stock[offset:offset + len(body)]),
+                    "provider_sha256": digest(body),
+                    "stock_bindings": ({"Current_Ratio": "0x5f46b9",
+                                        "FT_MulFix": "0x5246f9"}
+                                       if name in ("Current_Ppem_Stretched", "Read_CVT_Stretched")
+                                       else {"Current_Ratio": "0x5f46b9"}
+                                       if name == "OUTLINED_FUNCTION_44"
+                                       else {"Current_Ratio": "0x5f46b9",
+                                             "FT_DivFix": "0x524755"}),
+                    "compile_command": compile_command, "link_command": link_command,
+                })
         iar_round_receipt = None
         if with_iar_round:
             spec = importlib.util.spec_from_file_location("g2_source_builder", ROOT / "tools/build/sources.py")
@@ -29810,6 +29895,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "ft_new_context_provider": ft_new_context_receipt,
             "ft_fixed14_math_providers": ft_fixed14_math_receipts,
             "ft_cvt_basic_providers": ft_cvt_basic_receipts,
+            "ft_cvt_stretched_providers": ft_cvt_stretched_receipts,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -30654,6 +30740,8 @@ if __name__ == "__main__":
                         help="also replace pinned FreeType fixed-point multiply, dot, and ratio from source")
     parser.add_argument("--with-ft-cvt-basic", action="store_true",
                         help="also replace the remaining pinned FreeType basic CVT move callback from source")
+    parser.add_argument("--with-ft-cvt-stretched", action="store_true",
+                        help="also replace pinned FreeType stretched ppem and CVT callbacks from source")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -30877,4 +30965,5 @@ if __name__ == "__main__":
           args.with_ft_load_context,
           args.with_ft_new_context,
           args.with_ft_fixed14_math,
-          args.with_ft_cvt_basic)
+          args.with_ft_cvt_basic,
+          args.with_ft_cvt_stretched)

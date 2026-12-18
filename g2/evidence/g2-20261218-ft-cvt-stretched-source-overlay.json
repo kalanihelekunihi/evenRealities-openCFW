@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-cvt-stretched-v3/overlay-report.json",
+  "tracked_payload_sha256": "4b59de0850f53e69e9328a7f7362a6c7223c3072cfaddca103cf443ede9a3e0c",
+  "tracked_bundle_sha256": "928f58f7bdea691134db9cc55d81a870b68cf3071f40f39fff10a3431121d2b8",
+  "source": "third-party/upstream/freetype/src/truetype/truetype.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "source_sha256": "66d947a360713498264df4d4a0624a8c58056d76dc909afcf0fd4dcf9ef18bee",
+  "providers": [
+    {
+      "symbol": "Current_Ppem_Stretched",
+      "address": "0x5f471a",
+      "bytes": 22,
+      "stock_span_bytes": 22,
+      "provider_sha256": "61f1c476f8d8d9909bd736db237452cb779bacfaf282786fa0d492944ff226f9",
+      "stock_sha256": "27e212a74cf4195ac4735066a9155cd180b337a8702c1e41c46530da366309e9",
+      "stock_bindings": {
+        "Current_Ratio": "0x5f46b9",
+        "FT_MulFix": "0x5246f9"
+      }
+    },
+    {
+      "symbol": "Read_CVT_Stretched",
+      "address": "0x5f473a",
+      "bytes": 26,
+      "stock_span_bytes": 28,
+      "provider_sha256": "74a8a69f2c0d98933d7d5ed0241b6bdc46059cc48088d37c94dd5f495ece650f",
+      "stock_sha256": "c812eb36303b9cc468ab2773b0d72474e51d039d1156cb03e2f386664f8f08e0",
+      "stock_bindings": {
+        "Current_Ratio": "0x5f46b9",
+        "FT_MulFix": "0x5246f9"
+      }
+    },
+    {
+      "symbol": "Write_CVT_Stretched",
+      "address": "0x5f4760",
+      "bytes": 24,
+      "stock_span_bytes": 32,
+      "provider_sha256": "cc014949cf3bb4964ae1ebd03c91e48222f398dcea716a104e2e711090d4cd60",
+      "stock_sha256": "915e4ef39e2938e1680ce39cfeb3200e8683faee3a072e608db616b683eb4e08",
+      "stock_bindings": {
+        "Current_Ratio": "0x5f46b9",
+        "FT_DivFix": "0x524755"
+      }
+    },
+    {
+      "symbol": "Move_CVT_Stretched",
+      "address": "0x5f4794",
+      "bytes": 30,
+      "stock_span_bytes": 30,
+      "provider_sha256": "ce3da3701ce588eba6f546a946aa940e54dfda6d7dbccd68442d5213441c9754",
+      "stock_sha256": "d1ad783cd5c153a7c07f227bbb7f91a0cb83706b92f81798948894adffad387d",
+      "stock_bindings": {
+        "Current_Ratio": "0x5f46b9",
+        "FT_DivFix": "0x524755"
+      }
+    },
+    {
+      "symbol": "OUTLINED_FUNCTION_44",
+      "address": "0x5f47b2",
+      "bytes": 10,
+      "stock_span_bytes": 12,
+      "provider_sha256": "fc3c1f21d5b957719301a86d59ed80fda893b877e2e85f40e19cf6e6336ec317",
+      "stock_sha256": "ecba3887ce32c2a4b64a3b428c1d187605751cc66746ca78060ab31ba1c17c52",
+      "stock_bindings": {
+        "Current_Ratio": "0x5f46b9"
+      }
+    }
+  ],
+  "builder_flag": "--with-ft-cvt-stretched",
+  "image_diff_from_previous": "91 changed mainapp bytes, all within four adjacent stretched callback stock spans 0x5f471a-0x5f47be; other bytes unchanged.",
+  "source_note": "Pinned upstream FreeType 2.9.1 C is compiled with manifest profile and -Oz. Compiler outlined helper code occupies the final ten bytes of the original Move_CVT_Stretched stock span. Current_Ratio was built from source in the preceding math milestone; FT_MulFix and FT_DivFix remain stock-backed.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "ppem-half",
+      "read-half",
+      "write-half",
+      "move-half",
+      "move-negative",
+      "ppem-half-uncached",
+      "read-half-uncached"
+    ],
+    "result": "Stock, scratch C, and tracked image produce identical final return values and CVT state across cached, uncached, positive, and negative cases; zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-ppem-half.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-read-half.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-write-half.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-move-half.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-move-negative.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-ppem-half-uncached.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-read-half-uncached.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4909 units and R1 1449 units",
+    "full_sources_build": "passed with four jobs, G2 4904 and R1 1065 payload units compiled; zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-cvt-stretched/full-sources/report.json",
+    "g2_test": "passed after rerun with absolute Python path; make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
