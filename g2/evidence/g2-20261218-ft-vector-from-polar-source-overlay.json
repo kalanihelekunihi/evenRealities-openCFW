@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "release": "stock 2.2.6.10 hybrid simulator image",
+  "builder_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/tracked-ft-vector-from-polar/overlay-report.json",
+  "tracked_payload_sha256": "ab73c0c7e6ef2f7aaa26170d1b6937064abb26b21ba6c72e1ff9277cbdf8247a",
+  "tracked_bundle_sha256": "459f211cac3f3c4519cc1fda7f8cf000eaa25c7e5b89d95c4a142ff16f709745",
+  "source": "g2/src/apollo-main/ui/freetype/truetype/ft_vector_from_polar.c",
+  "source_manifest_profile": "g2-apollo-main-60",
+  "provider": {
+    "symbol": "FT_Vector_From_Polar",
+    "address": "0x5290fa",
+    "source": "g2/src/apollo-main/ui/freetype/truetype/ft_vector_from_polar.c",
+    "source_sha256": "671b50c16b5305615e2e8287c81bf1e65814de3b6871b1931b56676a1bc775c5",
+    "bytes": 16,
+    "stock_span_bytes": 20,
+    "stock_sha256": "621c9c8b9eb495722ceb917cfcfdf060396fd95798deaecb255909a70fd6b945",
+    "provider_sha256": "72065efc4e2ce545f05645d78135e179b765abec962b2bf1611ca991ec59b01a",
+    "stock_bindings": {},
+    "source_bindings": {
+      "FT_Vector_Rotate": "0x529007"
+    },
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DG2_STOCK_PWRCTRL_ORDER",
+      "-DG2_STOCK_TF_TIMEOUT_ARG",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m55+nomve",
+      "-mthumb",
+      "-mfpu=fpv5-d16",
+      "-mfloat-abi=hard",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-ffreestanding",
+      "-fwrapv",
+      "-fno-builtin",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-DFT2_BUILD_LIBRARY",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/include/freestanding",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/config-recovered/freetype/g2-config",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-b_jh1f02/ft-vector-from-polar-linked/gen/freetype-g2",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/third-party/upstream/freetype/include",
+      "-I/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include",
+      "-fno-inline",
+      "-DFT_CONFIG_OPTION_NO_ASSEMBLER",
+      "-U__arm__",
+      "-fshort-enums",
+      "-Wno-nonportable-include-path",
+      "-include",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/include/g2_fw_version.h",
+      "-Oz",
+      "-c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/src/apollo-main/ui/freetype/truetype/ft_vector_from_polar.c",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-b_jh1f02/ft-vector-from-polar-linked/source.o"
+    ],
+    "link_command": [
+      "arm-none-eabi-ld",
+      "-T",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-b_jh1f02/ft-vector-from-polar-linked/layout.ld",
+      "-o",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-b_jh1f02/ft-vector-from-polar-linked/provider.elf",
+      "/Users/kalani/Repo/evenRealities-openCFW/build/g2-gpio-pinconfig-probe/radio-helper-probe/.g2-watchdog-overlay-b_jh1f02/ft-vector-from-polar-linked/source.o"
+    ],
+    "layout_note": "The C body fits within the stock span and calls source-built FT_Vector_Rotate. This void function's unused raw R0 may differ from stock."
+  },
+  "builder_flag": "--with-ft-vector-from-polar",
+  "image_diff_from_previous": "15 changed mainapp bytes within the FT_Vector_From_Polar stock span; other bytes unchanged.",
+  "source_note": "The C body fits within the 20-byte stock span and calls source-built FT_Vector_Rotate. FT_Vector_From_Polar returns void; raw R0 differs after return in five cases, while vector writes match stock.",
+  "direct_simulator_comparison": {
+    "cases": [
+      "null",
+      "zero_length",
+      "zero_angle",
+      "pi4",
+      "pi2",
+      "negpi4",
+      "negative_length"
+    ],
+    "raw_r0_differences": [
+      "zero_angle",
+      "pi4",
+      "pi2",
+      "negpi4",
+      "negative_length"
+    ],
+    "result": "Stock, scratch C, and tracked image yield identical vector writes in seven direct cases. Scratch and tracked raw R0 match; stock raw R0 differs in five cases outside the void return contract. Zero simulator errors.",
+    "logs": [
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-null.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-zero_length.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-zero_angle.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-pi4.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-pi2.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-negpi4.log",
+      "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-negative_length.log"
+    ]
+  },
+  "tracked_simulator": {
+    "status": "passed",
+    "log": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/tracked-6s.log",
+    "duration_seconds": 6,
+    "hci_expanded_packets": 22,
+    "hci_sequence_matches_previous": true,
+    "display_frames_sha256": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "watchdog_register": "0x020CE005",
+    "errors": 0
+  },
+  "validation": {
+    "sources_check": "passed, G2 4918 units and R1 1449 units",
+    "full_sources_build": "passed, G2 4913 and R1 1065 payload units compiled with zero failed units or duplicate strong symbols; source completeness not established by compilation",
+    "full_sources_report": "build/g2-gpio-pinconfig-probe/radio-helper-probe/next-ft-vector-from-polar/full-sources/report.json",
+    "g2_test": "passed, make g2-test using g2-coretest-venv-20261212/bin/python",
+    "python_compile": "passed"
+  },
+  "source_completeness_proven": false,
+  "limits": "Hybrid simulator image only. Other payload functions and the arctangent data location remain stock-backed. No source-complete release or tag. No physical device or flashing."
+}
